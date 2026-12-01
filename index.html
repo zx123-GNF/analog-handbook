@@ -210,9 +210,221 @@ footer .hl{color:var(--primary)}
   #intro{display:none!important}
   *{animation:none!important;transition:none!important}
 }
+/* ============ 复习系统：导航 / 视图 / 组件 ============ */
+:root{
+  --nav-h:60px;
+  --card-bg:#fff; --card-line:#d7ecf3;
+  --ok:#059669; --bad:#dc2626; --warn:#d97706;
+  --shadow-s:0 4px 14px rgba(14,116,144,.08);
+}
+body{padding-top:var(--nav-h)}
+
+/* ---- 顶部导航 ---- */
+.topnav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:500;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--card-line);display:flex;align-items:center;
+  padding:0 20px;gap:6px;box-shadow:0 2px 12px rgba(14,116,144,.06)}
+.topnav .brand{font-family:var(--font-title);font-size:18px;color:var(--primary-d);
+  letter-spacing:.06em;display:flex;align-items:center;gap:9px;margin-right:14px;white-space:nowrap}
+.topnav .brand .logo{width:26px;height:26px;border-radius:7px;background:linear-gradient(150deg,var(--primary),var(--cyan));
+  display:grid;place-items:center;color:#e6fbff;font-size:14px}
+.topnav .nav-links{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
+.topnav .nav-links::-webkit-scrollbar{display:none}
+.topnav .nav-links a{font-family:var(--font-kai);font-size:15px;color:var(--ink-2);
+  text-decoration:none;padding:8px 14px;border-radius:10px;white-space:nowrap;transition:all .2s}
+.topnav .nav-links a:hover{background:var(--pale);color:var(--primary)}
+.topnav .nav-links a.active{background:linear-gradient(150deg,var(--primary),var(--cyan));color:#fff}
+
+/* ---- 视图切换 ---- */
+.view{display:none;animation:viewIn .35s ease}
+.view.active{display:block}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 22px 60px}
+
+/* ---- 首页 ---- */
+.home-hero{background:linear-gradient(150deg,#083344,#0e5066 60%,#0e7490);border-radius:22px;
+  padding:42px 38px;color:#e6fbff;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.home-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle,rgba(34,211,238,.35),transparent 70%)}
+.home-hero h2{font-family:var(--font-title);font-size:clamp(24px,4vw,34px);letter-spacing:.1em;position:relative;z-index:1}
+.home-hero p{font-family:var(--font-kai);margin-top:14px;color:#b9e6f2;max-width:640px;line-height:1.9;position:relative;z-index:1}
+.home-hero .hero-actions{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;font-family:var(--font-kai);
+  font-size:15px;padding:11px 22px;border-radius:24px;transition:all .22s;text-decoration:none}
+.btn-primary{background:#22d3ee;color:#06303d;font-weight:bold}
+.btn-primary:hover{background:#67e8f9;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#e6fbff;border:1px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.22)}
+.btn-line{background:#fff;color:var(--primary-d);border:1px solid var(--card-line);box-shadow:var(--shadow-s)}
+.btn-line:hover{border-color:var(--cyan);color:var(--cyan)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:22px}
+.stat-card{background:var(--card-bg);border:1px solid var(--card-line);border-radius:16px;padding:20px;box-shadow:var(--shadow-s)}
+.stat-card .sc-label{font-family:var(--font-kai);color:var(--ink-2);font-size:14px}
+.stat-card .sc-value{font-family:var(--font-title);font-size:30px;color:var(--primary-d);margin-top:6px}
+.stat-card .sc-sub{font-size:13px;color:var(--t-know);margin-top:4px;font-family:var(--font-kai)}
+
+.section-title{font-family:var(--font-title);font-size:20px;color:var(--primary-d);margin:34px 0 14px;
+  display:flex;align-items:center;gap:10px;letter-spacing:.05em}
+.section-title::before{content:"";width:6px;height:22px;border-radius:3px;background:linear-gradient(var(--primary),var(--cyan))}
+
+.progress-bar{height:10px;background:#e3f2f7;border-radius:6px;overflow:hidden;margin-top:10px}
+.progress-bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--cyan-l));
+  border-radius:6px;transition:width .6s cubic-bezier(.22,1,.36,1)}
+.chip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.chip-card{background:#fff;border:1px solid var(--card-line);border-radius:14px;padding:16px 18px;cursor:pointer;
+  transition:all .22s;box-shadow:var(--shadow-s);text-decoration:none;color:var(--ink);display:block}
+.chip-card:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 10px 24px rgba(14,116,144,.14)}
+.chip-card .cc-no{font-family:var(--font-title);color:var(--cyan);font-size:14px}
+.chip-card .cc-name{font-family:var(--font-kai);font-size:16px;font-weight:bold;margin-top:5px}
+.chip-card .cc-meta{font-size:12.5px;color:var(--t-know);margin-top:8px}
+.chip-card.done .cc-no::after{content:" ✓";color:var(--ok)}
+
+.countdown-box{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.countdown-num{font-family:var(--font-title);font-size:46px;color:var(--warn);line-height:1}
+.countdown-label{font-family:var(--font-kai);color:var(--ink-2)}
+.inline-input{border:1px solid var(--card-line);border-radius:10px;padding:8px 12px;font-family:var(--font-kai);
+  font-size:14px;color:var(--ink);background:#fff}
+
+/* ---- 在线测试 ---- */
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.filter-bar select{border:1px solid var(--card-line);border-radius:10px;padding:9px 12px;font-family:var(--font-kai);
+  font-size:14px;background:#fff;color:var(--ink);cursor:pointer}
+.q-summary{font-family:var(--font-kai);color:var(--ink-2);font-size:14px;margin-left:auto}
+.q-card{background:#fff;border:1px solid var(--card-line);border-radius:16px;padding:22px 24px;margin-bottom:16px;
+  box-shadow:var(--shadow-s)}
+.q-head{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.q-index{font-family:var(--font-title);color:var(--primary);font-weight:bold;flex:none}
+.q-text{font-family:var(--font-kai);font-size:16.5px;font-weight:bold;flex:1;min-width:200px;line-height:1.7}
+.q-badges{display:flex;gap:6px;flex-wrap:wrap}
+.stars{color:var(--major);letter-spacing:1px;font-size:13px}
+.opt-list{margin-top:16px;display:grid;gap:10px}
+.opt{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--card-line);border-radius:12px;
+  padding:12px 16px;cursor:pointer;transition:all .18s;font-family:var(--font-kai);font-size:15.5px;background:#fbfdfe}
+.opt:hover{border-color:var(--cyan);background:var(--pale)}
+.opt .opt-key{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--card-line);flex:none;
+  display:grid;place-items:center;font-size:13px;color:var(--ink-2)}
+.opt.selected{border-color:var(--primary);background:var(--pale)}
+.opt.selected .opt-key{background:var(--primary);color:#fff;border-color:var(--primary)}
+.opt.correct{border-color:var(--ok);background:#ecfdf5}
+.opt.correct .opt-key{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:#fef2f2}
+.opt.wrong .opt-key{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt.disabled{cursor:default;pointer-events:none}
+.q-exp{margin-top:14px;padding:14px 16px;border-radius:10px;background:#f0f9ff;border-left:4px solid var(--cyan);
+  font-family:var(--font-kai);font-size:14.5px;display:none;line-height:1.8}
+.q-exp.show{display:block}
+.q-exp .qe-t{font-family:var(--font-title);color:var(--primary-d);display:block;margin-bottom:4px}
+.q-actions{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.mini-btn{border:1px solid var(--card-line);background:#fff;color:var(--primary-d);border-radius:18px;
+  padding:7px 16px;cursor:pointer;font-family:var(--font-kai);font-size:13.5px;transition:all .2s}
+.mini-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.result-banner{border-radius:16px;padding:24px;text-align:center;margin-bottom:18px;color:#fff;display:none}
+.result-banner.show{display:block}
+.result-banner .rb-score{font-family:var(--font-title);font-size:44px}
+.result-banner.good{background:linear-gradient(150deg,#059669,#10b981)}
+.result-banner.mid{background:linear-gradient(150deg,#d97706,#f59e0b)}
+.result-banner.low{background:linear-gradient(150deg,#dc2626,#ef4444)}
+
+/* ---- 模拟考试 ---- */
+.exam-setup{background:#fff;border:1px solid var(--card-line);border-radius:16px;padding:28px;box-shadow:var(--shadow-s)}
+.exam-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.exam-mode{border:1px solid var(--card-line);border-radius:14px;padding:18px;cursor:pointer;transition:all .2s;background:#fbfdfe}
+.exam-mode:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.exam-mode h4{font-family:var(--font-title);color:var(--primary-d);font-size:17px}
+.exam-mode p{font-family:var(--font-kai);font-size:13.5px;color:var(--ink-2);margin-top:8px;line-height:1.7}
+.exam-bar{position:sticky;top:var(--nav-h);z-index:40;background:#fff;border:1px solid var(--card-line);
+  border-radius:12px;padding:12px 18px;display:flex;align-items:center;gap:14px;margin-bottom:16px;box-shadow:var(--shadow-s)}
+.exam-timer{font-family:var(--font-title);font-size:22px;color:var(--bad);font-variant-numeric:tabular-nums}
+
+/* ---- 错题本 ---- */
+.empty-state{text-align:center;padding:60px 20px;color:var(--t-know);font-family:var(--font-kai)}
+.empty-state .es-icon{font-size:52px;margin-bottom:12px}
+.wrong-item{background:#fff;border:1px solid var(--card-line);border-radius:16px;padding:20px 24px;margin-bottom:14px;box-shadow:var(--shadow-s)}
+.wrong-item .wi-meta{font-size:13px;color:var(--t-know);font-family:var(--font-kai);margin-bottom:8px}
+
+/* ---- 学习计划 ---- */
+.plan-day{background:#fff;border:1px solid var(--card-line);border-radius:16px;padding:20px 24px;margin-bottom:14px;box-shadow:var(--shadow-s)}
+.plan-day.done{background:#f6fef9}
+.plan-day h4{font-family:var(--font-title);color:var(--primary-d);font-size:17px;display:flex;align-items:center;gap:10px}
+.plan-task{display:flex;gap:11px;align-items:flex-start;margin-top:11px;font-family:var(--font-kai);font-size:15px;cursor:pointer}
+.plan-task input{margin-top:5px;width:17px;height:17px;accent-color:var(--primary);flex:none}
+.plan-task.done{color:var(--t-know);text-decoration:line-through}
+
+/* ---- 速记专区 tabs ---- */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab-btn{border:1px solid var(--card-line);background:#fff;color:var(--ink-2);border-radius:20px;
+  padding:9px 20px;cursor:pointer;font-family:var(--font-kai);font-size:15px;transition:all .2s}
+.tab-btn.active{background:linear-gradient(150deg,var(--primary),var(--cyan));color:#fff;border-color:transparent}
+.tab-pane{display:none}.tab-pane.active{display:block}
+
+.err-block{background:#fff;border:1px solid var(--card-line);border-radius:16px;margin-bottom:16px;overflow:hidden;box-shadow:var(--shadow-s)}
+.err-block .eb-head{background:linear-gradient(90deg,#7f1d1d,#dc2626);color:#fff;padding:14px 22px;
+  font-family:var(--font-title);font-size:16.5px;display:flex;align-items:center;gap:10px}
+.err-block .eb-body{padding:18px 24px}
+.err-row{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:9px 0;border-bottom:1px dashed #e2eef3;font-family:var(--font-kai);font-size:14.5px}
+.err-row:last-child{border-bottom:none}
+.err-row .er-k{color:var(--primary-d);font-family:var(--font-title);font-size:14px}
+.err-row.bad .er-k{color:var(--bad)}.err-row.good .er-k{color:var(--ok)}
+
+.tpl-block{background:#fff;border:1px solid var(--card-line);border-radius:16px;padding:22px 24px;margin-bottom:16px;box-shadow:var(--shadow-s)}
+.tpl-block h4{font-family:var(--font-title);color:var(--primary-d);font-size:18px;margin-bottom:12px}
+.tpl-steps{counter-reset:tpl}
+.tpl-steps li{list-style:none;position:relative;padding-left:38px;margin-top:11px;font-family:var(--font-kai);font-size:15px;line-height:1.7}
+.tpl-steps li::before{counter-increment:tpl;content:counter(tpl);position:absolute;left:0;top:2px;width:26px;height:26px;
+  border-radius:50%;background:var(--pale);border:1px solid var(--cyan);color:var(--primary);
+  display:grid;place-items:center;font-family:var(--font-title);font-size:13px}
+
+.formula-tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;
+  box-shadow:var(--shadow-s);margin-bottom:18px}
+.formula-tbl th{background:linear-gradient(150deg,var(--primary),var(--cyan));color:#fff;font-family:var(--font-title);
+  padding:12px 16px;text-align:left;font-size:15px}
+.formula-tbl td{padding:13px 16px;border-bottom:1px solid #e6f1f5;font-family:var(--font-kai);font-size:14.5px;vertical-align:top}
+.formula-tbl tr:last-child td{border-bottom:none}
+.formula-tbl .f-eq{font-family:"Cambria Math","Times New Roman",serif;font-size:16px;color:var(--primary-d);white-space:nowrap}
+.formula-tbl .f-cond{color:var(--warn);font-size:13.5px}
+
+.sprint-list{background:#fff;border:1px solid var(--card-line);border-radius:16px;padding:8px 24px;box-shadow:var(--shadow-s);margin-bottom:16px}
+.sprint-list li{list-style:none;padding:11px 0;border-bottom:1px dashed #e2eef3;font-family:var(--font-kai);font-size:15px;line-height:1.7}
+.sprint-list li:last-child{border-bottom:none}
+.sprint-list li b{color:var(--primary-d)}
+
+/* ---- 章节内自测入口 ---- */
+.self-test-entry{margin-top:16px;background:linear-gradient(150deg,#083344,#0e7490);border-radius:14px;
+  padding:20px 24px;color:#e6fbff;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.self-test-entry h4{font-family:var(--font-title);font-size:17px;flex:1;min-width:200px}
+.self-test-entry .btn{background:#22d3ee;color:#06303d}
+
+/* ---- 响应式 ---- */
+@media (max-width:760px){
+  .wrap{padding:20px 14px 50px}
+  .home-hero{padding:30px 22px}
+  .q-card,.wrong-item,.tpl-block,.plan-day{padding:18px 16px}
+  .err-row{grid-template-columns:1fr;gap:4px}
+  .formula-tbl{display:block;overflow-x:auto}
+  .topnav{padding:0 12px}
+  .topnav .brand{margin-right:8px;font-size:16px}
+  .topnav .nav-links a{padding:7px 10px;font-size:14px}
+}
+
 </style>
 </head>
 <body>
+<!-- ============ 顶部导航 ============ -->
+<nav class="topnav">
+  <div class="brand"><span class="logo">模</span>模电期末复习系统</div>
+  <div class="nav-links" id="navLinks">
+    <a href="#/home" data-route="home">首页</a>
+    <a href="#/study" data-route="study">章节学习</a>
+    <a href="#/quiz" data-route="quiz">在线测试</a>
+    <a href="#/exam" data-route="exam">模拟考试</a>
+    <a href="#/wrong" data-route="wrong">错题本</a>
+    <a href="#/sprint" data-route="sprint">速记专区</a>
+    <a href="#/plan" data-route="plan">学习计划</a>
+  </div>
+</nav>
+
+
 
 <!-- ============ 开场动画 ============ -->
 <div id="intro" aria-hidden="true">
@@ -262,6 +474,316 @@ footer .hl{color:var(--primary)}
   <span class="tag know">了解即可</span>
 </div>
 
+<!-- ===== 视图：首页 ===== -->
+<div class="view" id="view-home">
+  <div class="wrap">
+    <div class="home-hero">
+      <h2>大学模拟电子技术 · 期末复习系统</h2>
+      <p>以童诗白、华成英《模拟电子技术》为蓝本，覆盖半导体器件、放大电路、集成运放、反馈、功率放大与直流电源。按"理解知识 → 掌握公式 → 学会解题 → 发现错误 → 综合训练 → 考前复习"的路径，把学过的知识变成考试能力。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#/study">开始复习 →</a>
+        <a class="btn btn-ghost" href="#/quiz">知识点自测</a>
+        <a class="btn btn-ghost" href="#/exam">模拟考试</a>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card"><div class="sc-label">章节进度</div><div class="sc-value" id="homeChDone">0/8</div><div class="sc-sub">已完成章节</div></div>
+      <div class="stat-card"><div class="sc-label">题库规模</div><div class="sc-value" id="homeBank">0</div><div class="sc-sub">在线测试题</div></div>
+      <div class="stat-card"><div class="sc-label">测试正确率</div><div class="sc-value" id="homeRate">--</div><div class="sc-sub">累计作答</div></div>
+      <div class="stat-card"><div class="sc-label">错题本</div><div class="sc-value" id="homeWrong">0</div><div class="sc-sub">待攻克错题</div></div>
+    </div>
+
+    <div class="section-title">整体复习进度</div>
+    <div class="stat-card">
+      <div style="display:flex;justify-content:space-between;font-family:var(--font-kai);font-size:14px;color:var(--ink-2)">
+        <span>八章核心内容掌握情况</span><span id="homePct">0%</span></div>
+      <div class="progress-bar"><i id="homeBar" style="width:0%"></i></div>
+    </div>
+
+    <div class="section-title">考前倒计时</div>
+    <div class="stat-card countdown-box">
+      <div class="countdown-num" id="cdNum">--</div>
+      <div class="countdown-label">天<br><span style="font-size:12.5px;color:var(--t-know)">距离考试</span></div>
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <input type="date" class="inline-input" id="examDateInput">
+        <button class="mini-btn" id="saveExamDate" type="button">保存考试日期</button>
+      </div>
+    </div>
+
+    <div class="section-title">知识体系 · 点击进入章节</div>
+    <div class="chip-grid" id="homeChips"></div>
+  </div>
+</div>
+
+<!-- ===== 视图：在线测试 ===== -->
+<div class="view" id="view-quiz">
+  <div class="wrap">
+    <div class="section-title" style="margin-top:4px">知识点在线自测</div>
+    <div class="filter-bar">
+      <select id="fCh"><option value="0">全部章节</option></select>
+      <select id="fType">
+        <option value="0">全部题型</option>
+        <option value="single">选择题</option>
+        <option value="judge">判断题</option>
+      </select>
+      <select id="fLevel">
+        <option value="0">全部难度</option>
+        <option value="1">★ 基础题</option>
+        <option value="2">★★ 提高题</option>
+        <option value="3">★★★ 综合题</option>
+      </select>
+      <button class="mini-btn" id="quizStart" type="button">开始练习</button>
+      <span class="q-summary" id="quizSummary"></span>
+    </div>
+    <div class="result-banner" id="quizBanner"><div class="rb-score" id="rbScore"></div><div id="rbText" style="font-family:var(--font-kai);margin-top:6px"></div></div>
+    <div id="quizMount"></div>
+    <div style="text-align:center;margin-top:8px">
+      <button class="btn btn-line" id="quizRetry" type="button" style="display:none">再练一遍</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 视图：模拟考试 ===== -->
+<div class="view" id="view-exam">
+  <div class="wrap">
+    <div class="section-title" style="margin-top:4px">综合模拟考试</div>
+    <div class="exam-setup" id="examSetup">
+      <p style="font-family:var(--font-kai);color:var(--ink-2)">从题库随机抽题组卷，限时作答、交卷评分。以下试卷为基于课程重点的预测性练习，不代表真实考试真题。</p>
+      <div class="exam-modes">
+        <div class="exam-mode" data-mode="basic"><h4>基础模拟卷</h4><p>20 题 · 40 分钟<br>覆盖全部核心知识，以基础与提高题为主，用于查漏补缺。</p></div>
+        <div class="exam-mode" data-mode="advanced"><h4>进阶模拟卷</h4><p>20 题 · 40 分钟<br>提高与综合题占比更高，强化综合计算与分析。</p></div>
+        <div class="exam-mode" data-mode="keynote"><h4>考前押重点卷</h4><p>20 题 · 40 分钟<br>优先抽取高频考点题，围绕必考结论集中训练。</p></div>
+      </div>
+    </div>
+    <div id="examPanel" style="display:none">
+      <div class="exam-bar">
+        <div class="exam-timer" id="examTimer">40:00</div>
+        <div style="font-family:var(--font-kai);font-size:14px;color:var(--ink-2)" id="examInfo"></div>
+        <button class="btn btn-primary" id="examSubmit" type="button" style="margin-left:auto;padding:8px 18px">交卷</button>
+      </div>
+      <div id="examMount"></div>
+      <div class="result-banner" id="examBanner"><div class="rb-score" id="examScore"></div><div id="examText" style="font-family:var(--font-kai);margin-top:6px"></div></div>
+    </div>
+    <div style="text-align:center;margin-top:14px">
+      <button class="btn btn-line" id="examBack" type="button" style="display:none">返回选择试卷</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 视图：错题本 ===== -->
+<div class="view" id="view-wrong">
+  <div class="wrap">
+    <div class="section-title" style="margin-top:4px">我的错题本</div>
+    <div class="filter-bar">
+      <button class="mini-btn" id="wrongClear" type="button">清空错题本</button>
+      <span class="q-summary" id="wrongSummary"></span>
+    </div>
+    <div id="wrongMount"></div>
+  </div>
+</div>
+
+<!-- ===== 视图：学习计划 ===== -->
+<div class="view" id="view-plan">
+  <div class="wrap">
+    <div class="section-title" style="margin-top:4px">7 天复习计划</div>
+    <div class="stat-card" style="margin-bottom:18px">
+      <div style="display:flex;justify-content:space-between;font-family:var(--font-kai);font-size:14px;color:var(--ink-2)">
+        <span>每日任务完成情况</span><span id="planPct">0%</span></div>
+      <div class="progress-bar"><i id="planBar" style="width:0%"></i></div>
+    </div>
+    <div id="planMount"></div>
+  </div>
+</div>
+
+<!-- ===== 视图：速记专区 ===== -->
+<div class="view" id="view-sprint">
+ <div class="wrap">
+  <div class="section-title" style="margin-top:4px">考前速记 · 高频易错 · 解题模板 · 公式大全</div>
+  <div class="tabs" id="sprintTabs">
+    <button class="tab-btn active" data-tab="t1" type="button">考前速记</button>
+    <button class="tab-btn" data-tab="t2" type="button">高频易错</button>
+    <button class="tab-btn" data-tab="t3" type="button">解题模板</button>
+    <button class="tab-btn" data-tab="t4" type="button">公式大全</button>
+  </div>
+
+  <!-- ---- Tab1 考前速记 ---- -->
+  <div class="tab-pane active" id="t1">
+    <div class="sprint-list">
+      <li><b>第1章 半导体器件：</b>本征半导体中电子与空穴成对出现、数量相等；N 型掺五价元素、多子为电子，P 型掺三价元素、多子为空穴。PN 结正偏（P 接高电位）导通、反偏截止，具有单向导电性；反偏击穿后稳压管工作在击穿区可稳压。</li>
+      <li><b>第2章 基本放大电路：</b>三极管三种工作区——放大区发射结正偏、集电结反偏，I<sub>C</sub> = βI<sub>B</sub>；饱和区两结均正偏、I<sub>C</sub> 不再随 I<sub>B</sub> 增大；截止区两结均反偏。静态工作点 Q 要位于交流负载线中点，过高产生饱和失真、过低产生截止失真。</li>
+      <li><b>第3章 多级与差动：</b>多级放大总增益为各级增益之积、总输入电阻为第一级输入电阻。差动放大抑制零漂，共模抑制比 K<sub>CMR</sub> = |A<sub>d</sub>/A<sub>c</sub>| 越大越好；发射极公共电阻（或恒流源）对共模强负反馈、对差模无影响。</li>
+      <li><b>第4章 集成运放：</b>理想运放工作在线性区且引入负反馈时满足"虚短"（u<sub>+</sub> = u<sub>−</sub>）与"虚断"（i<sub>+</sub> = i<sub>−</sub> = 0）；开环或正反馈时工作在非线性区，输出只有正负饱和值，此时只有虚断、没有虚短。</li>
+      <li><b>第5章 反馈：</b>判断口诀——输出短路法判电压/电流（令 u<sub>o</sub>=0 后反馈消失为电压反馈），输入端比较方式判串联/并联（反馈与输入以电压相加为串联、以电流相加为并联）。负反馈使增益下降但稳定性提高、展宽通频带、减小非线性失真；电压反馈稳定输出电压、降低输出电阻，电流反馈稳定输出电流、提高输出电阻。</li>
+      <li><b>第6章 运算电路：</b>反相比例 A<sub>u</sub> = −R<sub>f</sub>/R<sub>1</sub>，同相比例 A<sub>u</sub> = 1 + R<sub>f</sub>/R<sub>1</sub>；反相端"虚地"电位为 0；积分电路输出与输入对时间的积分成正比，电容两端电压不能突变。</li>
+      <li><b>第7章 功率放大：</b>OCL 双电源互补对称、静态时输出为零；为消除交越失真采用甲乙类偏置。理想 OCL 最大输出电压幅值约 V<sub>CC</sub>，最大效率约 78.5%；功放管工作接近极限，需校核 I<sub>CM</sub>、U<sub>(BR)CEO</sub>、P<sub>CM</sub>。</li>
+      <li><b>第8章 直流电源：</b>桥式整流电容滤波，带载时输出电压约 1.2 U<sub>2</sub>，空载时约 √2·U<sub>2</sub>；滤波电容越大纹波越小；稳压管稳压电路中限流电阻必不可少，串联型稳压靠调整管管压降变化维持输出稳定。</li>
+    </div>
+  </div>
+
+  <!-- ---- Tab2 高频易错 ---- -->
+  <div class="tab-pane" id="t2">
+
+    <div class="err-block">
+      <div class="eb-head">易错点 1 · PN 结的正偏与反偏</div>
+      <div class="eb-body">
+        <div class="err-row bad"><span class="er-k">错误认识</span><span>认为哪边接电源正极就一定导通，或把反偏当成"加了电压就有电流"。</span></div>
+        <div class="err-row good"><span class="er-k">正确结论</span><span>P 区接高电位、N 区接低电位为正偏，耗尽层变窄、扩散占优而导通；反偏时耗尽层变宽，只有极小反向饱和电流，近似截止。</span></div>
+        <div class="err-row"><span class="er-k">原因解释</span><span>外电场方向与内建电场相反时削弱内电场，多子才能持续越过结区；反偏则加强内电场、阻挡多子。</span></div>
+        <div class="err-row"><span class="er-k">典型反例</span><span>反偏电压在击穿前再增大，正向电流也几乎为零，不能用欧姆定律理解。</span></div>
+        <div class="err-row"><span class="er-k">相关练习</span><span>在线测试第 1 章筛选"PN 结"相关题目。</span></div>
+      </div>
+    </div>
+
+    <div class="err-block">
+      <div class="eb-head">易错点 2 · 三极管三个工作区的判别</div>
+      <div class="eb-body">
+        <div class="err-row bad"><span class="er-k">错误认识</span><span>只要有基极电流就一定有 I<sub>C</sub> = βI<sub>B</sub>，把饱和区也按放大区计算。</span></div>
+        <div class="err-row good"><span class="er-k">正确结论</span><span>放大区：发射结正偏、集电结反偏；饱和区：两结均正偏，I<sub>C</sub> 达上限、U<sub>CE</sub> ≈ U<sub>CES</sub>；截止区：两结均反偏，电流近似为零。</span></div>
+        <div class="err-row"><span class="er-k">原因解释</span><span>饱和时集电极已无法收集更多电子，I<sub>C</sub> 由外电路（V<sub>CC</sub>/R<sub>c</sub>）决定而非 I<sub>B</sub>。</span></div>
+        <div class="err-row"><span class="er-k">典型反例</span><span>开关电路中三极管工作在饱和/截止态，此时不能套用 β 关系。</span></div>
+        <div class="err-row"><span class="er-k">相关练习</span><span>解题模板"静态工作点计算"第 6 步专门做工作区判断。</span></div>
+      </div>
+    </div>
+
+    <div class="err-block">
+      <div class="eb-head">易错点 3 · 静态工作点与失真方向</div>
+      <div class="eb-body">
+        <div class="err-row bad"><span class="er-k">错误认识</span><span>把截止失真与饱和失真的成因和波形方向记反。</span></div>
+        <div class="err-row good"><span class="er-k">正确结论</span><span>Q 点过高（I<sub>B</sub> 大）易在正半周进入饱和，出现饱和失真；Q 点过低易在负半周进入截止，出现截止失真。</span></div>
+        <div class="err-row"><span class="er-k">原因解释</span><span>Q 点决定了信号摆动时离饱和区、截止区的余量，余量不足的一侧先被削波。</span></div>
+        <div class="err-row"><span class="er-k">典型反例</span><span>共射电路输出与输入反相，输出波形被削的一侧与输入相反，需结合相位判断。</span></div>
+        <div class="err-row"><span class="er-k">相关练习</span><span>在线测试第 2 章"失真"相关题。</span></div>
+      </div>
+    </div>
+
+    <div class="err-block">
+      <div class="eb-head">易错点 4 · 反馈组态的判断</div>
+      <div class="eb-body">
+        <div class="err-row bad"><span class="er-k">错误认识</span><span>凭反馈元件接在哪个极就下结论，混淆电压/电流、串联/并联。</span></div>
+        <div class="err-row good"><span class="er-k">正确结论</span><span>输出端令 u<sub>o</sub> = 0，反馈随之消失为电压反馈、仍存在为电流反馈；输入端反馈信号与输入信号在同一节点以电流叠加为并联，在不同节点以电压叠加为串联。</span></div>
+        <div class="err-row"><span class="er-k">原因解释</span><span>电压反馈取样输出电压、电流反馈取样输出电流；串联比较改变输入电阻的方式与并联相反。</span></div>
+        <div class="err-row"><span class="er-k">典型反例</span><span>发射极电阻未旁路时是电流串联负反馈，不能因接在输出回路就误判为电压反馈。</span></div>
+        <div class="err-row"><span class="er-k">相关练习</span><span>解题模板"反馈类型判断"。</span></div>
+      </div>
+    </div>
+
+    <div class="err-block">
+      <div class="eb-head">易错点 5 · 虚短、虚断的适用前提</div>
+      <div class="eb-body">
+        <div class="err-row bad"><span class="er-k">错误认识</span><span>认为任何时候运放两输入端都等电位，在比较器里也用虚短。</span></div>
+        <div class="err-row good"><span class="er-k">正确结论</span><span>只有运放工作在线性区且引入负反馈时才有虚短；虚断（输入电流为零）在线性、非线性区一般都成立。</span></div>
+        <div class="err-row"><span class="er-k">原因解释</span><span>开环增益极大，负反馈把输出拉回使两输入端差值趋近于零；开环比较时输出直接饱和，差值不为零。</span></div>
+        <div class="err-row"><span class="er-k">典型反例</span><span>过零比较器中 u<sub>+</sub> 与 u<sub>−</sub> 不相等，输出在二者交叉时跳变。</span></div>
+        <div class="err-row"><span class="er-k">相关练习</span><span>在线测试第 4、6 章相关题。</span></div>
+      </div>
+    </div>
+
+    <div class="err-block">
+      <div class="eb-head">易错点 6 · 直流通路与交流通路</div>
+      <div class="eb-body">
+        <div class="err-row bad"><span class="er-k">错误认识</span><span>用同一张电路同时算静态和动态，忽略电容的隔直/旁路作用。</span></div>
+        <div class="err-row good"><span class="er-k">正确结论</span><span>画直流通路时电容开路、电感短路，用于求 Q 点；画交流通路时大容量电容与直流电压源视为短路，用于求动态指标。</span></div>
+        <div class="err-row"><span class="er-k">原因解释</span><span>电容对直流稳态相当于开路、对中频段交流信号容抗很小近似短路。</span></div>
+        <div class="err-row"><span class="er-k">典型反例</span><span>旁路电容在交流通路中把发射极电阻短路，若按直流通路算电压增益会得到错误结果。</span></div>
+        <div class="err-row"><span class="er-k">相关练习</span><span>解题模板"静态工作点计算"第 1 步。</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ---- Tab3 解题模板 ---- -->
+  <div class="tab-pane" id="t3">
+
+    <div class="tpl-block">
+      <h4>模板一 · 基本放大电路静态工作点计算</h4>
+      <ol class="tpl-steps">
+        <li>画出直流通路：电容一律开路，保留三极管与偏置电阻、直流电源。</li>
+        <li>对基极回路列方程，固定偏置时 U<sub>CC</sub> = I<sub>B</sub>R<sub>b</sub> + U<sub>BE</sub>，分压偏置先求基极电位 V<sub>B</sub>。</li>
+        <li>求解基极电流 I<sub>B</sub>（硅管取 U<sub>BE</sub> ≈ 0.7 V，锗管约 0.2 V）。</li>
+        <li>由 I<sub>C</sub> = βI<sub>B</sub>（分压偏置可由 I<sub>E</sub> ≈ V<sub>E</sub>/R<sub>e</sub>）求集电极电流。</li>
+        <li>由集电极回路求 U<sub>CE</sub> = U<sub>CC</sub> − I<sub>C</sub>R<sub>c</sub> − I<sub>E</sub>R<sub>e</sub>。</li>
+        <li>判断工作状态：U<sub>CE</sub> 明显大于 U<sub>BE</sub> 且集电结反偏为放大区；U<sub>CE</sub> ≈ U<sub>CES</sub>（0.3 V 左右）为饱和，需改用外电路求 I<sub>C</sub>。</li>
+      </ol>
+      <p style="margin-top:12px;font-family:var(--font-kai);font-size:14px;color:var(--t-know)">配套：在在线测试第 2 章选 ★★ 提高题，做两道改变 R<sub>b</sub>、R<sub>c</sub> 的变式。</p>
+    </div>
+
+    <div class="tpl-block">
+      <h4>模板二 · 反馈类型（组态）判断</h4>
+      <ol class="tpl-steps">
+        <li>找反馈元件：连接输出回路与输入回路的元件（常为电阻、电容网络）。</li>
+        <li>判正负反馈：用瞬时极性法，假设输入瞬时为 +，沿放大通路标出各点极性，看反馈使净输入减小（负）还是增大（正）。</li>
+        <li>判电压/电流：令输出电压 u<sub>o</sub> = 0（输出端交流短路），反馈消失为电压反馈，仍存在为电流反馈。</li>
+        <li>判串联/并联：反馈与输入信号在不同节点、以电压形式比较为串联；接在同一节点、以电流形式比较为并联。</li>
+        <li>组合命名，如"电压串联负反馈"，并据此判断对输出电阻、输入电阻及稳定性的影响。</li>
+      </ol>
+    </div>
+
+    <div class="tpl-block">
+      <h4>模板三 · 理想运放运算电路分析</h4>
+      <ol class="tpl-steps">
+        <li>确认运放工作在线性区、引入负反馈，启用虚短 u<sub>+</sub> = u<sub>−</sub> 与虚断 i<sub>+</sub> = i<sub>−</sub> = 0。</li>
+        <li>先求同相端电位 u<sub>+</sub>（常由分压或直接接地得到）。</li>
+        <li>对反相端节点列电流方程：因虚断，各支路电流代数和为零，流入运放的电流为零。</li>
+        <li>反相输入时利用"虚地" u<sub>−</sub> = 0，直接按电阻比求增益；含电容时把电流写成 C·du/dt 再积分。</li>
+        <li>整理得到 u<sub>o</sub> 与各输入的关系，标注单位并检查量纲。</li>
+      </ol>
+    </div>
+
+    <div class="tpl-block">
+      <h4>模板四 · 整流滤波与稳压输出判断</h4>
+      <ol class="tpl-steps">
+        <li>判断整流形式：半波/全波/桥式，确定副边电压有效值 U<sub>2</sub>。</li>
+        <li>无滤波时，桥式整流输出平均值 U<sub>o</sub> ≈ 0.9 U<sub>2</sub>。</li>
+        <li>加电容滤波：空载 U<sub>o</sub> ≈ √2 U<sub>2</sub>，带额定负载 U<sub>o</sub> ≈ 1.2 U<sub>2</sub>。</li>
+        <li>检查二极管承受的最高反向电压（桥式为 √2 U<sub>2</sub>）与电容耐压、极性。</li>
+        <li>稳压环节确认限流电阻取值范围，保证稳压管电流落在 I<sub>Zmin</sub> 与 I<sub>Zmax</sub> 之间。</li>
+      </ol>
+    </div>
+
+  </div>
+
+  <!-- ---- Tab4 公式大全 ---- -->
+  <div class="tab-pane" id="t4">
+
+    <table class="formula-tbl">
+      <thead><tr><th style="width:26%">公式</th><th>变量物理意义</th><th style="width:30%">使用条件</th></tr></thead>
+      <tbody>
+        <tr><td class="f-eq">U<sub>BE</sub> ≈ 0.7 V</td><td>硅发射结正向导通压降，锗管约 0.2 V</td><td class="f-cond">恒压降模型、正向导通工程估算</td></tr>
+        <tr><td class="f-eq">I<sub>E</sub> = I<sub>B</sub> + I<sub>C</sub></td><td>发射极电流为基极、集电极电流之和</td><td class="f-cond">任何工作区均成立</td></tr>
+        <tr><td class="f-eq">I<sub>C</sub> = βI<sub>B</sub></td><td>β 为共射电流放大系数</td><td class="f-cond">仅放大区，饱和/截止不适用</td></tr>
+        <tr><td class="f-eq">r<sub>be</sub> = 300 + (1+β)·26/I<sub>EQ</sub></td><td>r<sub>be</sub> 单位 Ω，I<sub>EQ</sub> 单位 mA</td><td class="f-cond">低频小信号、室温、小功率管</td></tr>
+      </tbody>
+    </table>
+
+    <table class="formula-tbl">
+      <thead><tr><th style="width:26%">公式</th><th>变量物理意义</th><th style="width:30%">使用条件</th></tr></thead>
+      <tbody>
+        <tr><td class="f-eq">A<sub>u</sub> = −βR<sub>L</sub>′/r<sub>be</sub></td><td>R<sub>L</sub>′ = R<sub>c</sub> ∥ R<sub>L</sub>，负号表示反相</td><td class="f-cond">共射、中频、带负载</td></tr>
+        <tr><td class="f-eq">r<sub>i</sub> ≈ r<sub>be</sub>　r<sub>o</sub> ≈ R<sub>c</sub></td><td>输入电阻、输出电阻</td><td class="f-cond">固定偏置共射电路</td></tr>
+        <tr><td class="f-eq">A<sub>u</sub> ≈ 1</td><td>共集电极（射极输出器）电压跟随</td><td class="f-cond">射极输出，输入电阻大、输出电阻小</td></tr>
+        <tr><td class="f-eq">K<sub>CMR</sub> = |A<sub>d</sub>/A<sub>c</sub>|</td><td>差模增益与共模增益之比</td><td class="f-cond">差动放大，越大抑制零漂越强</td></tr>
+      </tbody>
+    </table>
+
+    <table class="formula-tbl">
+      <thead><tr><th style="width:26%">公式</th><th>变量物理意义</th><th style="width:30%">使用条件</th></tr></thead>
+      <tbody>
+        <tr><td class="f-eq">A<sub>u</sub> = −R<sub>f</sub>/R<sub>1</sub></td><td>反相比例增益，反相端虚地</td><td class="f-cond">理想运放、负反馈线性区</td></tr>
+        <tr><td class="f-eq">A<sub>u</sub> = 1 + R<sub>f</sub>/R<sub>1</sub></td><td>同相比例增益</td><td class="f-cond">理想运放、负反馈线性区</td></tr>
+        <tr><td class="f-eq">u<sub>o</sub> = −(1/R<sub>1</sub>C)∫u<sub>i</sub>dt</td><td>反相积分，电容电压不能突变</td><td class="f-cond">理想运放积分电路</td></tr>
+        <tr><td class="f-eq">P<sub>omax</sub> = V<sub>CC</sub>²/(2R<sub>L</sub>)</td><td>OCL 最大不失真输出功率</td><td class="f-cond">理想 OCL、输出幅值达 V<sub>CC</sub></td></tr>
+        <tr><td class="f-eq">η<sub>max</sub> ≈ 78.5%</td><td>OCL 最大集电极效率</td><td class="f-cond">理想乙类互补对称</td></tr>
+        <tr><td class="f-eq">U<sub>o</sub> ≈ 1.2 U<sub>2</sub></td><td>桥式整流电容滤波带载输出</td><td class="f-cond">带额定负载；空载为 √2 U<sub>2</sub></td></tr>
+      </tbody>
+    </table>
+
+  </div>
+
+ </div>
+</div>
+
+<div class="view" id="view-study">
 <main>
 <!-- ===== 第一章 ===== -->
 <section class="chapter acc" id="ch1">
@@ -3691,8 +4213,6 @@ footer .hl{color:var(--primary)}
             <tr><td>全波</td><td>0.9 U₂</td><td>2</td><td>2√2 U₂</td></tr>
             <tr><td>桥式</td><td>0.9 U₂</td><td>4</td><td>√2 U₂</td></tr>
           </table>
-            <tr><td>桥式</td><td>0.9 U₂</td><td>4</td><td>√2 U₂</td></tr>
-          </table>
           <div class="figure">
             <div class="fig-bar"><span class="f-title">图8-1 单相桥式整流电路</span>
               <button class="fig-switch" type="button">切换静态</button></div>
@@ -4081,6 +4601,8 @@ footer .hl{color:var(--primary)}
   </div></div>
 </section>
 </main>
+</div>
+
 
 <footer>
   模拟电子技术学习手册 · 静态网页 · 无需联网 · 双击即可打开<br>
@@ -4088,69 +4610,10431 @@ footer .hl{color:var(--primary)}
 </footer>
 
 <script>
+var BANK_FULL = [
+{
+"ch": 1,
+"type": "single",
+"lv": 1,
+"hot": 1,
+"kp": "半导体基础",
+"q": "本征半导体中参与导电的载流子是？",
+"opts": [
+"只有自由电子",
+"只有空穴",
+"自由电子和空穴，且数量相等",
+"正离子和负离子"
+],
+"a": 2,
+"exp": "本征激发使电子与空穴成对出现、数量相等，二者都参与导电。",
+"id": 1
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 1,
+"hot": 1,
+"kp": "杂质半导体",
+"q": "硅中掺入五价元素（磷）形成的 N 型半导体，多数载流子是？",
+"opts": [
+"空穴",
+"自由电子",
+"正离子",
+"负离子"
+],
+"a": 1,
+"exp": "五价杂质多出一个易脱离的电子，多子为自由电子。",
+"id": 2
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 1,
+"hot": 1,
+"kp": "杂质半导体",
+"q": "硅中掺入三价元素（硼）形成的是？",
+"opts": [
+"N 型，多子电子",
+"P 型，多子空穴",
+"N 型，多子空穴",
+"P 型，多子电子"
+],
+"a": 1,
+"exp": "三价元素成键产生空穴，形成 P 型，多子为空穴。",
+"id": 3
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 1,
+"hot": 1,
+"kp": "PN结",
+"q": "PN 结正向偏置的正确接法是？",
+"opts": [
+"P 接正、N 接负",
+"N 接正、P 接负",
+"两端都接正",
+"任意连接"
+],
+"a": 0,
+"exp": "P 接高电位削弱内建电场，耗尽层变窄而导通。",
+"id": 4
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 1,
+"hot": 1,
+"kp": "PN结",
+"q": "PN 结正偏时，空间电荷区（耗尽层）如何变化？",
+"opts": [
+"变宽",
+"变窄",
+"不变",
+"先变宽后变窄"
+],
+"a": 1,
+"exp": "外电场与内建电场反向，耗尽层变窄。",
+"id": 5
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 1,
+"hot": 0,
+"kp": "PN结",
+"q": "PN 结反偏（未击穿）时主要电流是？",
+"opts": [
+"多子扩散电流",
+"少子漂移形成的反向饱和电流",
+"零电流",
+"正向电流"
+],
+"a": 1,
+"exp": "反偏阻挡多子，仅少子漂移形成极小反向饱和电流。",
+"id": 6
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 1,
+"kp": "稳压管",
+"q": "稳压管正常稳压时工作在？",
+"opts": [
+"正向导通区",
+"反向截止区",
+"反向击穿区",
+"死区"
+],
+"a": 2,
+"exp": "利用反向击穿后电压基本不变的特性，须串联限流电阻。",
+"id": 7
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "杂质半导体",
+"q": "N 型半导体中失去电子的杂质原子成为？",
+"opts": [
+"可移动的自由电子",
+"不能移动的正离子",
+"不能移动的负离子",
+"空穴"
+],
+"a": 1,
+"exp": "杂质原子固定在晶格中，失去电子后带正电，是不能移动的正离子。",
+"id": 8
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "半导体基础",
+"q": "空穴的本质是？",
+"opts": [
+"真实存在的正电荷粒子",
+"价电子离开后留下的空位，等效为正电荷",
+"负离子",
+"自由电子"
+],
+"a": 1,
+"exp": "空穴是共价键中的空位，靠邻近电子填补而移动，等效为带正电的载流子。",
+"id": 9
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 1,
+"kp": "PN结",
+"q": "PN 结最基本的电特性是？",
+"opts": [
+"双向导通",
+"单向导电性",
+"完全绝缘",
+"恒压导通"
+],
+"a": 1,
+"exp": "正偏导通、反偏截止，即单向导电性。",
+"id": 10
+},
+{
+"ch": 1,
+"type": "judge",
+"lv": 1,
+"hot": 0,
+"kp": "PN结",
+"q": "PN 结反偏（未击穿）时回路电流严格等于零。",
+"opts": [
+"正确",
+"错误"
+],
+"a": 1,
+"exp": "仍有极小的反向饱和电流，并非严格为零。",
+"id": 11
+},
+{
+"ch": 1,
+"type": "judge",
+"lv": 1,
+"hot": 0,
+"kp": "杂质半导体",
+"q": "N 型半导体整体仍然呈电中性，并不带净电荷。",
+"opts": [
+"正确",
+"错误"
+],
+"a": 0,
+"exp": "掺杂只是改变载流子类型与数量，正负载流子与离子电荷总量平衡。",
+"id": 12
+},
+{
+"ch": 1,
+"type": "judge",
+"lv": 1,
+"hot": 0,
+"kp": "半导体基础",
+"q": "温度升高时，本征激发增强，载流子数量增多。",
+"opts": [
+"正确",
+"错误"
+],
+"a": 0,
+"exp": "温度越高价电子越易激发，电子空穴对增多，导电性增强。",
+"id": 13
+},
+{
+"ch": 1,
+"type": "judge",
+"lv": 2,
+"hot": 0,
+"kp": "PN结",
+"q": "PN 结反偏电压增大到一定程度会发生击穿。",
+"opts": [
+"正确",
+"错误"
+],
+"a": 0,
+"exp": "反向电压超过击穿电压时发生反向击穿，稳压管正是利用此特性。",
+"id": 14
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "二极管的最高反向工作电压参数主要为了保证？",
+"opts": [
+"提高正向电流",
+"防止反向击穿",
+"减小结电容",
+"提高频率"
+],
+"a": 1,
+"exp": "限制反向电压使其低于击穿电压，保证管子不被击穿损坏。",
+"id": 15
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "决定二极管最高工作频率的主要因素是？",
+"opts": [
+"结电容",
+"正向电阻",
+"引线长度",
+"外壳颜色"
+],
+"a": 0,
+"exp": "结电容在高频时充放电使单向导电性变差，故限制工作频率。",
+"id": 16
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "半导体基础",
+"q": "P 型半导体的少数载流子是？",
+"opts": [
+"空穴",
+"自由电子",
+"正离子",
+"负离子"
+],
+"a": 1,
+"exp": "P 型多子为空穴，少子为自由电子。",
+"id": 17
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "半导体基础",
+"q": "N 型半导体的少数载流子是？",
+"opts": [
+"自由电子",
+"空穴",
+"正离子",
+"负离子"
+],
+"a": 1,
+"exp": "N 型多子为电子，少子为空穴。",
+"id": 18
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 1 kΩ 接到 5 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"4.70",
+"4.30",
+"8.60",
+"5.00"
+],
+"a": 1,
+"exp": "I = (V−U_D)/R = (5−0.7)/1 = 4.30 mA。",
+"id": 19
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 2 kΩ 接到 5 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"2.50",
+"2.35",
+"4.30",
+"2.15"
+],
+"a": 3,
+"exp": "I = (V−U_D)/R = (5−0.7)/2 = 2.15 mA。",
+"id": 20
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 2.2 kΩ 接到 5 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"2.14",
+"3.91",
+"2.27",
+"1.95"
+],
+"a": 3,
+"exp": "I = (V−U_D)/R = (5−0.7)/2.2 = 1.95 mA。",
+"id": 21
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 3 kΩ 接到 5 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"1.57",
+"1.43",
+"2.87",
+"1.67"
+],
+"a": 1,
+"exp": "I = (V−U_D)/R = (5−0.7)/3 = 1.43 mA。",
+"id": 22
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 4.7 kΩ 接到 5 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"0.91",
+"1.00",
+"1.06",
+"1.83"
+],
+"a": 0,
+"exp": "I = (V−U_D)/R = (5−0.7)/4.7 = 0.91 mA。",
+"id": 23
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 5.1 kΩ 接到 5 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"0.84",
+"0.98",
+"1.69",
+"0.92"
+],
+"a": 0,
+"exp": "I = (V−U_D)/R = (5−0.7)/5.1 = 0.84 mA。",
+"id": 24
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 6.8 kΩ 接到 5 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"0.63",
+"0.74",
+"1.26",
+"0.69"
+],
+"a": 0,
+"exp": "I = (V−U_D)/R = (5−0.7)/6.8 = 0.63 mA。",
+"id": 25
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 10 kΩ 接到 5 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"0.43",
+"0.86",
+"0.50",
+"0.47"
+],
+"a": 0,
+"exp": "I = (V−U_D)/R = (5−0.7)/10 = 0.43 mA。",
+"id": 26
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 1 kΩ 接到 6 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"10.60",
+"5.70",
+"5.30",
+"6.00"
+],
+"a": 2,
+"exp": "I = (V−U_D)/R = (6−0.7)/1 = 5.30 mA。",
+"id": 27
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 2 kΩ 接到 6 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"2.65",
+"5.30",
+"2.85",
+"3.00"
+],
+"a": 0,
+"exp": "I = (V−U_D)/R = (6−0.7)/2 = 2.65 mA。",
+"id": 28
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 2.2 kΩ 接到 6 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"2.41",
+"2.73",
+"2.59",
+"4.82"
+],
+"a": 0,
+"exp": "I = (V−U_D)/R = (6−0.7)/2.2 = 2.41 mA。",
+"id": 29
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 3 kΩ 接到 6 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"1.77",
+"3.53",
+"2.00",
+"1.90"
+],
+"a": 0,
+"exp": "I = (V−U_D)/R = (6−0.7)/3 = 1.77 mA。",
+"id": 30
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 4.7 kΩ 接到 6 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"1.13",
+"2.26",
+"1.21",
+"1.28"
+],
+"a": 0,
+"exp": "I = (V−U_D)/R = (6−0.7)/4.7 = 1.13 mA。",
+"id": 31
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 5.1 kΩ 接到 6 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"1.12",
+"2.08",
+"1.04",
+"1.18"
+],
+"a": 2,
+"exp": "I = (V−U_D)/R = (6−0.7)/5.1 = 1.04 mA。",
+"id": 32
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 6.8 kΩ 接到 6 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"0.88",
+"0.78",
+"1.56",
+"0.84"
+],
+"a": 1,
+"exp": "I = (V−U_D)/R = (6−0.7)/6.8 = 0.78 mA。",
+"id": 33
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 10 kΩ 接到 6 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"1.06",
+"0.57",
+"0.60",
+"0.53"
+],
+"a": 3,
+"exp": "I = (V−U_D)/R = (6−0.7)/10 = 0.53 mA。",
+"id": 34
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 1 kΩ 接到 8 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"7.70",
+"7.30",
+"14.60",
+"8.00"
+],
+"a": 1,
+"exp": "I = (V−U_D)/R = (8−0.7)/1 = 7.30 mA。",
+"id": 35
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 2 kΩ 接到 8 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"4.00",
+"7.30",
+"3.65",
+"3.85"
+],
+"a": 2,
+"exp": "I = (V−U_D)/R = (8−0.7)/2 = 3.65 mA。",
+"id": 36
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 2.2 kΩ 接到 8 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"6.64",
+"3.50",
+"3.64",
+"3.32"
+],
+"a": 3,
+"exp": "I = (V−U_D)/R = (8−0.7)/2.2 = 3.32 mA。",
+"id": 37
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 3 kΩ 接到 8 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"2.43",
+"2.67",
+"2.57",
+"4.87"
+],
+"a": 0,
+"exp": "I = (V−U_D)/R = (8−0.7)/3 = 2.43 mA。",
+"id": 38
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 4.7 kΩ 接到 8 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"3.11",
+"1.55",
+"1.70",
+"1.64"
+],
+"a": 1,
+"exp": "I = (V−U_D)/R = (8−0.7)/4.7 = 1.55 mA。",
+"id": 39
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 5.1 kΩ 接到 8 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"2.86",
+"1.57",
+"1.51",
+"1.43"
+],
+"a": 3,
+"exp": "I = (V−U_D)/R = (8−0.7)/5.1 = 1.43 mA。",
+"id": 40
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 6.8 kΩ 接到 8 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"1.13",
+"1.07",
+"1.18",
+"2.15"
+],
+"a": 1,
+"exp": "I = (V−U_D)/R = (8−0.7)/6.8 = 1.07 mA。",
+"id": 41
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 10 kΩ 接到 8 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"0.77",
+"0.73",
+"0.80",
+"1.46"
+],
+"a": 1,
+"exp": "I = (V−U_D)/R = (8−0.7)/10 = 0.73 mA。",
+"id": 42
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 1 kΩ 接到 9 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"8.30",
+"8.70",
+"9.00",
+"16.60"
+],
+"a": 0,
+"exp": "I = (V−U_D)/R = (9−0.7)/1 = 8.30 mA。",
+"id": 43
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 2 kΩ 接到 9 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"4.35",
+"4.50",
+"8.30",
+"4.15"
+],
+"a": 3,
+"exp": "I = (V−U_D)/R = (9−0.7)/2 = 4.15 mA。",
+"id": 44
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 2.2 kΩ 接到 9 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"3.77",
+"4.09",
+"3.95",
+"7.55"
+],
+"a": 0,
+"exp": "I = (V−U_D)/R = (9−0.7)/2.2 = 3.77 mA。",
+"id": 45
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 3 kΩ 接到 9 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"2.77",
+"2.90",
+"5.53",
+"3.00"
+],
+"a": 0,
+"exp": "I = (V−U_D)/R = (9−0.7)/3 = 2.77 mA。",
+"id": 46
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 4.7 kΩ 接到 9 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"1.91",
+"3.53",
+"1.85",
+"1.77"
+],
+"a": 3,
+"exp": "I = (V−U_D)/R = (9−0.7)/4.7 = 1.77 mA。",
+"id": 47
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 5.1 kΩ 接到 9 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"1.63",
+"1.71",
+"3.25",
+"1.76"
+],
+"a": 0,
+"exp": "I = (V−U_D)/R = (9−0.7)/5.1 = 1.63 mA。",
+"id": 48
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 6.8 kΩ 接到 9 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"1.22",
+"2.44",
+"1.28",
+"1.32"
+],
+"a": 0,
+"exp": "I = (V−U_D)/R = (9−0.7)/6.8 = 1.22 mA。",
+"id": 49
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 10 kΩ 接到 9 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"1.66",
+"0.90",
+"0.87",
+"0.83"
+],
+"a": 3,
+"exp": "I = (V−U_D)/R = (9−0.7)/10 = 0.83 mA。",
+"id": 50
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 1 kΩ 接到 12 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"11.30",
+"22.60",
+"11.70",
+"12.00"
+],
+"a": 0,
+"exp": "I = (V−U_D)/R = (12−0.7)/1 = 11.30 mA。",
+"id": 51
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 2 kΩ 接到 12 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"11.30",
+"6.00",
+"5.65",
+"5.85"
+],
+"a": 2,
+"exp": "I = (V−U_D)/R = (12−0.7)/2 = 5.65 mA。",
+"id": 52
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 2.2 kΩ 接到 12 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"10.27",
+"5.32",
+"5.14",
+"5.45"
+],
+"a": 2,
+"exp": "I = (V−U_D)/R = (12−0.7)/2.2 = 5.14 mA。",
+"id": 53
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 3 kΩ 接到 12 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"7.53",
+"3.77",
+"4.00",
+"3.90"
+],
+"a": 1,
+"exp": "I = (V−U_D)/R = (12−0.7)/3 = 3.77 mA。",
+"id": 54
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 4.7 kΩ 接到 12 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"2.55",
+"2.40",
+"2.49",
+"4.81"
+],
+"a": 1,
+"exp": "I = (V−U_D)/R = (12−0.7)/4.7 = 2.40 mA。",
+"id": 55
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 5.1 kΩ 接到 12 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"2.29",
+"2.35",
+"4.43",
+"2.22"
+],
+"a": 3,
+"exp": "I = (V−U_D)/R = (12−0.7)/5.1 = 2.22 mA。",
+"id": 56
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 6.8 kΩ 接到 12 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"1.76",
+"3.32",
+"1.72",
+"1.66"
+],
+"a": 3,
+"exp": "I = (V−U_D)/R = (12−0.7)/6.8 = 1.66 mA。",
+"id": 57
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 10 kΩ 接到 12 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"2.26",
+"1.13",
+"1.17",
+"1.20"
+],
+"a": 1,
+"exp": "I = (V−U_D)/R = (12−0.7)/10 = 1.13 mA。",
+"id": 58
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 1 kΩ 接到 15 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"28.60",
+"15.00",
+"14.70",
+"14.30"
+],
+"a": 3,
+"exp": "I = (V−U_D)/R = (15−0.7)/1 = 14.30 mA。",
+"id": 59
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 2 kΩ 接到 15 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"7.50",
+"14.30",
+"7.35",
+"7.15"
+],
+"a": 3,
+"exp": "I = (V−U_D)/R = (15−0.7)/2 = 7.15 mA。",
+"id": 60
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 2.2 kΩ 接到 15 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"6.50",
+"6.68",
+"6.82",
+"13.00"
+],
+"a": 0,
+"exp": "I = (V−U_D)/R = (15−0.7)/2.2 = 6.50 mA。",
+"id": 61
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 3 kΩ 接到 15 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"4.77",
+"4.90",
+"9.53",
+"5.00"
+],
+"a": 0,
+"exp": "I = (V−U_D)/R = (15−0.7)/3 = 4.77 mA。",
+"id": 62
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 4.7 kΩ 接到 15 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"3.19",
+"6.09",
+"3.04",
+"3.13"
+],
+"a": 2,
+"exp": "I = (V−U_D)/R = (15−0.7)/4.7 = 3.04 mA。",
+"id": 63
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 5.1 kΩ 接到 15 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"5.61",
+"2.80",
+"2.88",
+"2.94"
+],
+"a": 1,
+"exp": "I = (V−U_D)/R = (15−0.7)/5.1 = 2.80 mA。",
+"id": 64
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 6.8 kΩ 接到 15 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"4.21",
+"2.10",
+"2.16",
+"2.21"
+],
+"a": 1,
+"exp": "I = (V−U_D)/R = (15−0.7)/6.8 = 2.10 mA。",
+"id": 65
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 10 kΩ 接到 15 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"1.47",
+"2.86",
+"1.50",
+"1.43"
+],
+"a": 3,
+"exp": "I = (V−U_D)/R = (15−0.7)/10 = 1.43 mA。",
+"id": 66
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 1 kΩ 接到 18 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"18.00",
+"17.30",
+"17.70",
+"34.60"
+],
+"a": 1,
+"exp": "I = (V−U_D)/R = (18−0.7)/1 = 17.30 mA。",
+"id": 67
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 2 kΩ 接到 18 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"17.30",
+"8.65",
+"9.00",
+"8.85"
+],
+"a": 1,
+"exp": "I = (V−U_D)/R = (18−0.7)/2 = 8.65 mA。",
+"id": 68
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 2.2 kΩ 接到 18 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"8.18",
+"7.86",
+"15.73",
+"8.05"
+],
+"a": 1,
+"exp": "I = (V−U_D)/R = (18−0.7)/2.2 = 7.86 mA。",
+"id": 69
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 3 kΩ 接到 18 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"5.77",
+"11.53",
+"6.00",
+"5.90"
+],
+"a": 0,
+"exp": "I = (V−U_D)/R = (18−0.7)/3 = 5.77 mA。",
+"id": 70
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 4.7 kΩ 接到 18 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"3.77",
+"3.83",
+"3.68",
+"7.36"
+],
+"a": 2,
+"exp": "I = (V−U_D)/R = (18−0.7)/4.7 = 3.68 mA。",
+"id": 71
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 5.1 kΩ 接到 18 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"3.53",
+"3.47",
+"3.39",
+"6.78"
+],
+"a": 2,
+"exp": "I = (V−U_D)/R = (18−0.7)/5.1 = 3.39 mA。",
+"id": 72
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 6.8 kΩ 接到 18 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"2.60",
+"2.65",
+"5.09",
+"2.54"
+],
+"a": 3,
+"exp": "I = (V−U_D)/R = (18−0.7)/6.8 = 2.54 mA。",
+"id": 73
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 10 kΩ 接到 18 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"1.77",
+"3.46",
+"1.73",
+"1.80"
+],
+"a": 2,
+"exp": "I = (V−U_D)/R = (18−0.7)/10 = 1.73 mA。",
+"id": 74
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 1 kΩ 接到 20 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"20.00",
+"38.60",
+"19.70",
+"19.30"
+],
+"a": 3,
+"exp": "I = (V−U_D)/R = (20−0.7)/1 = 19.30 mA。",
+"id": 75
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 2 kΩ 接到 20 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"9.65",
+"10.00",
+"19.30",
+"9.85"
+],
+"a": 0,
+"exp": "I = (V−U_D)/R = (20−0.7)/2 = 9.65 mA。",
+"id": 76
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 2.2 kΩ 接到 20 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"9.09",
+"17.55",
+"8.95",
+"8.77"
+],
+"a": 3,
+"exp": "I = (V−U_D)/R = (20−0.7)/2.2 = 8.77 mA。",
+"id": 77
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 3 kΩ 接到 20 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"6.67",
+"6.57",
+"6.43",
+"12.87"
+],
+"a": 2,
+"exp": "I = (V−U_D)/R = (20−0.7)/3 = 6.43 mA。",
+"id": 78
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 4.7 kΩ 接到 20 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"8.21",
+"4.26",
+"4.19",
+"4.11"
+],
+"a": 3,
+"exp": "I = (V−U_D)/R = (20−0.7)/4.7 = 4.11 mA。",
+"id": 79
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 5.1 kΩ 接到 20 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"3.78",
+"7.57",
+"3.92",
+"3.86"
+],
+"a": 0,
+"exp": "I = (V−U_D)/R = (20−0.7)/5.1 = 3.78 mA。",
+"id": 80
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 6.8 kΩ 接到 20 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"2.94",
+"2.90",
+"2.84",
+"5.68"
+],
+"a": 2,
+"exp": "I = (V−U_D)/R = (20−0.7)/6.8 = 2.84 mA。",
+"id": 81
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 10 kΩ 接到 20 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"1.97",
+"1.93",
+"3.86",
+"2.00"
+],
+"a": 1,
+"exp": "I = (V−U_D)/R = (20−0.7)/10 = 1.93 mA。",
+"id": 82
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 1 kΩ 接到 24 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"46.60",
+"24.00",
+"23.30",
+"23.70"
+],
+"a": 2,
+"exp": "I = (V−U_D)/R = (24−0.7)/1 = 23.30 mA。",
+"id": 83
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 2 kΩ 接到 24 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"23.30",
+"11.65",
+"12.00",
+"11.85"
+],
+"a": 1,
+"exp": "I = (V−U_D)/R = (24−0.7)/2 = 11.65 mA。",
+"id": 84
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 2.2 kΩ 接到 24 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"10.77",
+"10.91",
+"21.18",
+"10.59"
+],
+"a": 3,
+"exp": "I = (V−U_D)/R = (24−0.7)/2.2 = 10.59 mA。",
+"id": 85
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 3 kΩ 接到 24 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"7.77",
+"7.90",
+"15.53",
+"8.00"
+],
+"a": 0,
+"exp": "I = (V−U_D)/R = (24−0.7)/3 = 7.77 mA。",
+"id": 86
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 4.7 kΩ 接到 24 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"9.91",
+"5.11",
+"4.96",
+"5.04"
+],
+"a": 2,
+"exp": "I = (V−U_D)/R = (24−0.7)/4.7 = 4.96 mA。",
+"id": 87
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 5.1 kΩ 接到 24 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"9.14",
+"4.71",
+"4.65",
+"4.57"
+],
+"a": 3,
+"exp": "I = (V−U_D)/R = (24−0.7)/5.1 = 4.57 mA。",
+"id": 88
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 6.8 kΩ 接到 24 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"6.85",
+"3.53",
+"3.43",
+"3.49"
+],
+"a": 2,
+"exp": "I = (V−U_D)/R = (24−0.7)/6.8 = 3.43 mA。",
+"id": 89
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管经 R = 10 kΩ 接到 24 V 直流电源（恒压降模型 U_D=0.7 V），回路电流 I 为多少 mA？（保留2位小数）",
+"opts": [
+"2.40",
+"2.33",
+"2.37",
+"4.66"
+],
+"a": 1,
+"exp": "I = (V−U_D)/R = (24−0.7)/10 = 2.33 mA。",
+"id": 90
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 1,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管与 R=3 kΩ 串联接 5 V，导通后电阻两端电压 U_R 为多少 V？（保留1位小数）",
+"opts": [
+"0.7",
+"4.3",
+"5.0",
+"4.7"
+],
+"a": 1,
+"exp": "回路 U_R = V−U_D = 5−0.7 = 4.3 V。",
+"id": 91
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 1,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管与 R=5.1 kΩ 串联接 8 V，导通后电阻两端电压 U_R 为多少 V？（保留1位小数）",
+"opts": [
+"7.3",
+"8.0",
+"0.7",
+"7.7"
+],
+"a": 0,
+"exp": "回路 U_R = V−U_D = 8−0.7 = 7.3 V。",
+"id": 92
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 1,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管与 R=5.1 kΩ 串联接 9 V，导通后电阻两端电压 U_R 为多少 V？（保留1位小数）",
+"opts": [
+"8.7",
+"8.3",
+"9.0",
+"0.7"
+],
+"a": 1,
+"exp": "回路 U_R = V−U_D = 9−0.7 = 8.3 V。",
+"id": 93
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 1,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管与 R=10 kΩ 串联接 12 V，导通后电阻两端电压 U_R 为多少 V？（保留1位小数）",
+"opts": [
+"12.0",
+"11.7",
+"11.3",
+"0.7"
+],
+"a": 2,
+"exp": "回路 U_R = V−U_D = 12−0.7 = 11.3 V。",
+"id": 94
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 1,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管与 R=4.7 kΩ 串联接 15 V，导通后电阻两端电压 U_R 为多少 V？（保留1位小数）",
+"opts": [
+"14.3",
+"15.0",
+"14.7",
+"0.7"
+],
+"a": 0,
+"exp": "回路 U_R = V−U_D = 15−0.7 = 14.3 V。",
+"id": 95
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 1,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管与 R=3 kΩ 串联接 18 V，导通后电阻两端电压 U_R 为多少 V？（保留1位小数）",
+"opts": [
+"0.7",
+"18.0",
+"17.7",
+"17.3"
+],
+"a": 3,
+"exp": "回路 U_R = V−U_D = 18−0.7 = 17.3 V。",
+"id": 96
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 1,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管与 R=10 kΩ 串联接 20 V，导通后电阻两端电压 U_R 为多少 V？（保留1位小数）",
+"opts": [
+"19.7",
+"19.3",
+"20.0",
+"0.7"
+],
+"a": 1,
+"exp": "回路 U_R = V−U_D = 20−0.7 = 19.3 V。",
+"id": 97
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 1,
+"hot": 0,
+"kp": "二极管",
+"q": "硅二极管与 R=5.1 kΩ 串联接 24 V，导通后电阻两端电压 U_R 为多少 V？（保留1位小数）",
+"opts": [
+"24.0",
+"23.7",
+"0.7",
+"23.3"
+],
+"a": 3,
+"exp": "回路 U_R = V−U_D = 24−0.7 = 23.3 V。",
+"id": 98
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "稳压管",
+"q": "稳压管 U_Z=5.1 V 经 R=3 kΩ 接 Vi=10 V（负载开路），稳压击穿时电流 I_Z 为多少 mA？（保留2位小数）",
+"opts": [
+"1.63",
+"3.33",
+"1.70",
+"0.82"
+],
+"a": 0,
+"exp": "击穿后 U_Z 恒定，I_Z=(Vi−U_Z)/R=(10−5.1)/3=1.63 mA。",
+"id": 99
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "稳压管",
+"q": "稳压管 U_Z=6.0 V 经 R=3 kΩ 接 Vi=10 V（负载开路），稳压击穿时电流 I_Z 为多少 mA？（保留2位小数）",
+"opts": [
+"0.67",
+"3.33",
+"1.33",
+"2.00"
+],
+"a": 2,
+"exp": "击穿后 U_Z 恒定，I_Z=(Vi−U_Z)/R=(10−6.0)/3=1.33 mA。",
+"id": 100
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "稳压管",
+"q": "稳压管 U_Z=5.1 V 经 R=2 kΩ 接 Vi=12 V（负载开路），稳压击穿时电流 I_Z 为多少 mA？（保留2位小数）",
+"opts": [
+"3.45",
+"2.55",
+"6.00",
+"1.73"
+],
+"a": 0,
+"exp": "击穿后 U_Z 恒定，I_Z=(Vi−U_Z)/R=(12−5.1)/2=3.45 mA。",
+"id": 101
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "稳压管",
+"q": "稳压管 U_Z=6.0 V 经 R=2 kΩ 接 Vi=12 V（负载开路），稳压击穿时电流 I_Z 为多少 mA？（保留2位小数）",
+"opts": [
+"3.00",
+"2.55",
+"6.00",
+"1.50"
+],
+"a": 0,
+"exp": "击穿后 U_Z 恒定，I_Z=(Vi−U_Z)/R=(12−6.0)/2=3.00 mA。",
+"id": 102
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "稳压管",
+"q": "稳压管 U_Z=9.0 V 经 R=2 kΩ 接 Vi=12 V（负载开路），稳压击穿时电流 I_Z 为多少 mA？（保留2位小数）",
+"opts": [
+"1.50",
+"0.75",
+"4.50",
+"6.00"
+],
+"a": 0,
+"exp": "击穿后 U_Z 恒定，I_Z=(Vi−U_Z)/R=(12−9.0)/2=1.50 mA。",
+"id": 103
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "稳压管",
+"q": "稳压管 U_Z=5.1 V 经 R=3 kΩ 接 Vi=15 V（负载开路），稳压击穿时电流 I_Z 为多少 mA？（保留2位小数）",
+"opts": [
+"3.30",
+"1.70",
+"5.00",
+"1.65"
+],
+"a": 0,
+"exp": "击穿后 U_Z 恒定，I_Z=(Vi−U_Z)/R=(15−5.1)/3=3.30 mA。",
+"id": 104
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "稳压管",
+"q": "稳压管 U_Z=6.0 V 经 R=1 kΩ 接 Vi=15 V（负载开路），稳压击穿时电流 I_Z 为多少 mA？（保留2位小数）",
+"opts": [
+"6.00",
+"4.50",
+"9.00",
+"15.00"
+],
+"a": 2,
+"exp": "击穿后 U_Z 恒定，I_Z=(Vi−U_Z)/R=(15−6.0)/1=9.00 mA。",
+"id": 105
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "稳压管",
+"q": "稳压管 U_Z=9.0 V 经 R=2 kΩ 接 Vi=15 V（负载开路），稳压击穿时电流 I_Z 为多少 mA？（保留2位小数）",
+"opts": [
+"4.50",
+"1.50",
+"3.00",
+"7.50"
+],
+"a": 2,
+"exp": "击穿后 U_Z 恒定，I_Z=(Vi−U_Z)/R=(15−9.0)/2=3.00 mA。",
+"id": 106
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "稳压管",
+"q": "稳压管 U_Z=12.0 V 经 R=2 kΩ 接 Vi=15 V（负载开路），稳压击穿时电流 I_Z 为多少 mA？（保留2位小数）",
+"opts": [
+"6.00",
+"0.75",
+"7.50",
+"1.50"
+],
+"a": 3,
+"exp": "击穿后 U_Z 恒定，I_Z=(Vi−U_Z)/R=(15−12.0)/2=1.50 mA。",
+"id": 107
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "稳压管",
+"q": "稳压管 U_Z=5.1 V 经 R=1 kΩ 接 Vi=18 V（负载开路），稳压击穿时电流 I_Z 为多少 mA？（保留2位小数）",
+"opts": [
+"18.00",
+"12.90",
+"6.45",
+"5.10"
+],
+"a": 1,
+"exp": "击穿后 U_Z 恒定，I_Z=(Vi−U_Z)/R=(18−5.1)/1=12.90 mA。",
+"id": 108
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "稳压管",
+"q": "稳压管 U_Z=6.0 V 经 R=2 kΩ 接 Vi=18 V（负载开路），稳压击穿时电流 I_Z 为多少 mA？（保留2位小数）",
+"opts": [
+"3.00",
+"4.50",
+"9.00",
+"6.00"
+],
+"a": 3,
+"exp": "击穿后 U_Z 恒定，I_Z=(Vi−U_Z)/R=(18−6.0)/2=6.00 mA。",
+"id": 109
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "稳压管",
+"q": "稳压管 U_Z=9.0 V 经 R=2 kΩ 接 Vi=18 V（负载开路），稳压击穿时电流 I_Z 为多少 mA？（保留2位小数）",
+"opts": [
+"4.50",
+"2.25",
+"5.04",
+"9.00"
+],
+"a": 0,
+"exp": "击穿后 U_Z 恒定，I_Z=(Vi−U_Z)/R=(18−9.0)/2=4.50 mA。",
+"id": 110
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "稳压管",
+"q": "稳压管 U_Z=12.0 V 经 R=3 kΩ 接 Vi=18 V（负载开路），稳压击穿时电流 I_Z 为多少 mA？（保留2位小数）",
+"opts": [
+"4.00",
+"2.00",
+"1.00",
+"6.00"
+],
+"a": 1,
+"exp": "击穿后 U_Z 恒定，I_Z=(Vi−U_Z)/R=(18−12.0)/3=2.00 mA。",
+"id": 111
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "稳压管",
+"q": "稳压管 U_Z=5.1 V 经 R=1 kΩ 接 Vi=20 V（负载开路），稳压击穿时电流 I_Z 为多少 mA？（保留2位小数）",
+"opts": [
+"7.45",
+"14.90",
+"20.00",
+"5.10"
+],
+"a": 1,
+"exp": "击穿后 U_Z 恒定，I_Z=(Vi−U_Z)/R=(20−5.1)/1=14.90 mA。",
+"id": 112
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "稳压管",
+"q": "稳压管 U_Z=6.0 V 经 R=1 kΩ 接 Vi=20 V（负载开路），稳压击穿时电流 I_Z 为多少 mA？（保留2位小数）",
+"opts": [
+"14.00",
+"7.00",
+"6.00",
+"20.00"
+],
+"a": 0,
+"exp": "击穿后 U_Z 恒定，I_Z=(Vi−U_Z)/R=(20−6.0)/1=14.00 mA。",
+"id": 113
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "稳压管",
+"q": "稳压管 U_Z=9.0 V 经 R=3 kΩ 接 Vi=20 V（负载开路），稳压击穿时电流 I_Z 为多少 mA？（保留2位小数）",
+"opts": [
+"1.83",
+"3.00",
+"6.67",
+"3.67"
+],
+"a": 3,
+"exp": "击穿后 U_Z 恒定，I_Z=(Vi−U_Z)/R=(20−9.0)/3=3.67 mA。",
+"id": 114
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "稳压管",
+"q": "稳压管 U_Z=12.0 V 经 R=3 kΩ 接 Vi=20 V（负载开路），稳压击穿时电流 I_Z 为多少 mA？（保留2位小数）",
+"opts": [
+"1.33",
+"4.00",
+"6.67",
+"2.67"
+],
+"a": 3,
+"exp": "击穿后 U_Z 恒定，I_Z=(Vi−U_Z)/R=(20−12.0)/3=2.67 mA。",
+"id": 115
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "稳压管",
+"q": "稳压管 U_Z=5.1 V 经 R=2 kΩ 接 Vi=24 V（负载开路），稳压击穿时电流 I_Z 为多少 mA？（保留2位小数）",
+"opts": [
+"2.55",
+"4.72",
+"12.00",
+"9.45"
+],
+"a": 3,
+"exp": "击穿后 U_Z 恒定，I_Z=(Vi−U_Z)/R=(24−5.1)/2=9.45 mA。",
+"id": 116
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "稳压管",
+"q": "稳压管 U_Z=6.0 V 经 R=1 kΩ 接 Vi=24 V（负载开路），稳压击穿时电流 I_Z 为多少 mA？（保留2位小数）",
+"opts": [
+"6.00",
+"9.00",
+"24.00",
+"18.00"
+],
+"a": 3,
+"exp": "击穿后 U_Z 恒定，I_Z=(Vi−U_Z)/R=(24−6.0)/1=18.00 mA。",
+"id": 117
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "稳压管",
+"q": "稳压管 U_Z=9.0 V 经 R=3 kΩ 接 Vi=24 V（负载开路），稳压击穿时电流 I_Z 为多少 mA？（保留2位小数）",
+"opts": [
+"5.00",
+"2.50",
+"8.00",
+"3.00"
+],
+"a": 0,
+"exp": "击穿后 U_Z 恒定，I_Z=(Vi−U_Z)/R=(24−9.0)/3=5.00 mA。",
+"id": 118
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "稳压管",
+"q": "稳压管 U_Z=12.0 V 经 R=1 kΩ 接 Vi=24 V（负载开路），稳压击穿时电流 I_Z 为多少 mA？（保留2位小数）",
+"opts": [
+"6.00",
+"24.00",
+"12.00",
+"10.20"
+],
+"a": 2,
+"exp": "击穿后 U_Z 恒定，I_Z=(Vi−U_Z)/R=(24−12.0)/1=12.00 mA。",
+"id": 119
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "稳压管",
+"q": "稳压管 U_Z=5.1 V 经 R=2 kΩ 接 Vi=28 V（负载开路），稳压击穿时电流 I_Z 为多少 mA？（保留2位小数）",
+"opts": [
+"11.45",
+"2.55",
+"5.72",
+"14.00"
+],
+"a": 0,
+"exp": "击穿后 U_Z 恒定，I_Z=(Vi−U_Z)/R=(28−5.1)/2=11.45 mA。",
+"id": 120
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "稳压管",
+"q": "稳压管 U_Z=6.0 V 经 R=1 kΩ 接 Vi=28 V（负载开路），稳压击穿时电流 I_Z 为多少 mA？（保留2位小数）",
+"opts": [
+"22.00",
+"28.00",
+"6.00",
+"11.00"
+],
+"a": 0,
+"exp": "击穿后 U_Z 恒定，I_Z=(Vi−U_Z)/R=(28−6.0)/1=22.00 mA。",
+"id": 121
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "稳压管",
+"q": "稳压管 U_Z=9.0 V 经 R=3 kΩ 接 Vi=28 V（负载开路），稳压击穿时电流 I_Z 为多少 mA？（保留2位小数）",
+"opts": [
+"9.33",
+"3.17",
+"3.00",
+"6.33"
+],
+"a": 3,
+"exp": "击穿后 U_Z 恒定，I_Z=(Vi−U_Z)/R=(28−9.0)/3=6.33 mA。",
+"id": 122
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "稳压管",
+"q": "稳压管 U_Z=12.0 V 经 R=2 kΩ 接 Vi=28 V（负载开路），稳压击穿时电流 I_Z 为多少 mA？（保留2位小数）",
+"opts": [
+"8.00",
+"4.00",
+"14.00",
+"6.00"
+],
+"a": 0,
+"exp": "击穿后 U_Z 恒定，I_Z=(Vi−U_Z)/R=(28−12.0)/2=8.00 mA。",
+"id": 123
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "稳压管",
+"q": "稳压管 U_Z=5.1 V 经 R=3 kΩ 接 Vi=30 V（负载开路），稳压击穿时电流 I_Z 为多少 mA？（保留2位小数）",
+"opts": [
+"4.15",
+"10.00",
+"8.30",
+"1.70"
+],
+"a": 2,
+"exp": "击穿后 U_Z 恒定，I_Z=(Vi−U_Z)/R=(30−5.1)/3=8.30 mA。",
+"id": 124
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "稳压管",
+"q": "稳压管 U_Z=6.0 V 经 R=3 kΩ 接 Vi=30 V（负载开路），稳压击穿时电流 I_Z 为多少 mA？（保留2位小数）",
+"opts": [
+"2.00",
+"10.00",
+"8.00",
+"4.00"
+],
+"a": 2,
+"exp": "击穿后 U_Z 恒定，I_Z=(Vi−U_Z)/R=(30−6.0)/3=8.00 mA。",
+"id": 125
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "稳压管",
+"q": "稳压管 U_Z=9.0 V 经 R=3 kΩ 接 Vi=30 V（负载开路），稳压击穿时电流 I_Z 为多少 mA？（保留2位小数）",
+"opts": [
+"3.50",
+"3.00",
+"10.00",
+"7.00"
+],
+"a": 3,
+"exp": "击穿后 U_Z 恒定，I_Z=(Vi−U_Z)/R=(30−9.0)/3=7.00 mA。",
+"id": 126
+},
+{
+"ch": 1,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "稳压管",
+"q": "稳压管 U_Z=12.0 V 经 R=2 kΩ 接 Vi=30 V（负载开路），稳压击穿时电流 I_Z 为多少 mA？（保留2位小数）",
+"opts": [
+"4.50",
+"6.00",
+"9.00",
+"15.00"
+],
+"a": 2,
+"exp": "击穿后 U_Z 恒定，I_Z=(Vi−U_Z)/R=(30−12.0)/2=9.00 mA。",
+"id": 127
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 1,
+"hot": 1,
+"kp": "三极管",
+"q": "放大区两个 PN 结的偏置状态是？",
+"opts": [
+"两结均正偏",
+"发射结正偏、集电结反偏",
+"发射结反偏、集电结正偏",
+"两结均反偏"
+],
+"a": 1,
+"exp": "发射结正偏注入、集电结反偏收集，才工作在放大区。",
+"id": 128
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 1,
+"hot": 0,
+"kp": "三极管",
+"q": "三个电极电流关系是？",
+"opts": [
+"I_E=I_B+I_C",
+"I_B=I_C+I_E",
+"I_C=I_B+I_E",
+"三者相等"
+],
+"a": 0,
+"exp": "节点电流守恒，发射极电流等于基极与集电极电流之和。",
+"id": 129
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 1,
+"hot": 1,
+"kp": "三极管",
+"q": "饱和区的偏置特征是？",
+"opts": [
+"两结均反偏",
+"两结均正偏",
+"发射结正偏、集电结反偏",
+"集电结反偏"
+],
+"a": 1,
+"exp": "饱和时两结均正偏，IC 不再随 IB 线性增大。",
+"id": 130
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 1,
+"hot": 0,
+"kp": "三极管",
+"q": "截止区的偏置特征是？",
+"opts": [
+"两结均反偏",
+"两结均正偏",
+"发射结正偏",
+"集电结正偏"
+],
+"a": 0,
+"exp": "两结反偏时各电流近似为零，管子截止。",
+"id": 131
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 1,
+"kp": "失真",
+"q": "Q 点过高容易产生？",
+"opts": [
+"截止失真",
+"饱和失真",
+"交越失真",
+"频率失真"
+],
+"a": 1,
+"exp": "Q 点高、UCE 小，正半周易进入饱和。",
+"id": 132
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 1,
+"kp": "失真",
+"q": "Q 点过低容易产生？",
+"opts": [
+"饱和失真",
+"截止失真",
+"交越失真",
+"零点漂移"
+],
+"a": 1,
+"exp": "Q 点低，负半周易进入截止。",
+"id": 133
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 1,
+"hot": 0,
+"kp": "放大电路",
+"q": "共射电路输出与输入的相位关系是？",
+"opts": [
+"同相",
+"反相，相差180°",
+"相差90°",
+"无固定关系"
+],
+"a": 1,
+"exp": "IC 增大使集电极电位下降，故反相。",
+"id": 134
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "放大电路",
+"q": "射极输出器的特点是？",
+"opts": [
+"电压增益大",
+"输入电阻大、输出电阻小，Au≈1",
+"输入电阻小",
+"输出反相"
+],
+"a": 1,
+"exp": "电压跟随，高输入电阻、低输出电阻，常作缓冲级。",
+"id": 135
+},
+{
+"ch": 2,
+"type": "judge",
+"lv": 1,
+"hot": 0,
+"kp": "三极管",
+"q": "IC=βIB 关系只在放大区成立。",
+"opts": [
+"正确",
+"错误"
+],
+"a": 0,
+"exp": "饱和/截止区不满足该线性关系。",
+"id": 136
+},
+{
+"ch": 2,
+"type": "judge",
+"lv": 2,
+"hot": 0,
+"kp": "微变等效",
+"q": "r_be 随静态发射极电流增大而减小。",
+"opts": [
+"正确",
+"错误"
+],
+"a": 0,
+"exp": "r_be≈300+(1+β)26/IE，IE 越大 r_be 越小。",
+"id": 137
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "三极管",
+"q": "β 的含义是？",
+"opts": [
+"共射电流放大系数",
+"反向饱和电流",
+"击穿电压",
+"输出电阻"
+],
+"a": 0,
+"exp": "β=IC/IB，反映电流放大能力。",
+"id": 138
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "失真",
+"q": "静态工作点一般应设置在？",
+"opts": [
+"交流负载线中点附近",
+"饱和区",
+"截止区",
+"电源端"
+],
+"a": 0,
+"exp": "位于中点可使信号正负半周都有较大余量、失真最小。",
+"id": 139
+},
+{
+"ch": 2,
+"type": "judge",
+"lv": 2,
+"hot": 0,
+"kp": "放大电路",
+"q": "共集电极电路又称射极输出器，电压增益略小于1。",
+"opts": [
+"正确",
+"错误"
+],
+"a": 0,
+"exp": "输出从发射极取出，电压跟随，增益接近1。",
+"id": 140
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "三极管",
+"q": "硅管发射结正向压降通常取？",
+"opts": [
+"0.7 V",
+"0.2 V",
+"0 V",
+"5 V"
+],
+"a": 0,
+"exp": "工程估算硅管 UBE≈0.7 V，锗管约0.2 V。",
+"id": 141
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "三极管",
+"q": "开关电路中三极管主要工作在？",
+"opts": [
+"放大区",
+"饱和区与截止区",
+"仅放大区",
+"微变区"
+],
+"a": 1,
+"exp": "靠饱和（导通）与截止（断开）实现开关，不能套用 β。",
+"id": 142
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "放大电路",
+"q": "稳定静态工作点常用的措施是？",
+"opts": [
+"引入直流负反馈（如发射极电阻）",
+"去掉电源",
+"增大耦合电容",
+"减小负载"
+],
+"a": 0,
+"exp": "发射极电阻等直流负反馈能抑制温度引起的工作点漂移。",
+"id": 143
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "固定偏置电路 Vcc=12 V、Rb=100 kΩ，硅管 UBE=0.7 V，基极电流 IB 为多少 μA？（保留1位小数）",
+"opts": [
+"120.0",
+"1130.0",
+"56.5",
+"113.0"
+],
+"a": 3,
+"exp": "IB=(Vcc−UBE)/Rb=(12−0.7)/100×1000=113.0 μA。",
+"id": 144
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "固定偏置电路 Vcc=12 V、Rb=150 kΩ，硅管 UBE=0.7 V，基极电流 IB 为多少 μA？（保留1位小数）",
+"opts": [
+"80.0",
+"753.3",
+"37.7",
+"75.3"
+],
+"a": 3,
+"exp": "IB=(Vcc−UBE)/Rb=(12−0.7)/150×1000=75.3 μA。",
+"id": 145
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "固定偏置电路 Vcc=12 V、Rb=200 kΩ，硅管 UBE=0.7 V，基极电流 IB 为多少 μA？（保留1位小数）",
+"opts": [
+"565.0",
+"28.2",
+"56.5",
+"60.0"
+],
+"a": 2,
+"exp": "IB=(Vcc−UBE)/Rb=(12−0.7)/200×1000=56.5 μA。",
+"id": 146
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "固定偏置电路 Vcc=12 V、Rb=300 kΩ，硅管 UBE=0.7 V，基极电流 IB 为多少 μA？（保留1位小数）",
+"opts": [
+"37.7",
+"40.0",
+"376.7",
+"18.8"
+],
+"a": 0,
+"exp": "IB=(Vcc−UBE)/Rb=(12−0.7)/300×1000=37.7 μA。",
+"id": 147
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "固定偏置电路 Vcc=12 V、Rb=470 kΩ，硅管 UBE=0.7 V，基极电流 IB 为多少 μA？（保留1位小数）",
+"opts": [
+"25.5",
+"240.4",
+"24.0",
+"12.0"
+],
+"a": 2,
+"exp": "IB=(Vcc−UBE)/Rb=(12−0.7)/470×1000=24.0 μA。",
+"id": 148
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "固定偏置电路 Vcc=15 V、Rb=100 kΩ，硅管 UBE=0.7 V，基极电流 IB 为多少 μA？（保留1位小数）",
+"opts": [
+"1430.0",
+"143.0",
+"71.5",
+"150.0"
+],
+"a": 1,
+"exp": "IB=(Vcc−UBE)/Rb=(15−0.7)/100×1000=143.0 μA。",
+"id": 149
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "固定偏置电路 Vcc=15 V、Rb=150 kΩ，硅管 UBE=0.7 V，基极电流 IB 为多少 μA？（保留1位小数）",
+"opts": [
+"95.3",
+"47.7",
+"953.3",
+"100.0"
+],
+"a": 0,
+"exp": "IB=(Vcc−UBE)/Rb=(15−0.7)/150×1000=95.3 μA。",
+"id": 150
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "固定偏置电路 Vcc=15 V、Rb=200 kΩ，硅管 UBE=0.7 V，基极电流 IB 为多少 μA？（保留1位小数）",
+"opts": [
+"35.8",
+"715.0",
+"71.5",
+"75.0"
+],
+"a": 2,
+"exp": "IB=(Vcc−UBE)/Rb=(15−0.7)/200×1000=71.5 μA。",
+"id": 151
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "固定偏置电路 Vcc=15 V、Rb=300 kΩ，硅管 UBE=0.7 V，基极电流 IB 为多少 μA？（保留1位小数）",
+"opts": [
+"23.8",
+"47.7",
+"50.0",
+"476.7"
+],
+"a": 1,
+"exp": "IB=(Vcc−UBE)/Rb=(15−0.7)/300×1000=47.7 μA。",
+"id": 152
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "固定偏置电路 Vcc=15 V、Rb=470 kΩ，硅管 UBE=0.7 V，基极电流 IB 为多少 μA？（保留1位小数）",
+"opts": [
+"15.2",
+"30.4",
+"31.9",
+"304.3"
+],
+"a": 1,
+"exp": "IB=(Vcc−UBE)/Rb=(15−0.7)/470×1000=30.4 μA。",
+"id": 153
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "固定偏置电路 Vcc=18 V、Rb=100 kΩ，硅管 UBE=0.7 V，基极电流 IB 为多少 μA？（保留1位小数）",
+"opts": [
+"173.0",
+"86.5",
+"180.0",
+"1730.0"
+],
+"a": 0,
+"exp": "IB=(Vcc−UBE)/Rb=(18−0.7)/100×1000=173.0 μA。",
+"id": 154
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "固定偏置电路 Vcc=18 V、Rb=150 kΩ，硅管 UBE=0.7 V，基极电流 IB 为多少 μA？（保留1位小数）",
+"opts": [
+"115.3",
+"1153.3",
+"120.0",
+"57.7"
+],
+"a": 0,
+"exp": "IB=(Vcc−UBE)/Rb=(18−0.7)/150×1000=115.3 μA。",
+"id": 155
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "固定偏置电路 Vcc=18 V、Rb=200 kΩ，硅管 UBE=0.7 V，基极电流 IB 为多少 μA？（保留1位小数）",
+"opts": [
+"86.5",
+"43.3",
+"90.0",
+"865.0"
+],
+"a": 0,
+"exp": "IB=(Vcc−UBE)/Rb=(18−0.7)/200×1000=86.5 μA。",
+"id": 156
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "固定偏置电路 Vcc=18 V、Rb=300 kΩ，硅管 UBE=0.7 V，基极电流 IB 为多少 μA？（保留1位小数）",
+"opts": [
+"28.8",
+"576.7",
+"60.0",
+"57.7"
+],
+"a": 3,
+"exp": "IB=(Vcc−UBE)/Rb=(18−0.7)/300×1000=57.7 μA。",
+"id": 157
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "固定偏置电路 Vcc=18 V、Rb=470 kΩ，硅管 UBE=0.7 V，基极电流 IB 为多少 μA？（保留1位小数）",
+"opts": [
+"368.1",
+"38.3",
+"18.4",
+"36.8"
+],
+"a": 3,
+"exp": "IB=(Vcc−UBE)/Rb=(18−0.7)/470×1000=36.8 μA。",
+"id": 158
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "固定偏置电路 Vcc=20 V、Rb=100 kΩ，硅管 UBE=0.7 V，基极电流 IB 为多少 μA？（保留1位小数）",
+"opts": [
+"96.5",
+"1930.0",
+"193.0",
+"200.0"
+],
+"a": 2,
+"exp": "IB=(Vcc−UBE)/Rb=(20−0.7)/100×1000=193.0 μA。",
+"id": 159
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "固定偏置电路 Vcc=20 V、Rb=150 kΩ，硅管 UBE=0.7 V，基极电流 IB 为多少 μA？（保留1位小数）",
+"opts": [
+"64.3",
+"128.7",
+"1286.7",
+"133.3"
+],
+"a": 1,
+"exp": "IB=(Vcc−UBE)/Rb=(20−0.7)/150×1000=128.7 μA。",
+"id": 160
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "固定偏置电路 Vcc=20 V、Rb=200 kΩ，硅管 UBE=0.7 V，基极电流 IB 为多少 μA？（保留1位小数）",
+"opts": [
+"96.5",
+"965.0",
+"48.2",
+"100.0"
+],
+"a": 0,
+"exp": "IB=(Vcc−UBE)/Rb=(20−0.7)/200×1000=96.5 μA。",
+"id": 161
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "固定偏置电路 Vcc=20 V、Rb=300 kΩ，硅管 UBE=0.7 V，基极电流 IB 为多少 μA？（保留1位小数）",
+"opts": [
+"66.7",
+"643.3",
+"32.2",
+"64.3"
+],
+"a": 3,
+"exp": "IB=(Vcc−UBE)/Rb=(20−0.7)/300×1000=64.3 μA。",
+"id": 162
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "固定偏置电路 Vcc=20 V、Rb=470 kΩ，硅管 UBE=0.7 V，基极电流 IB 为多少 μA？（保留1位小数）",
+"opts": [
+"42.6",
+"410.6",
+"20.5",
+"41.1"
+],
+"a": 3,
+"exp": "IB=(Vcc−UBE)/Rb=(20−0.7)/470×1000=41.1 μA。",
+"id": 163
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "固定偏置电路 Vcc=24 V、Rb=100 kΩ，硅管 UBE=0.7 V，基极电流 IB 为多少 μA？（保留1位小数）",
+"opts": [
+"240.0",
+"233.0",
+"2330.0",
+"116.5"
+],
+"a": 1,
+"exp": "IB=(Vcc−UBE)/Rb=(24−0.7)/100×1000=233.0 μA。",
+"id": 164
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "固定偏置电路 Vcc=24 V、Rb=150 kΩ，硅管 UBE=0.7 V，基极电流 IB 为多少 μA？（保留1位小数）",
+"opts": [
+"155.3",
+"77.7",
+"160.0",
+"1553.3"
+],
+"a": 0,
+"exp": "IB=(Vcc−UBE)/Rb=(24−0.7)/150×1000=155.3 μA。",
+"id": 165
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "固定偏置电路 Vcc=24 V、Rb=200 kΩ，硅管 UBE=0.7 V，基极电流 IB 为多少 μA？（保留1位小数）",
+"opts": [
+"1165.0",
+"58.2",
+"116.5",
+"120.0"
+],
+"a": 2,
+"exp": "IB=(Vcc−UBE)/Rb=(24−0.7)/200×1000=116.5 μA。",
+"id": 166
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "固定偏置电路 Vcc=24 V、Rb=300 kΩ，硅管 UBE=0.7 V，基极电流 IB 为多少 μA？（保留1位小数）",
+"opts": [
+"38.8",
+"776.7",
+"80.0",
+"77.7"
+],
+"a": 3,
+"exp": "IB=(Vcc−UBE)/Rb=(24−0.7)/300×1000=77.7 μA。",
+"id": 167
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "固定偏置电路 Vcc=24 V、Rb=470 kΩ，硅管 UBE=0.7 V，基极电流 IB 为多少 μA？（保留1位小数）",
+"opts": [
+"495.7",
+"51.1",
+"24.8",
+"49.6"
+],
+"a": 3,
+"exp": "IB=(Vcc−UBE)/Rb=(24−0.7)/470×1000=49.6 μA。",
+"id": 168
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "放大区 β=50、IB=20 μA，集电极电流 IC 为多少 mA？（保留2位小数）",
+"opts": [
+"0.50",
+"2.00",
+"1000.00",
+"1.00"
+],
+"a": 3,
+"exp": "IC=βIB=50×20/1000=1.00 mA。",
+"id": 169
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "放大区 β=50、IB=25 μA，集电极电流 IC 为多少 mA？（保留2位小数）",
+"opts": [
+"0.62",
+"1.25",
+"1250.00",
+"2.50"
+],
+"a": 1,
+"exp": "IC=βIB=50×25/1000=1.25 mA。",
+"id": 170
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "放大区 β=50、IB=30 μA，集电极电流 IC 为多少 mA？（保留2位小数）",
+"opts": [
+"1.50",
+"3.00",
+"0.75",
+"1500.00"
+],
+"a": 0,
+"exp": "IC=βIB=50×30/1000=1.50 mA。",
+"id": 171
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "放大区 β=50、IB=40 μA，集电极电流 IC 为多少 mA？（保留2位小数）",
+"opts": [
+"2000.00",
+"4.00",
+"2.00",
+"1.00"
+],
+"a": 2,
+"exp": "IC=βIB=50×40/1000=2.00 mA。",
+"id": 172
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "放大区 β=50、IB=50 μA，集电极电流 IC 为多少 mA？（保留2位小数）",
+"opts": [
+"2.50",
+"5.00",
+"2500.00",
+"1.25"
+],
+"a": 0,
+"exp": "IC=βIB=50×50/1000=2.50 mA。",
+"id": 173
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "放大区 β=80、IB=20 μA，集电极电流 IC 为多少 mA？（保留2位小数）",
+"opts": [
+"3.20",
+"1600.00",
+"0.80",
+"1.60"
+],
+"a": 3,
+"exp": "IC=βIB=80×20/1000=1.60 mA。",
+"id": 174
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "放大区 β=80、IB=25 μA，集电极电流 IC 为多少 mA？（保留2位小数）",
+"opts": [
+"1.00",
+"2.00",
+"2000.00",
+"4.00"
+],
+"a": 1,
+"exp": "IC=βIB=80×25/1000=2.00 mA。",
+"id": 175
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "放大区 β=80、IB=30 μA，集电极电流 IC 为多少 mA？（保留2位小数）",
+"opts": [
+"1.20",
+"2.40",
+"4.80",
+"2400.00"
+],
+"a": 1,
+"exp": "IC=βIB=80×30/1000=2.40 mA。",
+"id": 176
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "放大区 β=80、IB=40 μA，集电极电流 IC 为多少 mA？（保留2位小数）",
+"opts": [
+"3200.00",
+"6.40",
+"1.60",
+"3.20"
+],
+"a": 3,
+"exp": "IC=βIB=80×40/1000=3.20 mA。",
+"id": 177
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "放大区 β=80、IB=50 μA，集电极电流 IC 为多少 mA？（保留2位小数）",
+"opts": [
+"8.00",
+"4000.00",
+"4.00",
+"2.00"
+],
+"a": 2,
+"exp": "IC=βIB=80×50/1000=4.00 mA。",
+"id": 178
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "放大区 β=100、IB=20 μA，集电极电流 IC 为多少 mA？（保留2位小数）",
+"opts": [
+"4.00",
+"2.00",
+"2000.00",
+"1.00"
+],
+"a": 1,
+"exp": "IC=βIB=100×20/1000=2.00 mA。",
+"id": 179
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "放大区 β=100、IB=25 μA，集电极电流 IC 为多少 mA？（保留2位小数）",
+"opts": [
+"1.25",
+"2500.00",
+"5.00",
+"2.50"
+],
+"a": 3,
+"exp": "IC=βIB=100×25/1000=2.50 mA。",
+"id": 180
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "放大区 β=100、IB=30 μA，集电极电流 IC 为多少 mA？（保留2位小数）",
+"opts": [
+"6.00",
+"3000.00",
+"3.00",
+"1.50"
+],
+"a": 2,
+"exp": "IC=βIB=100×30/1000=3.00 mA。",
+"id": 181
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "放大区 β=100、IB=40 μA，集电极电流 IC 为多少 mA？（保留2位小数）",
+"opts": [
+"4.00",
+"4000.00",
+"2.00",
+"8.00"
+],
+"a": 0,
+"exp": "IC=βIB=100×40/1000=4.00 mA。",
+"id": 182
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "放大区 β=100、IB=50 μA，集电极电流 IC 为多少 mA？（保留2位小数）",
+"opts": [
+"2.50",
+"10.00",
+"5000.00",
+"5.00"
+],
+"a": 3,
+"exp": "IC=βIB=100×50/1000=5.00 mA。",
+"id": 183
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "放大区 β=120、IB=20 μA，集电极电流 IC 为多少 mA？（保留2位小数）",
+"opts": [
+"4.80",
+"2400.00",
+"2.40",
+"1.20"
+],
+"a": 2,
+"exp": "IC=βIB=120×20/1000=2.40 mA。",
+"id": 184
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "放大区 β=120、IB=25 μA，集电极电流 IC 为多少 mA？（保留2位小数）",
+"opts": [
+"3000.00",
+"3.00",
+"6.00",
+"1.50"
+],
+"a": 1,
+"exp": "IC=βIB=120×25/1000=3.00 mA。",
+"id": 185
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "放大区 β=120、IB=30 μA，集电极电流 IC 为多少 mA？（保留2位小数）",
+"opts": [
+"7.20",
+"3.60",
+"1.80",
+"3600.00"
+],
+"a": 1,
+"exp": "IC=βIB=120×30/1000=3.60 mA。",
+"id": 186
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "放大区 β=120、IB=40 μA，集电极电流 IC 为多少 mA？（保留2位小数）",
+"opts": [
+"4.80",
+"9.60",
+"4800.00",
+"2.40"
+],
+"a": 0,
+"exp": "IC=βIB=120×40/1000=4.80 mA。",
+"id": 187
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "放大区 β=120、IB=50 μA，集电极电流 IC 为多少 mA？（保留2位小数）",
+"opts": [
+"6000.00",
+"6.00",
+"3.00",
+"12.00"
+],
+"a": 1,
+"exp": "IC=βIB=120×50/1000=6.00 mA。",
+"id": 188
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "集电极回路 Vcc=12 V、IC=1 mA、Rc=2 kΩ，UCE 为多少 V？（保留1位小数）",
+"opts": [
+"14.0",
+"10.0",
+"12.0",
+"2.0"
+],
+"a": 1,
+"exp": "UCE=Vcc−ICRc=12−1×2=10.0 V。",
+"id": 189
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "集电极回路 Vcc=12 V、IC=1 mA、Rc=2.5 kΩ，UCE 为多少 V？（保留1位小数）",
+"opts": [
+"2.5",
+"12.0",
+"9.5",
+"14.5"
+],
+"a": 2,
+"exp": "UCE=Vcc−ICRc=12−1×2.5=9.5 V。",
+"id": 190
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "集电极回路 Vcc=12 V、IC=1 mA、Rc=3 kΩ，UCE 为多少 V？（保留1位小数）",
+"opts": [
+"15.0",
+"3.0",
+"12.0",
+"9.0"
+],
+"a": 3,
+"exp": "UCE=Vcc−ICRc=12−1×3=9.0 V。",
+"id": 191
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "集电极回路 Vcc=12 V、IC=1 mA、Rc=4 kΩ，UCE 为多少 V？（保留1位小数）",
+"opts": [
+"12.0",
+"8.0",
+"4.0",
+"16.0"
+],
+"a": 1,
+"exp": "UCE=Vcc−ICRc=12−1×4=8.0 V。",
+"id": 192
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "集电极回路 Vcc=12 V、IC=2 mA、Rc=2 kΩ，UCE 为多少 V？（保留1位小数）",
+"opts": [
+"12.0",
+"16.0",
+"4.0",
+"8.0"
+],
+"a": 3,
+"exp": "UCE=Vcc−ICRc=12−2×2=8.0 V。",
+"id": 193
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "集电极回路 Vcc=12 V、IC=2 mA、Rc=2.5 kΩ，UCE 为多少 V？（保留1位小数）",
+"opts": [
+"12.0",
+"7.0",
+"17.0",
+"5.0"
+],
+"a": 1,
+"exp": "UCE=Vcc−ICRc=12−2×2.5=7.0 V。",
+"id": 194
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "集电极回路 Vcc=12 V、IC=2 mA、Rc=3 kΩ，UCE 为多少 V？（保留1位小数）",
+"opts": [
+"6.0",
+"12.0",
+"9.6",
+"18.0"
+],
+"a": 0,
+"exp": "UCE=Vcc−ICRc=12−2×3=6.0 V。",
+"id": 195
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "集电极回路 Vcc=12 V、IC=2 mA、Rc=4 kΩ，UCE 为多少 V？（保留1位小数）",
+"opts": [
+"8.0",
+"20.0",
+"4.0",
+"12.0"
+],
+"a": 2,
+"exp": "UCE=Vcc−ICRc=12−2×4=4.0 V。",
+"id": 196
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "集电极回路 Vcc=12 V、IC=3 mA、Rc=2 kΩ，UCE 为多少 V？（保留1位小数）",
+"opts": [
+"12.0",
+"6.0",
+"18.0",
+"9.0"
+],
+"a": 1,
+"exp": "UCE=Vcc−ICRc=12−3×2=6.0 V。",
+"id": 197
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "集电极回路 Vcc=12 V、IC=3 mA、Rc=2.5 kΩ，UCE 为多少 V？（保留1位小数）",
+"opts": [
+"12.0",
+"19.5",
+"7.5",
+"4.5"
+],
+"a": 3,
+"exp": "UCE=Vcc−ICRc=12−3×2.5=4.5 V。",
+"id": 198
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "集电极回路 Vcc=12 V、IC=3 mA、Rc=3 kΩ，UCE 为多少 V？（保留1位小数）",
+"opts": [
+"12.0",
+"21.0",
+"3.0",
+"9.0"
+],
+"a": 2,
+"exp": "UCE=Vcc−ICRc=12−3×3=3.0 V。",
+"id": 199
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "集电极回路 Vcc=15 V、IC=1 mA、Rc=2 kΩ，UCE 为多少 V？（保留1位小数）",
+"opts": [
+"2.0",
+"17.0",
+"15.0",
+"13.0"
+],
+"a": 3,
+"exp": "UCE=Vcc−ICRc=15−1×2=13.0 V。",
+"id": 200
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "集电极回路 Vcc=15 V、IC=1 mA、Rc=2.5 kΩ，UCE 为多少 V？（保留1位小数）",
+"opts": [
+"2.5",
+"17.5",
+"12.5",
+"15.0"
+],
+"a": 2,
+"exp": "UCE=Vcc−ICRc=15−1×2.5=12.5 V。",
+"id": 201
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "集电极回路 Vcc=15 V、IC=1 mA、Rc=3 kΩ，UCE 为多少 V？（保留1位小数）",
+"opts": [
+"18.0",
+"12.0",
+"15.0",
+"3.0"
+],
+"a": 1,
+"exp": "UCE=Vcc−ICRc=15−1×3=12.0 V。",
+"id": 202
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "集电极回路 Vcc=15 V、IC=1 mA、Rc=4 kΩ，UCE 为多少 V？（保留1位小数）",
+"opts": [
+"15.0",
+"4.0",
+"11.0",
+"19.0"
+],
+"a": 2,
+"exp": "UCE=Vcc−ICRc=15−1×4=11.0 V。",
+"id": 203
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "集电极回路 Vcc=15 V、IC=2 mA、Rc=2 kΩ，UCE 为多少 V？（保留1位小数）",
+"opts": [
+"4.0",
+"19.0",
+"11.0",
+"15.0"
+],
+"a": 2,
+"exp": "UCE=Vcc−ICRc=15−2×2=11.0 V。",
+"id": 204
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "集电极回路 Vcc=15 V、IC=2 mA、Rc=2.5 kΩ，UCE 为多少 V？（保留1位小数）",
+"opts": [
+"10.0",
+"20.0",
+"15.0",
+"5.0"
+],
+"a": 0,
+"exp": "UCE=Vcc−ICRc=15−2×2.5=10.0 V。",
+"id": 205
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "集电极回路 Vcc=15 V、IC=2 mA、Rc=3 kΩ，UCE 为多少 V？（保留1位小数）",
+"opts": [
+"21.0",
+"6.0",
+"9.0",
+"15.0"
+],
+"a": 2,
+"exp": "UCE=Vcc−ICRc=15−2×3=9.0 V。",
+"id": 206
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "集电极回路 Vcc=15 V、IC=2 mA、Rc=4 kΩ，UCE 为多少 V？（保留1位小数）",
+"opts": [
+"7.0",
+"23.0",
+"8.0",
+"15.0"
+],
+"a": 0,
+"exp": "UCE=Vcc−ICRc=15−2×4=7.0 V。",
+"id": 207
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "集电极回路 Vcc=15 V、IC=3 mA、Rc=2 kΩ，UCE 为多少 V？（保留1位小数）",
+"opts": [
+"21.0",
+"9.0",
+"15.0",
+"6.0"
+],
+"a": 1,
+"exp": "UCE=Vcc−ICRc=15−3×2=9.0 V。",
+"id": 208
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "集电极回路 Vcc=15 V、IC=3 mA、Rc=2.5 kΩ，UCE 为多少 V？（保留1位小数）",
+"opts": [
+"22.5",
+"15.0",
+"7.5",
+"8.4"
+],
+"a": 2,
+"exp": "UCE=Vcc−ICRc=15−3×2.5=7.5 V。",
+"id": 209
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "集电极回路 Vcc=15 V、IC=3 mA、Rc=3 kΩ，UCE 为多少 V？（保留1位小数）",
+"opts": [
+"9.0",
+"6.0",
+"15.0",
+"24.0"
+],
+"a": 1,
+"exp": "UCE=Vcc−ICRc=15−3×3=6.0 V。",
+"id": 210
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "静态工作点",
+"q": "集电极回路 Vcc=15 V、IC=3 mA、Rc=4 kΩ，UCE 为多少 V？（保留1位小数）",
+"opts": [
+"15.0",
+"12.0",
+"3.0",
+"27.0"
+],
+"a": 2,
+"exp": "UCE=Vcc−ICRc=15−3×4=3.0 V。",
+"id": 211
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "微变等效",
+"q": "低频小功率管 β=50、IEQ=1 mA，输入电阻 rbe 为多少 Ω？（保留整数）",
+"opts": [
+"300",
+"1626",
+"3252",
+"813"
+],
+"a": 1,
+"exp": "rbe=300+(1+β)26/IE=300+51×26/1=1626 Ω。",
+"id": 212
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "微变等效",
+"q": "低频小功率管 β=50、IEQ=2 mA，输入电阻 rbe 为多少 Ω？（保留整数）",
+"opts": [
+"300",
+"1926",
+"482",
+"963"
+],
+"a": 3,
+"exp": "rbe=300+(1+β)26/IE=300+51×26/2=963 Ω。",
+"id": 213
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "微变等效",
+"q": "低频小功率管 β=50、IEQ=3 mA，输入电阻 rbe 为多少 Ω？（保留整数）",
+"opts": [
+"1484",
+"742",
+"300",
+"371"
+],
+"a": 1,
+"exp": "rbe=300+(1+β)26/IE=300+51×26/3=742 Ω。",
+"id": 214
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "微变等效",
+"q": "低频小功率管 β=60、IEQ=1 mA，输入电阻 rbe 为多少 Ω？（保留整数）",
+"opts": [
+"300",
+"943",
+"1886",
+"3772"
+],
+"a": 2,
+"exp": "rbe=300+(1+β)26/IE=300+61×26/1=1886 Ω。",
+"id": 215
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "微变等效",
+"q": "低频小功率管 β=60、IEQ=2 mA，输入电阻 rbe 为多少 Ω？（保留整数）",
+"opts": [
+"546",
+"2186",
+"300",
+"1093"
+],
+"a": 3,
+"exp": "rbe=300+(1+β)26/IE=300+61×26/2=1093 Ω。",
+"id": 216
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "微变等效",
+"q": "低频小功率管 β=60、IEQ=3 mA，输入电阻 rbe 为多少 Ω？（保留整数）",
+"opts": [
+"300",
+"829",
+"1657",
+"414"
+],
+"a": 1,
+"exp": "rbe=300+(1+β)26/IE=300+61×26/3=829 Ω。",
+"id": 217
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "微变等效",
+"q": "低频小功率管 β=80、IEQ=1 mA，输入电阻 rbe 为多少 Ω？（保留整数）",
+"opts": [
+"300",
+"2406",
+"1203",
+"4812"
+],
+"a": 1,
+"exp": "rbe=300+(1+β)26/IE=300+81×26/1=2406 Ω。",
+"id": 218
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "微变等效",
+"q": "低频小功率管 β=80、IEQ=2 mA，输入电阻 rbe 为多少 Ω？（保留整数）",
+"opts": [
+"300",
+"676",
+"2706",
+"1353"
+],
+"a": 3,
+"exp": "rbe=300+(1+β)26/IE=300+81×26/2=1353 Ω。",
+"id": 219
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "微变等效",
+"q": "低频小功率管 β=80、IEQ=3 mA，输入电阻 rbe 为多少 Ω？（保留整数）",
+"opts": [
+"1002",
+"300",
+"501",
+"2004"
+],
+"a": 0,
+"exp": "rbe=300+(1+β)26/IE=300+81×26/3=1002 Ω。",
+"id": 220
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "微变等效",
+"q": "低频小功率管 β=100、IEQ=1 mA，输入电阻 rbe 为多少 Ω？（保留整数）",
+"opts": [
+"1463",
+"2926",
+"5852",
+"300"
+],
+"a": 1,
+"exp": "rbe=300+(1+β)26/IE=300+101×26/1=2926 Ω。",
+"id": 221
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "微变等效",
+"q": "低频小功率管 β=100、IEQ=2 mA，输入电阻 rbe 为多少 Ω？（保留整数）",
+"opts": [
+"3226",
+"300",
+"1613",
+"806"
+],
+"a": 2,
+"exp": "rbe=300+(1+β)26/IE=300+101×26/2=1613 Ω。",
+"id": 222
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "微变等效",
+"q": "低频小功率管 β=100、IEQ=3 mA，输入电阻 rbe 为多少 Ω？（保留整数）",
+"opts": [
+"2351",
+"1175",
+"588",
+"300"
+],
+"a": 1,
+"exp": "rbe=300+(1+β)26/IE=300+101×26/3=1175 Ω。",
+"id": 223
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "微变等效",
+"q": "低频小功率管 β=120、IEQ=1 mA，输入电阻 rbe 为多少 Ω？（保留整数）",
+"opts": [
+"1723",
+"3446",
+"6892",
+"300"
+],
+"a": 1,
+"exp": "rbe=300+(1+β)26/IE=300+121×26/1=3446 Ω。",
+"id": 224
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "微变等效",
+"q": "低频小功率管 β=120、IEQ=2 mA，输入电阻 rbe 为多少 Ω？（保留整数）",
+"opts": [
+"936",
+"1873",
+"3746",
+"300"
+],
+"a": 1,
+"exp": "rbe=300+(1+β)26/IE=300+121×26/2=1873 Ω。",
+"id": 225
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "微变等效",
+"q": "低频小功率管 β=120、IEQ=3 mA，输入电阻 rbe 为多少 Ω？（保留整数）",
+"opts": [
+"674",
+"2697",
+"1349",
+"300"
+],
+"a": 2,
+"exp": "rbe=300+(1+β)26/IE=300+121×26/3=1349 Ω。",
+"id": 226
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "微变等效",
+"q": "低频小功率管 β=150、IEQ=1 mA，输入电阻 rbe 为多少 Ω？（保留整数）",
+"opts": [
+"2113",
+"4226",
+"300",
+"8452"
+],
+"a": 1,
+"exp": "rbe=300+(1+β)26/IE=300+151×26/1=4226 Ω。",
+"id": 227
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "微变等效",
+"q": "低频小功率管 β=150、IEQ=2 mA，输入电阻 rbe 为多少 Ω？（保留整数）",
+"opts": [
+"1132",
+"300",
+"4526",
+"2263"
+],
+"a": 3,
+"exp": "rbe=300+(1+β)26/IE=300+151×26/2=2263 Ω。",
+"id": 228
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "微变等效",
+"q": "低频小功率管 β=150、IEQ=3 mA，输入电阻 rbe 为多少 Ω？（保留整数）",
+"opts": [
+"1609",
+"804",
+"3217",
+"300"
+],
+"a": 0,
+"exp": "rbe=300+(1+β)26/IE=300+151×26/3=1609 Ω。",
+"id": 229
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "电压增益",
+"q": "共射电路 β=50、RL'=2 kΩ、rbe=1500 Ω，电压增益幅值 |Au| 为多少？（保留1位小数）",
+"opts": [
+"66.7",
+"100.0",
+"33.3",
+"133.3"
+],
+"a": 0,
+"exp": "|Au|=βRL'/rbe=50×2×1000/1500=66.7。",
+"id": 230
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "电压增益",
+"q": "共射电路 β=50、RL'=3 kΩ、rbe=1000 Ω，电压增益幅值 |Au| 为多少？（保留1位小数）",
+"opts": [
+"75.0",
+"150.0",
+"300.0",
+"187.5"
+],
+"a": 1,
+"exp": "|Au|=βRL'/rbe=50×3×1000/1000=150.0。",
+"id": 231
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "电压增益",
+"q": "共射电路 β=50、RL'=4 kΩ、rbe=1500 Ω，电压增益幅值 |Au| 为多少？（保留1位小数）",
+"opts": [
+"133.3",
+"200.0",
+"266.7",
+"66.7"
+],
+"a": 0,
+"exp": "|Au|=βRL'/rbe=50×4×1000/1500=133.3。",
+"id": 232
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "电压增益",
+"q": "共射电路 β=80、RL'=2 kΩ、rbe=1000 Ω，电压增益幅值 |Au| 为多少？（保留1位小数）",
+"opts": [
+"88.0",
+"80.0",
+"160.0",
+"320.0"
+],
+"a": 2,
+"exp": "|Au|=βRL'/rbe=80×2×1000/1000=160.0。",
+"id": 233
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "电压增益",
+"q": "共射电路 β=80、RL'=3 kΩ、rbe=1000 Ω，电压增益幅值 |Au| 为多少？（保留1位小数）",
+"opts": [
+"480.0",
+"120.0",
+"240.0",
+"360.0"
+],
+"a": 2,
+"exp": "|Au|=βRL'/rbe=80×3×1000/1000=240.0。",
+"id": 234
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "电压增益",
+"q": "共射电路 β=80、RL'=4 kΩ、rbe=1000 Ω，电压增益幅值 |Au| 为多少？（保留1位小数）",
+"opts": [
+"320.0",
+"160.0",
+"640.0",
+"358.4"
+],
+"a": 0,
+"exp": "|Au|=βRL'/rbe=80×4×1000/1000=320.0。",
+"id": 235
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "电压增益",
+"q": "共射电路 β=100、RL'=2 kΩ、rbe=1200 Ω，电压增益幅值 |Au| 为多少？（保留1位小数）",
+"opts": [
+"200.0",
+"83.3",
+"333.3",
+"166.7"
+],
+"a": 3,
+"exp": "|Au|=βRL'/rbe=100×2×1000/1200=166.7。",
+"id": 236
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "电压增益",
+"q": "共射电路 β=100、RL'=3 kΩ、rbe=1000 Ω，电压增益幅值 |Au| 为多少？（保留1位小数）",
+"opts": [
+"255.0",
+"150.0",
+"600.0",
+"300.0"
+],
+"a": 3,
+"exp": "|Au|=βRL'/rbe=100×3×1000/1000=300.0。",
+"id": 237
+},
+{
+"ch": 2,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "电压增益",
+"q": "共射电路 β=100、RL'=4 kΩ、rbe=1200 Ω，电压增益幅值 |Au| 为多少？（保留1位小数）",
+"opts": [
+"666.7",
+"400.0",
+"166.7",
+"333.3"
+],
+"a": 3,
+"exp": "|Au|=βRL'/rbe=100×4×1000/1200=333.3。",
+"id": 238
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 1,
+"hot": 1,
+"kp": "多级放大",
+"q": "两级放大总电压增益与各级增益的关系是？",
+"opts": [
+"各级之和",
+"各级之积",
+"各级之差",
+"第一级增益"
+],
+"a": 1,
+"exp": "前级输出作为后级输入，Au=Au1·Au2；用分贝表示时相加。",
+"id": 239
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 2,
+"hot": 1,
+"kp": "差动放大",
+"q": "差动放大主要解决的问题是？",
+"opts": [
+"提高电压增益",
+"抑制零点漂移",
+"增大输出功率",
+"展宽频带"
+],
+"a": 1,
+"exp": "对共模信号（含温漂）强抑制，是运放输入级基本形式。",
+"id": 240
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "差动放大",
+"q": "KCMR 越大说明？",
+"opts": [
+"差模增益越大",
+"共模增益越大",
+"抑制共模、分辨差模能力越强",
+"输出功率越大"
+],
+"a": 2,
+"exp": "KCMR=|Ad/Ac|，越大共模抑制越好。",
+"id": 241
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "耦合方式",
+"q": "能放大直流及缓慢信号、便于集成的耦合方式是？",
+"opts": [
+"阻容耦合",
+"变压器耦合",
+"直接耦合",
+"光电耦合"
+],
+"a": 2,
+"exp": "直接耦合无电容、可传直流、便于集成，但有零点漂移。",
+"id": 242
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "差动放大",
+"q": "发射极公共电阻（恒流源）对信号的作用是？",
+"opts": [
+"对差模、共模都强负反馈",
+"对共模强负反馈、对差模几乎无影响",
+"只对差模负反馈",
+"无作用"
+],
+"a": 1,
+"exp": "共模电流同向变化被强负反馈，差模一增一减总电流不变。",
+"id": 243
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "频率响应",
+"q": "放大电路的通频带（带宽）是指？",
+"opts": [
+"上限截止频率与下限截止频率之差",
+"增益本身",
+"输出功率",
+"输入电阻"
+],
+"a": 0,
+"exp": "BW=fH−fL，带宽内增益近似不随频率变化。",
+"id": 244
+},
+{
+"ch": 3,
+"type": "judge",
+"lv": 1,
+"hot": 0,
+"kp": "多级放大",
+"q": "零点漂移是输入为零时输出仍随温度等缓慢变化的现象。",
+"opts": [
+"正确",
+"错误"
+],
+"a": 0,
+"exp": "直接耦合中参数变化被逐级放大而产生漂移。",
+"id": 245
+},
+{
+"ch": 3,
+"type": "judge",
+"lv": 2,
+"hot": 0,
+"kp": "多级放大",
+"q": "多级放大的输入电阻主要由第一级决定。",
+"opts": [
+"正确",
+"错误"
+],
+"a": 0,
+"exp": "整个放大器的输入端口就是第一级的输入端口。",
+"id": 246
+},
+{
+"ch": 3,
+"type": "judge",
+"lv": 2,
+"hot": 0,
+"kp": "多级放大",
+"q": "多级放大的输出电阻主要由最后一级决定。",
+"opts": [
+"正确",
+"错误"
+],
+"a": 0,
+"exp": "输出端口由末级决定其输出电阻。",
+"id": 247
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "耦合方式",
+"q": "阻容耦合的突出优点是？",
+"opts": [
+"各级静态工作点相互独立",
+"可放大直流",
+"便于集成",
+"无频率限制"
+],
+"a": 0,
+"exp": "耦合电容隔直，各级直流工作点互不影响，但不能传直流。",
+"id": 248
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "差动放大",
+"q": "差模输入信号是指两个输入端信号？",
+"opts": [
+"大小相等、极性相反",
+"大小相等、极性相同",
+"完全无关",
+"都为零"
+],
+"a": 0,
+"exp": "差模为两端极性相反的有用信号；共模为极性相同的干扰。",
+"id": 249
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "差动放大",
+"q": "共模输入信号是指两个输入端？",
+"opts": [
+"大小相等、极性相同",
+"大小相等、极性相反",
+"只加一端",
+"相差很大"
+],
+"a": 0,
+"exp": "温度漂移等表现为共模信号，差动放大对其抑制。",
+"id": 250
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "频率响应",
+"q": "单级共射放大，信号频率高于上限截止频率时增益下降，主要因？",
+"opts": [
+"晶体管极间电容与分布电容",
+"耦合电容",
+"电源电压",
+"负载电阻"
+],
+"a": 0,
+"exp": "高频时极间电容容抗减小、分流增强，使增益下降。",
+"id": 251
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "频率响应",
+"q": "信号频率低于下限截止频率时增益下降，主要因？",
+"opts": [
+"耦合与旁路电容",
+"极间电容",
+"晶体管击穿",
+"负载短路"
+],
+"a": 0,
+"exp": "低频时耦合/旁路电容容抗增大，信号衰减使增益下降。",
+"id": 252
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "多级增益",
+"q": "两级 Au1=10、Au2=5，总电压增益 Au 为多少？（保留整数）",
+"opts": [
+"5",
+"50",
+"15",
+"100"
+],
+"a": 1,
+"exp": "Au=Au1·Au2=10×5=50。",
+"id": 253
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "多级增益",
+"q": "两级 Au1=10、Au2=10，总电压增益 Au 为多少？（保留整数）",
+"opts": [
+"100",
+"200",
+"20",
+"10"
+],
+"a": 0,
+"exp": "Au=Au1·Au2=10×10=100。",
+"id": 254
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "多级增益",
+"q": "两级 Au1=10、Au2=15，总电压增益 Au 为多少？（保留整数）",
+"opts": [
+"15",
+"25",
+"150",
+"300"
+],
+"a": 2,
+"exp": "Au=Au1·Au2=10×15=150。",
+"id": 255
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "多级增益",
+"q": "两级 Au1=10、Au2=20，总电压增益 Au 为多少？（保留整数）",
+"opts": [
+"20",
+"400",
+"200",
+"30"
+],
+"a": 2,
+"exp": "Au=Au1·Au2=10×20=200。",
+"id": 256
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "多级增益",
+"q": "两级 Au1=20、Au2=5，总电压增益 Au 为多少？（保留整数）",
+"opts": [
+"10",
+"200",
+"25",
+"100"
+],
+"a": 3,
+"exp": "Au=Au1·Au2=20×5=100。",
+"id": 257
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "多级增益",
+"q": "两级 Au1=20、Au2=10，总电压增益 Au 为多少？（保留整数）",
+"opts": [
+"400",
+"200",
+"20",
+"30"
+],
+"a": 1,
+"exp": "Au=Au1·Au2=20×10=200。",
+"id": 258
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "多级增益",
+"q": "两级 Au1=20、Au2=15，总电压增益 Au 为多少？（保留整数）",
+"opts": [
+"600",
+"300",
+"35",
+"30"
+],
+"a": 1,
+"exp": "Au=Au1·Au2=20×15=300。",
+"id": 259
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "多级增益",
+"q": "两级 Au1=20、Au2=20，总电压增益 Au 为多少？（保留整数）",
+"opts": [
+"40",
+"800",
+"400",
+"340"
+],
+"a": 2,
+"exp": "Au=Au1·Au2=20×20=400。",
+"id": 260
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "多级增益",
+"q": "两级 Au1=30、Au2=5，总电压增益 Au 为多少？（保留整数）",
+"opts": [
+"300",
+"15",
+"35",
+"150"
+],
+"a": 3,
+"exp": "Au=Au1·Au2=30×5=150。",
+"id": 261
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "多级增益",
+"q": "两级 Au1=30、Au2=10，总电压增益 Au 为多少？（保留整数）",
+"opts": [
+"30",
+"300",
+"40",
+"600"
+],
+"a": 1,
+"exp": "Au=Au1·Au2=30×10=300。",
+"id": 262
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "多级增益",
+"q": "两级 Au1=30、Au2=15，总电压增益 Au 为多少？（保留整数）",
+"opts": [
+"810",
+"450",
+"900",
+"45"
+],
+"a": 1,
+"exp": "Au=Au1·Au2=30×15=450。",
+"id": 263
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "多级增益",
+"q": "两级 Au1=30、Au2=20，总电压增益 Au 为多少？（保留整数）",
+"opts": [
+"1200",
+"600",
+"60",
+"50"
+],
+"a": 1,
+"exp": "Au=Au1·Au2=30×20=600。",
+"id": 264
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "多级增益",
+"q": "两级 Au1=40、Au2=5，总电压增益 Au 为多少？（保留整数）",
+"opts": [
+"200",
+"45",
+"20",
+"400"
+],
+"a": 0,
+"exp": "Au=Au1·Au2=40×5=200。",
+"id": 265
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "多级增益",
+"q": "两级 Au1=40、Au2=10，总电压增益 Au 为多少？（保留整数）",
+"opts": [
+"50",
+"800",
+"400",
+"40"
+],
+"a": 2,
+"exp": "Au=Au1·Au2=40×10=400。",
+"id": 266
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "多级增益",
+"q": "两级 Au1=40、Au2=15，总电压增益 Au 为多少？（保留整数）",
+"opts": [
+"600",
+"60",
+"55",
+"1200"
+],
+"a": 0,
+"exp": "Au=Au1·Au2=40×15=600。",
+"id": 267
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "多级增益",
+"q": "两级 Au1=40、Au2=20，总电压增益 Au 为多少？（保留整数）",
+"opts": [
+"1600",
+"80",
+"60",
+"800"
+],
+"a": 3,
+"exp": "Au=Au1·Au2=40×20=800。",
+"id": 268
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "多级增益",
+"q": "两级 Au1=50、Au2=5，总电压增益 Au 为多少？（保留整数）",
+"opts": [
+"250",
+"55",
+"500",
+"25"
+],
+"a": 0,
+"exp": "Au=Au1·Au2=50×5=250。",
+"id": 269
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "多级增益",
+"q": "两级 Au1=50、Au2=10，总电压增益 Au 为多少？（保留整数）",
+"opts": [
+"50",
+"60",
+"1000",
+"500"
+],
+"a": 3,
+"exp": "Au=Au1·Au2=50×10=500。",
+"id": 270
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "多级增益",
+"q": "两级 Au1=50、Au2=15，总电压增益 Au 为多少？（保留整数）",
+"opts": [
+"75",
+"65",
+"1500",
+"750"
+],
+"a": 3,
+"exp": "Au=Au1·Au2=50×15=750。",
+"id": 271
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "多级增益",
+"q": "两级 Au1=50、Au2=20，总电压增益 Au 为多少？（保留整数）",
+"opts": [
+"70",
+"2000",
+"100",
+"1000"
+],
+"a": 3,
+"exp": "Au=Au1·Au2=50×20=1000。",
+"id": 272
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "共模抑制比",
+"q": "差动放大 Ad=50、Ac=0.1，共模抑制比 KCMR 为多少？（保留整数）",
+"opts": [
+"500",
+"50",
+"5",
+"375"
+],
+"a": 0,
+"exp": "KCMR=|Ad/Ac|=50/0.1=500。",
+"id": 273
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "共模抑制比",
+"q": "差动放大 Ad=50、Ac=0.2，共模抑制比 KCMR 为多少？（保留整数）",
+"opts": [
+"25",
+"50",
+"250",
+"10"
+],
+"a": 2,
+"exp": "KCMR=|Ad/Ac|=50/0.2=250。",
+"id": 274
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "共模抑制比",
+"q": "差动放大 Ad=50、Ac=0.5，共模抑制比 KCMR 为多少？（保留整数）",
+"opts": [
+"25",
+"100",
+"10",
+"50"
+],
+"a": 1,
+"exp": "KCMR=|Ad/Ac|=50/0.5=100。",
+"id": 275
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "共模抑制比",
+"q": "差动放大 Ad=50、Ac=1.0，共模抑制比 KCMR 为多少？（保留整数）",
+"opts": [
+"51",
+"75",
+"5",
+"50"
+],
+"a": 3,
+"exp": "KCMR=|Ad/Ac|=50/1.0=50。",
+"id": 276
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "共模抑制比",
+"q": "差动放大 Ad=100、Ac=0.1，共模抑制比 KCMR 为多少？（保留整数）",
+"opts": [
+"100",
+"1000",
+"1400",
+"10"
+],
+"a": 1,
+"exp": "KCMR=|Ad/Ac|=100/0.1=1000。",
+"id": 277
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "共模抑制比",
+"q": "差动放大 Ad=100、Ac=0.2，共模抑制比 KCMR 为多少？（保留整数）",
+"opts": [
+"50",
+"100",
+"20",
+"500"
+],
+"a": 3,
+"exp": "KCMR=|Ad/Ac|=100/0.2=500。",
+"id": 278
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "共模抑制比",
+"q": "差动放大 Ad=100、Ac=0.5，共模抑制比 KCMR 为多少？（保留整数）",
+"opts": [
+"20",
+"100",
+"200",
+"50"
+],
+"a": 2,
+"exp": "KCMR=|Ad/Ac|=100/0.5=200。",
+"id": 279
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "共模抑制比",
+"q": "差动放大 Ad=100、Ac=1.0，共模抑制比 KCMR 为多少？（保留整数）",
+"opts": [
+"100",
+"10",
+"150",
+"101"
+],
+"a": 0,
+"exp": "KCMR=|Ad/Ac|=100/1.0=100。",
+"id": 280
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "共模抑制比",
+"q": "差动放大 Ad=150、Ac=0.1，共模抑制比 KCMR 为多少？（保留整数）",
+"opts": [
+"150",
+"1500",
+"2700",
+"15"
+],
+"a": 1,
+"exp": "KCMR=|Ad/Ac|=150/0.1=1500。",
+"id": 281
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "共模抑制比",
+"q": "差动放大 Ad=150、Ac=0.2，共模抑制比 KCMR 为多少？（保留整数）",
+"opts": [
+"150",
+"75",
+"750",
+"30"
+],
+"a": 2,
+"exp": "KCMR=|Ad/Ac|=150/0.2=750。",
+"id": 282
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "共模抑制比",
+"q": "差动放大 Ad=150、Ac=0.5，共模抑制比 KCMR 为多少？（保留整数）",
+"opts": [
+"75",
+"30",
+"300",
+"150"
+],
+"a": 2,
+"exp": "KCMR=|Ad/Ac|=150/0.5=300。",
+"id": 283
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "共模抑制比",
+"q": "差动放大 Ad=150、Ac=1.0，共模抑制比 KCMR 为多少？（保留整数）",
+"opts": [
+"168",
+"15",
+"151",
+"150"
+],
+"a": 3,
+"exp": "KCMR=|Ad/Ac|=150/1.0=150。",
+"id": 284
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "共模抑制比",
+"q": "差动放大 Ad=200、Ac=0.1，共模抑制比 KCMR 为多少？（保留整数）",
+"opts": [
+"20",
+"2000",
+"200",
+"1100"
+],
+"a": 1,
+"exp": "KCMR=|Ad/Ac|=200/0.1=2000。",
+"id": 285
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "共模抑制比",
+"q": "差动放大 Ad=200、Ac=0.2，共模抑制比 KCMR 为多少？（保留整数）",
+"opts": [
+"100",
+"40",
+"1000",
+"200"
+],
+"a": 2,
+"exp": "KCMR=|Ad/Ac|=200/0.2=1000。",
+"id": 286
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "共模抑制比",
+"q": "差动放大 Ad=200、Ac=0.5，共模抑制比 KCMR 为多少？（保留整数）",
+"opts": [
+"200",
+"40",
+"400",
+"100"
+],
+"a": 2,
+"exp": "KCMR=|Ad/Ac|=200/0.5=400。",
+"id": 287
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "共模抑制比",
+"q": "差动放大 Ad=200、Ac=1.0，共模抑制比 KCMR 为多少？（保留整数）",
+"opts": [
+"20",
+"201",
+"200",
+"250"
+],
+"a": 2,
+"exp": "KCMR=|Ad/Ac|=200/1.0=200。",
+"id": 288
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "共模抑制比",
+"q": "差动放大 Ad=300、Ac=0.1，共模抑制比 KCMR 为多少？（保留整数）",
+"opts": [
+"300",
+"4800",
+"3000",
+"30"
+],
+"a": 2,
+"exp": "KCMR=|Ad/Ac|=300/0.1=3000。",
+"id": 289
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "共模抑制比",
+"q": "差动放大 Ad=300、Ac=0.2，共模抑制比 KCMR 为多少？（保留整数）",
+"opts": [
+"60",
+"1500",
+"150",
+"300"
+],
+"a": 1,
+"exp": "KCMR=|Ad/Ac|=300/0.2=1500。",
+"id": 290
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "共模抑制比",
+"q": "差动放大 Ad=300、Ac=0.5，共模抑制比 KCMR 为多少？（保留整数）",
+"opts": [
+"150",
+"60",
+"600",
+"300"
+],
+"a": 2,
+"exp": "KCMR=|Ad/Ac|=300/0.5=600。",
+"id": 291
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "共模抑制比",
+"q": "差动放大 Ad=300、Ac=1.0，共模抑制比 KCMR 为多少？（保留整数）",
+"opts": [
+"30",
+"300",
+"301",
+"375"
+],
+"a": 1,
+"exp": "KCMR=|Ad/Ac|=300/1.0=300。",
+"id": 292
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "频率响应",
+"q": "放大器电压增益 Au=10，换算成分贝增益为多少 dB？（保留1位小数）",
+"opts": [
+"30.0",
+"20.0",
+"32.0",
+"10.0"
+],
+"a": 1,
+"exp": "G=20lg(Au)=20lg(10)=20.0 dB。",
+"id": 293
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "频率响应",
+"q": "放大器电压增益 Au=50，换算成分贝增益为多少 dB？（保留1位小数）",
+"opts": [
+"44.0",
+"34.0",
+"50.0",
+"17.0"
+],
+"a": 1,
+"exp": "G=20lg(Au)=20lg(50)=34.0 dB。",
+"id": 294
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "频率响应",
+"q": "放大器电压增益 Au=100，换算成分贝增益为多少 dB？（保留1位小数）",
+"opts": [
+"40.0",
+"50.0",
+"20.0",
+"100.0"
+],
+"a": 0,
+"exp": "G=20lg(Au)=20lg(100)=40.0 dB。",
+"id": 295
+},
+{
+"ch": 3,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "频率响应",
+"q": "放大器电压增益 Au=200，换算成分贝增益为多少 dB？（保留1位小数）",
+"opts": [
+"46.0",
+"23.0",
+"56.0",
+"200.0"
+],
+"a": 0,
+"exp": "G=20lg(Au)=20lg(200)=46.0 dB。",
+"id": 296
+},
+{
+"ch": 4,
+"type": "single",
+"lv": 1,
+"hot": 1,
+"kp": "集成运放",
+"q": "理想运放“虚短”是指线性区两输入端？",
+"opts": [
+"u+=u-，电位近似相等",
+"i+=i-=0",
+"两端等于电源电压",
+"输入电阻为零"
+],
+"a": 0,
+"exp": "开环增益极大，负反馈使两输入端差值趋近于零。",
+"id": 297
+},
+{
+"ch": 4,
+"type": "single",
+"lv": 1,
+"hot": 1,
+"kp": "集成运放",
+"q": "理想运放“虚断”是指？",
+"opts": [
+"两输入端短路",
+"两输入端电流近似为零",
+"输出端断开",
+"电源断开"
+],
+"a": 1,
+"exp": "输入电阻趋于无穷大，故输入电流近似为零。",
+"id": 298
+},
+{
+"ch": 4,
+"type": "single",
+"lv": 2,
+"hot": 1,
+"kp": "集成运放",
+"q": "“虚短”成立的前提是？",
+"opts": [
+"开环工作",
+"线性区并引入负反馈",
+"正反馈",
+"输出饱和"
+],
+"a": 1,
+"exp": "只有负反馈线性区才有虚短。",
+"id": 299
+},
+{
+"ch": 4,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "集成运放",
+"q": "运放开环（比较器）时输出通常为？",
+"opts": [
+"随输入线性变化",
+"只有正、负饱和值",
+"恒为零",
+"等于输入"
+],
+"a": 1,
+"exp": "开环增益极大，微小差值即令输出饱和。",
+"id": 300
+},
+{
+"ch": 4,
+"type": "single",
+"lv": 1,
+"hot": 0,
+"kp": "集成运放",
+"q": "理想运放的输入电阻与输出电阻分别是？",
+"opts": [
+"无穷大、零",
+"零、无穷大",
+"都为零",
+"都无穷大"
+],
+"a": 0,
+"exp": "理想运放输入电阻无穷大、输出电阻为零。",
+"id": 301
+},
+{
+"ch": 4,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "集成运放",
+"q": "过零比较器中可以使用的关系是？",
+"opts": [
+"虚短",
+"虚断",
+"两者都能用",
+"两者都不能用"
+],
+"a": 1,
+"exp": "比较器开环非线性，无虚短，虚断仍成立。",
+"id": 302
+},
+{
+"ch": 4,
+"type": "judge",
+"lv": 2,
+"hot": 0,
+"kp": "集成运放",
+"q": "运放接成比较器时仍然可以用虚短分析。",
+"opts": [
+"正确",
+"错误"
+],
+"a": 1,
+"exp": "比较器开环、输出饱和，没有虚短。",
+"id": 303
+},
+{
+"ch": 4,
+"type": "judge",
+"lv": 1,
+"hot": 0,
+"kp": "集成运放",
+"q": "理想运放线性区两输入端电流都近似为零。",
+"opts": [
+"正确",
+"错误"
+],
+"a": 0,
+"exp": "虚断在线性区成立。",
+"id": 304
+},
+{
+"ch": 4,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "集成运放",
+"q": "集成运放内部输入级通常采用？",
+"opts": [
+"差动放大电路",
+"共射放大",
+"射极输出",
+"整流电路"
+],
+"a": 0,
+"exp": "差动输入级抑制零漂、提高共模抑制比。",
+"id": 305
+},
+{
+"ch": 4,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "集成运放",
+"q": "集成运放内部输出级通常采用？",
+"opts": [
+"互补对称（射极输出）电路",
+"差动放大",
+"整流桥",
+"稳压管"
+],
+"a": 0,
+"exp": "低输出电阻、带负载能力强的互补输出级。",
+"id": 306
+},
+{
+"ch": 4,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "失调",
+"q": "输入失调电压主要反映？",
+"opts": [
+"输入级差分对的不对称程度",
+"电源大小",
+"负载大小",
+"引线长度"
+],
+"a": 0,
+"exp": "差分对参数不对称使输入为零时输出不为零，需用失调量描述。",
+"id": 307
+},
+{
+"ch": 4,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "集成运放",
+"q": "运放工作在线性区时输出与输入的关系是？",
+"opts": [
+"在一定范围内连续（线性）变化",
+"只有饱和值",
+"恒为零",
+"随机跳变"
+],
+"a": 0,
+"exp": "负反馈线性区输出随输入连续变化。",
+"id": 308
+},
+{
+"ch": 4,
+"type": "judge",
+"lv": 2,
+"hot": 0,
+"kp": "集成运放",
+"q": "理想运放的开环差模电压增益趋于无穷大。",
+"opts": [
+"正确",
+"错误"
+],
+"a": 0,
+"exp": "理想模型开环增益无穷大。",
+"id": 309
+},
+{
+"ch": 4,
+"type": "judge",
+"lv": 2,
+"hot": 0,
+"kp": "集成运放",
+"q": "理想运放的通频带趋于无穷大。",
+"opts": [
+"正确",
+"错误"
+],
+"a": 0,
+"exp": "理想模型不考虑频响限制，带宽无穷。",
+"id": 310
+},
+{
+"ch": 4,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "集成运放",
+"q": "实际运放采用双电源供电时，输出静态电位通常为？",
+"opts": [
+"0 V（零电位）",
+"+Vcc",
+"−Vcc",
+"任意值"
+],
+"a": 0,
+"exp": "双电源、零输入时输出为零。",
+"id": 311
+},
+{
+"ch": 4,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "集成运放",
+"q": "运放的“转换速率（压摆率）”限制了？",
+"opts": [
+"大信号时输出的最快变化速度",
+"直流增益",
+"输入电阻",
+"电源电压"
+],
+"a": 0,
+"exp": "压摆率 SR 决定大信号高速变化时是否失真。",
+"id": 312
+},
+{
+"ch": 4,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "集成运放",
+"q": "判断运放是否工作在线性区，关键看是否？",
+"opts": [
+"引入了负反馈",
+"接了电源",
+"有负载",
+"用了电容"
+],
+"a": 0,
+"exp": "负反馈是运放线性运用的标志。",
+"id": 313
+},
+{
+"ch": 4,
+"type": "judge",
+"lv": 2,
+"hot": 0,
+"kp": "集成运放",
+"q": "运放正反馈时通常工作在非线性区（如滞回比较器）。",
+"opts": [
+"正确",
+"错误"
+],
+"a": 0,
+"exp": "正反馈加速输出跳变，形成滞回特性。",
+"id": 314
+},
+{
+"ch": 4,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "集成运放",
+"q": "滞回比较器与普通比较器相比，特点是？",
+"opts": [
+"有两个阈值、抗干扰能力强",
+"只有一个阈值",
+"输出线性",
+"没有阈值"
+],
+"a": 0,
+"exp": "正反馈引入上下两个阈值，提高抗噪能力。",
+"id": 315
+},
+{
+"ch": 4,
+"type": "single",
+"lv": 1,
+"hot": 0,
+"kp": "集成运放",
+"q": "理想运放输出电阻为零意味着？",
+"opts": [
+"带负载能力强、输出电压不随负载变",
+"不能带负载",
+"增益为零",
+"输入短路"
+],
+"a": 0,
+"exp": "零输出电阻等效理想电压源。",
+"id": 316
+},
+{
+"ch": 4,
+"type": "judge",
+"lv": 2,
+"hot": 0,
+"kp": "失调",
+"q": "失调与温漂都会造成运算误差，高精度场合需选择低失调运放。",
+"opts": [
+"正确",
+"错误"
+],
+"a": 0,
+"exp": "失调及其随温度的漂移是主要运算误差来源。",
+"id": 317
+},
+{
+"ch": 4,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "集成运放",
+"q": "运放两个输入端的名称是？",
+"opts": [
+"同相输入端与反相输入端",
+"正极与负极",
+"漏极与源极",
+"阳极与阴极"
+],
+"a": 0,
+"exp": "标 + 为同相端、标 − 为反相端。",
+"id": 318
+},
+{
+"ch": 4,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "集成运放",
+"q": "信号从同相端输入、负反馈接回反相端，输出与输入？",
+"opts": [
+"同相",
+"反相",
+"无关",
+"相减"
+],
+"a": 0,
+"exp": "同相输入输出与输入同相。",
+"id": 319
+},
+{
+"ch": 4,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "集成运放",
+"q": "信号从反相端输入时，同相端通常？",
+"opts": [
+"接地或接参考电位",
+"接电源",
+"悬空",
+"接输出"
+],
+"a": 0,
+"exp": "反相运用时同相端接参考（常接地），反相端虚地。",
+"id": 320
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 1,
+"hot": 1,
+"kp": "反馈",
+"q": "引入负反馈后闭环增益如何变化？",
+"opts": [
+"提高",
+"下降，但稳定性提高",
+"不变",
+"变为零"
+],
+"a": 1,
+"exp": "以牺牲增益换取稳定性、带宽、失真等改善。",
+"id": 321
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 1,
+"kp": "反馈",
+"q": "判断电压/电流反馈的方法是？",
+"opts": [
+"看电阻大小",
+"令 uo=0，反馈消失为电压反馈",
+"看输入大小",
+"数电源"
+],
+"a": 1,
+"exp": "输出短路法：反馈消失为电压反馈。",
+"id": 322
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈",
+"q": "电压负反馈对输出的作用是？",
+"opts": [
+"稳定输出电压、降低输出电阻",
+"稳定输出电流、提高输出电阻",
+"提高输出电阻",
+"减小输入"
+],
+"a": 0,
+"exp": "电压反馈稳定输出电压、降低输出电阻。",
+"id": 323
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈",
+"q": "电流负反馈对输出的作用是？",
+"opts": [
+"稳定输出电流、提高输出电阻",
+"稳定输出电压、降低输出电阻",
+"降低输出电阻",
+"减小增益为零"
+],
+"a": 0,
+"exp": "电流反馈稳定输出电流、提高输出电阻。",
+"id": 324
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈",
+"q": "串联负反馈对输入电阻的影响是？",
+"opts": [
+"增大输入电阻",
+"减小输入电阻",
+"不变",
+"使输入为零"
+],
+"a": 0,
+"exp": "串联比较使输入电阻增大。",
+"id": 325
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈",
+"q": "并联负反馈对输入电阻的影响是？",
+"opts": [
+"增大",
+"减小",
+"不变",
+"无影响"
+],
+"a": 1,
+"exp": "并联分流使输入电阻减小。",
+"id": 326
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈",
+"q": "判断正/负反馈采用？",
+"opts": [
+"输出短路法",
+"瞬时极性法",
+"图解法",
+"微变法"
+],
+"a": 1,
+"exp": "瞬时极性法看反馈使净输入减小还是增大。",
+"id": 327
+},
+{
+"ch": 5,
+"type": "judge",
+"lv": 1,
+"hot": 0,
+"kp": "反馈",
+"q": "负反馈能展宽通频带、减小非线性失真。",
+"opts": [
+"正确",
+"错误"
+],
+"a": 0,
+"exp": "负反馈自动调节，平坦频响、纠正失真。",
+"id": 328
+},
+{
+"ch": 5,
+"type": "judge",
+"lv": 2,
+"hot": 0,
+"kp": "反馈",
+"q": "负反馈越强，闭环增益越小、稳定性通常越好。",
+"opts": [
+"正确",
+"错误"
+],
+"a": 0,
+"exp": "反馈深度增大使增益降低但更稳定。",
+"id": 329
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈",
+"q": "要稳定输出电压并降低输出电阻，应引入？",
+"opts": [
+"电压负反馈",
+"电流负反馈",
+"正反馈",
+"无反馈"
+],
+"a": 0,
+"exp": "电压负反馈正好满足。",
+"id": 330
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈",
+"q": "要提高输入电阻，应选用？",
+"opts": [
+"串联负反馈",
+"并联负反馈",
+"正反馈",
+"无反馈"
+],
+"a": 0,
+"exp": "串联负反馈提高输入电阻。",
+"id": 331
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈",
+"q": "发射极未旁路电阻构成的典型反馈是？",
+"opts": [
+"电流串联负反馈",
+"电压并联负反馈",
+"电压串联负反馈",
+"正反馈"
+],
+"a": 0,
+"exp": "取样输出电流、输入电压比较，为电流串联负反馈。",
+"id": 332
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "反馈",
+"q": "负反馈减小非线性失真的机理是？",
+"opts": [
+"把失真的输出反馈回来自动纠正",
+"提高电源",
+"增大负载",
+"去掉电容"
+],
+"a": 0,
+"exp": "输出失真经反馈调节净输入，补偿非线性。",
+"id": 333
+},
+{
+"ch": 5,
+"type": "judge",
+"lv": 2,
+"hot": 0,
+"kp": "反馈",
+"q": "负反馈不能消除反馈环外的噪声与失真。",
+"opts": [
+"正确",
+"错误"
+],
+"a": 0,
+"exp": "反馈只对环内误差起调节作用，环外干扰无法消除。",
+"id": 334
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "反馈",
+"q": "深度负反馈条件下，闭环增益近似取决于？",
+"opts": [
+"反馈系数（外部元件）",
+"晶体管参数",
+"电源内阻",
+"温度"
+],
+"a": 0,
+"exp": "深度负反馈 Af≈1/F，几乎与器件参数无关，故稳定。",
+"id": 335
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈",
+"q": "反馈信号在输入节点以电流形式叠加属于？",
+"opts": [
+"并联反馈",
+"串联反馈",
+"电压反馈",
+"正反馈"
+],
+"a": 0,
+"exp": "电流叠加为并联反馈。",
+"id": 336
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈深度",
+"q": "开环增益 A=100、反馈系数 F=0.01，反馈深度 (1+AF) 为多少？（保留整数）",
+"opts": [
+"1",
+"100",
+"3",
+"2"
+],
+"a": 3,
+"exp": "1+AF=1+100×0.01=2。",
+"id": 337
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈深度",
+"q": "开环增益 A=100、反馈系数 F=0.02，反馈深度 (1+AF) 为多少？（保留整数）",
+"opts": [
+"5",
+"100",
+"2",
+"3"
+],
+"a": 3,
+"exp": "1+AF=1+100×0.02=3。",
+"id": 338
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈深度",
+"q": "开环增益 A=100、反馈系数 F=0.05，反馈深度 (1+AF) 为多少？（保留整数）",
+"opts": [
+"100",
+"5",
+"11",
+"6"
+],
+"a": 3,
+"exp": "1+AF=1+100×0.05=6。",
+"id": 339
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈深度",
+"q": "开环增益 A=100、反馈系数 F=0.1，反馈深度 (1+AF) 为多少？（保留整数）",
+"opts": [
+"100",
+"11",
+"10",
+"21"
+],
+"a": 1,
+"exp": "1+AF=1+100×0.1=11。",
+"id": 340
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈深度",
+"q": "开环增益 A=200、反馈系数 F=0.01，反馈深度 (1+AF) 为多少？（保留整数）",
+"opts": [
+"3",
+"200",
+"2",
+"5"
+],
+"a": 0,
+"exp": "1+AF=1+200×0.01=3。",
+"id": 341
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈深度",
+"q": "开环增益 A=200、反馈系数 F=0.02，反馈深度 (1+AF) 为多少？（保留整数）",
+"opts": [
+"4",
+"9",
+"5",
+"200"
+],
+"a": 2,
+"exp": "1+AF=1+200×0.02=5。",
+"id": 342
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈深度",
+"q": "开环增益 A=200、反馈系数 F=0.05，反馈深度 (1+AF) 为多少？（保留整数）",
+"opts": [
+"21",
+"200",
+"11",
+"10"
+],
+"a": 2,
+"exp": "1+AF=1+200×0.05=11。",
+"id": 343
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈深度",
+"q": "开环增益 A=200、反馈系数 F=0.1，反馈深度 (1+AF) 为多少？（保留整数）",
+"opts": [
+"200",
+"41",
+"21",
+"20"
+],
+"a": 2,
+"exp": "1+AF=1+200×0.1=21。",
+"id": 344
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈深度",
+"q": "开环增益 A=500、反馈系数 F=0.01，反馈深度 (1+AF) 为多少？（保留整数）",
+"opts": [
+"11",
+"5",
+"6",
+"500"
+],
+"a": 2,
+"exp": "1+AF=1+500×0.01=6。",
+"id": 345
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈深度",
+"q": "开环增益 A=500、反馈系数 F=0.02，反馈深度 (1+AF) 为多少？（保留整数）",
+"opts": [
+"11",
+"500",
+"21",
+"10"
+],
+"a": 0,
+"exp": "1+AF=1+500×0.02=11。",
+"id": 346
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈深度",
+"q": "开环增益 A=500、反馈系数 F=0.05，反馈深度 (1+AF) 为多少？（保留整数）",
+"opts": [
+"26",
+"51",
+"25",
+"500"
+],
+"a": 0,
+"exp": "1+AF=1+500×0.05=26。",
+"id": 347
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈深度",
+"q": "开环增益 A=500、反馈系数 F=0.1，反馈深度 (1+AF) 为多少？（保留整数）",
+"opts": [
+"50",
+"51",
+"101",
+"500"
+],
+"a": 1,
+"exp": "1+AF=1+500×0.1=51。",
+"id": 348
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈深度",
+"q": "开环增益 A=800、反馈系数 F=0.01，反馈深度 (1+AF) 为多少？（保留整数）",
+"opts": [
+"800",
+"9",
+"8",
+"17"
+],
+"a": 1,
+"exp": "1+AF=1+800×0.01=9。",
+"id": 349
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈深度",
+"q": "开环增益 A=800、反馈系数 F=0.02，反馈深度 (1+AF) 为多少？（保留整数）",
+"opts": [
+"800",
+"17",
+"33",
+"16"
+],
+"a": 1,
+"exp": "1+AF=1+800×0.02=17。",
+"id": 350
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈深度",
+"q": "开环增益 A=800、反馈系数 F=0.05，反馈深度 (1+AF) 为多少？（保留整数）",
+"opts": [
+"40",
+"800",
+"81",
+"41"
+],
+"a": 3,
+"exp": "1+AF=1+800×0.05=41。",
+"id": 351
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈深度",
+"q": "开环增益 A=800、反馈系数 F=0.1，反馈深度 (1+AF) 为多少？（保留整数）",
+"opts": [
+"81",
+"800",
+"80",
+"161"
+],
+"a": 0,
+"exp": "1+AF=1+800×0.1=81。",
+"id": 352
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈深度",
+"q": "开环增益 A=1000、反馈系数 F=0.01，反馈深度 (1+AF) 为多少？（保留整数）",
+"opts": [
+"1000",
+"21",
+"11",
+"10"
+],
+"a": 2,
+"exp": "1+AF=1+1000×0.01=11。",
+"id": 353
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈深度",
+"q": "开环增益 A=1000、反馈系数 F=0.02，反馈深度 (1+AF) 为多少？（保留整数）",
+"opts": [
+"1000",
+"21",
+"20",
+"41"
+],
+"a": 1,
+"exp": "1+AF=1+1000×0.02=21。",
+"id": 354
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈深度",
+"q": "开环增益 A=1000、反馈系数 F=0.05，反馈深度 (1+AF) 为多少？（保留整数）",
+"opts": [
+"51",
+"1000",
+"50",
+"101"
+],
+"a": 0,
+"exp": "1+AF=1+1000×0.05=51。",
+"id": 355
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈深度",
+"q": "开环增益 A=1000、反馈系数 F=0.1，反馈深度 (1+AF) 为多少？（保留整数）",
+"opts": [
+"101",
+"100",
+"1000",
+"201"
+],
+"a": 0,
+"exp": "1+AF=1+1000×0.1=101。",
+"id": 356
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈深度",
+"q": "开环增益 A=2000、反馈系数 F=0.01，反馈深度 (1+AF) 为多少？（保留整数）",
+"opts": [
+"2000",
+"21",
+"41",
+"20"
+],
+"a": 1,
+"exp": "1+AF=1+2000×0.01=21。",
+"id": 357
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈深度",
+"q": "开环增益 A=2000、反馈系数 F=0.02，反馈深度 (1+AF) 为多少？（保留整数）",
+"opts": [
+"40",
+"2000",
+"41",
+"81"
+],
+"a": 2,
+"exp": "1+AF=1+2000×0.02=41。",
+"id": 358
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈深度",
+"q": "开环增益 A=2000、反馈系数 F=0.05，反馈深度 (1+AF) 为多少？（保留整数）",
+"opts": [
+"101",
+"2000",
+"100",
+"201"
+],
+"a": 0,
+"exp": "1+AF=1+2000×0.05=101。",
+"id": 359
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "反馈深度",
+"q": "开环增益 A=2000、反馈系数 F=0.1，反馈深度 (1+AF) 为多少？（保留整数）",
+"opts": [
+"201",
+"2000",
+"200",
+"401"
+],
+"a": 0,
+"exp": "1+AF=1+2000×0.1=201。",
+"id": 360
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "闭环增益",
+"q": "A=100、F=0.05 时，负反馈闭环增益 Af=A/(1+AF) 为多少？（保留2位小数）",
+"opts": [
+"5.00",
+"20.00",
+"100.00",
+"16.67"
+],
+"a": 3,
+"exp": "Af=100/(1+100×0.05)=16.67；深度负反馈时趋近 1/F=20.00。",
+"id": 361
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "闭环增益",
+"q": "A=100、F=0.1 时，负反馈闭环增益 Af=A/(1+AF) 为多少？（保留2位小数）",
+"opts": [
+"10.00",
+"9.09",
+"7.73",
+"100.00"
+],
+"a": 1,
+"exp": "Af=100/(1+100×0.1)=9.09；深度负反馈时趋近 1/F=10.00。",
+"id": 362
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "闭环增益",
+"q": "A=100、F=0.15 时，负反馈闭环增益 Af=A/(1+AF) 为多少？（保留2位小数）",
+"opts": [
+"6.25",
+"15.00",
+"100.00",
+"6.67"
+],
+"a": 0,
+"exp": "Af=100/(1+100×0.15)=6.25；深度负反馈时趋近 1/F=6.67。",
+"id": 363
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "闭环增益",
+"q": "A=100、F=0.2 时，负反馈闭环增益 Af=A/(1+AF) 为多少？（保留2位小数）",
+"opts": [
+"5.00",
+"4.76",
+"100.00",
+"20.00"
+],
+"a": 1,
+"exp": "Af=100/(1+100×0.2)=4.76；深度负反馈时趋近 1/F=5.00。",
+"id": 364
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "闭环增益",
+"q": "A=200、F=0.05 时，负反馈闭环增益 Af=A/(1+AF) 为多少？（保留2位小数）",
+"opts": [
+"200.00",
+"10.00",
+"18.18",
+"20.00"
+],
+"a": 2,
+"exp": "Af=200/(1+200×0.05)=18.18；深度负反馈时趋近 1/F=20.00。",
+"id": 365
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "闭环增益",
+"q": "A=200、F=0.1 时，负反馈闭环增益 Af=A/(1+AF) 为多少？（保留2位小数）",
+"opts": [
+"9.52",
+"200.00",
+"20.00",
+"10.00"
+],
+"a": 0,
+"exp": "Af=200/(1+200×0.1)=9.52；深度负反馈时趋近 1/F=10.00。",
+"id": 366
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "闭环增益",
+"q": "A=200、F=0.15 时，负反馈闭环增益 Af=A/(1+AF) 为多少？（保留2位小数）",
+"opts": [
+"6.45",
+"6.67",
+"30.00",
+"200.00"
+],
+"a": 0,
+"exp": "Af=200/(1+200×0.15)=6.45；深度负反馈时趋近 1/F=6.67。",
+"id": 367
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "闭环增益",
+"q": "A=200、F=0.2 时，负反馈闭环增益 Af=A/(1+AF) 为多少？（保留2位小数）",
+"opts": [
+"200.00",
+"5.00",
+"40.00",
+"4.88"
+],
+"a": 3,
+"exp": "Af=200/(1+200×0.2)=4.88；深度负反馈时趋近 1/F=5.00。",
+"id": 368
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "闭环增益",
+"q": "A=500、F=0.05 时，负反馈闭环增益 Af=A/(1+AF) 为多少？（保留2位小数）",
+"opts": [
+"500.00",
+"19.23",
+"25.00",
+"20.00"
+],
+"a": 1,
+"exp": "Af=500/(1+500×0.05)=19.23；深度负反馈时趋近 1/F=20.00。",
+"id": 369
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "闭环增益",
+"q": "A=500、F=0.1 时，负反馈闭环增益 Af=A/(1+AF) 为多少？（保留2位小数）",
+"opts": [
+"50.00",
+"10.00",
+"9.80",
+"500.00"
+],
+"a": 2,
+"exp": "Af=500/(1+500×0.1)=9.80；深度负反馈时趋近 1/F=10.00。",
+"id": 370
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "闭环增益",
+"q": "A=500、F=0.15 时，负反馈闭环增益 Af=A/(1+AF) 为多少？（保留2位小数）",
+"opts": [
+"6.67",
+"75.00",
+"6.58",
+"500.00"
+],
+"a": 2,
+"exp": "Af=500/(1+500×0.15)=6.58；深度负反馈时趋近 1/F=6.67。",
+"id": 371
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "闭环增益",
+"q": "A=500、F=0.2 时，负反馈闭环增益 Af=A/(1+AF) 为多少？（保留2位小数）",
+"opts": [
+"5.00",
+"100.00",
+"500.00",
+"4.95"
+],
+"a": 3,
+"exp": "Af=500/(1+500×0.2)=4.95；深度负反馈时趋近 1/F=5.00。",
+"id": 372
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "闭环增益",
+"q": "A=800、F=0.05 时，负反馈闭环增益 Af=A/(1+AF) 为多少？（保留2位小数）",
+"opts": [
+"40.00",
+"800.00",
+"19.51",
+"20.00"
+],
+"a": 2,
+"exp": "Af=800/(1+800×0.05)=19.51；深度负反馈时趋近 1/F=20.00。",
+"id": 373
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "闭环增益",
+"q": "A=800、F=0.1 时，负反馈闭环增益 Af=A/(1+AF) 为多少？（保留2位小数）",
+"opts": [
+"10.00",
+"9.88",
+"800.00",
+"80.00"
+],
+"a": 1,
+"exp": "Af=800/(1+800×0.1)=9.88；深度负反馈时趋近 1/F=10.00。",
+"id": 374
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "闭环增益",
+"q": "A=800、F=0.15 时，负反馈闭环增益 Af=A/(1+AF) 为多少？（保留2位小数）",
+"opts": [
+"6.67",
+"6.61",
+"120.00",
+"800.00"
+],
+"a": 1,
+"exp": "Af=800/(1+800×0.15)=6.61；深度负反馈时趋近 1/F=6.67。",
+"id": 375
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "闭环增益",
+"q": "A=800、F=0.2 时，负反馈闭环增益 Af=A/(1+AF) 为多少？（保留2位小数）",
+"opts": [
+"5.00",
+"4.97",
+"800.00",
+"160.00"
+],
+"a": 1,
+"exp": "Af=800/(1+800×0.2)=4.97；深度负反馈时趋近 1/F=5.00。",
+"id": 376
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "闭环增益",
+"q": "A=1000、F=0.05 时，负反馈闭环增益 Af=A/(1+AF) 为多少？（保留2位小数）",
+"opts": [
+"1000.00",
+"20.00",
+"50.00",
+"19.61"
+],
+"a": 3,
+"exp": "Af=1000/(1+1000×0.05)=19.61；深度负反馈时趋近 1/F=20.00。",
+"id": 377
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "闭环增益",
+"q": "A=1000、F=0.1 时，负反馈闭环增益 Af=A/(1+AF) 为多少？（保留2位小数）",
+"opts": [
+"1000.00",
+"10.00",
+"100.00",
+"9.90"
+],
+"a": 3,
+"exp": "Af=1000/(1+1000×0.1)=9.90；深度负反馈时趋近 1/F=10.00。",
+"id": 378
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "闭环增益",
+"q": "A=1000、F=0.15 时，负反馈闭环增益 Af=A/(1+AF) 为多少？（保留2位小数）",
+"opts": [
+"1000.00",
+"150.00",
+"6.67",
+"6.62"
+],
+"a": 3,
+"exp": "Af=1000/(1+1000×0.15)=6.62；深度负反馈时趋近 1/F=6.67。",
+"id": 379
+},
+{
+"ch": 5,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "闭环增益",
+"q": "A=1000、F=0.2 时，负反馈闭环增益 Af=A/(1+AF) 为多少？（保留2位小数）",
+"opts": [
+"5.00",
+"200.00",
+"4.98",
+"1000.00"
+],
+"a": 2,
+"exp": "Af=1000/(1+1000×0.2)=4.98；深度负反馈时趋近 1/F=5.00。",
+"id": 380
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 1,
+"hot": 1,
+"kp": "运算电路",
+"q": "反相比例运算的电压增益为？",
+"opts": [
+"Rf/R1",
+"−Rf/R1",
+"1+Rf/R1",
+"−R1/Rf"
+],
+"a": 1,
+"exp": "虚断且虚地，Au=−Rf/R1。",
+"id": 381
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 1,
+"hot": 1,
+"kp": "运算电路",
+"q": "同相比例运算的电压增益为？",
+"opts": [
+"−Rf/R1",
+"1+Rf/R1",
+"Rf/R1",
+"1−Rf/R1"
+],
+"a": 1,
+"exp": "Au=1+Rf/R1，输出同相。",
+"id": 382
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "运算电路",
+"q": "反相电路中“虚地”是指？",
+"opts": [
+"同相端接地、反相端电位近似为0",
+"输出接地",
+"电源接地",
+"反相端真接地"
+],
+"a": 0,
+"exp": "u+=0，由虚短 u-≈0，但无电流直接入地。",
+"id": 383
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "运算电路",
+"q": "积分电路反馈支路采用？",
+"opts": [
+"电阻",
+"电容",
+"电感",
+"稳压管"
+],
+"a": 1,
+"exp": "反馈电容使输出与输入积分成正比。",
+"id": 384
+},
+{
+"ch": 6,
+"type": "judge",
+"lv": 1,
+"hot": 0,
+"kp": "运算电路",
+"q": "反相比例电路反相端电位近似为零（虚地）。",
+"opts": [
+"正确",
+"错误"
+],
+"a": 0,
+"exp": "同相端接地且虚短，故 u-≈0。",
+"id": 385
+},
+{
+"ch": 6,
+"type": "judge",
+"lv": 2,
+"hot": 0,
+"kp": "运算电路",
+"q": "电容两端电压不能突变。",
+"opts": [
+"正确",
+"错误"
+],
+"a": 0,
+"exp": "电容电压连续性是积分、复位分析的基础。",
+"id": 386
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "运算电路",
+"q": "反相加法电路输出为？",
+"opts": [
+"各输入加权和的反相值",
+"输入之积",
+"输入积分",
+"恒为零"
+],
+"a": 0,
+"exp": "虚断使各支路电流相加，输出反相加权和。",
+"id": 387
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "运算电路",
+"q": "电压跟随器的增益为？",
+"opts": [
+"1",
+"−1",
+"0",
+"无穷大"
+],
+"a": 0,
+"exp": "Rf=0、R1 开路时 Au=1。",
+"id": 388
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "运算电路",
+"q": "微分电路输出与输入的什么成正比？",
+"opts": [
+"变化率（du/dt）",
+"积分",
+"平均值",
+"直流"
+],
+"a": 0,
+"exp": "输入支路用电容，输出与输入电压变化率成正比。",
+"id": 389
+},
+{
+"ch": 6,
+"type": "judge",
+"lv": 2,
+"hot": 0,
+"kp": "运算电路",
+"q": "理想运放运算电路的精度几乎只取决于外接电阻、电容。",
+"opts": [
+"正确",
+"错误"
+],
+"a": 0,
+"exp": "深度负反馈使增益≈1/F，与器件参数关系很小。",
+"id": 390
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "运算电路",
+"q": "反相积分器在恒定直流输入下输出随时间？",
+"opts": [
+"线性变化",
+"保持不变",
+"指数衰减",
+"跳变"
+],
+"a": 0,
+"exp": "恒定电流对电容充放电，输出线性斜变。",
+"id": 391
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "运算电路",
+"q": "要实现 uo=ui（缓冲、隔离），应采用？",
+"opts": [
+"电压跟随器",
+"反相比例",
+"积分器",
+"比较器"
+],
+"a": 0,
+"exp": "电压跟随器输入电阻高、输出电阻低。",
+"id": 392
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=10 kΩ、R1=1 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"5",
+"10",
+"18",
+"11"
+],
+"a": 1,
+"exp": "Au=−Rf/R1=−10/1=−10，即 |Au|=10。",
+"id": 393
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=10 kΩ、R1=2 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"20",
+"2",
+"12",
+"5"
+],
+"a": 3,
+"exp": "Au=−Rf/R1=−10/2=−5，即 |Au|=5。",
+"id": 394
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=10 kΩ、R1=3 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"13",
+"3",
+"30",
+"2"
+],
+"a": 1,
+"exp": "Au=−Rf/R1=−10/3=−3，即 |Au|=3。",
+"id": 395
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=10 kΩ、R1=4 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"40",
+"1",
+"2",
+"14"
+],
+"a": 2,
+"exp": "Au=−Rf/R1=−10/4=−2，即 |Au|=2。",
+"id": 396
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=10 kΩ、R1=5 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"15",
+"1",
+"2",
+"50"
+],
+"a": 2,
+"exp": "Au=−Rf/R1=−10/5=−2，即 |Au|=2。",
+"id": 397
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=20 kΩ、R1=1 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"20",
+"10",
+"21",
+"32"
+],
+"a": 0,
+"exp": "Au=−Rf/R1=−20/1=−20，即 |Au|=20。",
+"id": 398
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=20 kΩ、R1=2 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"5",
+"22",
+"40",
+"10"
+],
+"a": 3,
+"exp": "Au=−Rf/R1=−20/2=−10，即 |Au|=10。",
+"id": 399
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=20 kΩ、R1=3 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"3",
+"23",
+"60",
+"7"
+],
+"a": 3,
+"exp": "Au=−Rf/R1=−20/3=−7，即 |Au|=7。",
+"id": 400
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=20 kΩ、R1=4 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"80",
+"2",
+"24",
+"5"
+],
+"a": 3,
+"exp": "Au=−Rf/R1=−20/4=−5，即 |Au|=5。",
+"id": 401
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=20 kΩ、R1=5 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"4",
+"2",
+"100",
+"25"
+],
+"a": 0,
+"exp": "Au=−Rf/R1=−20/5=−4，即 |Au|=4。",
+"id": 402
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=20 kΩ、R1=10 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"1",
+"30",
+"200",
+"2"
+],
+"a": 3,
+"exp": "Au=−Rf/R1=−20/10=−2，即 |Au|=2。",
+"id": 403
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=30 kΩ、R1=1 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"15",
+"21",
+"30",
+"31"
+],
+"a": 2,
+"exp": "Au=−Rf/R1=−30/1=−30，即 |Au|=30。",
+"id": 404
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=30 kΩ、R1=2 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"8",
+"60",
+"32",
+"15"
+],
+"a": 3,
+"exp": "Au=−Rf/R1=−30/2=−15，即 |Au|=15。",
+"id": 405
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=30 kΩ、R1=3 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"90",
+"5",
+"10",
+"33"
+],
+"a": 2,
+"exp": "Au=−Rf/R1=−30/3=−10，即 |Au|=10。",
+"id": 406
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=30 kΩ、R1=4 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"4",
+"120",
+"34",
+"8"
+],
+"a": 3,
+"exp": "Au=−Rf/R1=−30/4=−8，即 |Au|=8。",
+"id": 407
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=30 kΩ、R1=5 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"150",
+"3",
+"35",
+"6"
+],
+"a": 3,
+"exp": "Au=−Rf/R1=−30/5=−6，即 |Au|=6。",
+"id": 408
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=30 kΩ、R1=10 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"300",
+"3",
+"40",
+"2"
+],
+"a": 1,
+"exp": "Au=−Rf/R1=−30/10=−3，即 |Au|=3。",
+"id": 409
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=50 kΩ、R1=1 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"50",
+"25",
+"51",
+"35"
+],
+"a": 0,
+"exp": "Au=−Rf/R1=−50/1=−50，即 |Au|=50。",
+"id": 410
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=50 kΩ、R1=2 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"25",
+"52",
+"100",
+"12"
+],
+"a": 0,
+"exp": "Au=−Rf/R1=−50/2=−25，即 |Au|=25。",
+"id": 411
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=50 kΩ、R1=3 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"53",
+"8",
+"150",
+"17"
+],
+"a": 3,
+"exp": "Au=−Rf/R1=−50/3=−17，即 |Au|=17。",
+"id": 412
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=50 kΩ、R1=4 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"54",
+"200",
+"12",
+"6"
+],
+"a": 2,
+"exp": "Au=−Rf/R1=−50/4=−12，即 |Au|=12。",
+"id": 413
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=50 kΩ、R1=5 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"10",
+"250",
+"55",
+"5"
+],
+"a": 0,
+"exp": "Au=−Rf/R1=−50/5=−10，即 |Au|=10。",
+"id": 414
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=50 kΩ、R1=10 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"2",
+"500",
+"5",
+"60"
+],
+"a": 2,
+"exp": "Au=−Rf/R1=−50/10=−5，即 |Au|=5。",
+"id": 415
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=75 kΩ、R1=1 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"76",
+"75",
+"105",
+"38"
+],
+"a": 1,
+"exp": "Au=−Rf/R1=−75/1=−75，即 |Au|=75。",
+"id": 416
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=75 kΩ、R1=2 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"38",
+"150",
+"77",
+"19"
+],
+"a": 0,
+"exp": "Au=−Rf/R1=−75/2=−38，即 |Au|=38。",
+"id": 417
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=75 kΩ、R1=3 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"78",
+"12",
+"225",
+"25"
+],
+"a": 3,
+"exp": "Au=−Rf/R1=−75/3=−25，即 |Au|=25。",
+"id": 418
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=75 kΩ、R1=4 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"19",
+"9",
+"300",
+"79"
+],
+"a": 0,
+"exp": "Au=−Rf/R1=−75/4=−19，即 |Au|=19。",
+"id": 419
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=75 kΩ、R1=5 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"8",
+"15",
+"375",
+"80"
+],
+"a": 1,
+"exp": "Au=−Rf/R1=−75/5=−15，即 |Au|=15。",
+"id": 420
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=75 kΩ、R1=10 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"85",
+"4",
+"750",
+"8"
+],
+"a": 3,
+"exp": "Au=−Rf/R1=−75/10=−8，即 |Au|=8。",
+"id": 421
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=100 kΩ、R1=1 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"50",
+"100",
+"101",
+"125"
+],
+"a": 1,
+"exp": "Au=−Rf/R1=−100/1=−100，即 |Au|=100。",
+"id": 422
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=100 kΩ、R1=2 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"25",
+"50",
+"102",
+"200"
+],
+"a": 1,
+"exp": "Au=−Rf/R1=−100/2=−50，即 |Au|=50。",
+"id": 423
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=100 kΩ、R1=3 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"103",
+"33",
+"17",
+"300"
+],
+"a": 1,
+"exp": "Au=−Rf/R1=−100/3=−33，即 |Au|=33。",
+"id": 424
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=100 kΩ、R1=4 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"12",
+"25",
+"104",
+"400"
+],
+"a": 1,
+"exp": "Au=−Rf/R1=−100/4=−25，即 |Au|=25。",
+"id": 425
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=100 kΩ、R1=5 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"105",
+"20",
+"500",
+"10"
+],
+"a": 1,
+"exp": "Au=−Rf/R1=−100/5=−20，即 |Au|=20。",
+"id": 426
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "反相比例 Rf=100 kΩ、R1=10 kΩ，电压增益的绝对值 |Au| 为多少？（保留整数）",
+"opts": [
+"10",
+"5",
+"1000",
+"110"
+],
+"a": 0,
+"exp": "Au=−Rf/R1=−100/10=−10，即 |Au|=10。",
+"id": 427
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "同相比例 Rf=10 kΩ、R1=1 kΩ，电压增益 Au 为多少？（保留1位小数）",
+"opts": [
+"12.0",
+"19.8",
+"10.0",
+"11.0"
+],
+"a": 3,
+"exp": "Au=1+Rf/R1=1+10/1=11.0。",
+"id": 428
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "同相比例 Rf=10 kΩ、R1=2 kΩ，电压增益 Au 为多少？（保留1位小数）",
+"opts": [
+"6.0",
+"5.0",
+"7.0",
+"12.0"
+],
+"a": 0,
+"exp": "Au=1+Rf/R1=1+10/2=6.0。",
+"id": 429
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "同相比例 Rf=10 kΩ、R1=4 kΩ，电压增益 Au 为多少？（保留1位小数）",
+"opts": [
+"3.5",
+"2.5",
+"4.5",
+"14.0"
+],
+"a": 0,
+"exp": "Au=1+Rf/R1=1+10/4=3.5。",
+"id": 430
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "同相比例 Rf=10 kΩ、R1=5 kΩ，电压增益 Au 为多少？（保留1位小数）",
+"opts": [
+"15.0",
+"4.0",
+"2.0",
+"3.0"
+],
+"a": 3,
+"exp": "Au=1+Rf/R1=1+10/5=3.0。",
+"id": 431
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "同相比例 Rf=10 kΩ、R1=10 kΩ，电压增益 Au 为多少？（保留1位小数）",
+"opts": [
+"2.0",
+"3.0",
+"1.0",
+"20.0"
+],
+"a": 0,
+"exp": "Au=1+Rf/R1=1+10/10=2.0。",
+"id": 432
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "同相比例 Rf=20 kΩ、R1=1 kΩ，电压增益 Au 为多少？（保留1位小数）",
+"opts": [
+"22.0",
+"21.0",
+"23.5",
+"20.0"
+],
+"a": 1,
+"exp": "Au=1+Rf/R1=1+20/1=21.0。",
+"id": 433
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "同相比例 Rf=20 kΩ、R1=2 kΩ，电压增益 Au 为多少？（保留1位小数）",
+"opts": [
+"11.0",
+"22.0",
+"10.0",
+"12.0"
+],
+"a": 0,
+"exp": "Au=1+Rf/R1=1+20/2=11.0。",
+"id": 434
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "同相比例 Rf=20 kΩ、R1=4 kΩ，电压增益 Au 为多少？（保留1位小数）",
+"opts": [
+"7.0",
+"24.0",
+"6.0",
+"5.0"
+],
+"a": 2,
+"exp": "Au=1+Rf/R1=1+20/4=6.0。",
+"id": 435
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "同相比例 Rf=20 kΩ、R1=5 kΩ，电压增益 Au 为多少？（保留1位小数）",
+"opts": [
+"4.0",
+"25.0",
+"6.0",
+"5.0"
+],
+"a": 3,
+"exp": "Au=1+Rf/R1=1+20/5=5.0。",
+"id": 436
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "同相比例 Rf=20 kΩ、R1=10 kΩ，电压增益 Au 为多少？（保留1位小数）",
+"opts": [
+"30.0",
+"2.0",
+"4.0",
+"3.0"
+],
+"a": 3,
+"exp": "Au=1+Rf/R1=1+20/10=3.0。",
+"id": 437
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "同相比例 Rf=30 kΩ、R1=1 kΩ，电压增益 Au 为多少？（保留1位小数）",
+"opts": [
+"32.0",
+"30.0",
+"31.0",
+"21.7"
+],
+"a": 2,
+"exp": "Au=1+Rf/R1=1+30/1=31.0。",
+"id": 438
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "同相比例 Rf=30 kΩ、R1=2 kΩ，电压增益 Au 为多少？（保留1位小数）",
+"opts": [
+"15.0",
+"17.0",
+"32.0",
+"16.0"
+],
+"a": 3,
+"exp": "Au=1+Rf/R1=1+30/2=16.0。",
+"id": 439
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "同相比例 Rf=30 kΩ、R1=4 kΩ，电压增益 Au 为多少？（保留1位小数）",
+"opts": [
+"34.0",
+"8.5",
+"7.5",
+"9.5"
+],
+"a": 1,
+"exp": "Au=1+Rf/R1=1+30/4=8.5。",
+"id": 440
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "同相比例 Rf=30 kΩ、R1=5 kΩ，电压增益 Au 为多少？（保留1位小数）",
+"opts": [
+"6.0",
+"35.0",
+"7.0",
+"8.0"
+],
+"a": 2,
+"exp": "Au=1+Rf/R1=1+30/5=7.0。",
+"id": 441
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "同相比例 Rf=30 kΩ、R1=10 kΩ，电压增益 Au 为多少？（保留1位小数）",
+"opts": [
+"3.0",
+"40.0",
+"4.0",
+"5.0"
+],
+"a": 2,
+"exp": "Au=1+Rf/R1=1+30/10=4.0。",
+"id": 442
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "同相比例 Rf=50 kΩ、R1=1 kΩ，电压增益 Au 为多少？（保留1位小数）",
+"opts": [
+"28.1",
+"52.0",
+"50.0",
+"51.0"
+],
+"a": 3,
+"exp": "Au=1+Rf/R1=1+50/1=51.0。",
+"id": 443
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "同相比例 Rf=50 kΩ、R1=2 kΩ，电压增益 Au 为多少？（保留1位小数）",
+"opts": [
+"52.0",
+"25.0",
+"27.0",
+"26.0"
+],
+"a": 3,
+"exp": "Au=1+Rf/R1=1+50/2=26.0。",
+"id": 444
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "同相比例 Rf=50 kΩ、R1=4 kΩ，电压增益 Au 为多少？（保留1位小数）",
+"opts": [
+"14.5",
+"12.5",
+"13.5",
+"54.0"
+],
+"a": 2,
+"exp": "Au=1+Rf/R1=1+50/4=13.5。",
+"id": 445
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "同相比例 Rf=50 kΩ、R1=5 kΩ，电压增益 Au 为多少？（保留1位小数）",
+"opts": [
+"12.0",
+"11.0",
+"10.0",
+"55.0"
+],
+"a": 1,
+"exp": "Au=1+Rf/R1=1+50/5=11.0。",
+"id": 446
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "同相比例 Rf=50 kΩ、R1=10 kΩ，电压增益 Au 为多少？（保留1位小数）",
+"opts": [
+"5.0",
+"7.0",
+"6.0",
+"60.0"
+],
+"a": 2,
+"exp": "Au=1+Rf/R1=1+50/10=6.0。",
+"id": 447
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "同相比例 Rf=75 kΩ、R1=1 kΩ，电压增益 Au 为多少？（保留1位小数）",
+"opts": [
+"75.0",
+"76.0",
+"77.0",
+"114.0"
+],
+"a": 1,
+"exp": "Au=1+Rf/R1=1+75/1=76.0。",
+"id": 448
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "同相比例 Rf=75 kΩ、R1=2 kΩ，电压增益 Au 为多少？（保留1位小数）",
+"opts": [
+"38.5",
+"37.5",
+"39.5",
+"77.0"
+],
+"a": 0,
+"exp": "Au=1+Rf/R1=1+75/2=38.5。",
+"id": 449
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "同相比例 Rf=75 kΩ、R1=4 kΩ，电压增益 Au 为多少？（保留1位小数）",
+"opts": [
+"79.0",
+"18.8",
+"19.8",
+"20.8"
+],
+"a": 2,
+"exp": "Au=1+Rf/R1=1+75/4=19.8。",
+"id": 450
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "同相比例 Rf=75 kΩ、R1=5 kΩ，电压增益 Au 为多少？（保留1位小数）",
+"opts": [
+"15.0",
+"17.0",
+"80.0",
+"16.0"
+],
+"a": 3,
+"exp": "Au=1+Rf/R1=1+75/5=16.0。",
+"id": 451
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "比例运算",
+"q": "同相比例 Rf=75 kΩ、R1=10 kΩ，电压增益 Au 为多少？（保留1位小数）",
+"opts": [
+"7.5",
+"85.0",
+"8.5",
+"9.5"
+],
+"a": 2,
+"exp": "Au=1+Rf/R1=1+75/10=8.5。",
+"id": 452
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "求和运算",
+"q": "反相加法 Rf=R1=R2=10 kΩ，u1=0.1 V、u2=0.2 V，输出电压的绝对值为多少 V？（保留1位小数）",
+"opts": [
+"0.6",
+"0.5",
+"0.0",
+"0.3"
+],
+"a": 3,
+"exp": "uo=−(Rf/R1·u1+Rf/R2·u2)=−(0.1+0.2)=−0.3 V。",
+"id": 453
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "求和运算",
+"q": "反相加法 Rf=R1=R2=10 kΩ，u1=0.1 V、u2=0.4 V，输出电压的绝对值为多少 V？（保留1位小数）",
+"opts": [
+"0.9",
+"0.3",
+"0.0",
+"0.5"
+],
+"a": 3,
+"exp": "uo=−(Rf/R1·u1+Rf/R2·u2)=−(0.1+0.4)=−0.5 V。",
+"id": 454
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "求和运算",
+"q": "反相加法 Rf=R1=R2=10 kΩ，u1=0.1 V、u2=0.5 V，输出电压的绝对值为多少 V？（保留1位小数）",
+"opts": [
+"1.1",
+"0.6",
+"0.4",
+"0.1"
+],
+"a": 1,
+"exp": "uo=−(Rf/R1·u1+Rf/R2·u2)=−(0.1+0.5)=−0.6 V。",
+"id": 455
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "求和运算",
+"q": "反相加法 Rf=R1=R2=10 kΩ，u1=0.2 V、u2=0.2 V，输出电压的绝对值为多少 V？（保留1位小数）",
+"opts": [
+"0.6",
+"0.4",
+"0.0",
+"0.8"
+],
+"a": 1,
+"exp": "uo=−(Rf/R1·u1+Rf/R2·u2)=−(0.2+0.2)=−0.4 V。",
+"id": 456
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "求和运算",
+"q": "反相加法 Rf=R1=R2=10 kΩ，u1=0.2 V、u2=0.4 V，输出电压的绝对值为多少 V？（保留1位小数）",
+"opts": [
+"0.1",
+"0.6",
+"1.0",
+"1.2"
+],
+"a": 1,
+"exp": "uo=−(Rf/R1·u1+Rf/R2·u2)=−(0.2+0.4)=−0.6 V。",
+"id": 457
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "求和运算",
+"q": "反相加法 Rf=R1=R2=10 kΩ，u1=0.2 V、u2=0.5 V，输出电压的绝对值为多少 V？（保留1位小数）",
+"opts": [
+"1.4",
+"0.7",
+"1.2",
+"0.1"
+],
+"a": 1,
+"exp": "uo=−(Rf/R1·u1+Rf/R2·u2)=−(0.2+0.5)=−0.7 V。",
+"id": 458
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "求和运算",
+"q": "反相加法 Rf=R1=R2=10 kΩ，u1=0.3 V、u2=0.2 V，输出电压的绝对值为多少 V？（保留1位小数）",
+"opts": [
+"0.7",
+"0.5",
+"1.0",
+"0.1"
+],
+"a": 1,
+"exp": "uo=−(Rf/R1·u1+Rf/R2·u2)=−(0.3+0.2)=−0.5 V。",
+"id": 459
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "求和运算",
+"q": "反相加法 Rf=R1=R2=10 kΩ，u1=0.3 V、u2=0.4 V，输出电压的绝对值为多少 V？（保留1位小数）",
+"opts": [
+"0.7",
+"0.1",
+"1.4",
+"1.1"
+],
+"a": 0,
+"exp": "uo=−(Rf/R1·u1+Rf/R2·u2)=−(0.3+0.4)=−0.7 V。",
+"id": 460
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "求和运算",
+"q": "反相加法 Rf=R1=R2=10 kΩ，u1=0.3 V、u2=0.5 V，输出电压的绝对值为多少 V？（保留1位小数）",
+"opts": [
+"1.3",
+"0.1",
+"1.6",
+"0.8"
+],
+"a": 3,
+"exp": "uo=−(Rf/R1·u1+Rf/R2·u2)=−(0.3+0.5)=−0.8 V。",
+"id": 461
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "积分运算",
+"q": "反相积分时间常数 τ=RC=10 ms，恒定输入 Ui=0.2 V，t=10 ms 时输出电压绝对值为多少 V？（保留2位小数）",
+"opts": [
+"0.40",
+"10.20",
+"0.20",
+"20.00"
+],
+"a": 2,
+"exp": "|uo|=Ui·t/τ=0.2×10/10=0.20 V（实际输出带负号）。",
+"id": 462
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "积分运算",
+"q": "反相积分时间常数 τ=RC=10 ms，恒定输入 Ui=0.3 V，t=10 ms 时输出电压绝对值为多少 V？（保留2位小数）",
+"opts": [
+"0.30",
+"0.60",
+"30.00",
+"10.30"
+],
+"a": 0,
+"exp": "|uo|=Ui·t/τ=0.3×10/10=0.30 V（实际输出带负号）。",
+"id": 463
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "积分运算",
+"q": "反相积分时间常数 τ=RC=10 ms，恒定输入 Ui=0.5 V，t=10 ms 时输出电压绝对值为多少 V？（保留2位小数）",
+"opts": [
+"0.50",
+"1.00",
+"10.50",
+"50.00"
+],
+"a": 0,
+"exp": "|uo|=Ui·t/τ=0.5×10/10=0.50 V（实际输出带负号）。",
+"id": 464
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "积分运算",
+"q": "反相积分时间常数 τ=RC=10 ms，恒定输入 Ui=0.8 V，t=10 ms 时输出电压绝对值为多少 V？（保留2位小数）",
+"opts": [
+"80.00",
+"0.80",
+"10.80",
+"1.60"
+],
+"a": 1,
+"exp": "|uo|=Ui·t/τ=0.8×10/10=0.80 V（实际输出带负号）。",
+"id": 465
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "积分运算",
+"q": "反相积分时间常数 τ=RC=10 ms，恒定输入 Ui=1.0 V，t=10 ms 时输出电压绝对值为多少 V？（保留2位小数）",
+"opts": [
+"1.00",
+"2.00",
+"100.00",
+"11.00"
+],
+"a": 0,
+"exp": "|uo|=Ui·t/τ=1.0×10/10=1.00 V（实际输出带负号）。",
+"id": 466
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "积分运算",
+"q": "反相积分时间常数 τ=RC=20 ms，恒定输入 Ui=0.2 V，t=10 ms 时输出电压绝对值为多少 V？（保留2位小数）",
+"opts": [
+"40.00",
+"0.10",
+"0.20",
+"10.20"
+],
+"a": 1,
+"exp": "|uo|=Ui·t/τ=0.2×10/20=0.10 V（实际输出带负号）。",
+"id": 467
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "积分运算",
+"q": "反相积分时间常数 τ=RC=20 ms，恒定输入 Ui=0.3 V，t=10 ms 时输出电压绝对值为多少 V？（保留2位小数）",
+"opts": [
+"0.15",
+"60.00",
+"10.30",
+"0.30"
+],
+"a": 0,
+"exp": "|uo|=Ui·t/τ=0.3×10/20=0.15 V（实际输出带负号）。",
+"id": 468
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "积分运算",
+"q": "反相积分时间常数 τ=RC=20 ms，恒定输入 Ui=0.5 V，t=10 ms 时输出电压绝对值为多少 V？（保留2位小数）",
+"opts": [
+"100.00",
+"0.50",
+"0.25",
+"10.50"
+],
+"a": 2,
+"exp": "|uo|=Ui·t/τ=0.5×10/20=0.25 V（实际输出带负号）。",
+"id": 469
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "积分运算",
+"q": "反相积分时间常数 τ=RC=20 ms，恒定输入 Ui=0.8 V，t=10 ms 时输出电压绝对值为多少 V？（保留2位小数）",
+"opts": [
+"160.00",
+"0.80",
+"0.40",
+"10.80"
+],
+"a": 2,
+"exp": "|uo|=Ui·t/τ=0.8×10/20=0.40 V（实际输出带负号）。",
+"id": 470
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "积分运算",
+"q": "反相积分时间常数 τ=RC=20 ms，恒定输入 Ui=1.0 V，t=10 ms 时输出电压绝对值为多少 V？（保留2位小数）",
+"opts": [
+"0.50",
+"200.00",
+"11.00",
+"1.00"
+],
+"a": 0,
+"exp": "|uo|=Ui·t/τ=1.0×10/20=0.50 V（实际输出带负号）。",
+"id": 471
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "积分运算",
+"q": "反相积分时间常数 τ=RC=50 ms，恒定输入 Ui=0.2 V，t=10 ms 时输出电压绝对值为多少 V？（保留2位小数）",
+"opts": [
+"10.20",
+"0.08",
+"0.04",
+"100.00"
+],
+"a": 2,
+"exp": "|uo|=Ui·t/τ=0.2×10/50=0.04 V（实际输出带负号）。",
+"id": 472
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "积分运算",
+"q": "反相积分时间常数 τ=RC=50 ms，恒定输入 Ui=0.3 V，t=10 ms 时输出电压绝对值为多少 V？（保留2位小数）",
+"opts": [
+"0.12",
+"0.06",
+"150.00",
+"10.30"
+],
+"a": 1,
+"exp": "|uo|=Ui·t/τ=0.3×10/50=0.06 V（实际输出带负号）。",
+"id": 473
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "积分运算",
+"q": "反相积分时间常数 τ=RC=50 ms，恒定输入 Ui=0.5 V，t=10 ms 时输出电压绝对值为多少 V？（保留2位小数）",
+"opts": [
+"0.10",
+"10.50",
+"0.20",
+"250.00"
+],
+"a": 0,
+"exp": "|uo|=Ui·t/τ=0.5×10/50=0.10 V（实际输出带负号）。",
+"id": 474
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "积分运算",
+"q": "反相积分时间常数 τ=RC=50 ms，恒定输入 Ui=0.8 V，t=10 ms 时输出电压绝对值为多少 V？（保留2位小数）",
+"opts": [
+"0.32",
+"10.80",
+"0.16",
+"400.00"
+],
+"a": 2,
+"exp": "|uo|=Ui·t/τ=0.8×10/50=0.16 V（实际输出带负号）。",
+"id": 475
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "积分运算",
+"q": "反相积分时间常数 τ=RC=50 ms，恒定输入 Ui=1.0 V，t=10 ms 时输出电压绝对值为多少 V？（保留2位小数）",
+"opts": [
+"11.00",
+"0.40",
+"0.20",
+"500.00"
+],
+"a": 2,
+"exp": "|uo|=Ui·t/τ=1.0×10/50=0.20 V（实际输出带负号）。",
+"id": 476
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "积分运算",
+"q": "反相积分时间常数 τ=RC=75 ms，恒定输入 Ui=0.2 V，t=10 ms 时输出电压绝对值为多少 V？（保留2位小数）",
+"opts": [
+"10.20",
+"0.03",
+"0.05",
+"150.00"
+],
+"a": 1,
+"exp": "|uo|=Ui·t/τ=0.2×10/75=0.03 V（实际输出带负号）。",
+"id": 477
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "积分运算",
+"q": "反相积分时间常数 τ=RC=75 ms，恒定输入 Ui=0.3 V，t=10 ms 时输出电压绝对值为多少 V？（保留2位小数）",
+"opts": [
+"225.00",
+"0.04",
+"0.08",
+"10.30"
+],
+"a": 1,
+"exp": "|uo|=Ui·t/τ=0.3×10/75=0.04 V（实际输出带负号）。",
+"id": 478
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "积分运算",
+"q": "反相积分时间常数 τ=RC=75 ms，恒定输入 Ui=0.5 V，t=10 ms 时输出电压绝对值为多少 V？（保留2位小数）",
+"opts": [
+"10.50",
+"0.07",
+"375.00",
+"0.13"
+],
+"a": 1,
+"exp": "|uo|=Ui·t/τ=0.5×10/75=0.07 V（实际输出带负号）。",
+"id": 479
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "积分运算",
+"q": "反相积分时间常数 τ=RC=75 ms，恒定输入 Ui=0.8 V，t=10 ms 时输出电压绝对值为多少 V？（保留2位小数）",
+"opts": [
+"0.11",
+"10.80",
+"0.21",
+"600.00"
+],
+"a": 0,
+"exp": "|uo|=Ui·t/τ=0.8×10/75=0.11 V（实际输出带负号）。",
+"id": 480
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "积分运算",
+"q": "反相积分时间常数 τ=RC=75 ms，恒定输入 Ui=1.0 V，t=10 ms 时输出电压绝对值为多少 V？（保留2位小数）",
+"opts": [
+"0.27",
+"11.00",
+"0.13",
+"750.00"
+],
+"a": 2,
+"exp": "|uo|=Ui·t/τ=1.0×10/75=0.13 V（实际输出带负号）。",
+"id": 481
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "积分运算",
+"q": "反相积分时间常数 τ=RC=100 ms，恒定输入 Ui=0.2 V，t=10 ms 时输出电压绝对值为多少 V？（保留2位小数）",
+"opts": [
+"200.00",
+"0.02",
+"10.20",
+"0.04"
+],
+"a": 1,
+"exp": "|uo|=Ui·t/τ=0.2×10/100=0.02 V（实际输出带负号）。",
+"id": 482
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "积分运算",
+"q": "反相积分时间常数 τ=RC=100 ms，恒定输入 Ui=0.3 V，t=10 ms 时输出电压绝对值为多少 V？（保留2位小数）",
+"opts": [
+"10.30",
+"300.00",
+"0.06",
+"0.03"
+],
+"a": 3,
+"exp": "|uo|=Ui·t/τ=0.3×10/100=0.03 V（实际输出带负号）。",
+"id": 483
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "积分运算",
+"q": "反相积分时间常数 τ=RC=100 ms，恒定输入 Ui=0.5 V，t=10 ms 时输出电压绝对值为多少 V？（保留2位小数）",
+"opts": [
+"10.50",
+"500.00",
+"0.10",
+"0.05"
+],
+"a": 3,
+"exp": "|uo|=Ui·t/τ=0.5×10/100=0.05 V（实际输出带负号）。",
+"id": 484
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "积分运算",
+"q": "反相积分时间常数 τ=RC=100 ms，恒定输入 Ui=0.8 V，t=10 ms 时输出电压绝对值为多少 V？（保留2位小数）",
+"opts": [
+"0.08",
+"800.00",
+"0.16",
+"10.80"
+],
+"a": 0,
+"exp": "|uo|=Ui·t/τ=0.8×10/100=0.08 V（实际输出带负号）。",
+"id": 485
+},
+{
+"ch": 6,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "积分运算",
+"q": "反相积分时间常数 τ=RC=100 ms，恒定输入 Ui=1.0 V，t=10 ms 时输出电压绝对值为多少 V？（保留2位小数）",
+"opts": [
+"1000.00",
+"0.10",
+"11.00",
+"0.20"
+],
+"a": 1,
+"exp": "|uo|=Ui·t/τ=1.0×10/100=0.10 V（实际输出带负号）。",
+"id": 486
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 2,
+"hot": 1,
+"kp": "功率放大",
+"q": "乙类零输入附近交越失真的原因是？",
+"opts": [
+"三极管存在死区电压，小信号时两管都不导通",
+"电源过高",
+"负载短路",
+"电容过大"
+],
+"a": 0,
+"exp": "信号低于死区电压时两管均截止，过零处失真。",
+"id": 487
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "功率放大",
+"q": "消除交越失真的措施是？",
+"opts": [
+"增大负载",
+"设很小静态偏置，工作在甲乙类",
+"去掉电源",
+"阻容耦合"
+],
+"a": 1,
+"exp": "甲乙类微小静态电流使小信号也有管子导通。",
+"id": 488
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 1,
+"hot": 0,
+"kp": "功率放大",
+"q": "OCL 电路采用的电源是？",
+"opts": [
+"单电源",
+"正、负双电源",
+"无需电源",
+"电池"
+],
+"a": 1,
+"exp": "OCL 无输出电容，用正负对称双电源。",
+"id": 489
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 2,
+"hot": 1,
+"kp": "功率放大",
+"q": "理想乙类 OCL 最大效率约为？",
+"opts": [
+"50%",
+"78.5%",
+"25%",
+"100%"
+],
+"a": 1,
+"exp": "最大输出幅值接近 Vcc 时 η=π/4≈78.5%。",
+"id": 490
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 1,
+"hot": 0,
+"kp": "功率放大",
+"q": "与电压放大相比，功放更关注？",
+"opts": [
+"电压增益微小变化",
+"输出功率、效率和器件安全",
+"输入电阻",
+"频率响应"
+],
+"a": 1,
+"exp": "以提供大功率为目标，关注功率、效率与极限运用。",
+"id": 491
+},
+{
+"ch": 7,
+"type": "judge",
+"lv": 2,
+"hot": 0,
+"kp": "功率放大",
+"q": "选功放管需校核 ICM、U(BR)CEO、PCM 三个极限参数。",
+"opts": [
+"正确",
+"错误"
+],
+"a": 0,
+"exp": "功放管接近极限，须满足三个参数并加散热。",
+"id": 492
+},
+{
+"ch": 7,
+"type": "judge",
+"lv": 2,
+"hot": 0,
+"kp": "功率放大",
+"q": "甲乙类功放效率通常略低于理想乙类。",
+"opts": [
+"正确",
+"错误"
+],
+"a": 0,
+"exp": "静态偏置消耗少量功率，效率略降但消除交越失真。",
+"id": 493
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "功率放大",
+"q": "OTL 电路与 OCL 的主要区别是？",
+"opts": [
+"OTL 单电源、用大电容耦合输出",
+"OTL 用双电源",
+"OTL 无负载",
+"OTL 无晶体管"
+],
+"a": 0,
+"exp": "OTL 单电源、靠输出电容充当负半周电源。",
+"id": 494
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "功率放大",
+"q": "互补对称管中 NPN 与 PNP 两管应？",
+"opts": [
+"特性参数尽量对称",
+"β 相差越大越好",
+"类型相同",
+"耐压不同"
+],
+"a": 0,
+"exp": "两管特性对称才能保证正负半周波形一致。",
+"id": 495
+},
+{
+"ch": 7,
+"type": "judge",
+"lv": 2,
+"hot": 0,
+"kp": "功率放大",
+"q": "功放管的最大耗散功率出现在输出电压幅值为零附近。",
+"opts": [
+"正确",
+"错误"
+],
+"a": 1,
+"exp": "管耗最大约在输出幅值 0.64Vcc 处，并非零输出时。",
+"id": 496
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "功率放大",
+"q": "给功放管加装散热器的主要目的是？",
+"opts": [
+"提高允许的最大耗散功率",
+"增大 β",
+"降低电源",
+"减小负载"
+],
+"a": 0,
+"exp": "改善散热可降低结温、提高 PCM 允许值。",
+"id": 497
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "功率放大",
+"q": "OCL 静态（无输入）时输出端电位应为？",
+"opts": [
+"0 V",
+"+Vcc",
+"−Vcc",
+"任意"
+],
+"a": 0,
+"exp": "双电源对称、零输入时输出为零。",
+"id": 498
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "输出功率",
+"q": "理想 OCL 双电源 Vcc=12 V、RL=4 Ω，最大不失真输出功率 Pomax 为多少 W？（保留2位小数）",
+"opts": [
+"36.00",
+"3.00",
+"18.00",
+"15.30"
+],
+"a": 2,
+"exp": "Pomax=Vcc²/(2RL)=12²/(2×4)=18.00 W。",
+"id": 499
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "输出功率",
+"q": "理想 OCL 双电源 Vcc=12 V、RL=6 Ω，最大不失真输出功率 Pomax 为多少 W？（保留2位小数）",
+"opts": [
+"24.00",
+"12.00",
+"10.20",
+"2.00"
+],
+"a": 1,
+"exp": "Pomax=Vcc²/(2RL)=12²/(2×6)=12.00 W。",
+"id": 500
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "输出功率",
+"q": "理想 OCL 双电源 Vcc=12 V、RL=8 Ω，最大不失真输出功率 Pomax 为多少 W？（保留2位小数）",
+"opts": [
+"12.60",
+"18.00",
+"9.00",
+"1.50"
+],
+"a": 2,
+"exp": "Pomax=Vcc²/(2RL)=12²/(2×8)=9.00 W。",
+"id": 501
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "输出功率",
+"q": "理想 OCL 双电源 Vcc=15 V、RL=4 Ω，最大不失真输出功率 Pomax 为多少 W？（保留2位小数）",
+"opts": [
+"50.62",
+"28.12",
+"56.25",
+"3.75"
+],
+"a": 1,
+"exp": "Pomax=Vcc²/(2RL)=15²/(2×4)=28.12 W。",
+"id": 502
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "输出功率",
+"q": "理想 OCL 双电源 Vcc=15 V、RL=6 Ω，最大不失真输出功率 Pomax 为多少 W？（保留2位小数）",
+"opts": [
+"18.75",
+"2.50",
+"26.25",
+"37.50"
+],
+"a": 0,
+"exp": "Pomax=Vcc²/(2RL)=15²/(2×6)=18.75 W。",
+"id": 503
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "输出功率",
+"q": "理想 OCL 双电源 Vcc=15 V、RL=8 Ω，最大不失真输出功率 Pomax 为多少 W？（保留2位小数）",
+"opts": [
+"14.06",
+"7.73",
+"1.88",
+"28.12"
+],
+"a": 0,
+"exp": "Pomax=Vcc²/(2RL)=15²/(2×8)=14.06 W。",
+"id": 504
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "输出功率",
+"q": "理想 OCL 双电源 Vcc=18 V、RL=4 Ω，最大不失真输出功率 Pomax 为多少 W？（保留2位小数）",
+"opts": [
+"81.00",
+"40.50",
+"4.50",
+"34.42"
+],
+"a": 1,
+"exp": "Pomax=Vcc²/(2RL)=18²/(2×4)=40.50 W。",
+"id": 505
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "输出功率",
+"q": "理想 OCL 双电源 Vcc=18 V、RL=6 Ω，最大不失真输出功率 Pomax 为多少 W？（保留2位小数）",
+"opts": [
+"40.50",
+"27.00",
+"3.00",
+"54.00"
+],
+"a": 1,
+"exp": "Pomax=Vcc²/(2RL)=18²/(2×6)=27.00 W。",
+"id": 506
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "输出功率",
+"q": "理想 OCL 双电源 Vcc=18 V、RL=8 Ω，最大不失真输出功率 Pomax 为多少 W？（保留2位小数）",
+"opts": [
+"2.25",
+"17.21",
+"40.50",
+"20.25"
+],
+"a": 3,
+"exp": "Pomax=Vcc²/(2RL)=18²/(2×8)=20.25 W。",
+"id": 507
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "输出功率",
+"q": "理想 OCL 双电源 Vcc=20 V、RL=4 Ω，最大不失真输出功率 Pomax 为多少 W？（保留2位小数）",
+"opts": [
+"50.00",
+"100.00",
+"5.00",
+"90.00"
+],
+"a": 0,
+"exp": "Pomax=Vcc²/(2RL)=20²/(2×4)=50.00 W。",
+"id": 508
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "输出功率",
+"q": "理想 OCL 双电源 Vcc=20 V、RL=6 Ω，最大不失真输出功率 Pomax 为多少 W？（保留2位小数）",
+"opts": [
+"33.33",
+"66.67",
+"3.33",
+"23.33"
+],
+"a": 0,
+"exp": "Pomax=Vcc²/(2RL)=20²/(2×6)=33.33 W。",
+"id": 509
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "输出功率",
+"q": "理想 OCL 双电源 Vcc=20 V、RL=8 Ω，最大不失真输出功率 Pomax 为多少 W？（保留2位小数）",
+"opts": [
+"2.50",
+"50.00",
+"17.50",
+"25.00"
+],
+"a": 3,
+"exp": "Pomax=Vcc²/(2RL)=20²/(2×8)=25.00 W。",
+"id": 510
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "输出功率",
+"q": "理想 OCL 双电源 Vcc=24 V、RL=4 Ω，最大不失真输出功率 Pomax 为多少 W？（保留2位小数）",
+"opts": [
+"144.00",
+"61.20",
+"6.00",
+"72.00"
+],
+"a": 3,
+"exp": "Pomax=Vcc²/(2RL)=24²/(2×4)=72.00 W。",
+"id": 511
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "输出功率",
+"q": "理想 OCL 双电源 Vcc=24 V、RL=6 Ω，最大不失真输出功率 Pomax 为多少 W？（保留2位小数）",
+"opts": [
+"60.00",
+"4.00",
+"96.00",
+"48.00"
+],
+"a": 3,
+"exp": "Pomax=Vcc²/(2RL)=24²/(2×6)=48.00 W。",
+"id": 512
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "输出功率",
+"q": "理想 OCL 双电源 Vcc=24 V、RL=8 Ω，最大不失真输出功率 Pomax 为多少 W？（保留2位小数）",
+"opts": [
+"36.00",
+"57.60",
+"3.00",
+"72.00"
+],
+"a": 0,
+"exp": "Pomax=Vcc²/(2RL)=24²/(2×8)=36.00 W。",
+"id": 513
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "输出功率",
+"q": "理想 OCL 双电源 Vcc=27 V、RL=4 Ω，最大不失真输出功率 Pomax 为多少 W？（保留2位小数）",
+"opts": [
+"6.75",
+"145.80",
+"91.12",
+"182.25"
+],
+"a": 2,
+"exp": "Pomax=Vcc²/(2RL)=27²/(2×4)=91.12 W。",
+"id": 514
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "输出功率",
+"q": "理想 OCL 双电源 Vcc=27 V、RL=6 Ω，最大不失真输出功率 Pomax 为多少 W？（保留2位小数）",
+"opts": [
+"60.75",
+"4.50",
+"121.50",
+"97.20"
+],
+"a": 0,
+"exp": "Pomax=Vcc²/(2RL)=27²/(2×6)=60.75 W。",
+"id": 515
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "输出功率",
+"q": "理想 OCL 双电源 Vcc=27 V、RL=8 Ω，最大不失真输出功率 Pomax 为多少 W？（保留2位小数）",
+"opts": [
+"45.56",
+"72.90",
+"91.12",
+"3.38"
+],
+"a": 0,
+"exp": "Pomax=Vcc²/(2RL)=27²/(2×8)=45.56 W。",
+"id": 516
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "输出电流",
+"q": "OCL Vcc=12 V、RL=4 Ω，负载上最大输出电流幅值 Im 为多少 A？（保留2位小数）",
+"opts": [
+"16.00",
+"3.00",
+"6.00",
+"48.00"
+],
+"a": 1,
+"exp": "Im=Vcc/RL=12/4=3.00 A。",
+"id": 517
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "输出电流",
+"q": "OCL Vcc=12 V、RL=6 Ω，负载上最大输出电流幅值 Im 为多少 A？（保留2位小数）",
+"opts": [
+"4.00",
+"18.00",
+"72.00",
+"2.00"
+],
+"a": 3,
+"exp": "Im=Vcc/RL=12/6=2.00 A。",
+"id": 518
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "输出电流",
+"q": "OCL Vcc=12 V、RL=8 Ω，负载上最大输出电流幅值 Im 为多少 A？（保留2位小数）",
+"opts": [
+"20.00",
+"96.00",
+"1.50",
+"3.00"
+],
+"a": 2,
+"exp": "Im=Vcc/RL=12/8=1.50 A。",
+"id": 519
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "输出电流",
+"q": "OCL Vcc=15 V、RL=4 Ω，负载上最大输出电流幅值 Im 为多少 A？（保留2位小数）",
+"opts": [
+"3.75",
+"60.00",
+"19.00",
+"7.50"
+],
+"a": 0,
+"exp": "Im=Vcc/RL=15/4=3.75 A。",
+"id": 520
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "输出电流",
+"q": "OCL Vcc=15 V、RL=6 Ω，负载上最大输出电流幅值 Im 为多少 A？（保留2位小数）",
+"opts": [
+"21.00",
+"90.00",
+"5.00",
+"2.50"
+],
+"a": 3,
+"exp": "Im=Vcc/RL=15/6=2.50 A。",
+"id": 521
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "输出电流",
+"q": "OCL Vcc=15 V、RL=8 Ω，负载上最大输出电流幅值 Im 为多少 A？（保留2位小数）",
+"opts": [
+"3.75",
+"1.88",
+"23.00",
+"120.00"
+],
+"a": 1,
+"exp": "Im=Vcc/RL=15/8=1.88 A。",
+"id": 522
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "输出电流",
+"q": "OCL Vcc=18 V、RL=4 Ω，负载上最大输出电流幅值 Im 为多少 A？（保留2位小数）",
+"opts": [
+"72.00",
+"22.00",
+"4.50",
+"9.00"
+],
+"a": 2,
+"exp": "Im=Vcc/RL=18/4=4.50 A。",
+"id": 523
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "输出电流",
+"q": "OCL Vcc=18 V、RL=6 Ω，负载上最大输出电流幅值 Im 为多少 A？（保留2位小数）",
+"opts": [
+"24.00",
+"6.00",
+"3.00",
+"108.00"
+],
+"a": 2,
+"exp": "Im=Vcc/RL=18/6=3.00 A。",
+"id": 524
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "输出电流",
+"q": "OCL Vcc=18 V、RL=8 Ω，负载上最大输出电流幅值 Im 为多少 A？（保留2位小数）",
+"opts": [
+"4.50",
+"144.00",
+"2.25",
+"26.00"
+],
+"a": 2,
+"exp": "Im=Vcc/RL=18/8=2.25 A。",
+"id": 525
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "输出电流",
+"q": "OCL Vcc=20 V、RL=4 Ω，负载上最大输出电流幅值 Im 为多少 A？（保留2位小数）",
+"opts": [
+"24.00",
+"10.00",
+"5.00",
+"80.00"
+],
+"a": 2,
+"exp": "Im=Vcc/RL=20/4=5.00 A。",
+"id": 526
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "输出电流",
+"q": "OCL Vcc=20 V、RL=6 Ω，负载上最大输出电流幅值 Im 为多少 A？（保留2位小数）",
+"opts": [
+"120.00",
+"26.00",
+"3.33",
+"6.67"
+],
+"a": 2,
+"exp": "Im=Vcc/RL=20/6=3.33 A。",
+"id": 527
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "输出电流",
+"q": "OCL Vcc=20 V、RL=8 Ω，负载上最大输出电流幅值 Im 为多少 A？（保留2位小数）",
+"opts": [
+"5.00",
+"2.50",
+"28.00",
+"160.00"
+],
+"a": 1,
+"exp": "Im=Vcc/RL=20/8=2.50 A。",
+"id": 528
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "输出电流",
+"q": "OCL Vcc=24 V、RL=4 Ω，负载上最大输出电流幅值 Im 为多少 A？（保留2位小数）",
+"opts": [
+"6.00",
+"28.00",
+"96.00",
+"12.00"
+],
+"a": 0,
+"exp": "Im=Vcc/RL=24/4=6.00 A。",
+"id": 529
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "输出电流",
+"q": "OCL Vcc=24 V、RL=6 Ω，负载上最大输出电流幅值 Im 为多少 A？（保留2位小数）",
+"opts": [
+"30.00",
+"144.00",
+"8.00",
+"4.00"
+],
+"a": 3,
+"exp": "Im=Vcc/RL=24/6=4.00 A。",
+"id": 530
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "输出电流",
+"q": "OCL Vcc=24 V、RL=8 Ω，负载上最大输出电流幅值 Im 为多少 A？（保留2位小数）",
+"opts": [
+"192.00",
+"32.00",
+"6.00",
+"3.00"
+],
+"a": 3,
+"exp": "Im=Vcc/RL=24/8=3.00 A。",
+"id": 531
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "输出电流",
+"q": "OCL Vcc=27 V、RL=4 Ω，负载上最大输出电流幅值 Im 为多少 A？（保留2位小数）",
+"opts": [
+"31.00",
+"6.75",
+"108.00",
+"13.50"
+],
+"a": 1,
+"exp": "Im=Vcc/RL=27/4=6.75 A。",
+"id": 532
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "输出电流",
+"q": "OCL Vcc=27 V、RL=6 Ω，负载上最大输出电流幅值 Im 为多少 A？（保留2位小数）",
+"opts": [
+"33.00",
+"4.50",
+"9.00",
+"162.00"
+],
+"a": 1,
+"exp": "Im=Vcc/RL=27/6=4.50 A。",
+"id": 533
+},
+{
+"ch": 7,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "输出电流",
+"q": "OCL Vcc=27 V、RL=8 Ω，负载上最大输出电流幅值 Im 为多少 A？（保留2位小数）",
+"opts": [
+"6.75",
+"35.00",
+"3.38",
+"216.00"
+],
+"a": 2,
+"exp": "Im=Vcc/RL=27/8=3.38 A。",
+"id": 534
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 1,
+"hot": 0,
+"kp": "直流电源",
+"q": "单相桥式整流需要的二极管只数是？",
+"opts": [
+"2",
+"3",
+"4",
+"1"
+],
+"a": 2,
+"exp": "4 只二极管接成电桥，正负半周各两只导通。",
+"id": 535
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 1,
+"kp": "直流电源",
+"q": "纯桥式整流（无滤波）输出平均电压约为 U2 的？",
+"opts": [
+"0.45 倍",
+"0.9 倍",
+"1.2 倍",
+"1.414 倍"
+],
+"a": 1,
+"exp": "全波/桥式整流 Uo≈0.9U2。",
+"id": 536
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 1,
+"hot": 0,
+"kp": "直流电源",
+"q": "整流后并联电容滤波的作用是？",
+"opts": [
+"提高输出、减小纹波",
+"降低输出",
+"增大纹波",
+"改变频率"
+],
+"a": 0,
+"exp": "电容充填平低谷，使直流平滑。",
+"id": 537
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 1,
+"kp": "直流电源",
+"q": "桥式整流电容滤波带载输出约为 U2 的？",
+"opts": [
+"0.9",
+"1.2",
+"√2",
+"0.45"
+],
+"a": 1,
+"exp": "带载 Uo≈1.2U2；空载≈√2U2。",
+"id": 538
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "直流电源",
+"q": "桥式整流每只二极管承受的最高反向电压是？",
+"opts": [
+"√2 U2",
+"0.9 U2",
+"0.45 U2",
+"2U2"
+],
+"a": 0,
+"exp": "截止管承受副边电压峰值 √2U2。",
+"id": 539
+},
+{
+"ch": 8,
+"type": "judge",
+"lv": 2,
+"hot": 0,
+"kp": "直流电源",
+"q": "稳压管稳压电路中限流电阻不可省略。",
+"opts": [
+"正确",
+"错误"
+],
+"a": 0,
+"exp": "限流电阻把电流限制在稳压管允许范围。",
+"id": 540
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "直流电源",
+"q": "串联型稳压电路中起调节作用的核心器件是？",
+"opts": [
+"整流二极管",
+"调整管",
+"滤波电容",
+"变压器"
+],
+"a": 1,
+"exp": "控制调整管管压降自动补偿，维持输出稳定。",
+"id": 541
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "直流电源",
+"q": "半波整流输出平均电压约为 U2 的？",
+"opts": [
+"0.45",
+"0.9",
+"1.2",
+"1.414"
+],
+"a": 0,
+"exp": "半波只在半个周期导通，Uo≈0.45U2。",
+"id": 542
+},
+{
+"ch": 8,
+"type": "judge",
+"lv": 1,
+"hot": 0,
+"kp": "直流电源",
+"q": "滤波电容越大，输出纹波通常越小。",
+"opts": [
+"正确",
+"错误"
+],
+"a": 0,
+"exp": "电容越大放电越慢，输出越平滑。",
+"id": 543
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "直流电源",
+"q": "电容滤波空载时输出电压约为？",
+"opts": [
+"√2 U2",
+"0.9U2",
+"0.45U2",
+"U2"
+],
+"a": 0,
+"exp": "空载电容充到副边电压峰值。",
+"id": 544
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "直流电源",
+"q": "直流稳压电源的基本组成顺序是？",
+"opts": [
+"变压器—整流—滤波—稳压",
+"稳压—整流—滤波—变压器",
+"整流—变压器—稳压—滤波",
+"滤波—稳压—整流—变压器"
+],
+"a": 0,
+"exp": "先变压，再整流、滤波，最后稳压。",
+"id": 545
+},
+{
+"ch": 8,
+"type": "judge",
+"lv": 2,
+"hot": 0,
+"kp": "直流电源",
+"q": "整流二极管的额定电流应大于实际流过的平均电流并留余量。",
+"opts": [
+"正确",
+"错误"
+],
+"a": 0,
+"exp": "防止长期过流过热损坏。",
+"id": 546
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 3,
+"hot": 0,
+"kp": "直流电源",
+"q": "开关稳压电源相比线性稳压的突出优点是？",
+"opts": [
+"效率高、体积小",
+"纹波更小",
+"电路更简单",
+"无干扰"
+],
+"a": 0,
+"exp": "开关态管耗小，效率高、易小型化，缺点是纹波与噪声较大。",
+"id": 547
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "直流电源",
+"q": "稳压管工作在击穿区时，其两端电压随电流变化？",
+"opts": [
+"基本不变",
+"线性增大",
+"变为零",
+"反向减小"
+],
+"a": 0,
+"exp": "击穿区伏安特性陡直，电压近似恒定。",
+"id": 548
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=6 V，半波整流（无滤波）时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"2.70",
+"4.05",
+"5.40",
+"6.00"
+],
+"a": 0,
+"exp": "Uo=0.450×6=2.70 V。",
+"id": 549
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=6 V，桥式整流（无滤波）时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"5.40",
+"10.80",
+"7.20",
+"6.00"
+],
+"a": 0,
+"exp": "Uo=0.900×6=5.40 V。",
+"id": 550
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=6 V，桥式整流电容滤波、带额定负载时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"6.00",
+"5.40",
+"7.20",
+"14.40"
+],
+"a": 2,
+"exp": "Uo=1.200×6=7.20 V。",
+"id": 551
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=6 V，桥式整流电容滤波、空载时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"5.40",
+"16.97",
+"6.00",
+"8.49"
+],
+"a": 3,
+"exp": "Uo=1.414×6=8.49 V。",
+"id": 552
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=7.5 V，半波整流（无滤波）时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"7.50",
+"3.38",
+"5.06",
+"6.75"
+],
+"a": 1,
+"exp": "Uo=0.450×7.5=3.38 V。",
+"id": 553
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=7.5 V，桥式整流（无滤波）时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"6.75",
+"9.00",
+"13.50",
+"7.50"
+],
+"a": 0,
+"exp": "Uo=0.900×7.5=6.75 V。",
+"id": 554
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=7.5 V，桥式整流电容滤波、带额定负载时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"7.50",
+"18.00",
+"9.00",
+"6.75"
+],
+"a": 2,
+"exp": "Uo=1.200×7.5=9.00 V。",
+"id": 555
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=7.5 V，桥式整流电容滤波、空载时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"10.61",
+"7.50",
+"21.21",
+"6.75"
+],
+"a": 0,
+"exp": "Uo=1.414×7.5=10.61 V。",
+"id": 556
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=9 V，半波整流（无滤波）时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"4.05",
+"9.00",
+"8.10",
+"3.04"
+],
+"a": 0,
+"exp": "Uo=0.450×9=4.05 V。",
+"id": 557
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=9 V，桥式整流（无滤波）时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"10.80",
+"9.00",
+"8.10",
+"16.20"
+],
+"a": 2,
+"exp": "Uo=0.900×9=8.10 V。",
+"id": 558
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=9 V，桥式整流电容滤波、带额定负载时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"9.00",
+"8.10",
+"10.80",
+"21.60"
+],
+"a": 2,
+"exp": "Uo=1.200×9=10.80 V。",
+"id": 559
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=9 V，桥式整流电容滤波、空载时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"9.00",
+"12.73",
+"8.10",
+"25.46"
+],
+"a": 1,
+"exp": "Uo=1.414×9=12.73 V。",
+"id": 560
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=10 V，半波整流（无滤波）时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"10.00",
+"9.00",
+"4.50",
+"3.15"
+],
+"a": 2,
+"exp": "Uo=0.450×10=4.50 V。",
+"id": 561
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=10 V，桥式整流（无滤波）时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"10.00",
+"9.00",
+"18.00",
+"12.00"
+],
+"a": 1,
+"exp": "Uo=0.900×10=9.00 V。",
+"id": 562
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=10 V，桥式整流电容滤波、带额定负载时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"9.00",
+"12.00",
+"10.00",
+"24.00"
+],
+"a": 1,
+"exp": "Uo=1.200×10=12.00 V。",
+"id": 563
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=10 V，桥式整流电容滤波、空载时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"9.00",
+"10.00",
+"28.28",
+"14.14"
+],
+"a": 3,
+"exp": "Uo=1.414×10=14.14 V。",
+"id": 564
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=12 V，半波整流（无滤波）时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"5.40",
+"8.10",
+"12.00",
+"10.80"
+],
+"a": 0,
+"exp": "Uo=0.450×12=5.40 V。",
+"id": 565
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=12 V，桥式整流（无滤波）时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"10.80",
+"12.00",
+"14.40",
+"21.60"
+],
+"a": 0,
+"exp": "Uo=0.900×12=10.80 V。",
+"id": 566
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=12 V，桥式整流电容滤波、带额定负载时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"12.00",
+"28.80",
+"14.40",
+"10.80"
+],
+"a": 2,
+"exp": "Uo=1.200×12=14.40 V。",
+"id": 567
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=12 V，桥式整流电容滤波、空载时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"10.80",
+"12.00",
+"33.94",
+"16.97"
+],
+"a": 3,
+"exp": "Uo=1.414×12=16.97 V。",
+"id": 568
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=15 V，半波整流（无滤波）时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"3.71",
+"15.00",
+"13.50",
+"6.75"
+],
+"a": 3,
+"exp": "Uo=0.450×15=6.75 V。",
+"id": 569
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=15 V，桥式整流（无滤波）时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"27.00",
+"18.00",
+"13.50",
+"15.00"
+],
+"a": 2,
+"exp": "Uo=0.900×15=13.50 V。",
+"id": 570
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=15 V，桥式整流电容滤波、带额定负载时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"36.00",
+"15.00",
+"18.00",
+"13.50"
+],
+"a": 2,
+"exp": "Uo=1.200×15=18.00 V。",
+"id": 571
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=15 V，桥式整流电容滤波、空载时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"42.43",
+"15.00",
+"21.21",
+"13.50"
+],
+"a": 2,
+"exp": "Uo=1.414×15=21.21 V。",
+"id": 572
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=18 V，半波整流（无滤波）时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"8.10",
+"18.00",
+"10.12",
+"16.20"
+],
+"a": 0,
+"exp": "Uo=0.450×18=8.10 V。",
+"id": 573
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=18 V，桥式整流（无滤波）时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"21.60",
+"18.00",
+"16.20",
+"32.40"
+],
+"a": 2,
+"exp": "Uo=0.900×18=16.20 V。",
+"id": 574
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=18 V，桥式整流电容滤波、带额定负载时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"43.20",
+"21.60",
+"16.20",
+"18.00"
+],
+"a": 1,
+"exp": "Uo=1.200×18=21.60 V。",
+"id": 575
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=18 V，桥式整流电容滤波、空载时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"18.00",
+"16.20",
+"25.46",
+"50.91"
+],
+"a": 2,
+"exp": "Uo=1.414×18=25.46 V。",
+"id": 576
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=20 V，半波整流（无滤波）时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"9.00",
+"18.00",
+"20.00",
+"12.60"
+],
+"a": 0,
+"exp": "Uo=0.450×20=9.00 V。",
+"id": 577
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=20 V，桥式整流（无滤波）时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"20.00",
+"24.00",
+"18.00",
+"36.00"
+],
+"a": 2,
+"exp": "Uo=0.900×20=18.00 V。",
+"id": 578
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=20 V，桥式整流电容滤波、带额定负载时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"20.00",
+"18.00",
+"48.00",
+"24.00"
+],
+"a": 3,
+"exp": "Uo=1.200×20=24.00 V。",
+"id": 579
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=20 V，桥式整流电容滤波、空载时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"28.28",
+"56.57",
+"18.00",
+"20.00"
+],
+"a": 0,
+"exp": "Uo=1.414×20=28.28 V。",
+"id": 580
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=24 V，半波整流（无滤波）时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"21.60",
+"24.00",
+"8.10",
+"10.80"
+],
+"a": 3,
+"exp": "Uo=0.450×24=10.80 V。",
+"id": 581
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=24 V，桥式整流（无滤波）时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"43.20",
+"28.80",
+"21.60",
+"24.00"
+],
+"a": 2,
+"exp": "Uo=0.900×24=21.60 V。",
+"id": 582
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=24 V，桥式整流电容滤波、带额定负载时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"28.80",
+"21.60",
+"24.00",
+"57.60"
+],
+"a": 0,
+"exp": "Uo=1.200×24=28.80 V。",
+"id": 583
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "变压器副边 U2=24 V，桥式整流电容滤波、空载时输出直流电压为多少 V？（保留2位小数）",
+"opts": [
+"21.60",
+"33.94",
+"24.00",
+"67.88"
+],
+"a": 1,
+"exp": "Uo=1.414×24=33.94 V。",
+"id": 584
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "桥式整流 U2=6 V，截止二极管承受的最高反向电压为多少 V？（保留2位小数）",
+"opts": [
+"5.40",
+"6.00",
+"12.00",
+"8.49"
+],
+"a": 3,
+"exp": "URM=√2U2=1.414×6=8.49 V。",
+"id": 585
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "桥式整流 U2=7.5 V，截止二极管承受的最高反向电压为多少 V？（保留2位小数）",
+"opts": [
+"7.50",
+"6.75",
+"10.61",
+"15.00"
+],
+"a": 2,
+"exp": "URM=√2U2=1.414×7.5=10.61 V。",
+"id": 586
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "桥式整流 U2=9 V，截止二极管承受的最高反向电压为多少 V？（保留2位小数）",
+"opts": [
+"18.00",
+"8.10",
+"12.73",
+"9.00"
+],
+"a": 2,
+"exp": "URM=√2U2=1.414×9=12.73 V。",
+"id": 587
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "桥式整流 U2=10 V，截止二极管承受的最高反向电压为多少 V？（保留2位小数）",
+"opts": [
+"9.00",
+"20.00",
+"10.00",
+"14.14"
+],
+"a": 3,
+"exp": "URM=√2U2=1.414×10=14.14 V。",
+"id": 588
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "桥式整流 U2=12 V，截止二极管承受的最高反向电压为多少 V？（保留2位小数）",
+"opts": [
+"24.00",
+"16.97",
+"12.00",
+"10.80"
+],
+"a": 1,
+"exp": "URM=√2U2=1.414×12=16.97 V。",
+"id": 589
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "桥式整流 U2=15 V，截止二极管承受的最高反向电压为多少 V？（保留2位小数）",
+"opts": [
+"30.00",
+"13.50",
+"21.21",
+"15.00"
+],
+"a": 2,
+"exp": "URM=√2U2=1.414×15=21.21 V。",
+"id": 590
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "桥式整流 U2=18 V，截止二极管承受的最高反向电压为多少 V？（保留2位小数）",
+"opts": [
+"18.00",
+"36.00",
+"16.20",
+"25.46"
+],
+"a": 3,
+"exp": "URM=√2U2=1.414×18=25.46 V。",
+"id": 591
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "桥式整流 U2=20 V，截止二极管承受的最高反向电压为多少 V？（保留2位小数）",
+"opts": [
+"20.00",
+"28.28",
+"18.00",
+"40.00"
+],
+"a": 1,
+"exp": "URM=√2U2=1.414×20=28.28 V。",
+"id": 592
+},
+{
+"ch": 8,
+"type": "single",
+"lv": 2,
+"hot": 0,
+"kp": "整流滤波",
+"q": "桥式整流 U2=24 V，截止二极管承受的最高反向电压为多少 V？（保留2位小数）",
+"opts": [
+"48.00",
+"24.00",
+"33.94",
+"21.60"
+],
+"a": 2,
+"exp": "URM=√2U2=1.414×24=33.94 V。",
+"id": 593
+}
+];
+
+/* ============ 模电期末复习系统 · 应用脚本 ============ */
 (function(){
-  "use strict";
-  var intro = document.getElementById('intro');
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+"use strict";
+var BANK = BANK_FULL;
+var CH_META=[
+ {id:1,name:"常用半导体器件"},
+ {id:2,name:"双极型三极管与基本放大电路"},
+ {id:3,name:"多级放大电路与频率响应"},
+ {id:4,name:"集成运算放大器"},
+ {id:5,name:"放大电路中的反馈"},
+ {id:6,name:"信号的运算与处理"},
+ {id:7,name:"功率放大电路"},
+ {id:8,name:"直流稳压电源"}
+];
+var KEYS={done:"mod_done",wrong:"mod_wrong",stat:"mod_stat",plan:"mod_plan",examdate:"mod_examdate"};
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v));}
+function $(s,ctx){return (ctx||document).querySelector(s);}
+function $$(s,ctx){return Array.prototype.slice.call((ctx||document).querySelectorAll(s));}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function stars(n){var s="";for(var i=0;i<3;i++){s+= i<n ? "★" : "☆";}return s;}
+function chName(id){var m=CH_META.filter(function(x){return x.id===id;})[0];return m?m.name:"";}
 
-  /* ---------- 开场动画：3 秒后自动退场 ---------- */
-  function closeIntro(){
-    if(!intro || intro.classList.contains('leave')) return;
-    intro.classList.add('leave');
-  }
-  if(reduceMotion){
-    if(intro) intro.style.display='none';
-  }else{
-    var introTimer = setTimeout(closeIntro, 3000);
-    var skipBtn = document.getElementById('skipIntro');
-    skipBtn.addEventListener('click', function(){
-      clearTimeout(introTimer);
-      closeIntro();
-    });
-  }
+/* ---------- 开场动画 ---------- */
+var intro=$("#intro");
+var reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function closeIntro(){if(intro&&!intro.classList.contains("leave"))intro.classList.add("leave");}
+if(reduceMotion){if(intro)intro.style.display="none";}
+else{var introTimer=setTimeout(closeIntro,3000);
+ $("#skipIntro").addEventListener("click",function(){clearTimeout(introTimer);closeIntro();});}
 
-  /* ---------- 层级折叠（事件委托） ---------- */
-  document.addEventListener('click', function(e){
-    var head = e.target.closest('.acc-head');
-    if(!head) return;
-    var acc = head.parentElement;
-    if(acc && acc.classList.contains('acc')){
-      acc.classList.toggle('open');
-    }
-  });
+/* ---------- 折叠（事件委托） ---------- */
+document.addEventListener("click",function(e){
+ var head=e.target.closest(".acc-head");
+ if(!head)return;
+ var acc=head.parentElement;
+ if(acc&&acc.classList.contains("acc"))acc.classList.toggle("open");
+});
 
-  /* ---------- 单图：动态 / 静态切换 ---------- */
-  var figBtns = document.querySelectorAll('.fig-switch');
-  figBtns.forEach(function(btn){
-    btn.addEventListener('click', function(e){
-      e.stopPropagation();
-      var fig = btn.closest('.figure');
-      if(!fig) return;
-      var frozen = fig.classList.toggle('frozen');
-      btn.textContent = frozen ? '切换动态' : '切换静态';
-    });
-  });
+/* ---------- 单图动态/静态 ---------- */
+var figBtns=$$(".fig-switch");
+figBtns.forEach(function(btn){
+ btn.addEventListener("click",function(e){
+  e.stopPropagation();
+  var fig=btn.closest(".figure");if(!fig)return;
+  var frozen=fig.classList.toggle("frozen");
+  btn.textContent=frozen?"切换动态":"切换静态";
+ });
+});
+var globalBtn=$("#globalSwitch"),switchTxt=$("#switchTxt");
+globalBtn.addEventListener("click",function(){
+ var isStatic=document.body.classList.toggle("static");
+ switchTxt.textContent=isStatic?"图解：静态模式":"图解：动态模式";
+ figBtns.forEach(function(b){b.textContent=isStatic?"切换动态":"切换静态";});
+});
+var allAcc=$$("main .acc");
+$("#expandAll").addEventListener("click",function(){allAcc.forEach(function(a){a.classList.add("open");});});
+$("#collapseAll").addEventListener("click",function(){allAcc.forEach(function(a){a.classList.remove("open");});});
 
-  /* ---------- 全局动态 / 静态开关 ---------- */
-  var globalBtn = document.getElementById('globalSwitch');
-  var switchTxt = document.getElementById('switchTxt');
-  globalBtn.addEventListener('click', function(){
-    var isStatic = document.body.classList.toggle('static');
-    switchTxt.textContent = isStatic ? '图解：静态模式' : '图解：动态模式';
-    figBtns.forEach(function(btn){
-      btn.textContent = isStatic ? '切换动态' : '切换静态';
-    });
-  });
+/* ---------- 章节完成标记 ---------- */
+function injectDoneButtons(){
+ $$("main .chapter").forEach(function(ch){
+  var id=Number(ch.id.replace("ch",""));
+  var inner=$(".ch-body .inner",ch);
+  if(!inner)return;
+  var box=document.createElement("div");
+  box.style.cssText="margin-top:18px;text-align:right";
+  var btn=document.createElement("button");
+  btn.type="button";btn.className="mini-btn";
+  function paint(){btn.textContent=isDone(id)?"✓ 已掌握（取消标记）":"标记本章已掌握";}
+  btn.addEventListener("click",function(){toggleDone(id);paint();if(route()==="home")renderHome();});
+  box.appendChild(btn);inner.appendChild(box);paint();
+ });
+}
+function isDone(id){return load(KEYS.done,[]).indexOf(id)>=0;}
+function toggleDone(id){
+ var d=load(KEYS.done,[]);
+ var i=d.indexOf(id);
+ if(i>=0)d.splice(i,1);else d.push(id);
+ save(KEYS.done,d);
+}
+injectDoneButtons();
 
-  /* ---------- 全部展开 / 收起 ---------- */
-  var allAcc = document.querySelectorAll('main .acc');
-  document.getElementById('expandAll').addEventListener('click', function(){
-    allAcc.forEach(function(a){ a.classList.add('open'); });
+/* ============ 路由 ============ */
+function route(){var h=location.hash.replace("#/","")||"home";return h;}
+function showView(name){
+ $$(".view").forEach(function(v){v.classList.remove("active");});
+ var el=$("#view-"+name);
+ if(el)el.classList.add("active");
+ $$("#navLinks a").forEach(function(a){
+  a.classList.toggle("active",a.getAttribute("data-route")===name);
+ });
+ window.scrollTo(0,0);
+ if(name==="home")renderHome();
+ if(name==="quiz")initQuiz();
+ if(name==="wrong")renderWrong();
+ if(name==="plan")renderPlan();
+ if(name==="exam")resetExam();
+}
+window.addEventListener("hashchange",function(){showView(route());});
+
+/* ============ 首页 ============ */
+function renderHome(){
+ var done=load(KEYS.done,[]),wrong=load(KEYS.wrong,[]),stat=load(KEYS.stat,{total:0,correct:0});
+ $("#homeChDone").textContent=done.length+"/8";
+ $("#homeBank").textContent=BANK.length;
+ $("#homeRate").textContent=stat.total?Math.round(stat.correct/stat.total*100)+"%":"--";
+ $("#homeWrong").textContent=wrong.length;
+ var pct=Math.round(done.length/8*100);
+ $("#homePct").textContent=pct+"%";
+ $("#homeBar").style.width=pct+"%";
+ // 倒计时
+ var dstr=load(KEYS.examdate,null);
+ if(dstr)$("#examDateInput").value=dstr;
+ $("#cdNum").textContent=dstr?daysBetween(todayStr(),dstr):"--";
+ // 章节卡片
+ var chips=$("#homeChips");chips.innerHTML="";
+ CH_META.forEach(function(m){
+  var a=document.createElement("a");
+  a.className="chip-card"+(isDone(m.id)?" done":"");
+  a.href="#/study";
+  a.innerHTML='<div class="cc-no">第'+m.id+"章"+(isDone(m.id)?"":"")+'</div><div class="cc-name">'+esc(m.name)+'</div><div class="cc-meta">题库 '+BANK.filter(function(q){return q.ch===m.id;}).length+' 题</div>';
+  chips.appendChild(a);
+ });
+}
+function todayStr(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function pad(n){return n<10?"0"+n:""+n;}
+function daysBetween(a,b){var da=new Date(a),db=new Date(b);return Math.round((db-da)/86400000);}
+$("#saveExamDate").addEventListener("click",function(){
+ var v=$("#examDateInput").value;
+ if(v){save(KEYS.examdate,v);renderHome();}
+});
+
+/* ============ 在线测试 ============ */
+var quizState={list:[],picked:{}};
+function initQuiz(){
+ var sel=$("#fCh");
+ if(sel.options.length===1){
+  CH_META.forEach(function(m){var o=document.createElement("option");o.value=m.id;o.textContent="第"+m.id+"章";sel.appendChild(o);});
+ }
+ $("#quizBanner").classList.remove("show");
+ $("#quizRetry").style.display="none";
+ $("#quizMount").innerHTML='<div class="empty-state"><div class="es-icon">📝</div>选择章节与难度后点击“开始练习”</div>';
+ $("#quizSummary").textContent="共 "+BANK.length+" 题可选";
+}
+function filterBank(){
+ var c=Number($("#fCh").value),t=$("#fType").value,l=Number($("#fLevel").value);
+ return BANK.filter(function(q){
+  return (!c||q.ch===c)&&(!t||q.type===t)&&(!l||q.lv===l);
+ });
+}
+$("#quizStart").addEventListener("click",function(){
+ var list=filterBank();
+ if(!list.length){$("#quizMount").innerHTML='<div class="empty-state">该筛选条件下暂无题目</div>';return;}
+ quizState={list:list.slice(),picked:{}};
+ $("#quizBanner").classList.remove("show");
+ $("#quizRetry").style.display="inline-block";
+ renderQuizList();
+});
+$("#quizRetry").addEventListener("click",function(){
+ quizState.picked={};
+ $("#quizBanner").classList.remove("show");
+ renderQuizList();
+});
+function renderQuizList(){
+ var mount=$("#quizMount");mount.innerHTML="";
+ var answered=0;
+ quizState.list.forEach(function(q,idx){
+  mount.appendChild(buildQCard(q,idx,"practice"));
+  if(quizState.picked[q.id]!=null)answered++;
+ });
+ $("#quizSummary").textContent="已答 "+answered+" / "+quizState.list.length+" 题";
+}
+function buildQCard(q,idx,mode){
+ var card=document.createElement("div");
+ card.className="q-card";card.setAttribute("data-qid",q.id);
+ var typeName=q.type==="judge"?"判断题":"选择题";
+ var head='<div class="q-head"><span class="q-index">'+(idx+1)+'.</span>'+
+  '<div class="q-text">'+esc(q.q)+'</div><div class="q-badges"><span class="tag know">第'+q.ch+"章</span>"+
+  '<span class="stars">'+stars(q.lv)+'</span><span class="tag '+(q.hot?"hot":"know")+'">'+(q.hot?"高频":"")+typeName+'</span></div></div>';
+ var opts='<div class="opt-list">';
+ q.opts.forEach(function(op,oi){
+  opts+='<div class="opt" data-oi="'+oi+'"><span class="opt-key">'+(q.type==="judge"?(oi===0?"√":"×"):String.fromCharCode(65+oi))+'</span><span>'+esc(op)+'</span></div>';
+ });
+ opts+='</div><div class="q-exp"><span class="qe-t">解析</span>'+esc(q.exp)+'</div>';
+ card.innerHTML=head+opts;
+ $$(".opt",card).forEach(function(opt){
+  opt.addEventListener("click",function(){
+   if(mode==="practice")answerPractice(q,card,Number(opt.getAttribute("data-oi")));
+   else pickExam(q,card,Number(opt.getAttribute("data-oi")));
   });
-  document.getElementById('collapseAll').addEventListener('click', function(){
-    allAcc.forEach(function(a){ a.classList.remove('open'); });
+ });
+ // 恢复已选样式
+ if(quizState.picked[q.id]!=null){
+  var pv=quizState.picked[q.id];
+  if(mode==="exam"){$$(".opt",card)[pv].classList.add("selected");}
+ }
+ return card;
+}
+function answerPractice(q,card,oi){
+ if(quizState.picked[q.id]!=null)return;
+ quizState.picked[q.id]=oi;
+ var opts=$$(".opt",card);
+ var correct=oi===q.a;
+ opts.forEach(function(o,i){
+  o.classList.add("disabled");
+  if(i===q.a)o.classList.add("correct");
+ });
+ if(!correct)opts[oi].classList.add("wrong");
+ $(".q-exp",card).classList.add("show");
+ // 统计
+ var st=load(KEYS.stat,{total:0,correct:0});
+ st.total++;if(correct)st.correct++;save(KEYS.stat,st);
+ // 错题
+ if(!correct)addWrong(q.id,oi);else removeWrong(q.id);
+ renderQuizSummary();
+ if(allAnswered())showQuizBanner();
+}
+function renderQuizSummary(){
+ var answered=quizState.list.filter(function(q){return quizState.picked[q.id]!=null;}).length;
+ $("#quizSummary").textContent="已答 "+answered+" / "+quizState.list.length+" 题";
+}
+function allAnswered(){return quizState.list.every(function(q){return quizState.picked[q.id]!=null;});}
+function showQuizBanner(){
+ var correct=quizState.list.filter(function(q){return quizState.picked[q.id]===q.a;}).length;
+ var total=quizState.list.length,score=Math.round(correct/total*100);
+ var banner=$("#quizBanner");
+ banner.className="result-banner show "+(score>=80?"good":score>=60?"mid":"low");
+ $("#rbScore").textContent=score+" 分";
+ $("#rbText").textContent="答对 "+correct+" / "+total+" 题，错题已自动收录到错题本";
+}
+
+/* ============ 错题本 ============ */
+function addWrong(id,picked){
+ var w=load(KEYS.wrong,[]);
+ var exist=w.filter(function(x){return x.id===id;})[0];
+ if(exist)exist.picked=picked;else w.push({id:id,picked:picked});
+ save(KEYS.wrong,w);
+}
+function removeWrong(id){
+ var w=load(KEYS.wrong,[]).filter(function(x){return x.id!==id;});
+ save(KEYS.wrong,w);
+}
+function renderWrong(){
+ var w=load(KEYS.wrong,[]);
+ var mount=$("#wrongMount");mount.innerHTML="";
+ $("#wrongSummary").textContent=w.length?"共 "+w.length+" 道错题":"暂无错题";
+ if(!w.length){mount.innerHTML='<div class="empty-state"><div class="es-icon">🎉</div>还没有错题，去在线测试练一练吧</div>';return;}
+ w.forEach(function(item){
+  var q=BANK.filter(function(x){return x.id===item.id;})[0];
+  if(!q)return;
+  var div=document.createElement("div");div.className="wrong-item";
+  var opts='<div class="opt-list">';
+  q.opts.forEach(function(op,oi){
+   var cls="opt disabled";
+   if(oi===q.a)cls+=" correct";
+   if(oi===item.picked&&oi!==q.a)cls+=" wrong";
+   opts+='<div class="'+cls+'"><span class="opt-key">'+String.fromCharCode(65+oi)+'</span><span>'+esc(op)+'</span></div>';
   });
+  opts+='</div><div class="q-exp show"><span class="qe-t">解析</span>'+esc(q.exp)+'</div>';
+  div.innerHTML='<div class="wi-meta">第'+q.ch+"章 · "+esc(chName(q.ch))+" · "+stars(q.lv)+'</div>'+
+   '<div class="q-text" style="margin-bottom:6px">'+esc(q.q)+'</div>'+opts+
+   '<div class="q-actions"><button class="mini-btn" type="button" data-rm="'+q.id+'">移除该题</button></div>';
+  mount.appendChild(div);
+ });
+ $$("[data-rm]",mount).forEach(function(b){
+  b.addEventListener("click",function(){removeWrong(Number(b.getAttribute("data-rm")));renderWrong();});
+ });
+}
+$("#wrongClear").addEventListener("click",function(){
+ if(load(KEYS.wrong,[]).length){save(KEYS.wrong,[]);renderWrong();}
+});
+
+/* ============ 模拟考试 ============ */
+var examState={list:[],picked:{},timer:null,left:2400,mode:""};
+function resetExam(){
+ clearInterval(examState.timer);
+ $("#examSetup").style.display="block";
+ $("#examPanel").style.display="none";
+ $("#examBack").style.display="none";
+ $("#examBanner").classList.remove("show");
+}
+$$(".exam-mode").forEach(function(m){
+ m.addEventListener("click",function(){startExam(m.getAttribute("data-mode"));});
+});
+function pickPool(mode){
+ if(mode==="basic")return BANK.filter(function(q){return q.lv<=2;});
+ if(mode==="advanced")return BANK.filter(function(q){return q.lv>=2;});
+ return BANK.filter(function(q){return q.hot;});
+}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function startExam(mode){
+ var pool=shuffle(pickPool(mode).slice());
+ if(pool.length<20)pool=shuffle(BANK.slice());
+ examState={list:pool.slice(0,20),picked:{},timer:null,left:2400,mode:mode};
+ $("#examSetup").style.display="none";
+ $("#examPanel").style.display="block";
+ $("#examBack").style.display="none";
+ $("#examBanner").classList.remove("show");
+ $("#examInfo").textContent={basic:"基础模拟卷",advanced:"进阶模拟卷",keynote:"考前押重点卷"}[mode]+" · 共 20 题";
+ var mount=$("#examMount");mount.innerHTML="";
+ examState.list.forEach(function(q,idx){mount.appendChild(buildQCard(q,idx,"exam"));});
+ examState.timer=setInterval(tick,1000);
+ updateTimerText();
+}
+function tick(){
+ examState.left--;
+ updateTimerText();
+ if(examState.left<=0){clearInterval(examState.timer);submitExam();}
+}
+function updateTimerText(){
+ var m=Math.floor(examState.left/60),s=examState.left%60;
+ $("#examTimer").textContent=pad(m)+":"+pad(s);
+}
+function pickExam(q,card,oi){
+ examState.picked[q.id]=oi;
+ $$(".opt",card).forEach(function(o,i){o.classList.toggle("selected",i===oi);});
+}
+$("#examSubmit").addEventListener("click",function(){clearInterval(examState.timer);submitExam();});
+function submitExam(){
+ var mount=$("#examMount");
+ var correct=0;
+ examState.list.forEach(function(q){
+  var card=$('.q-card[data-qid="'+q.id+'"]',mount);
+  var picked=examState.picked[q.id];
+  var opts=$$(".opt",card);
+  opts.forEach(function(o,i){
+   o.classList.add("disabled");o.classList.remove("selected");
+   if(i===q.a)o.classList.add("correct");
+  });
+  var ok=picked===q.a;
+  if(ok)correct++;
+  else{if(picked!=null)opts[picked].classList.add("wrong");addWrong(q.id,picked);}
+  $(".q-exp",card).classList.add("show");
+ });
+ var score=Math.round(correct/20*100);
+ var banner=$("#examBanner");
+ banner.className="result-banner show "+(score>=80?"good":score>=60?"mid":"low");
+ $("#examScore").textContent=score+" 分";
+ $("#examText").textContent="答对 "+correct+" / 20 题，错题已收录到错题本";
+ $("#examBack").style.display="inline-block";
+}
+$("#examBack").addEventListener("click",resetExam);
+
+/* ============ 学习计划 ============ */
+var PLAN=[
+ {day:"第 1 天 · 半导体与 PN 结",tasks:["阅读第 1 章 1.1 本征与杂质半导体","看懂 N/P 型与 PN 结形成图解","完成第 1 章在线自测","整理多子、少子对应关系"]},
+ {day:"第 2 天 · 二极管与三极管",tasks:["学习二极管特性、参数与稳压管","阅读三极管结构与电流分配","完成相关选择题 5 道"]},
+ {day:"第 3 天 · 基本放大电路",tasks:["掌握静态工作点计算六步","理解微变等效与 r_be","辨析饱和失真与截止失真","完成第 2 章提高题"]},
+ {day:"第 4 天 · 多级放大与运放基础",tasks:["学习多级耦合与差动放大","理解 K_CMR 与恒流源作用","阅读第 4 章理想运放特性"]},
+ {day:"第 5 天 · 负反馈",tasks:["掌握反馈组态判断口诀","用瞬时极性法判正负反馈","理解负反馈对性能的影响","完成第 5 章自测"]},
+ {day:"第 6 天 · 运算电路与功放",tasks:["掌握反相/同相比例与积分","理解虚短、虚断、虚地","学习 OCL 与交越失真、效率"]},
+ {day:"第 7 天 · 电源与综合冲刺",tasks:["学习整流、滤波、稳压输出","完成一套模拟考试","回顾全部错题","通读考前速记手册"]}
+];
+function renderPlan(){
+ var done=load(KEYS.plan,{});
+ var mount=$("#planMount");mount.innerHTML="";
+ var total=0,finished=0;
+ PLAN.forEach(function(d,di){
+  var box=document.createElement("div");box.className="plan-day";
+  var html="<h4>"+esc(d.day)+"</h4>";
+  d.tasks.forEach(function(t,ti){
+   total++;
+   var key=di+"_"+ti;
+   var isOn=done[key];
+   if(isOn)finished++;
+   html+='<label class="plan-task'+(isOn?" done":"")+'"><input type="checkbox" '+
+    (isOn?"checked":"")+' data-k="'+key+'"><span>'+esc(t)+'</span></label>';
+  });
+  box.innerHTML=html;mount.appendChild(box);
+ });
+ $$("input[type=checkbox]",mount).forEach(function(cb){
+  cb.addEventListener("change",function(){
+   var d=load(KEYS.plan,{});
+   if(cb.checked)d[cb.getAttribute("data-k")]=1;else delete d[cb.getAttribute("data-k")];
+   save(KEYS.plan,d);renderPlan();
+  });
+ });
+ var pct=total?Math.round(finished/total*100):0;
+ $("#planPct").textContent=pct+"%";
+ $("#planBar").style.width=pct+"%";
+}
+
+/* ============ 速记 tab ============ */
+$$("#sprintTabs .tab-btn").forEach(function(b){
+ b.addEventListener("click",function(){
+  $$("#sprintTabs .tab-btn").forEach(function(x){x.classList.remove("active");});
+  $$(".tab-pane").forEach(function(x){x.classList.remove("active");});
+  b.classList.add("active");
+  $("#"+b.getAttribute("data-tab")).classList.add("active");
+ });
+});
+
+/* ============ 启动 ============ */
+showView(route());
 })();
+
 </script>
 </body>
 </html>

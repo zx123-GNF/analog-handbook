@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高等数学上 · 期末复习系统</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e7490'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23a5f3fc' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%2322d3ee'/%3E%3C/svg%3E">
+<style>
+
+/* ============ 通用复习系统样式（6 门课复用，主题色由 COURSE 覆盖） ============ */
+:root{
+  --primary:#0e7490; --primary-d:#155e75; --cyan:#0891b2; --cyan-l:#22d3ee;
+  --pale:#ecfeff; --pale-2:#f0f9ff; --bg:#f4fbfd; --white:#fff;
+  --ink:#0f2a33; --ink-2:#335663; --line:#cfeaf2;
+  --t-must:#dc2626; --t-hot:#ea580c; --t-hard:#7c3aed; --t-easy:#059669; --t-know:#64748b;
+  --major:#f59e0b; --minor:#0891b2;
+  --nav-h:60px; --ok:#059669; --bad:#dc2626; --warn:#d97706;
+  --shadow:0 10px 30px rgba(14,116,144,.10); --shadow-s:0 4px 14px rgba(14,116,144,.08);
+  --font-title:"STZhongsong","华文中宋","SimSun",serif;
+  --font-body:"STFangsong","华文仿宋","FangSong",serif;
+  --font-kai:"KaiTi","楷体",serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--ink);background:var(--bg);padding-top:var(--nav-h);
+  background-image:radial-gradient(circle at 12% 8%,rgba(34,211,238,.10),transparent 42%),
+                   radial-gradient(circle at 88% 4%,rgba(14,116,144,.09),transparent 40%);
+  line-height:1.85;font-size:16px}
+::selection{background:rgba(34,211,238,.35)}
+button{font-family:inherit}
+
+/* ---- 导航 ---- */
+.topnav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:500;background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 20px;gap:6px;
+  box-shadow:0 2px 12px rgba(14,116,144,.06)}
+.topnav .brand{font-family:var(--font-title);font-size:18px;color:var(--primary-d);letter-spacing:.06em;
+  display:flex;align-items:center;gap:9px;margin-right:14px;white-space:nowrap}
+.topnav .brand .logo{width:26px;height:26px;border-radius:7px;background:linear-gradient(150deg,var(--primary),var(--cyan));
+  display:grid;place-items:center;color:#fff;font-size:14px}
+.topnav .nav-links{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
+.topnav .nav-links::-webkit-scrollbar{display:none}
+.topnav .nav-links a{font-family:var(--font-kai);font-size:15px;color:var(--ink-2);text-decoration:none;
+  padding:8px 14px;border-radius:10px;white-space:nowrap;transition:all .2s}
+.topnav .nav-links a:hover{background:var(--pale);color:var(--primary)}
+.topnav .nav-links a.active{background:linear-gradient(150deg,var(--primary),var(--cyan));color:#fff}
+
+/* ---- 视图 ---- */
+.view{display:none;animation:viewIn .35s ease}
+.view.active{display:block}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 22px 60px}
+
+/* ---- 通用折叠 ---- */
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.22,1,.36,1)}
+.acc-body>.inner{overflow:hidden;min-height:0}
+.acc.open>.acc-body{grid-template-rows:1fr}
+.chev{transition:transform .35s;flex:none}
+.acc.open>.acc-head .chev{transform:rotate(90deg)}
+
+/* ---- 章 ---- */
+.chapter{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:22px;box-shadow:var(--shadow);overflow:hidden}
+.ch-head{display:flex;align-items:center;gap:14px;padding:20px 24px;cursor:pointer;
+  background:linear-gradient(90deg,var(--primary),var(--cyan));color:#ecfeff}
+.ch-num{font-family:var(--font-title);font-size:22px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+  border-radius:10px;padding:4px 14px;letter-spacing:.08em}
+.ch-name{font-family:var(--font-title);font-size:20px;letter-spacing:.08em;flex:1}
+.ch-head .chev{stroke:#e6fbff}
+.ch-body .inner{padding:8px 18px 16px}
+
+/* ---- 小节 ---- */
+.section{border:1px solid var(--line);border-radius:12px;margin-top:12px;background:var(--pale-2)}
+.sec-head{display:flex;align-items:center;gap:10px;padding:14px 18px;cursor:pointer}
+.sec-head .bar{width:5px;height:20px;border-radius:3px;background:var(--cyan)}
+.sec-head h3{font-family:var(--font-title);font-size:17px;color:var(--primary-d);flex:1;letter-spacing:.04em}
+.sec-head .chev{stroke:var(--cyan)}
+.sec-body .inner{padding:2px 16px 14px}
+
+/* ---- 知识点 ---- */
+.kp{background:#fff;border:1px solid var(--line);border-radius:11px;margin-top:12px}
+.kp-head{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer}
+.kp-head h4{font-family:var(--font-kai);font-size:16.5px;font-weight:bold;flex:1;color:var(--ink)}
+.kp-head .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.kp-head .chev{stroke:var(--primary)}
+.kp-body .inner{padding:0 18px 18px}
+.define{font-size:15.5px;padding:10px 14px;background:var(--pale);border-left:4px solid var(--cyan);border-radius:0 8px 8px 0}
+.plain{margin-top:12px;background:#fffbeb;border:1px solid #fde68a;border-left:4px solid var(--major);border-radius:0 10px 10px 0;
+  padding:12px 16px;font-family:var(--font-kai);font-size:15.5px}
+.plain .p-t{font-family:var(--font-title);color:#b45309;display:block;margin-bottom:4px;letter-spacing:.1em}
+.key-list{margin-top:12px;padding-left:4px}
+.key-list li{list-style:none;position:relative;padding-left:20px;margin-top:7px;font-size:15px}
+.key-list li::before{content:"";position:absolute;left:2px;top:12px;width:8px;height:8px;border-radius:2px;background:var(--cyan-l);transform:rotate(45deg)}
+
+/* ---- 标签 ---- */
+.tag{display:inline-block;font-family:var(--font-kai);font-size:13px;padding:2px 11px;border-radius:12px;white-space:nowrap;border:1px solid transparent}
+.tag.must{color:var(--t-must);background:#fef2f2;border-color:#fecaca}
+.tag.hot{color:var(--t-hot);background:#fff7ed;border-color:#fed7aa}
+.tag.hard{color:var(--t-hard);background:#f5f3ff;border-color:#ddd6fe}
+.tag.easy{color:var(--t-easy);background:#ecfdf5;border-color:#a7f3d0}
+.tag.know{color:var(--t-know);background:#f8fafc;border-color:#e2e8f0}
+
+/* ---- 对比表 / 图解 ---- */
+.cmp{width:100%;border-collapse:collapse;margin-top:12px;font-size:14.5px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cmp th{background:linear-gradient(150deg,var(--primary),var(--cyan));color:#fff;padding:10px 14px;text-align:left;font-family:var(--font-title)}
+.cmp td{padding:9px 14px;border-bottom:1px solid #e6f1f5}
+.cmp tr:last-child td{border-bottom:none}
+.figure{border:1px solid var(--line);border-radius:12px;margin-top:14px;background:#fff;overflow:hidden}
+.fig-bar{display:flex;align-items:center;gap:12px;padding:11px 16px;background:var(--pale-2);border-bottom:1px solid var(--line)}
+.f-title{font-family:var(--font-title);font-size:15px;color:var(--primary-d);flex:1}
+.fig-switch{border:1px solid var(--line);background:#fff;color:var(--primary-d);border-radius:16px;padding:5px 14px;cursor:pointer;font-size:13px;font-family:var(--font-kai)}
+.fig-stage{padding:16px;display:grid;place-items:center}
+.fig-note{padding:8px 16px 14px;font-family:var(--font-kai);font-size:13.5px;color:var(--ink-2)}
+
+/* ---- 首页 ---- */
+.home-hero{background:linear-gradient(150deg,#083344,#0e5066 60%,var(--primary));border-radius:22px;padding:42px 38px;color:#e6fbff;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.home-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.35),transparent 70%)}
+.home-hero h2{font-family:var(--font-title);font-size:clamp(24px,4vw,34px);letter-spacing:.1em;position:relative;z-index:1}
+.home-hero p{font-family:var(--font-kai);margin-top:14px;color:#b9e6f2;max-width:660px;line-height:1.9;position:relative;z-index:1}
+.hero-actions{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;font-family:var(--font-kai);font-size:15px;padding:11px 22px;border-radius:24px;transition:all .22s;text-decoration:none}
+.btn-primary{background:#22d3ee;color:#06303d;font-weight:bold}
+.btn-primary:hover{background:#67e8f9;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#e6fbff;border:1px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.22)}
+.btn-line{background:#fff;color:var(--primary-d);border:1px solid var(--line);box-shadow:var(--shadow-s)}
+.btn-line:hover{border-color:var(--cyan);color:var(--cyan)}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:22px}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow-s)}
+.sc-label{font-family:var(--font-kai);color:var(--ink-2);font-size:14px}
+.sc-value{font-family:var(--font-title);font-size:30px;color:var(--primary-d);margin-top:6px}
+.sc-sub{font-size:13px;color:var(--t-know);margin-top:4px;font-family:var(--font-kai)}
+.section-title{font-family:var(--font-title);font-size:20px;color:var(--primary-d);margin:34px 0 14px;display:flex;align-items:center;gap:10px;letter-spacing:.05em}
+.section-title::before{content:"";width:6px;height:22px;border-radius:3px;background:linear-gradient(var(--primary),var(--cyan))}
+.progress-bar{height:10px;background:#e3f2f7;border-radius:6px;overflow:hidden;margin-top:10px}
+.progress-bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--cyan-l));border-radius:6px;transition:width .6s cubic-bezier(.22,1,.36,1)}
+.chip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.chip-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:all .22s;box-shadow:var(--shadow-s);text-decoration:none;color:var(--ink);display:block}
+.chip-card:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 10px 24px rgba(14,116,144,.14)}
+.cc-no{font-family:var(--font-title);color:var(--cyan);font-size:14px}
+.cc-name{font-family:var(--font-kai);font-size:16px;font-weight:bold;margin-top:5px}
+.cc-meta{font-size:12.5px;color:var(--t-know);margin-top:8px}
+.chip-card.done .cc-no::after{content:" ✓";color:var(--ok)}
+.countdown-box{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.countdown-num{font-family:var(--font-title);font-size:46px;color:var(--warn);line-height:1}
+.countdown-label{font-family:var(--font-kai);color:var(--ink-2)}
+.inline-input{border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-family:var(--font-kai);font-size:14px;background:#fff;color:var(--ink)}
+
+/* ---- 测试 ---- */
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.filter-bar select{border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-family:var(--font-kai);font-size:14px;background:#fff;cursor:pointer}
+.q-summary{font-family:var(--font-kai);color:var(--ink-2);font-size:14px;margin-left:auto}
+.q-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:16px;box-shadow:var(--shadow-s)}
+.q-head{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.q-index{font-family:var(--font-title);color:var(--primary);font-weight:bold;flex:none}
+.q-text{font-family:var(--font-kai);font-size:16.5px;font-weight:bold;flex:1;min-width:200px;line-height:1.7}
+.q-badges{display:flex;gap:6px;flex-wrap:wrap}
+.stars{color:var(--major);letter-spacing:1px;font-size:13px}
+.opt-list{margin-top:16px;display:grid;gap:10px}
+.opt{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 16px;cursor:pointer;transition:all .18s;font-family:var(--font-kai);font-size:15.5px;background:#fbfdfe}
+.opt:hover{border-color:var(--cyan);background:var(--pale)}
+.opt-key{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);flex:none;display:grid;place-items:center;font-size:13px;color:var(--ink-2)}
+.opt.selected{border-color:var(--primary);background:var(--pale)}
+.opt.selected .opt-key{background:var(--primary);color:#fff;border-color:var(--primary)}
+.opt.correct{border-color:var(--ok);background:#ecfdf5}
+.opt.correct .opt-key{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:#fef2f2}
+.opt.wrong .opt-key{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt.disabled{cursor:default;pointer-events:none}
+.q-exp{margin-top:14px;padding:14px 16px;border-radius:10px;background:#f0f9ff;border-left:4px var(--cyan) solid;font-family:var(--font-kai);font-size:14.5px;display:none;line-height:1.8}
+.q-exp.show{display:block}
+.qe-t{font-family:var(--font-title);color:var(--primary-d);display:block;margin-bottom:4px}
+.q-actions{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.mini-btn{border:1px solid var(--line);background:#fff;color:var(--primary-d);border-radius:18px;padding:7px 16px;cursor:pointer;font-family:var(--font-kai);font-size:13.5px;transition:all .2s}
+.mini-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.result-banner{border-radius:16px;padding:24px;text-align:center;margin-bottom:18px;color:#fff;display:none}
+.result-banner.show{display:block}
+.rb-score{font-family:var(--font-title);font-size:44px}
+.result-banner.good{background:linear-gradient(150deg,#059669,#10b981)}
+.result-banner.mid{background:linear-gradient(150deg,#d97706,#f59e0b)}
+.result-banner.low{background:linear-gradient(150deg,#dc2626,#ef4444)}
+
+/* ---- 考试 ---- */
+.exam-setup{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:var(--shadow-s)}
+.exam-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.exam-mode{border:1px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;transition:all .2s;background:#fbfdfe}
+.exam-mode:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.exam-mode h4{font-family:var(--font-title);color:var(--primary-d);font-size:17px}
+.exam-mode p{font-family:var(--font-kai);font-size:13.5px;color:var(--ink-2);margin-top:8px;line-height:1.7}
+.exam-bar{position:sticky;top:var(--nav-h);z-index:40;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;display:flex;align-items:center;gap:14px;margin-bottom:16px;box-shadow:var(--shadow-s)}
+.exam-timer{font-family:var(--font-title);font-size:22px;color:var(--bad);font-variant-numeric:tabular-nums}
+
+/* ---- 错题 ---- */
+.empty-state{text-align:center;padding:60px 20px;color:var(--t-know);font-family:var(--font-kai)}
+.es-icon{font-size:52px;margin-bottom:12px}
+.wrong-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:14px;box-shadow:var(--shadow-s)}
+.wi-meta{font-size:13px;color:var(--t-know);font-family:var(--font-kai);margin-bottom:8px}
+
+/* ---- 计划 ---- */
+.plan-day{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:14px;box-shadow:var(--shadow-s)}
+.plan-day.done{background:#f6fef9}
+.plan-day h4{font-family:var(--font-title);color:var(--primary-d);font-size:17px;display:flex;align-items:center;gap:10px}
+.plan-task{display:flex;gap:11px;align-items:flex-start;margin-top:11px;font-family:var(--font-kai);font-size:15px;cursor:pointer}
+.plan-task input{margin-top:5px;width:17px;height:17px;accent-color:var(--primary);flex:none}
+.plan-task.done{color:var(--t-know);text-decoration:line-through}
+
+/* ---- 速记 tab ---- */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab-btn{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:20px;padding:9px 20px;cursor:pointer;font-family:var(--font-kai);font-size:15px;transition:all .2s}
+.tab-btn.active{background:linear-gradient(150deg,var(--primary),var(--cyan));color:#fff;border-color:transparent}
+.tab-pane{display:none}.tab-pane.active{display:block}
+.err-block{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:16px;overflow:hidden;box-shadow:var(--shadow-s)}
+.eb-head{background:linear-gradient(90deg,#7f1d1d,#dc2626);color:#fff;padding:14px 22px;font-family:var(--font-title);font-size:16.5px;display:flex;align-items:center;gap:10px}
+.eb-body{padding:18px 24px}
+.err-row{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:9px 0;border-bottom:1px dashed #e2eef3;font-family:var(--font-kai);font-size:14.5px}
+.err-row:last-child{border-bottom:none}
+.er-k{color:var(--primary-d);font-family:var(--font-title);font-size:14px}
+.err-row.bad .er-k{color:var(--bad)}.err-row.good .er-k{color:var(--ok)}
+.tpl-block{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:16px;box-shadow:var(--shadow-s)}
+.tpl-block h4{font-family:var(--font-title);color:var(--primary-d);font-size:18px;margin-bottom:12px}
+.tpl-steps{counter-reset:tpl}
+.tpl-steps li{list-style:none;position:relative;padding-left:38px;margin-top:11px;font-family:var(--font-kai);font-size:15px;line-height:1.7}
+.tpl-steps li::before{counter-increment:tpl;content:counter(tpl);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--pale);border:1px solid var(--cyan);color:var(--primary);display:grid;place-items:center;font-family:var(--font-title);font-size:13px}
+.formula-tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--shadow-s);margin-bottom:18px}
+.formula-tbl th{background:linear-gradient(150deg,var(--primary),var(--cyan));color:#fff;font-family:var(--font-title);padding:12px 16px;text-align:left;font-size:15px}
+.formula-tbl td{padding:13px 16px;border-bottom:1px solid #e6f1f5;font-family:var(--font-kai);font-size:14.5px;vertical-align:top}
+.formula-tbl tr:last-child td{border-bottom:none}
+.f-eq{font-family:"Cambria Math","Times New Roman",serif;font-size:16px;color:var(--primary-d);white-space:nowrap}
+.f-cond{color:var(--warn);font-size:13.5px}
+.sprint-list{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 24px;box-shadow:var(--shadow-s);margin-bottom:16px}
+.sprint-list li{list-style:none;padding:11px 0;border-bottom:1px dashed #e2eef3;font-family:var(--font-kai);font-size:15px;line-height:1.7}
+.sprint-list li:last-child{border-bottom:none}
+.sprint-list li b{color:var(--primary-d)}
+
+/* ---- 响应式 ---- */
+@media (max-width:760px){
+  .wrap{padding:20px 14px 50px}
+  .home-hero{padding:30px 22px}
+  .q-card,.wrong-item,.tpl-block,.plan-day{padding:18px 16px}
+  .err-row{grid-template-columns:1fr;gap:4px}
+  .formula-tbl{display:block;overflow-x:auto}
+  .topnav{padding:0 12px}
+  .topnav .brand{margin-right:8px;font-size:16px}
+  .topnav .nav-links a{padding:7px 10px;font-size:14px}
+}
+
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand"><span class="logo">高数上</span>高等数学上复习系统</div>
+  <div class="nav-links" id="navLinks">
+    <a href="#/home" data-route="home">首页</a>
+    <a href="#/study" data-route="study">章节学习</a>
+    <a href="#/quiz" data-route="quiz">在线测试</a>
+    <a href="#/exam" data-route="exam">模拟考试</a>
+    <a href="#/wrong" data-route="wrong">错题本</a>
+    <a href="#/sprint" data-route="sprint">速记专区</a>
+    <a href="#/plan" data-route="plan">学习计划</a>
+    <a href="../courses/" style="color:#fff;background:linear-gradient(150deg,var(--primary),var(--cyan));margin-left:6px">课程中心</a>
+  </div>
+</nav>
+
+<!-- 首页 -->
+<div class="view" id="view-home">
+  <div class="wrap">
+    <div class="home-hero">
+      <h2>高等数学上 · 期末复习系统</h2>
+      <p>以同济大学《高等数学》上册为蓝本，覆盖函数与极限、连续与导数、求导法则与微分、中值定理与导数应用、不定积分、定积分以及定积分应用与反常积分。按“理解概念 → 掌握方法 → 学会解题 → 发现错误 → 综合训练 → 考前复习”的路径，把极限、求导、积分三大运算转化为解题与应考能力。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#/study">开始复习 →</a>
+        <a class="btn btn-ghost" href="#/quiz">知识点自测</a>
+        <a class="btn btn-ghost" href="#/exam">模拟考试</a>
+      </div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="sc-label">章节进度</div><div class="sc-value" id="homeChDone">0</div><div class="sc-sub">已完成章节</div></div>
+      <div class="stat-card"><div class="sc-label">题库规模</div><div class="sc-value" id="homeBank">0</div><div class="sc-sub">在线测试题</div></div>
+      <div class="stat-card"><div class="sc-label">测试正确率</div><div class="sc-value" id="homeRate">--</div><div class="sc-sub">累计作答</div></div>
+      <div class="stat-card"><div class="sc-label">错题本</div><div class="sc-value" id="homeWrong">0</div><div class="sc-sub">待攻克错题</div></div>
+    </div>
+    <div class="section-title">整体复习进度</div>
+    <div class="stat-card">
+      <div style="display:flex;justify-content:space-between;font-family:var(--font-kai);font-size:14px;color:var(--ink-2)"><span>章节内容掌握情况</span><span id="homePct">0%</span></div>
+      <div class="progress-bar"><i id="homeBar" style="width:0%"></i></div>
+    </div>
+    <div class="section-title">考前倒计时</div>
+    <div class="stat-card countdown-box">
+      <div class="countdown-num" id="cdNum">--</div>
+      <div class="countdown-label">天<br><span style="font-size:12.5px;color:var(--t-know)">距离考试</span></div>
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <input type="date" class="inline-input" id="examDateInput">
+        <button class="mini-btn" id="saveExamDate" type="button">保存考试日期</button>
+      </div>
+    </div>
+    <div class="section-title">知识体系 · 点击进入章节</div>
+    <div class="chip-grid" id="homeChips"></div>
+  </div>
+</div>
+
+<!-- 在线测试 -->
+<div class="view" id="view-quiz">
+  <div class="wrap">
+    <div class="section-title" style="margin-top:4px">知识点在线自测</div>
+    <div class="filter-bar">
+      <select id="fCh"><option value="0">全部章节</option></select>
+      <select id="fType"><option value="0">全部题型</option><option value="single">选择题</option><option value="judge">判断题</option></select>
+      <select id="fLevel"><option value="0">全部难度</option><option value="1">★ 基础题</option><option value="2">★★ 提高题</option><option value="3">★★★ 综合题</option></select>
+      <button class="mini-btn" id="quizStart" type="button">开始练习</button>
+      <span class="q-summary" id="quizSummary"></span>
+    </div>
+    <div class="result-banner" id="quizBanner"><div class="rb-score" id="rbScore"></div><div id="rbText" style="font-family:var(--font-kai);margin-top:6px"></div></div>
+    <div id="quizMount"></div>
+    <div style="text-align:center;margin-top:8px"><button class="btn btn-line" id="quizRetry" type="button" style="display:none">再练一遍</button></div>
+  </div>
+</div>
+
+<!-- 模拟考试 -->
+<div class="view" id="view-exam">
+  <div class="wrap">
+    <div class="section-title" style="margin-top:4px">综合模拟考试</div>
+    <div class="exam-setup" id="examSetup">
+      <p style="font-family:var(--font-kai);color:var(--ink-2)">从题库随机抽题组卷，限时作答、交卷评分。以下试卷为基于课程重点的预测性练习，不代表真实考试真题。</p>
+      <div class="exam-modes">
+        <div class="exam-mode" data-mode="basic"><h4>基础模拟卷</h4><p>覆盖核心知识，以基础与提高题为主，用于查漏补缺。</p></div>
+        <div class="exam-mode" data-mode="advanced"><h4>进阶模拟卷</h4><p>提高与综合题占比更高，强化综合计算与分析。</p></div>
+        <div class="exam-mode" data-mode="keynote"><h4>考前押重点卷</h4><p>优先抽取高频考点题，围绕必考结论集中训练。</p></div>
+      </div>
+    </div>
+    <div id="examPanel" style="display:none">
+      <div class="exam-bar">
+        <div class="exam-timer" id="examTimer">00:00</div>
+        <div style="font-family:var(--font-kai);font-size:14px;color:var(--ink-2)" id="examInfo"></div>
+        <button class="btn btn-primary" id="examSubmit" type="button" style="margin-left:auto;padding:8px 18px">交卷</button>
+      </div>
+      <div id="examMount"></div>
+      <div class="result-banner" id="examBanner"><div class="rb-score" id="examScore"></div><div id="examText" style="font-family:var(--font-kai);margin-top:6px"></div></div>
+    </div>
+    <div style="text-align:center;margin-top:14px"><button class="btn btn-line" id="examBack" type="button" style="display:none">返回选择试卷</button></div>
+  </div>
+</div>
+
+<!-- 错题本 -->
+<div class="view" id="view-wrong">
+  <div class="wrap">
+    <div class="section-title" style="margin-top:4px">我的错题本</div>
+    <div class="filter-bar">
+      <button class="mini-btn" id="wrongClear" type="button">清空错题本</button>
+      <span class="q-summary" id="wrongSummary"></span>
+    </div>
+    <div id="wrongMount"></div>
+  </div>
+</div>
+
+<!-- 学习计划 -->
+<div class="view" id="view-plan">
+  <div class="wrap">
+    <div class="section-title" style="margin-top:4px">7 天复习计划</div>
+    <div class="stat-card" style="margin-bottom:18px">
+      <div style="display:flex;justify-content:space-between;font-family:var(--font-kai);font-size:14px;color:var(--ink-2)"><span>每日任务完成情况</span><span id="planPct">0%</span></div>
+      <div class="progress-bar"><i id="planBar" style="width:0%"></i></div>
+    </div>
+    <div id="planMount"></div>
+  </div>
+</div>
+
+<!-- 速记专区 -->
+<div class="view" id="view-sprint">
+  <div class="wrap">
+    <div class="section-title" style="margin-top:4px">考前速记 · 高频易错 · 解题模板 · 公式大全</div>
+<div class="tabs" id="sprintTabs">
+  <button class="tab-btn active" data-tab="t1" type="button">考前速记</button>
+  <button class="tab-btn" data-tab="t2" type="button">高频易错</button>
+  <button class="tab-btn" data-tab="t3" type="button">解题模板</button>
+  <button class="tab-btn" data-tab="t4" type="button">公式大全</button>
+</div>
+
+<div class="tab-pane active" id="t1">
+  <ul class="sprint-list">
+    <li><b>极限存在：</b>左右极限都存在且相等；极限具有唯一、有界、保号性。</li>
+    <li><b>两个重要极限：</b>lim sin x/x=1；lim(1+1/x)^x=e。</li>
+    <li><b>等价无穷小：</b>sin x∼x、tan x∼x、e^x−1∼x、ln(1+x)∼x，乘除可替换。</li>
+    <li><b>连续与可导：</b>可导必连续，连续未必可导；间断分第一类（可去/跳跃）与第二类。</li>
+    <li><b>求导：</b>(x^n)′=n x^(n−1)、(uv)′=u′v+uv′、复合用链式、隐函数两边求导。</li>
+    <li><b>中值定理：</b>罗尔 f′=0、拉格朗日 f(b)−f(a)=f′(ξ)(b−a)。</li>
+    <li><b>洛必达：</b>仅 0/0、∞/∞ 型，分别求导再取极限。</li>
+    <li><b>积分：</b>∫x^n=x^(n+1)/(n+1)+C；∫u dv=uv−∫v du；∫ₐ^b=F(b)−F(a)。</li>
+    <li><b>应用：</b>面积 ∫(f−g)、旋转体 π∫f²、弧长 ∫√(1+f′²)。</li>
+  </ul>
+</div>
+
+<div class="tab-pane" id="t2">
+  <div class="err-block">
+    <div class="eb-head">易错点 1 · 等价无穷小替换</div>
+    <div class="eb-body">
+      <div class="err-row bad"><span class="er-k">错误认识</span><span>在加减运算中也直接替换等价无穷小，导致结果错误。</span></div>
+      <div class="err-row good"><span class="er-k">正确结论</span><span>等价替换只在整体乘除结构中安全；加减情形应通分、洛必达或用泰勒展开。</span></div>
+    </div>
+  </div>
+  <div class="err-block">
+    <div class="eb-head">易错点 2 · 洛必达条件</div>
+    <div class="eb-body">
+      <div class="err-row bad"><span class="er-k">错误认识</span><span>不判断类型就用洛必达，或对极限已存在的式子反复求导。</span></div>
+      <div class="err-row good"><span class="er-k">正确结论</span><span>必须是 0/0 或 ∞/∞ 型；若求导后极限不存在（非无穷），洛必达失效，需换方法。</span></div>
+    </div>
+  </div>
+  <div class="err-block">
+    <div class="eb-head">易错点 3 · 极值与最值</div>
+    <div class="eb-body">
+      <div class="err-row bad"><span class="er-k">错误认识</span><span>把 f′=0 的点都当极值点，或求最值时漏掉端点。</span></div>
+      <div class="err-row good"><span class="er-k">正确结论</span><span>驻点还要看 f′ 是否变号才是极值；闭区间最值需比较所有驻点与端点。</span></div>
+    </div>
+  </div>
+  <div class="err-block">
+    <div class="eb-head">易错点 4 · 积分常数与换限</div>
+    <div class="eb-body">
+      <div class="err-row bad"><span class="er-k">错误认识</span><span>不定积分漏写 C，或定积分换元后不换上下限。</span></div>
+      <div class="err-row good"><span class="er-k">正确结论</span><span>不定积分结果必须加 C；定积分换元同时更换对应上下限，可不必回代。</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="tab-pane" id="t3">
+  <div class="tpl-block">
+    <h4>模板一 · 求极限</h4>
+    <ol class="tpl-steps">
+      <li>先代入判断类型（确定/0/0/∞/∞ 等）。</li>
+      <li>能化简先因式分解、通分、有理化。</li>
+      <li>乘除用等价无穷小，未定式用洛必达，复杂用泰勒。</li>
+      <li>得到结果并检查左右极限是否一致。</li>
+    </ol>
+  </div>
+  <div class="tpl-block">
+    <h4>模板二 · 导数应用讨论函数性态</h4>
+    <ol class="tpl-steps">
+      <li>确定定义域，求 f′ 并解 f′=0 得驻点。</li>
+      <li>用驻点划分区间，列表判断 f′ 符号定增减与极值。</li>
+      <li>求 f″，判断凹凸并定拐点。</li>
+      <li>结合端点与渐近线，画出图像或求最值。</li>
+    </ol>
+  </div>
+  <div class="tpl-block">
+    <h4>模板三 · 定积分计算</h4>
+    <ol class="tpl-steps">
+      <li>先求被积函数的原函数（换元/分部）。</li>
+      <li>定积分换元则同步换上下限。</li>
+      <li>用牛顿-莱布尼茨代入上下限相减。</li>
+      <li>反常积分先写极限再按定积分计算。</li>
+    </ol>
+  </div>
+</div>
+
+<div class="tab-pane" id="t4">
+  <table class="formula-tbl">
+    <thead><tr><th>公式</th><th>含义</th><th>条件</th></tr></thead>
+    <tbody>
+      <tr><td class="f-eq">lim sin x/x=1</td><td>重要极限一</td><td class="f-cond">x→0</td></tr>
+      <tr><td class="f-eq">lim(1+1/x)^x=e</td><td>重要极限二</td><td class="f-cond">x→∞</td></tr>
+      <tr><td class="f-eq">(x^n)′=n x^(n−1)</td><td>幂函数求导</td><td class="f-cond">n 常数</td></tr>
+      <tr><td class="f-eq">(uv)′=u′v+uv′</td><td>乘积求导</td><td class="f-cond">可导</td></tr>
+      <tr><td class="f-eq">∫x^n dx=x^(n+1)/(n+1)+C</td><td>幂函数积分</td><td class="f-cond">n≠−1</td></tr>
+      <tr><td class="f-eq">∫u dv=uv−∫v du</td><td>分部积分</td><td class="f-cond">连续可导</td></tr>
+      <tr><td class="f-eq">∫ₐ^b f=F(b)−F(a)</td><td>牛顿-莱布尼茨</td><td class="f-cond">F′=f</td></tr>
+    </tbody>
+  </table>
+</div>
+
+  </div>
+</div>
+
+<!-- 章节学习 -->
+<div class="view" id="view-study">
+<main>
+<!-- ===== 章节学习：高等数学上 ===== -->
+<section class="chapter acc" id="ch1">
+  <div class="ch-head acc-head"><span class="ch-num">第一章</span><span class="ch-name">函数与极限</span>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ch-body acc-body"><div class="inner">
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>1.1 极限概念与无穷小</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>数列/函数极限、左右极限与无穷小</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">lim x_n=a 表示 n→∞ 时 x_n 无限接近 a；函数极限 lim(x→x0) f(x)=A。左右极限都存在且相等是极限存在的充要条件。无穷小是极限为 0 的变量，无穷大是绝对值无限增大；无穷小与无穷大互为倒数（非零时）。</p>
+            <ul class="key-list">
+              <li>极限唯一、有界、保号</li>
+              <li>有限个无穷小之和/积仍为无穷小；无穷小乘有界量仍为无穷小</li>
+            </ul>
+          </div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>1.2 极限运算、重要极限与无穷小比较</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>四则法则、夹逼准则与两个重要极限</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">两个重要极限：lim(x→0) sin x/x=1；lim(x→∞)(1+1/x)^x=e（或 lim(x→0)(1+x)^(1/x)=e）。夹逼准则：g≤f≤h 且 g、h 极限相同则 f 极限相同。无穷小比较：lim α/β=0 称 α 是 β 的高阶无穷小，=1 为等价，=c 为同阶。</p>
+            <div class="plain"><span class="p-t">大白话</span>等价无穷小在乘除中可替换以简化计算（如 sin x∼x、e^x−1∼x），但加减中不能随便替换。</div>
+          </div></div>
+        </div>
+      </div></div>
+    </div>
+
+  </div></div>
+</section>
+
+<section class="chapter acc" id="ch2">
+  <div class="ch-head acc-head"><span class="ch-num">第二章</span><span class="ch-name">连续与导数概念</span>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ch-body acc-body"><div class="inner">
+    <div class="kp acc">
+      <div class="kp-head acc-head"><h4>连续性、间断点与导数定义</h4><span class="tags"><span class="tag must">必考</span></span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="kp-body acc-body"><div class="inner">
+        <p class="define">连续要求 lim(x→x0)f(x)=f(x0)；间断点分可去、跳跃（第一类，左右极限存在）与无穷、振荡（第二类）。导数 f′(x0)=lim(h→0)[f(x0+h)−f(x0)]/h，几何上是切线斜率。可导一定连续，连续不一定可导（如 |x| 在 0 点）。</p>
+        <ul class="key-list">
+          <li>第一类间断：左右极限都存在（可去/跳跃）</li>
+          <li>导数物理意义：瞬时变化率</li>
+        </ul>
+      </div></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="chapter acc" id="ch3">
+  <div class="ch-head acc-head"><span class="ch-num">第三章</span><span class="ch-name">求导法则与微分</span>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ch-body acc-body"><div class="inner">
+    <div class="kp acc">
+      <div class="kp-head acc-head"><h4>求导公式、复合/隐函数/参数方程与微分</h4><span class="tags"><span class="tag must">必考</span></span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="kp-body acc-body"><div class="inner">
+        <p class="define">基本公式：(x^n)′=n x^(n−1)、(sin x)′=cos x、(e^x)′=e^x、(ln x)′=1/x。四则：(uv)′=u′v+uv′，(u/v)′=(u′v−uv′)/v²。链式法则 [f(g)]′=f′(g)g′。隐函数两边对 x 求导，参数方程 dy/dx=(dy/dt)/(dx/dt)。微分 dy=f′(x)dx。</p>
+        <div class="plain"><span class="p-t">大白话</span>复合函数求导像剥洋葱，一层一层乘进去；隐函数求导把 y 当 x 的函数、记得 y′。</div>
+      </div></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="chapter acc" id="ch4">
+  <div class="ch-head acc-head"><span class="ch-num">第四章</span><span class="ch-name">微分中值定理与导数的应用</span>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ch-body acc-body"><div class="inner">
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>4.1 中值定理、洛必达与泰勒</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>罗尔、拉格朗日、柯西中值定理</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">罗尔：f 闭连续开可导且端点相等，则存在 ξ 使 f′(ξ)=0；拉格朗日 f(b)−f(a)=f′(ξ)(b−a)；柯西是参数形式推广。洛必达法则用于 0/0、∞/∞ 型，对分子分母分别求导再取极限。泰勒公式用多项式逼近函数：f(x)=Σ f^(n)(a)/n!·(x−a)^n + 余项。</p>
+          </div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>4.2 单调性、极值、凹凸与拐点</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>用导数研究函数性态</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">f′&gt;0 单调增、f′&lt;0 单调减；f′=0 且 f′ 变号处为极值点（左正右负极大、左负右正极小）。f″&gt;0 凹（下凸）、f″&lt;0 凸，f″ 变号处为拐点。闭区间最值在驻点或端点处取得。</p>
+            <div class="plain"><span class="p-t">大白话</span>一阶导数管升降与极值，二阶导数管弯曲方向与拐点，列表讨论最清楚。</div>
+          </div></div>
+        </div>
+      </div></div>
+    </div>
+
+  </div></div>
+</section>
+
+<section class="chapter acc" id="ch5">
+  <div class="ch-head acc-head"><span class="ch-num">第五章</span><span class="ch-name">不定积分</span>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ch-body acc-body"><div class="inner">
+    <div class="kp acc">
+      <div class="kp-head acc-head"><h4>原函数、换元法与分部积分</h4><span class="tags"><span class="tag must">必考</span></span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="kp-body acc-body"><div class="inner">
+        <p class="define">∫f(x)dx=F(x)+C，其中 F′=f。基本积分：∫x^n dx=x^(n+1)/(n+1)+C（n≠−1）、∫1/x dx=ln|x|+C。第一类换元（凑微分）把复合结构凑成 d 内函数；第二类换元做变量代换。分部积分 ∫u dv=uv−∫v du。</p>
+        <ul class="key-list">
+          <li>分部选 u 顺序：反、对、幂、三、指（LIATE）</li>
+          <li>结果务必加常数 C</li>
+        </ul>
+      </div></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="chapter acc" id="ch6">
+  <div class="ch-head acc-head"><span class="ch-num">第六章</span><span class="ch-name">定积分</span>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ch-body acc-body"><div class="inner">
+    <div class="kp acc">
+      <div class="kp-head acc-head"><h4>定积分定义、牛顿-莱布尼茨与反常积分</h4><span class="tags"><span class="tag must">必考</span></span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="kp-body acc-body"><div class="inner">
+        <p class="define">定积分 ∫ₐ^b f=lim Σf(ξ_i)Δx，几何上是曲线下面积的代数和。牛顿-莱布尼茨公式 ∫ₐ^b f=F(b)−F(a)，把定积分与原函数联系起来。定积分换元要换限。反常积分处理无穷区间或无界函数，用极限定义，可能收敛或发散。</p>
+        <div class="plain"><span class="p-t">大白话</span>定积分就是先求不定积分得到原函数，再代入上下限相减；换元时上下限跟着变。</div>
+      </div></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="chapter acc" id="ch7">
+  <div class="ch-head acc-head"><span class="ch-num">第七章</span><span class="ch-name">定积分的应用与反常积分</span>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ch-body acc-body"><div class="inner">
+    <div class="kp acc">
+      <div class="kp-head acc-head"><h4>面积、体积、弧长与物理应用</h4><span class="tags"><span class="tag hot">高频</span></span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="kp-body acc-body"><div class="inner">
+        <p class="define">直角坐标面积 A=∫ₐ^b [f(x)−g(x)]dx；旋转体体积圆盘法 V=π∫ₐ^b f² dx、圆柱壳法；弧长 s=∫ₐ^b √(1+f′²)dx。物理上用于求变力做功、液体压力、质心等，思路都是"微元 dQ 后积分"。</p>
+        <ul class="key-list">
+          <li>微元法：取微元、写关系、定限积分</li>
+          <li>旋转体绕 x 轴用圆盘、绕 y 轴可用壳法</li>
+        </ul>
+      </div></div>
+    </div>
+  </div></div>
+</section>
+
+</main>
+</div>
+
+<script>
+var COURSE={
+  key:"math1",
+  name:"高等数学上",
+  brand:"高数上",
+  intro:"以同济大学《高等数学》上册为蓝本，覆盖函数与极限、连续与导数、求导法则与微分、中值定理与导数应用、不定积分、定积分以及定积分应用与反常积分。按“理解概念 → 掌握方法 → 学会解题 → 发现错误 → 综合训练 → 考前复习”的路径，把极限、求导、积分三大运算转化为解题与应考能力。",
+  theme:{"--primary":"#b45309","--primary-d":"#92400e","--cyan":"#d97706","--cyan-l":"#fcd34d"},
+  examCount:20, examMinutes:40,
+  chapters:[
+    {id:1,name:"函数与极限"},
+    {id:2,name:"连续与导数概念"},
+    {id:3,name:"求导法则与微分"},
+    {id:4,name:"微分中值定理与导数的应用"},
+    {id:5,name:"不定积分"},
+    {id:6,name:"定积分"},
+    {id:7,name:"定积分的应用与反常积分"}
+  ],
+  plan:[
+    {day:"第 1 天 · 函数与极限",tasks:["复习函数性质与初等函数","掌握极限定义与运算法则","会用两个重要极限与无穷小比较","完成第 1 章自测"]},
+    {day:"第 2 天 · 连续与导数",tasks:["理解连续与间断点分类","掌握导数定义与几何意义","会判断可导与连续关系","完成第 2 章练习"]},
+    {day:"第 3 天 · 求导与微分",tasks:["熟练基本求导公式","掌握复合/隐函数/参数方程求导","会求高阶导数与微分","完成第 3 章练习"]},
+    {day:"第 4 天 · 中值定理应用",tasks:["掌握三大中值定理","会用洛必达与泰勒","判断单调性极值凹凸拐点","完成第 4 章提高题"]},
+    {day:"第 5 天 · 不定积分",tasks:["理解原函数与积分性质","掌握两类换元法","熟练分部积分","完成第 5 章练习"]},
+    {day:"第 6 天 · 定积分",tasks:["理解定积分定义与性质","掌握牛顿-莱布尼茨公式","会换元分部并了解反常积分","完成第 6 章提高题"]},
+    {day:"第 7 天 · 积分应用冲刺",tasks:["会求面积、体积、弧长","了解物理应用","完成一套模拟考试","回顾错题与速记"]}
+  ]
+};
+
+var BANK_FULL = [{"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "极限", "q": "函数极限存在的充要条件是？", "opts": ["左右极限相等", "函数有定义", "连续", "可导"], "a": 0, "exp": "左右极限都存在且相等。", "id": 1}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "无穷小", "q": "极限为 0 的变量称为？", "opts": ["无穷小", "无穷大", "常数", "有界量"], "a": 0, "exp": "无穷小定义。", "id": 2}, {"ch": 1, "type": "judge", "lv": 1, "hot": 0, "kp": "无穷小", "q": "无穷小与有界变量的乘积仍为无穷小。", "opts": ["正确", "错误"], "a": 0, "exp": "无穷小性质。", "id": 3}, {"ch": 1, "type": "single", "lv": 2, "hot": 1, "kp": "重要极限", "q": "lim(x→0) sin x/x=？", "opts": ["1", "0", "e", "∞"], "a": 0, "exp": "重要极限一。", "id": 4}, {"ch": 1, "type": "single", "lv": 2, "hot": 1, "kp": "重要极限", "q": "lim(x→∞)(1+1/x)^x=？", "opts": ["e", "1", "0", "∞"], "a": 0, "exp": "重要极限二。", "id": 5}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "等价无穷小", "q": "x→0 时与 sin x 等价的是？", "opts": ["x", "x²", "2x", "1"], "a": 0, "exp": "sin x∼x。", "id": 6}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "连续", "q": "函数在一点连续要求极限值等于？", "opts": ["该点函数值", "0", "1", "导数"], "a": 0, "exp": "lim f=f(x0)。", "id": 7}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "间断点", "q": "左右极限都存在的间断点属于？", "opts": ["第一类", "第二类", "无穷型", "振荡型"], "a": 0, "exp": "第一类含可去/跳跃。", "id": 8}, {"ch": 2, "type": "single", "lv": 2, "hot": 1, "kp": "可导", "q": "可导与连续的关系是？", "opts": ["可导必连续", "连续必可导", "二者无关", "连续必不可导"], "a": 0, "exp": "可导蕴含连续。", "id": 9}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "求导", "q": "(x^n)′=？", "opts": ["n x^(n−1)", "x^(n−1)", "n x^n", "1"], "a": 0, "exp": "幂函数求导。", "id": 10}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "求导", "q": "常数的导数为？", "opts": ["0", "1", "常数本身", "∞"], "a": 0, "exp": "常数导数 0。", "id": 11}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "乘积求导", "q": "(uv)′=？", "opts": ["u′v+uv′", "u′v′", "u+v", "uv"], "a": 0, "exp": "乘积法则。", "id": 12}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "复合求导", "q": "复合函数求导用？", "opts": ["链式法则", "加法", "积分", "取反"], "a": 0, "exp": "f′(g)g′。", "id": 13}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "中值定理", "q": "罗尔定理结论是存在 ξ 使 f′(ξ)=？", "opts": ["0", "1", "∞", "ξ"], "a": 0, "exp": "罗尔 f′(ξ)=0。", "id": 14}, {"ch": 4, "type": "single", "lv": 2, "hot": 1, "kp": "洛必达", "q": "洛必达法则适用于？", "opts": ["0/0、∞/∞ 型", "任何极限", "加法", "积分"], "a": 0, "exp": "未定式。", "id": 15}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "极值", "q": "f′=0 且 f′ 变号的点是？", "opts": ["极值点", "拐点", "端点", "零点"], "a": 0, "exp": "极值必要且变号。", "id": 16}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "凹凸", "q": "f″&gt;0 时曲线为？", "opts": ["凹(下凸)", "凸", "直线", "拐点"], "a": 0, "exp": "二阶导定凹凸。", "id": 17}, {"ch": 5, "type": "single", "lv": 1, "hot": 0, "kp": "不定积分", "q": "不定积分结果必须加上？", "opts": ["常数 C", "绝对值", "平方", "极限"], "a": 0, "exp": "全体原函数差常数。", "id": 18}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "分部积分", "q": "分部积分公式 ∫u dv=？", "opts": ["uv−∫v du", "uv+∫v du", "u+v", "u/v"], "a": 0, "exp": "分部积分。", "id": 19}, {"ch": 6, "type": "single", "lv": 1, "hot": 1, "kp": "定积分", "q": "牛顿-莱布尼茨公式 ∫ₐ^b f=？", "opts": ["F(b)−F(a)", "F(a)−F(b)", "F(b)", "F(a)"], "a": 0, "exp": "上下限代入。", "id": 20}, {"ch": 6, "type": "judge", "lv": 2, "hot": 0, "kp": "定积分换元", "q": "定积分换元时必须同时更换积分上下限。", "opts": ["正确", "错误"], "a": 0, "exp": "换元换限。", "id": 21}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "旋转体", "q": "曲线绕 x 轴旋转体体积用？", "opts": ["圆盘法 π∫f²", "弧长", "面积", "周长"], "a": 0, "exp": "圆盘/垫圈法。", "id": 22}, {"ch": 7, "type": "judge", "lv": 1, "hot": 0, "kp": "微元法", "q": "定积分应用的核心思想是微元法（分割、近似、求和）。", "opts": ["正确", "错误"], "a": 0, "exp": "微元法。", "id": 23}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→1) (1 x+1)/(1 x+2) 为？（保留3位小数）", "opts": ["5.000", "0.667", "1.333", "1.500"], "a": 1, "exp": "代入 x=1，=0.667。", "id": 24}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→1) (1 x+1)/(2 x+2) 为？（保留3位小数）", "opts": ["2.000", "6.000", "1.000", "0.500"], "a": 3, "exp": "代入 x=1，=0.500。", "id": 25}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→1) (2 x+1)/(1 x+2) 为？（保留3位小数）", "opts": ["1.400", "6.000", "2.000", "1.000"], "a": 3, "exp": "代入 x=1，=1.000。", "id": 26}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→1) (2 x+1)/(2 x+2) 为？（保留3位小数）", "opts": ["7.000", "0.750", "1.500", "1.333"], "a": 1, "exp": "代入 x=1，=0.750。", "id": 27}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→2) (1 x+1)/(1 x+2) 为？（保留3位小数）", "opts": ["0.750", "7.000", "1.333", "1.500"], "a": 0, "exp": "代入 x=2，=0.750。", "id": 28}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→2) (1 x+1)/(2 x+2) 为？（保留3位小数）", "opts": ["0.500", "2.000", "1.000", "9.000"], "a": 0, "exp": "代入 x=2，=0.500。", "id": 29}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→2) (2 x+1)/(1 x+2) 为？（保留3位小数）", "opts": ["1.250", "0.800", "2.500", "9.000"], "a": 0, "exp": "代入 x=2，=1.250。", "id": 30}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→2) (2 x+1)/(2 x+2) 为？（保留3位小数）", "opts": ["0.833", "1.667", "1.200", "11.000"], "a": 0, "exp": "代入 x=2，=0.833。", "id": 31}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→3) (1 x+1)/(1 x+2) 为？（保留3位小数）", "opts": ["1.600", "9.000", "0.800", "1.250"], "a": 2, "exp": "代入 x=3，=0.800。", "id": 32}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→3) (1 x+1)/(2 x+2) 为？（保留3位小数）", "opts": ["0.500", "1.000", "12.000", "2.000"], "a": 0, "exp": "代入 x=3，=0.500。", "id": 33}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→3) (2 x+1)/(1 x+2) 为？（保留3位小数）", "opts": ["1.400", "0.714", "12.000", "2.800"], "a": 0, "exp": "代入 x=3，=1.400。", "id": 34}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→3) (2 x+1)/(2 x+2) 为？（保留3位小数）", "opts": ["0.875", "1.750", "1.143", "15.000"], "a": 0, "exp": "代入 x=3，=0.875。", "id": 35}, {"ch": 1, "type": "single", "lv": 3, "hot": 0, "kp": "重要极限", "q": "(1+1/5)^5 的值（接近 e）为？（保留4位小数）", "opts": ["2.4883", "2.3883", "1.2000", "4.9766"], "a": 0, "exp": "n=5 时=2.4883，趋于 e≈2.7183。", "id": 36}, {"ch": 1, "type": "single", "lv": 3, "hot": 0, "kp": "重要极限", "q": "(1+1/10)^10 的值（接近 e）为？（保留4位小数）", "opts": ["1.1000", "2.4937", "2.5937", "5.1875"], "a": 2, "exp": "n=10 时=2.5937，趋于 e≈2.7183。", "id": 37}, {"ch": 1, "type": "single", "lv": 3, "hot": 0, "kp": "重要极限", "q": "(1+1/20)^20 的值（接近 e）为？（保留4位小数）", "opts": ["5.3066", "2.6533", "2.5533", "1.0500"], "a": 1, "exp": "n=20 时=2.6533，趋于 e≈2.7183。", "id": 38}, {"ch": 1, "type": "single", "lv": 3, "hot": 0, "kp": "重要极限", "q": "(1+1/50)^50 的值（接近 e）为？（保留4位小数）", "opts": ["2.5916", "1.0200", "5.3832", "2.6916"], "a": 3, "exp": "n=50 时=2.6916，趋于 e≈2.7183。", "id": 39}, {"ch": 1, "type": "single", "lv": 3, "hot": 0, "kp": "重要极限", "q": "(1+1/100)^100 的值（接近 e）为？（保留4位小数）", "opts": ["1.0100", "2.7048", "2.6048", "5.4096"], "a": 1, "exp": "n=100 时=2.7048，趋于 e≈2.7183。", "id": 40}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "极限代入", "q": "lim(x→1) (1 x²+x) 为？（保留整数）", "opts": ["3", "1", "2", "4"], "a": 2, "exp": "代入得 2。", "id": 41}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "极限代入", "q": "lim(x→1) (2 x²+x) 为？（保留整数）", "opts": ["2", "5", "4", "3"], "a": 3, "exp": "代入得 3。", "id": 42}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "极限代入", "q": "lim(x→1) (3 x²+x) 为？（保留整数）", "opts": ["4", "5", "6", "3"], "a": 0, "exp": "代入得 4。", "id": 43}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "极限代入", "q": "lim(x→2) (1 x²+x) 为？（保留整数）", "opts": ["5", "6", "7", "2"], "a": 1, "exp": "代入得 6。", "id": 44}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "极限代入", "q": "lim(x→2) (2 x²+x) 为？（保留整数）", "opts": ["9", "11", "4", "10"], "a": 3, "exp": "代入得 10。", "id": 45}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "极限代入", "q": "lim(x→2) (3 x²+x) 为？（保留整数）", "opts": ["6", "14", "15", "13"], "a": 1, "exp": "代入得 14。", "id": 46}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "幂函数求导", "q": "f(x)=x^2 的导数 f′(x)=n x^(n−1)，其系数 n 为？", "opts": ["2", "1", "3", "1"], "a": 0, "exp": "系数 n=2，写成 2 x^1。", "id": 47}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "幂函数求导", "q": "f(x)=x^3 的导数 f′(x)=n x^(n−1)，其系数 n 为？", "opts": ["3", "2", "4", "1"], "a": 0, "exp": "系数 n=3，写成 3 x^2。", "id": 48}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "幂函数求导", "q": "f(x)=x^4 的导数 f′(x)=n x^(n−1)，其系数 n 为？", "opts": ["4", "3", "5", "1"], "a": 0, "exp": "系数 n=4，写成 4 x^3。", "id": 49}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "幂函数求导", "q": "f(x)=x^5 的导数 f′(x)=n x^(n−1)，其系数 n 为？", "opts": ["5", "4", "6", "1"], "a": 0, "exp": "系数 n=5，写成 5 x^4。", "id": 50}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "幂函数求导", "q": "f(x)=x^6 的导数 f′(x)=n x^(n−1)，其系数 n 为？", "opts": ["6", "5", "7", "1"], "a": 0, "exp": "系数 n=6，写成 6 x^5。", "id": 51}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "幂函数求导", "q": "f(x)=x^7 的导数 f′(x)=n x^(n−1)，其系数 n 为？", "opts": ["7", "6", "8", "1"], "a": 0, "exp": "系数 n=7，写成 7 x^6。", "id": 52}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "幂函数求导", "q": "f(x)=x^8 的导数 f′(x)=n x^(n−1)，其系数 n 为？", "opts": ["8", "7", "9", "1"], "a": 0, "exp": "系数 n=8，写成 8 x^7。", "id": 53}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "幂函数求导", "q": "f(x)=x^9 的导数 f′(x)=n x^(n−1)，其系数 n 为？", "opts": ["9", "8", "10", "1"], "a": 0, "exp": "系数 n=9，写成 9 x^8。", "id": 54}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "导数值", "q": "f(x)=x^2 在 x=1 处的导数值为？", "opts": ["4", "2", "1", "3"], "a": 1, "exp": "n x^(n−1)=2×1^1=2。", "id": 55}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "导数值", "q": "f(x)=x^2 在 x=2 处的导数值为？", "opts": ["4", "6", "5", "3"], "a": 0, "exp": "n x^(n−1)=2×2^1=4。", "id": 56}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "导数值", "q": "f(x)=x^2 在 x=3 处的导数值为？", "opts": ["5", "9", "7", "6"], "a": 3, "exp": "n x^(n−1)=2×3^1=6。", "id": 57}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "导数值", "q": "f(x)=x^3 在 x=1 处的导数值为？", "opts": ["3", "1", "2", "4"], "a": 0, "exp": "n x^(n−1)=3×1^2=3。", "id": 58}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "导数值", "q": "f(x)=x^3 在 x=2 处的导数值为？", "opts": ["12", "11", "13", "8"], "a": 0, "exp": "n x^(n−1)=3×2^2=12。", "id": 59}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "导数值", "q": "f(x)=x^3 在 x=3 处的导数值为？", "opts": ["28", "26", "23", "27"], "a": 3, "exp": "n x^(n−1)=3×3^2=27。", "id": 60}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "导数值", "q": "f(x)=x^4 在 x=1 处的导数值为？", "opts": ["4", "3", "5", "1"], "a": 0, "exp": "n x^(n−1)=4×1^3=4。", "id": 61}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "导数值", "q": "f(x)=x^4 在 x=2 处的导数值为？", "opts": ["32", "33", "31", "16"], "a": 0, "exp": "n x^(n−1)=4×2^3=32。", "id": 62}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "导数值", "q": "f(x)=x^4 在 x=3 处的导数值为？", "opts": ["109", "81", "107", "108"], "a": 3, "exp": "n x^(n−1)=4×3^3=108。", "id": 63}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "导数值", "q": "f(x)=x^5 在 x=1 处的导数值为？", "opts": ["5", "6", "4", "1"], "a": 0, "exp": "n x^(n−1)=5×1^4=5。", "id": 64}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "导数值", "q": "f(x)=x^5 在 x=2 处的导数值为？", "opts": ["81", "32", "80", "79"], "a": 2, "exp": "n x^(n−1)=5×2^4=80。", "id": 65}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "导数值", "q": "f(x)=x^5 在 x=3 处的导数值为？", "opts": ["406", "404", "405", "243"], "a": 2, "exp": "n x^(n−1)=5×3^4=405。", "id": 66}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "导数值", "q": "f(x)=x^6 在 x=1 处的导数值为？", "opts": ["7", "6", "1", "5"], "a": 1, "exp": "n x^(n−1)=6×1^5=6。", "id": 67}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "导数值", "q": "f(x)=x^6 在 x=2 处的导数值为？", "opts": ["64", "192", "191", "193"], "a": 1, "exp": "n x^(n−1)=6×2^5=192。", "id": 68}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "导数值", "q": "f(x)=x^6 在 x=3 处的导数值为？", "opts": ["1457", "729", "1459", "1458"], "a": 3, "exp": "n x^(n−1)=6×3^5=1458。", "id": 69}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f(x)=1 x²+1 x 在 x=1 处的导数为？", "opts": ["2", "4", "5", "3"], "a": 3, "exp": "f′=2a x+b=2×1+1=3。", "id": 70}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f(x)=1 x²+2 x 在 x=1 处的导数为？", "opts": ["5", "4", "6", "3"], "a": 1, "exp": "f′=2a x+b=2×1+2=4。", "id": 71}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f(x)=1 x²+4 x 在 x=1 处的导数为？", "opts": ["7", "5", "11", "6"], "a": 3, "exp": "f′=2a x+b=2×1+4=6。", "id": 72}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f(x)=2 x²+1 x 在 x=1 处的导数为？", "opts": ["3", "4", "6", "5"], "a": 3, "exp": "f′=2a x+b=2×2+1=5。", "id": 73}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f(x)=2 x²+2 x 在 x=1 处的导数为？", "opts": ["6", "7", "4", "5"], "a": 0, "exp": "f′=2a x+b=2×2+2=6。", "id": 74}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f(x)=2 x²+4 x 在 x=1 处的导数为？", "opts": ["8", "9", "7", "6"], "a": 0, "exp": "f′=2a x+b=2×2+4=8。", "id": 75}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f(x)=3 x²+1 x 在 x=1 处的导数为？", "opts": ["4", "6", "7", "8"], "a": 2, "exp": "f′=2a x+b=2×3+1=7。", "id": 76}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f(x)=3 x²+2 x 在 x=1 处的导数为？", "opts": ["7", "8", "9", "5"], "a": 1, "exp": "f′=2a x+b=2×3+2=8。", "id": 77}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f(x)=3 x²+4 x 在 x=1 处的导数为？", "opts": ["9", "10", "11", "7"], "a": 1, "exp": "f′=2a x+b=2×3+4=10。", "id": 78}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "洛必达", "q": "用洛必达求 lim(x→0) 1 x/(2 x) 为？（保留3位小数）", "opts": ["3.000", "1.000", "2.000", "0.500"], "a": 3, "exp": "分别求导：1/2=0.500。", "id": 79}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "洛必达", "q": "用洛必达求 lim(x→0) 1 x/(4 x) 为？（保留3位小数）", "opts": ["4.000", "0.250", "5.000", "0.500"], "a": 1, "exp": "分别求导：1/4=0.250。", "id": 80}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "洛必达", "q": "用洛必达求 lim(x→0) 1 x/(5 x) 为？（保留3位小数）", "opts": ["0.400", "0.200", "5.000", "6.000"], "a": 1, "exp": "分别求导：1/5=0.200。", "id": 81}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "洛必达", "q": "用洛必达求 lim(x→0) 2 x/(2 x) 为？（保留3位小数）", "opts": ["2.000", "1.000", "4.000", "1.500"], "a": 1, "exp": "分别求导：2/2=1.000。", "id": 82}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "洛必达", "q": "用洛必达求 lim(x→0) 2 x/(4 x) 为？（保留3位小数）", "opts": ["0.500", "1.000", "2.000", "6.000"], "a": 0, "exp": "分别求导：2/4=0.500。", "id": 83}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "洛必达", "q": "用洛必达求 lim(x→0) 2 x/(5 x) 为？（保留3位小数）", "opts": ["7.000", "2.500", "0.400", "0.800"], "a": 2, "exp": "分别求导：2/5=0.400。", "id": 84}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "洛必达", "q": "用洛必达求 lim(x→0) 3 x/(2 x) 为？（保留3位小数）", "opts": ["0.667", "5.000", "1.500", "3.000"], "a": 2, "exp": "分别求导：3/2=1.500。", "id": 85}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "洛必达", "q": "用洛必达求 lim(x→0) 3 x/(4 x) 为？（保留3位小数）", "opts": ["7.000", "1.333", "1.500", "0.750"], "a": 3, "exp": "分别求导：3/4=0.750。", "id": 86}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "洛必达", "q": "用洛必达求 lim(x→0) 3 x/(5 x) 为？（保留3位小数）", "opts": ["8.000", "1.200", "0.600", "1.667"], "a": 2, "exp": "分别求导：3/5=0.600。", "id": 87}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "极值", "q": "f=1 x²+2 x 的极值点横坐标 −b/(2a) 为？（保留2位小数）", "opts": ["1.00", "2.00", "4.00", "-1.00"], "a": 3, "exp": "−2/(2×1)=-1.00。", "id": 88}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "极值", "q": "f=1 x²+4 x 的极值点横坐标 −b/(2a) 为？（保留2位小数）", "opts": ["-2.00", "2.00", "1.00", "3.00"], "a": 0, "exp": "−4/(2×1)=-2.00。", "id": 89}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "极值", "q": "f=1 x²+6 x 的极值点横坐标 −b/(2a) 为？（保留2位小数）", "opts": ["3.00", "2.00", "4.00", "-3.00"], "a": 3, "exp": "−6/(2×1)=-3.00。", "id": 90}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "极值", "q": "f=2 x²+2 x 的极值点横坐标 −b/(2a) 为？（保留2位小数）", "opts": ["0.50", "4.50", "-0.50", "2.50"], "a": 2, "exp": "−2/(2×2)=-0.50。", "id": 91}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "极值", "q": "f=2 x²+4 x 的极值点横坐标 −b/(2a) 为？（保留2位小数）", "opts": ["2.00", "1.00", "4.00", "-1.00"], "a": 3, "exp": "−4/(2×2)=-1.00。", "id": 92}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "极值", "q": "f=2 x²+6 x 的极值点横坐标 −b/(2a) 为？（保留2位小数）", "opts": ["-1.50", "3.50", "1.50", "5.50"], "a": 0, "exp": "−6/(2×2)=-1.50。", "id": 93}, {"ch": 5, "type": "single", "lv": 1, "hot": 0, "kp": "幂函数积分", "q": "∫ x^1 dx = x^2/(n+1)+C，其中分母 n+1 为？", "opts": ["2", "1", "3", "1"], "a": 0, "exp": "分母 n+1=2，系数 1/2。", "id": 94}, {"ch": 5, "type": "single", "lv": 1, "hot": 0, "kp": "幂函数积分", "q": "∫ x^2 dx = x^3/(n+1)+C，其中分母 n+1 为？", "opts": ["3", "2", "4", "1"], "a": 0, "exp": "分母 n+1=3，系数 1/3。", "id": 95}, {"ch": 5, "type": "single", "lv": 1, "hot": 0, "kp": "幂函数积分", "q": "∫ x^3 dx = x^4/(n+1)+C，其中分母 n+1 为？", "opts": ["4", "3", "5", "1"], "a": 0, "exp": "分母 n+1=4，系数 1/4。", "id": 96}, {"ch": 5, "type": "single", "lv": 1, "hot": 0, "kp": "幂函数积分", "q": "∫ x^4 dx = x^5/(n+1)+C，其中分母 n+1 为？", "opts": ["5", "4", "6", "1"], "a": 0, "exp": "分母 n+1=5，系数 1/5。", "id": 97}, {"ch": 5, "type": "single", "lv": 1, "hot": 0, "kp": "幂函数积分", "q": "∫ x^5 dx = x^6/(n+1)+C，其中分母 n+1 为？", "opts": ["6", "5", "7", "1"], "a": 0, "exp": "分母 n+1=6，系数 1/6。", "id": 98}, {"ch": 5, "type": "single", "lv": 1, "hot": 0, "kp": "幂函数积分", "q": "∫ x^6 dx = x^7/(n+1)+C，其中分母 n+1 为？", "opts": ["7", "6", "8", "1"], "a": 0, "exp": "分母 n+1=7，系数 1/7。", "id": 99}, {"ch": 5, "type": "single", "lv": 1, "hot": 0, "kp": "幂函数积分", "q": "∫ x^7 dx = x^8/(n+1)+C，其中分母 n+1 为？", "opts": ["8", "7", "9", "1"], "a": 0, "exp": "分母 n+1=8，系数 1/8。", "id": 100}, {"ch": 5, "type": "single", "lv": 1, "hot": 0, "kp": "幂函数积分", "q": "∫ x^8 dx = x^9/(n+1)+C，其中分母 n+1 为？", "opts": ["9", "8", "10", "1"], "a": 0, "exp": "分母 n+1=9，系数 1/9。", "id": 101}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "积分系数", "q": "∫ 2 x^1 dx 中 x^2 项的系数为？（保留3位小数）", "opts": ["4.000", "0.750", "1.000", "2.000"], "a": 2, "exp": "a/(n+1)=2/2=1.000。", "id": 102}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "积分系数", "q": "∫ 2 x^2 dx 中 x^3 项的系数为？（保留3位小数）", "opts": ["2.000", "0.667", "1.333", "6.000"], "a": 1, "exp": "a/(n+1)=2/3=0.667。", "id": 103}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "积分系数", "q": "∫ 2 x^3 dx 中 x^4 项的系数为？（保留3位小数）", "opts": ["1.000", "8.000", "0.500", "2.000"], "a": 2, "exp": "a/(n+1)=2/4=0.500。", "id": 104}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "积分系数", "q": "∫ 4 x^1 dx 中 x^2 项的系数为？（保留3位小数）", "opts": ["4.000", "2.000", "8.000", "2.500"], "a": 1, "exp": "a/(n+1)=4/2=2.000。", "id": 105}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "积分系数", "q": "∫ 4 x^2 dx 中 x^3 项的系数为？（保留3位小数）", "opts": ["4.000", "12.000", "2.667", "1.333"], "a": 3, "exp": "a/(n+1)=4/3=1.333。", "id": 106}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "积分系数", "q": "∫ 4 x^3 dx 中 x^4 项的系数为？（保留3位小数）", "opts": ["1.000", "4.000", "2.000", "16.000"], "a": 0, "exp": "a/(n+1)=4/4=1.000。", "id": 107}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "积分系数", "q": "∫ 6 x^1 dx 中 x^2 项的系数为？（保留3位小数）", "opts": ["6.000", "12.000", "3.000", "4.800"], "a": 2, "exp": "a/(n+1)=6/2=3.000。", "id": 108}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "积分系数", "q": "∫ 6 x^2 dx 中 x^3 项的系数为？（保留3位小数）", "opts": ["4.000", "18.000", "6.000", "2.000"], "a": 3, "exp": "a/(n+1)=6/3=2.000。", "id": 109}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "积分系数", "q": "∫ 6 x^3 dx 中 x^4 项的系数为？（保留3位小数）", "opts": ["3.000", "24.000", "1.500", "6.000"], "a": 2, "exp": "a/(n+1)=6/4=1.500。", "id": 110}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(0→1) x^0 dx 为？（保留3位小数）", "opts": ["2.000", "1.000", "0.550", "1.250"], "a": 1, "exp": "(b^(n+1)−a^(n+1))/(n+1)=1.000。", "id": 111}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(0→1) x^1 dx 为？（保留3位小数）", "opts": ["1.500", "0.500", "1.000", "0.560"], "a": 1, "exp": "(b^(n+1)−a^(n+1))/(n+1)=0.500。", "id": 112}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(0→1) x^2 dx 为？（保留3位小数）", "opts": ["0.333", "0.667", "1.000", "1.333"], "a": 0, "exp": "(b^(n+1)−a^(n+1))/(n+1)=0.333。", "id": 113}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(0→2) x^0 dx 为？（保留3位小数）", "opts": ["2.500", "2.000", "4.000", "3.000"], "a": 1, "exp": "(b^(n+1)−a^(n+1))/(n+1)=2.000。", "id": 114}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(0→2) x^1 dx 为？（保留3位小数）", "opts": ["4.000", "2.240", "2.000", "3.000"], "a": 2, "exp": "(b^(n+1)−a^(n+1))/(n+1)=2.000。", "id": 115}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(0→2) x^2 dx 为？（保留3位小数）", "opts": ["2.667", "5.333", "2.000", "3.667"], "a": 0, "exp": "(b^(n+1)−a^(n+1))/(n+1)=2.667。", "id": 116}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(0→3) x^0 dx 为？（保留3位小数）", "opts": ["4.000", "2.100", "6.000", "3.000"], "a": 3, "exp": "(b^(n+1)−a^(n+1))/(n+1)=3.000。", "id": 117}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(0→3) x^1 dx 为？（保留3位小数）", "opts": ["3.000", "9.000", "4.500", "5.500"], "a": 2, "exp": "(b^(n+1)−a^(n+1))/(n+1)=4.500。", "id": 118}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(0→3) x^2 dx 为？（保留3位小数）", "opts": ["10.000", "18.000", "3.000", "9.000"], "a": 3, "exp": "(b^(n+1)−a^(n+1))/(n+1)=9.000。", "id": 119}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(1→1) x^0 dx 为？（保留3位小数）", "opts": ["0.000", "3.000", "5.000", "1.000"], "a": 0, "exp": "(b^(n+1)−a^(n+1))/(n+1)=0.000。", "id": 120}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(1→1) x^1 dx 为？（保留3位小数）", "opts": ["5.000", "1.000", "0.000", "3.000"], "a": 2, "exp": "(b^(n+1)−a^(n+1))/(n+1)=0.000。", "id": 121}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(1→1) x^2 dx 为？（保留3位小数）", "opts": ["1.000", "0.000", "3.000", "5.000"], "a": 1, "exp": "(b^(n+1)−a^(n+1))/(n+1)=0.000。", "id": 122}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(1→2) x^0 dx 为？（保留3位小数）", "opts": ["0.750", "1.600", "2.000", "1.000"], "a": 3, "exp": "(b^(n+1)−a^(n+1))/(n+1)=1.000。", "id": 123}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(1→2) x^1 dx 为？（保留3位小数）", "opts": ["1.500", "1.000", "2.500", "3.000"], "a": 0, "exp": "(b^(n+1)−a^(n+1))/(n+1)=1.500。", "id": 124}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(1→2) x^2 dx 为？（保留3位小数）", "opts": ["2.333", "4.667", "3.333", "1.000"], "a": 0, "exp": "(b^(n+1)−a^(n+1))/(n+1)=2.333。", "id": 125}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(1→3) x^0 dx 为？（保留3位小数）", "opts": ["1.100", "3.000", "4.000", "2.000"], "a": 3, "exp": "(b^(n+1)−a^(n+1))/(n+1)=2.000。", "id": 126}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(1→3) x^1 dx 为？（保留3位小数）", "opts": ["2.000", "4.000", "8.000", "5.000"], "a": 1, "exp": "(b^(n+1)−a^(n+1))/(n+1)=4.000。", "id": 127}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(1→3) x^2 dx 为？（保留3位小数）", "opts": ["9.667", "17.333", "8.667", "2.000"], "a": 2, "exp": "(b^(n+1)−a^(n+1))/(n+1)=8.667。", "id": 128}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "定积分", "q": "∫(0→1) 1 dx 为？", "opts": ["1", "2", "6", "4"], "a": 0, "exp": "常数积分=区间长度=1。", "id": 129}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "定积分", "q": "∫(0→2) 1 dx 为？", "opts": ["3", "2", "1", "4"], "a": 1, "exp": "常数积分=区间长度=2。", "id": 130}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "定积分", "q": "∫(0→3) 1 dx 为？", "opts": ["4", "6", "3", "2"], "a": 2, "exp": "常数积分=区间长度=3。", "id": 131}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "定积分", "q": "∫(0→4) 1 dx 为？", "opts": ["4", "3", "5", "8"], "a": 0, "exp": "常数积分=区间长度=4。", "id": 132}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "底 1、高 2 的三角形面积（积分）为？（保留1位小数）", "opts": ["1.0", "1.1", "3.0", "2.0"], "a": 0, "exp": "底×高/2=1×2/2=1.0。", "id": 133}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "底 1、高 4 的三角形面积（积分）为？（保留1位小数）", "opts": ["5.0", "2.0", "4.0", "1.5"], "a": 1, "exp": "底×高/2=1×4/2=2.0。", "id": 134}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "底 1、高 6 的三角形面积（积分）为？（保留1位小数）", "opts": ["6.0", "7.0", "3.8", "3.0"], "a": 3, "exp": "底×高/2=1×6/2=3.0。", "id": 135}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "底 2、高 2 的三角形面积（积分）为？（保留1位小数）", "opts": ["1.1", "4.0", "2.2", "2.0"], "a": 3, "exp": "底×高/2=2×2/2=2.0。", "id": 136}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "底 2、高 4 的三角形面积（积分）为？（保留1位小数）", "opts": ["4.0", "6.0", "5.6", "8.0"], "a": 0, "exp": "底×高/2=2×4/2=4.0。", "id": 137}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "底 2、高 6 的三角形面积（积分）为？（保留1位小数）", "opts": ["12.0", "9.6", "8.0", "6.0"], "a": 3, "exp": "底×高/2=2×6/2=6.0。", "id": 138}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "底 3、高 2 的三角形面积（积分）为？（保留1位小数）", "opts": ["2.2", "3.0", "6.0", "5.0"], "a": 1, "exp": "底×高/2=3×2/2=3.0。", "id": 139}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "底 3、高 4 的三角形面积（积分）为？（保留1位小数）", "opts": ["12.0", "6.0", "8.4", "7.0"], "a": 1, "exp": "底×高/2=3×4/2=6.0。", "id": 140}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "底 3、高 6 的三角形面积（积分）为？（保留1位小数）", "opts": ["9.0", "18.0", "12.6", "11.2"], "a": 0, "exp": "底×高/2=3×6/2=9.0。", "id": 141}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "旋转体体积", "q": "f=x 绕 x 轴从 0 到 1 的旋转体体积 πb³/3 为？（保留3位小数）", "opts": ["1.047", "1.000", "2.094", "3.142"], "a": 0, "exp": "π×1³/3=1.047。", "id": 142}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "旋转体体积", "q": "f=x 绕 x 轴从 0 到 2 的旋转体体积 πb³/3 为？（保留3位小数）", "opts": ["16.755", "8.378", "25.133", "8.000"], "a": 1, "exp": "π×2³/3=8.378。", "id": 143}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "旋转体体积", "q": "f=x 绕 x 轴从 0 到 3 的旋转体体积 πb³/3 为？（保留3位小数）", "opts": ["56.549", "28.274", "27.000", "84.823"], "a": 1, "exp": "π×3³/3=28.274。", "id": 144}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "长 2、宽 1 的矩形面积为？", "opts": ["1", "2", "4", "3"], "a": 1, "exp": "长×宽=2。", "id": 145}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "长 2、宽 2 的矩形面积为？", "opts": ["4", "5", "6", "3"], "a": 0, "exp": "长×宽=4。", "id": 146}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "长 2、宽 3 的矩形面积为？", "opts": ["5", "7", "8", "6"], "a": 3, "exp": "长×宽=6。", "id": 147}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "长 3、宽 1 的矩形面积为？", "opts": ["3", "4", "2", "5"], "a": 0, "exp": "长×宽=3。", "id": 148}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "长 3、宽 2 的矩形面积为？", "opts": ["5", "10", "7", "6"], "a": 3, "exp": "长×宽=6。", "id": 149}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "长 3、宽 3 的矩形面积为？", "opts": ["6", "10", "8", "9"], "a": 3, "exp": "长×宽=9。", "id": 150}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "长 4、宽 1 的矩形面积为？", "opts": ["4", "6", "3", "5"], "a": 0, "exp": "长×宽=4。", "id": 151}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "长 4、宽 2 的矩形面积为？", "opts": ["8", "7", "9", "6"], "a": 0, "exp": "长×宽=8。", "id": 152}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "长 4、宽 3 的矩形面积为？", "opts": ["12", "7", "13", "11"], "a": 0, "exp": "长×宽=12。", "id": 153}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "平均变化率", "q": "f=x² 在区间 [0,2] 上的平均变化率 [f(b)−f(a)]/(b−a) 为？（保留2位小数）", "opts": ["1.00", "2.00", "3.00", "2.80"], "a": 1, "exp": "=(4−0)/2=2.00（=a+b）。", "id": 154}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "平均变化率", "q": "f=x² 在区间 [0,3] 上的平均变化率 [f(b)−f(a)]/(b−a) 为？（保留2位小数）", "opts": ["3.00", "4.00", "4.50", "2.00"], "a": 0, "exp": "=(9−0)/3=3.00（=a+b）。", "id": 155}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "平均变化率", "q": "f=x² 在区间 [0,4] 上的平均变化率 [f(b)−f(a)]/(b−a) 为？（保留2位小数）", "opts": ["6.00", "4.00", "3.00", "5.00"], "a": 1, "exp": "=(16−0)/4=4.00（=a+b）。", "id": 156}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "平均变化率", "q": "f=x² 在区间 [1,2] 上的平均变化率 [f(b)−f(a)]/(b−a) 为？（保留2位小数）", "opts": ["1.00", "3.00", "2.00", "4.00"], "a": 1, "exp": "=(4−1)/1=3.00（=a+b）。", "id": 157}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "平均变化率", "q": "f=x² 在区间 [1,3] 上的平均变化率 [f(b)−f(a)]/(b−a) 为？（保留2位小数）", "opts": ["5.00", "4.00", "3.00", "2.00"], "a": 1, "exp": "=(9−1)/2=4.00（=a+b）。", "id": 158}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "平均变化率", "q": "f=x² 在区间 [1,4] 上的平均变化率 [f(b)−f(a)]/(b−a) 为？（保留2位小数）", "opts": ["6.00", "3.00", "4.00", "5.00"], "a": 3, "exp": "=(16−1)/3=5.00（=a+b）。", "id": 159}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "平均变化率", "q": "f=x² 在区间 [2,3] 上的平均变化率 [f(b)−f(a)]/(b−a) 为？（保留2位小数）", "opts": ["1.00", "5.00", "6.00", "4.00"], "a": 1, "exp": "=(9−4)/1=5.00（=a+b）。", "id": 160}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "平均变化率", "q": "f=x² 在区间 [2,4] 上的平均变化率 [f(b)−f(a)]/(b−a) 为？（保留2位小数）", "opts": ["2.00", "6.00", "7.00", "5.00"], "a": 1, "exp": "=(16−4)/2=6.00（=a+b）。", "id": 161}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "切线斜率", "q": "f=x^2 在 x=1 处切线斜率（导数值）为？", "opts": ["2", "4", "3", "1"], "a": 0, "exp": "斜率=f′=2。", "id": 162}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "切线斜率", "q": "f=x^2 在 x=2 处切线斜率（导数值）为？", "opts": ["4", "3", "5", "2"], "a": 0, "exp": "斜率=f′=4。", "id": 163}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "切线斜率", "q": "f=x^2 在 x=3 处切线斜率（导数值）为？", "opts": ["6", "9", "7", "5"], "a": 0, "exp": "斜率=f′=6。", "id": 164}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "切线斜率", "q": "f=x^2 在 x=4 处切线斜率（导数值）为？", "opts": ["16", "7", "9", "8"], "a": 3, "exp": "斜率=f′=8。", "id": 165}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "切线斜率", "q": "f=x^3 在 x=1 处切线斜率（导数值）为？", "opts": ["2", "4", "1", "3"], "a": 3, "exp": "斜率=f′=3。", "id": 166}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "切线斜率", "q": "f=x^3 在 x=2 处切线斜率（导数值）为？", "opts": ["8", "11", "12", "13"], "a": 2, "exp": "斜率=f′=12。", "id": 167}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "切线斜率", "q": "f=x^3 在 x=3 处切线斜率（导数值）为？", "opts": ["40", "27", "26", "28"], "a": 1, "exp": "斜率=f′=27。", "id": 168}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "切线斜率", "q": "f=x^3 在 x=4 处切线斜率（导数值）为？", "opts": ["48", "47", "64", "49"], "a": 0, "exp": "斜率=f′=48。", "id": 169}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "切线斜率", "q": "f=x^4 在 x=1 处切线斜率（导数值）为？", "opts": ["5", "3", "1", "4"], "a": 3, "exp": "斜率=f′=4。", "id": 170}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "切线斜率", "q": "f=x^4 在 x=2 处切线斜率（导数值）为？", "opts": ["33", "31", "16", "32"], "a": 3, "exp": "斜率=f′=32。", "id": 171}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "切线斜率", "q": "f=x^4 在 x=3 处切线斜率（导数值）为？", "opts": ["109", "108", "107", "81"], "a": 1, "exp": "斜率=f′=108。", "id": 172}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "切线斜率", "q": "f=x^4 在 x=4 处切线斜率（导数值）为？", "opts": ["256", "384", "257", "255"], "a": 0, "exp": "斜率=f′=256。", "id": 173}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "切线斜率", "q": "f=x^5 在 x=1 处切线斜率（导数值）为？", "opts": ["4", "1", "5", "6"], "a": 2, "exp": "斜率=f′=5。", "id": 174}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "切线斜率", "q": "f=x^5 在 x=2 处切线斜率（导数值）为？", "opts": ["32", "79", "81", "80"], "a": 3, "exp": "斜率=f′=80。", "id": 175}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "切线斜率", "q": "f=x^5 在 x=3 处切线斜率（导数值）为？", "opts": ["404", "406", "243", "405"], "a": 3, "exp": "斜率=f′=405。", "id": 176}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "切线斜率", "q": "f=x^5 在 x=4 处切线斜率（导数值）为？", "opts": ["1024", "1279", "1281", "1280"], "a": 3, "exp": "斜率=f′=1280。", "id": 177}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "切线斜率", "q": "f=x^6 在 x=1 处切线斜率（导数值）为？", "opts": ["1", "6", "7", "5"], "a": 1, "exp": "斜率=f′=6。", "id": 178}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "切线斜率", "q": "f=x^6 在 x=2 处切线斜率（导数值）为？", "opts": ["192", "191", "64", "193"], "a": 0, "exp": "斜率=f′=192。", "id": 179}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "切线斜率", "q": "f=x^6 在 x=3 处切线斜率（导数值）为？", "opts": ["1459", "1457", "1458", "729"], "a": 2, "exp": "斜率=f′=1458。", "id": 180}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "切线斜率", "q": "f=x^6 在 x=4 处切线斜率（导数值）为？", "opts": ["6144", "6143", "6145", "4096"], "a": 0, "exp": "斜率=f′=6144。", "id": 181}, {"ch": 2, "type": "judge", "lv": 1, "hot": 0, "kp": "连续", "q": "多项式、初等函数在其定义域内处处连续。", "opts": ["正确", "错误"], "a": 0, "exp": "初等函数连续性。", "id": 182}, {"ch": 2, "type": "judge", "lv": 2, "hot": 0, "kp": "可导", "q": "f=|x| 在 x=0 连续但不可导。", "opts": ["正确", "错误"], "a": 0, "exp": "左导 −1、右导 1，不相等。", "id": 183}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "导数几何", "q": "导数 f′(x0) 的几何意义是？", "opts": ["切线斜率", "面积", "弧长", "体积"], "a": 0, "exp": "切线斜率。", "id": 184}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "间断", "q": "f=1/x 在 x=0 的间断类型是？", "opts": ["无穷(第二类)", "可去", "跳跃", "震荡"], "a": 0, "exp": "趋于无穷，第二类。", "id": 185}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "高阶导数", "q": "f=x^3 的 1 阶导数中 x^2 项的系数为？（保留整数）", "opts": ["2", "4", "5", "3"], "a": 3, "exp": "n!/(n−k)!=3!/2!=3.0。", "id": 186}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "高阶导数", "q": "f=x^3 的 2 阶导数中 x^1 项的系数为？（保留整数）", "opts": ["9", "6", "7", "5"], "a": 1, "exp": "n!/(n−k)!=3!/1!=6.0。", "id": 187}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "高阶导数", "q": "f=x^4 的 1 阶导数中 x^3 项的系数为？（保留整数）", "opts": ["6", "4", "3", "5"], "a": 1, "exp": "n!/(n−k)!=4!/3!=4.0。", "id": 188}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "高阶导数", "q": "f=x^4 的 2 阶导数中 x^2 项的系数为？（保留整数）", "opts": ["13", "11", "16", "12"], "a": 3, "exp": "n!/(n−k)!=4!/2!=12.0。", "id": 189}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "高阶导数", "q": "f=x^5 的 1 阶导数中 x^4 项的系数为？（保留整数）", "opts": ["4", "6", "5", "7"], "a": 2, "exp": "n!/(n−k)!=5!/4!=5.0。", "id": 190}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "高阶导数", "q": "f=x^5 的 2 阶导数中 x^3 项的系数为？（保留整数）", "opts": ["19", "20", "21", "25"], "a": 1, "exp": "n!/(n−k)!=5!/3!=20.0。", "id": 191}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "高阶导数", "q": "f=x^6 的 1 阶导数中 x^5 项的系数为？（保留整数）", "opts": ["8", "7", "5", "6"], "a": 3, "exp": "n!/(n−k)!=6!/5!=6.0。", "id": 192}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "高阶导数", "q": "f=x^6 的 2 阶导数中 x^4 项的系数为？（保留整数）", "opts": ["29", "31", "30", "36"], "a": 2, "exp": "n!/(n−k)!=6!/4!=30.0。", "id": 193}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "高阶导数", "q": "f=x^7 的 1 阶导数中 x^6 项的系数为？（保留整数）", "opts": ["7", "8", "5", "6"], "a": 0, "exp": "n!/(n−k)!=7!/6!=7.0。", "id": 194}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "高阶导数", "q": "f=x^7 的 2 阶导数中 x^5 项的系数为？（保留整数）", "opts": ["49", "41", "43", "42"], "a": 3, "exp": "n!/(n−k)!=7!/5!=42.0。", "id": 195}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "高阶导数", "q": "f=x^8 的 1 阶导数中 x^7 项的系数为？（保留整数）", "opts": ["7", "9", "8", "11"], "a": 2, "exp": "n!/(n−k)!=8!/7!=8.0。", "id": 196}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "高阶导数", "q": "f=x^8 的 2 阶导数中 x^6 项的系数为？（保留整数）", "opts": ["57", "56", "55", "64"], "a": 1, "exp": "n!/(n−k)!=8!/6!=56.0。", "id": 197}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=1 x²+1 x 在 x=1 处导数为？", "opts": ["2", "3", "5", "4"], "a": 1, "exp": "2ax+b=3。", "id": 198}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=1 x²+1 x 在 x=2 处导数为？", "opts": ["5", "4", "6", "3"], "a": 0, "exp": "2ax+b=5。", "id": 199}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=1 x²+1 x 在 x=3 处导数为？", "opts": ["8", "7", "4", "6"], "a": 1, "exp": "2ax+b=7。", "id": 200}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=1 x²+2 x 在 x=1 处导数为？", "opts": ["6", "4", "5", "3"], "a": 1, "exp": "2ax+b=4。", "id": 201}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=1 x²+2 x 在 x=2 处导数为？", "opts": ["5", "7", "6", "4"], "a": 2, "exp": "2ax+b=6。", "id": 202}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=1 x²+2 x 在 x=3 处导数为？", "opts": ["5", "7", "9", "8"], "a": 3, "exp": "2ax+b=8。", "id": 203}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=1 x²+3 x 在 x=1 处导数为？", "opts": ["6", "5", "4", "3"], "a": 1, "exp": "2ax+b=5。", "id": 204}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=1 x²+3 x 在 x=2 处导数为？", "opts": ["8", "5", "6", "7"], "a": 3, "exp": "2ax+b=7。", "id": 205}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=1 x²+3 x 在 x=3 处导数为？", "opts": ["10", "9", "6", "8"], "a": 1, "exp": "2ax+b=9。", "id": 206}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=2 x²+1 x 在 x=1 处导数为？", "opts": ["5", "6", "3", "4"], "a": 0, "exp": "2ax+b=5。", "id": 207}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=2 x²+1 x 在 x=2 处导数为？", "opts": ["8", "5", "9", "10"], "a": 2, "exp": "2ax+b=9。", "id": 208}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=2 x²+1 x 在 x=3 处导数为？", "opts": ["14", "13", "12", "7"], "a": 1, "exp": "2ax+b=13。", "id": 209}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=2 x²+2 x 在 x=1 处导数为？", "opts": ["7", "4", "5", "6"], "a": 3, "exp": "2ax+b=6。", "id": 210}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=2 x²+2 x 在 x=2 处导数为？", "opts": ["11", "6", "10", "9"], "a": 2, "exp": "2ax+b=10。", "id": 211}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=2 x²+2 x 在 x=3 处导数为？", "opts": ["13", "8", "15", "14"], "a": 3, "exp": "2ax+b=14。", "id": 212}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=2 x²+3 x 在 x=1 处导数为？", "opts": ["6", "5", "7", "8"], "a": 2, "exp": "2ax+b=7。", "id": 213}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=2 x²+3 x 在 x=2 处导数为？", "opts": ["7", "11", "12", "10"], "a": 1, "exp": "2ax+b=11。", "id": 214}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=2 x²+3 x 在 x=3 处导数为？", "opts": ["16", "14", "15", "9"], "a": 2, "exp": "2ax+b=15。", "id": 215}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=3 x²+1 x 在 x=1 处导数为？", "opts": ["6", "4", "7", "8"], "a": 2, "exp": "2ax+b=7。", "id": 216}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=3 x²+1 x 在 x=2 处导数为？", "opts": ["13", "7", "14", "12"], "a": 0, "exp": "2ax+b=13。", "id": 217}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=3 x²+1 x 在 x=3 处导数为？", "opts": ["10", "18", "19", "20"], "a": 2, "exp": "2ax+b=19。", "id": 218}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=3 x²+2 x 在 x=1 处导数为？", "opts": ["8", "5", "7", "9"], "a": 0, "exp": "2ax+b=8。", "id": 219}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=3 x²+2 x 在 x=2 处导数为？", "opts": ["8", "14", "15", "13"], "a": 1, "exp": "2ax+b=14。", "id": 220}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=3 x²+2 x 在 x=3 处导数为？", "opts": ["19", "21", "20", "11"], "a": 2, "exp": "2ax+b=20。", "id": 221}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=3 x²+3 x 在 x=1 处导数为？", "opts": ["8", "9", "10", "6"], "a": 1, "exp": "2ax+b=9。", "id": 222}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=3 x²+3 x 在 x=2 处导数为？", "opts": ["16", "14", "15", "9"], "a": 2, "exp": "2ax+b=15。", "id": 223}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=3 x²+3 x 在 x=3 处导数为？", "opts": ["22", "21", "20", "12"], "a": 1, "exp": "2ax+b=21。", "id": 224}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=4 x²+1 x 在 x=1 处导数为？", "opts": ["10", "8", "5", "9"], "a": 3, "exp": "2ax+b=9。", "id": 225}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=4 x²+1 x 在 x=2 处导数为？", "opts": ["16", "17", "18", "9"], "a": 1, "exp": "2ax+b=17。", "id": 226}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=4 x²+1 x 在 x=3 处导数为？", "opts": ["26", "13", "25", "24"], "a": 2, "exp": "2ax+b=25。", "id": 227}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=4 x²+2 x 在 x=1 处导数为？", "opts": ["6", "9", "11", "10"], "a": 3, "exp": "2ax+b=10。", "id": 228}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=4 x²+2 x 在 x=2 处导数为？", "opts": ["19", "18", "17", "10"], "a": 1, "exp": "2ax+b=18。", "id": 229}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=4 x²+2 x 在 x=3 处导数为？", "opts": ["27", "26", "14", "25"], "a": 1, "exp": "2ax+b=26。", "id": 230}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=4 x²+3 x 在 x=1 处导数为？", "opts": ["12", "7", "10", "11"], "a": 3, "exp": "2ax+b=11。", "id": 231}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=4 x²+3 x 在 x=2 处导数为？", "opts": ["19", "20", "11", "18"], "a": 0, "exp": "2ax+b=19。", "id": 232}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "多项式求导", "q": "f=4 x²+3 x 在 x=3 处导数为？", "opts": ["15", "27", "26", "28"], "a": 1, "exp": "2ax+b=27。", "id": 233}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→1) (1 x+1)/(3 x+2) 为？（保留3位小数）", "opts": ["7.000", "0.400", "0.800", "2.500"], "a": 1, "exp": "代入=0.400。", "id": 234}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→1) (2 x+1)/(3 x+2) 为？（保留3位小数）", "opts": ["8.000", "0.600", "1.667", "1.200"], "a": 1, "exp": "代入=0.600。", "id": 235}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→1) (3 x+1)/(1 x+2) 为？（保留3位小数）", "opts": ["7.000", "0.750", "2.667", "1.333"], "a": 3, "exp": "代入=1.333。", "id": 236}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→1) (3 x+1)/(2 x+2) 为？（保留3位小数）", "opts": ["1.000", "0.550", "8.000", "2.000"], "a": 0, "exp": "代入=1.000。", "id": 237}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→1) (3 x+1)/(3 x+2) 为？（保留3位小数）", "opts": ["0.800", "1.250", "9.000", "1.600"], "a": 0, "exp": "代入=0.800。", "id": 238}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→2) (1 x+1)/(3 x+2) 为？（保留3位小数）", "opts": ["2.667", "0.375", "11.000", "0.750"], "a": 1, "exp": "代入=0.375。", "id": 239}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→2) (2 x+1)/(3 x+2) 为？（保留3位小数）", "opts": ["0.625", "13.000", "1.600", "1.250"], "a": 0, "exp": "代入=0.625。", "id": 240}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→2) (3 x+1)/(1 x+2) 为？（保留3位小数）", "opts": ["11.000", "1.750", "3.500", "0.571"], "a": 1, "exp": "代入=1.750。", "id": 241}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→2) (3 x+1)/(2 x+2) 为？（保留3位小数）", "opts": ["1.167", "0.857", "2.333", "13.000"], "a": 0, "exp": "代入=1.167。", "id": 242}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→2) (3 x+1)/(3 x+2) 为？（保留3位小数）", "opts": ["1.143", "0.875", "1.750", "15.000"], "a": 1, "exp": "代入=0.875。", "id": 243}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→3) (1 x+1)/(3 x+2) 为？（保留3位小数）", "opts": ["15.000", "0.364", "0.727", "2.750"], "a": 1, "exp": "代入=0.364。", "id": 244}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→3) (2 x+1)/(3 x+2) 为？（保留3位小数）", "opts": ["1.273", "0.636", "18.000", "1.571"], "a": 1, "exp": "代入=0.636。", "id": 245}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→3) (3 x+1)/(1 x+2) 为？（保留3位小数）", "opts": ["4.000", "2.000", "0.500", "15.000"], "a": 1, "exp": "代入=2.000。", "id": 246}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→3) (3 x+1)/(2 x+2) 为？（保留3位小数）", "opts": ["0.800", "2.500", "1.250", "18.000"], "a": 2, "exp": "代入=1.250。", "id": 247}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→3) (3 x+1)/(3 x+2) 为？（保留3位小数）", "opts": ["1.818", "21.000", "1.100", "0.909"], "a": 3, "exp": "代入=0.909。", "id": 248}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→4) (1 x+1)/(1 x+2) 为？（保留3位小数）", "opts": ["11.000", "0.833", "1.200", "1.667"], "a": 1, "exp": "代入=0.833。", "id": 249}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→4) (1 x+1)/(2 x+2) 为？（保留3位小数）", "opts": ["15.000", "0.500", "1.000", "2.000"], "a": 1, "exp": "代入=0.500。", "id": 250}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→4) (1 x+1)/(3 x+2) 为？（保留3位小数）", "opts": ["0.714", "0.357", "19.000", "2.800"], "a": 1, "exp": "代入=0.357。", "id": 251}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→4) (2 x+1)/(1 x+2) 为？（保留3位小数）", "opts": ["1.500", "0.667", "15.000", "3.000"], "a": 0, "exp": "代入=1.500。", "id": 252}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→4) (2 x+1)/(2 x+2) 为？（保留3位小数）", "opts": ["1.111", "1.800", "0.900", "19.000"], "a": 2, "exp": "代入=0.900。", "id": 253}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→4) (2 x+1)/(3 x+2) 为？（保留3位小数）", "opts": ["0.643", "23.000", "1.556", "1.286"], "a": 0, "exp": "代入=0.643。", "id": 254}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→4) (3 x+1)/(1 x+2) 为？（保留3位小数）", "opts": ["4.333", "19.000", "0.462", "2.167"], "a": 3, "exp": "代入=2.167。", "id": 255}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→4) (3 x+1)/(2 x+2) 为？（保留3位小数）", "opts": ["1.300", "0.769", "2.600", "23.000"], "a": 0, "exp": "代入=1.300。", "id": 256}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→4) (3 x+1)/(3 x+2) 为？（保留3位小数）", "opts": ["27.000", "1.077", "1.857", "0.929"], "a": 3, "exp": "代入=0.929。", "id": 257}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "极限四则", "q": "lim f=1、lim g=2，则 lim(f+g) 为？", "opts": ["5", "2", "4", "3"], "a": 3, "exp": "和的极限=极限之和=3。", "id": 258}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "极限四则", "q": "lim f=1、lim g=4，则 lim(f+g) 为？", "opts": ["4", "6", "7", "5"], "a": 3, "exp": "和的极限=极限之和=5。", "id": 259}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "极限四则", "q": "lim f=1、lim g=5，则 lim(f+g) 为？", "opts": ["6", "7", "5", "4"], "a": 0, "exp": "和的极限=极限之和=6。", "id": 260}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "极限四则", "q": "lim f=2、lim g=2，则 lim(f+g) 为？", "opts": ["7", "5", "4", "3"], "a": 2, "exp": "和的极限=极限之和=4。", "id": 261}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "极限四则", "q": "lim f=2、lim g=4，则 lim(f+g) 为？", "opts": ["8", "6", "7", "5"], "a": 1, "exp": "和的极限=极限之和=6。", "id": 262}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "极限四则", "q": "lim f=2、lim g=5，则 lim(f+g) 为？", "opts": ["10", "8", "6", "7"], "a": 3, "exp": "和的极限=极限之和=7。", "id": 263}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "极限四则", "q": "lim f=3、lim g=2，则 lim(f+g) 为？", "opts": ["4", "5", "7", "6"], "a": 1, "exp": "和的极限=极限之和=5。", "id": 264}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "极限四则", "q": "lim f=3、lim g=4，则 lim(f+g) 为？", "opts": ["8", "6", "12", "7"], "a": 3, "exp": "和的极限=极限之和=7。", "id": 265}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "极限四则", "q": "lim f=3、lim g=5，则 lim(f+g) 为？", "opts": ["9", "7", "8", "15"], "a": 2, "exp": "和的极限=极限之和=8。", "id": 266}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "洛必达", "q": "洛必达求 lim(x→0) 1 x/(2 x) 为？（保留3位小数）", "opts": ["0.500", "1.000", "3.000", "2.000"], "a": 0, "exp": "1/2=0.500。", "id": 267}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "洛必达", "q": "洛必达求 lim(x→0) 1 x/(3 x) 为？（保留3位小数）", "opts": ["0.667", "0.333", "4.000", "3.000"], "a": 1, "exp": "1/3=0.333。", "id": 268}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "洛必达", "q": "洛必达求 lim(x→0) 1 x/(4 x) 为？（保留3位小数）", "opts": ["0.500", "5.000", "0.250", "4.000"], "a": 2, "exp": "1/4=0.250。", "id": 269}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "洛必达", "q": "洛必达求 lim(x→0) 1 x/(5 x) 为？（保留3位小数）", "opts": ["5.000", "6.000", "0.200", "0.400"], "a": 2, "exp": "1/5=0.200。", "id": 270}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "洛必达", "q": "洛必达求 lim(x→0) 2 x/(2 x) 为？（保留3位小数）", "opts": ["1.120", "4.000", "2.000", "1.000"], "a": 3, "exp": "2/2=1.000。", "id": 271}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "洛必达", "q": "洛必达求 lim(x→0) 2 x/(3 x) 为？（保留3位小数）", "opts": ["1.500", "0.667", "1.333", "5.000"], "a": 1, "exp": "2/3=0.667。", "id": 272}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "洛必达", "q": "洛必达求 lim(x→0) 2 x/(4 x) 为？（保留3位小数）", "opts": ["6.000", "2.000", "0.500", "1.000"], "a": 2, "exp": "2/4=0.500。", "id": 273}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "洛必达", "q": "洛必达求 lim(x→0) 2 x/(5 x) 为？（保留3位小数）", "opts": ["0.800", "7.000", "0.400", "2.500"], "a": 2, "exp": "2/5=0.400。", "id": 274}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "洛必达", "q": "洛必达求 lim(x→0) 3 x/(2 x) 为？（保留3位小数）", "opts": ["3.000", "0.667", "1.500", "5.000"], "a": 2, "exp": "3/2=1.500。", "id": 275}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "洛必达", "q": "洛必达求 lim(x→0) 3 x/(3 x) 为？（保留3位小数）", "opts": ["6.000", "1.600", "1.000", "2.000"], "a": 2, "exp": "3/3=1.000。", "id": 276}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "洛必达", "q": "洛必达求 lim(x→0) 3 x/(4 x) 为？（保留3位小数）", "opts": ["1.333", "0.750", "7.000", "1.500"], "a": 1, "exp": "3/4=0.750。", "id": 277}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "洛必达", "q": "洛必达求 lim(x→0) 3 x/(5 x) 为？（保留3位小数）", "opts": ["1.667", "8.000", "0.600", "1.200"], "a": 2, "exp": "3/5=0.600。", "id": 278}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "洛必达", "q": "洛必达求 lim(x→0) 4 x/(2 x) 为？（保留3位小数）", "opts": ["4.000", "2.000", "0.500", "6.000"], "a": 1, "exp": "4/2=2.000。", "id": 279}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "洛必达", "q": "洛必达求 lim(x→0) 4 x/(3 x) 为？（保留3位小数）", "opts": ["2.667", "1.333", "7.000", "0.750"], "a": 1, "exp": "4/3=1.333。", "id": 280}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "洛必达", "q": "洛必达求 lim(x→0) 4 x/(4 x) 为？（保留3位小数）", "opts": ["0.700", "1.000", "8.000", "2.000"], "a": 1, "exp": "4/4=1.000。", "id": 281}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "洛必达", "q": "洛必达求 lim(x→0) 4 x/(5 x) 为？（保留3位小数）", "opts": ["0.800", "9.000", "1.250", "1.600"], "a": 0, "exp": "4/5=0.800。", "id": 282}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "极值", "q": "f=1 x²+2 x 极值点横坐标为？（保留2位小数）", "opts": ["-1.00", "1.00", "4.00", "2.00"], "a": 0, "exp": "−b/(2a)=-1.00。", "id": 283}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "极值", "q": "f=1 x²+4 x 极值点横坐标为？（保留2位小数）", "opts": ["2.00", "1.00", "3.00", "-2.00"], "a": 3, "exp": "−b/(2a)=-2.00。", "id": 284}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "极值", "q": "f=1 x²+6 x 极值点横坐标为？（保留2位小数）", "opts": ["4.00", "2.00", "3.00", "-3.00"], "a": 3, "exp": "−b/(2a)=-3.00。", "id": 285}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "极值", "q": "f=1 x²+8 x 极值点横坐标为？（保留2位小数）", "opts": ["1.00", "4.00", "3.00", "-4.00"], "a": 3, "exp": "−b/(2a)=-4.00。", "id": 286}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "极值", "q": "f=2 x²+2 x 极值点横坐标为？（保留2位小数）", "opts": ["2.50", "-0.50", "0.50", "4.50"], "a": 1, "exp": "−b/(2a)=-0.50。", "id": 287}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "极值", "q": "f=2 x²+4 x 极值点横坐标为？（保留2位小数）", "opts": ["-1.00", "2.00", "1.00", "4.00"], "a": 0, "exp": "−b/(2a)=-1.00。", "id": 288}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "极值", "q": "f=2 x²+6 x 极值点横坐标为？（保留2位小数）", "opts": ["1.50", "5.50", "-1.50", "3.50"], "a": 2, "exp": "−b/(2a)=-1.50。", "id": 289}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "极值", "q": "f=2 x²+8 x 极值点横坐标为？（保留2位小数）", "opts": ["3.00", "1.00", "-2.00", "2.00"], "a": 2, "exp": "−b/(2a)=-2.00。", "id": 290}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "极值", "q": "f=3 x²+2 x 极值点横坐标为？（保留2位小数）", "opts": ["0.67", "2.67", "-0.33", "0.33"], "a": 2, "exp": "−b/(2a)=-0.33。", "id": 291}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "极值", "q": "f=3 x²+4 x 极值点横坐标为？（保留2位小数）", "opts": ["2.33", "0.67", "-0.67", "0.33"], "a": 2, "exp": "−b/(2a)=-0.67。", "id": 292}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "极值", "q": "f=3 x²+6 x 极值点横坐标为？（保留2位小数）", "opts": ["-1.00", "2.00", "4.00", "1.00"], "a": 0, "exp": "−b/(2a)=-1.00。", "id": 293}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "极值", "q": "f=3 x²+8 x 极值点横坐标为？（保留2位小数）", "opts": ["-1.33", "3.67", "1.33", "1.67"], "a": 0, "exp": "−b/(2a)=-1.33。", "id": 294}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "积分系数", "q": "∫ 1 x^1 dx 中 x^2 项系数为？（保留3位小数）", "opts": ["2.000", "0.500", "0.900", "1.000"], "a": 1, "exp": "a/(n+1)=0.500。", "id": 295}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "积分系数", "q": "∫ 1 x^2 dx 中 x^3 项系数为？（保留3位小数）", "opts": ["0.667", "0.333", "3.000", "1.000"], "a": 1, "exp": "a/(n+1)=0.333。", "id": 296}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "积分系数", "q": "∫ 1 x^3 dx 中 x^4 项系数为？（保留3位小数）", "opts": ["0.500", "0.250", "1.000", "4.000"], "a": 1, "exp": "a/(n+1)=0.250。", "id": 297}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "积分系数", "q": "∫ 1 x^4 dx 中 x^5 项系数为？（保留3位小数）", "opts": ["5.000", "0.400", "1.000", "0.200"], "a": 3, "exp": "a/(n+1)=0.200。", "id": 298}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "积分系数", "q": "∫ 2 x^1 dx 中 x^2 项系数为？（保留3位小数）", "opts": ["1.000", "2.000", "4.000", "0.700"], "a": 0, "exp": "a/(n+1)=1.000。", "id": 299}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "积分系数", "q": "∫ 2 x^2 dx 中 x^3 项系数为？（保留3位小数）", "opts": ["1.333", "2.000", "0.667", "6.000"], "a": 2, "exp": "a/(n+1)=0.667。", "id": 300}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "积分系数", "q": "∫ 2 x^3 dx 中 x^4 项系数为？（保留3位小数）", "opts": ["1.000", "0.500", "8.000", "2.000"], "a": 1, "exp": "a/(n+1)=0.500。", "id": 301}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "积分系数", "q": "∫ 2 x^4 dx 中 x^5 项系数为？（保留3位小数）", "opts": ["0.400", "0.800", "10.000", "2.000"], "a": 0, "exp": "a/(n+1)=0.400。", "id": 302}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "积分系数", "q": "∫ 3 x^1 dx 中 x^2 项系数为？（保留3位小数）", "opts": ["1.500", "6.000", "3.000", "1.275"], "a": 0, "exp": "a/(n+1)=1.500。", "id": 303}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "积分系数", "q": "∫ 3 x^2 dx 中 x^3 项系数为？（保留3位小数）", "opts": ["2.000", "1.000", "3.000", "9.000"], "a": 1, "exp": "a/(n+1)=1.000。", "id": 304}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "积分系数", "q": "∫ 3 x^3 dx 中 x^4 项系数为？（保留3位小数）", "opts": ["12.000", "1.500", "0.750", "3.000"], "a": 2, "exp": "a/(n+1)=0.750。", "id": 305}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "积分系数", "q": "∫ 3 x^4 dx 中 x^5 项系数为？（保留3位小数）", "opts": ["0.600", "1.200", "15.000", "3.000"], "a": 0, "exp": "a/(n+1)=0.600。", "id": 306}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "积分系数", "q": "∫ 4 x^1 dx 中 x^2 项系数为？（保留3位小数）", "opts": ["2.000", "4.000", "8.000", "2.500"], "a": 0, "exp": "a/(n+1)=2.000。", "id": 307}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "积分系数", "q": "∫ 4 x^2 dx 中 x^3 项系数为？（保留3位小数）", "opts": ["4.000", "12.000", "2.667", "1.333"], "a": 3, "exp": "a/(n+1)=1.333。", "id": 308}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "积分系数", "q": "∫ 4 x^3 dx 中 x^4 项系数为？（保留3位小数）", "opts": ["16.000", "1.000", "4.000", "2.000"], "a": 1, "exp": "a/(n+1)=1.000。", "id": 309}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "积分系数", "q": "∫ 4 x^4 dx 中 x^5 项系数为？（保留3位小数）", "opts": ["0.800", "4.000", "1.600", "20.000"], "a": 0, "exp": "a/(n+1)=0.800。", "id": 310}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "积分系数", "q": "∫ 6 x^1 dx 中 x^2 项系数为？（保留3位小数）", "opts": ["12.000", "3.000", "6.000", "4.500"], "a": 1, "exp": "a/(n+1)=3.000。", "id": 311}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "积分系数", "q": "∫ 6 x^2 dx 中 x^3 项系数为？（保留3位小数）", "opts": ["4.000", "6.000", "2.000", "18.000"], "a": 2, "exp": "a/(n+1)=2.000。", "id": 312}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "积分系数", "q": "∫ 6 x^3 dx 中 x^4 项系数为？（保留3位小数）", "opts": ["1.500", "3.000", "6.000", "24.000"], "a": 0, "exp": "a/(n+1)=1.500。", "id": 313}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "积分系数", "q": "∫ 6 x^4 dx 中 x^5 项系数为？（保留3位小数）", "opts": ["1.200", "30.000", "6.000", "2.400"], "a": 0, "exp": "a/(n+1)=1.200。", "id": 314}, {"ch": 5, "type": "single", "lv": 1, "hot": 0, "kp": "幂函数积分", "q": "∫ x^1 dx 结果中分母为？", "opts": ["2", "1", "3", "1"], "a": 0, "exp": "x^2/2+C。", "id": 315}, {"ch": 5, "type": "single", "lv": 1, "hot": 0, "kp": "幂函数积分", "q": "∫ x^2 dx 结果中分母为？", "opts": ["3", "2", "4", "1"], "a": 0, "exp": "x^3/3+C。", "id": 316}, {"ch": 5, "type": "single", "lv": 1, "hot": 0, "kp": "幂函数积分", "q": "∫ x^3 dx 结果中分母为？", "opts": ["4", "3", "5", "1"], "a": 0, "exp": "x^4/4+C。", "id": 317}, {"ch": 5, "type": "single", "lv": 1, "hot": 0, "kp": "幂函数积分", "q": "∫ x^4 dx 结果中分母为？", "opts": ["5", "4", "6", "1"], "a": 0, "exp": "x^5/5+C。", "id": 318}, {"ch": 5, "type": "single", "lv": 1, "hot": 0, "kp": "幂函数积分", "q": "∫ x^5 dx 结果中分母为？", "opts": ["6", "5", "7", "1"], "a": 0, "exp": "x^6/6+C。", "id": 319}, {"ch": 5, "type": "single", "lv": 1, "hot": 0, "kp": "幂函数积分", "q": "∫ x^6 dx 结果中分母为？", "opts": ["7", "6", "8", "1"], "a": 0, "exp": "x^7/7+C。", "id": 320}, {"ch": 5, "type": "single", "lv": 1, "hot": 0, "kp": "幂函数积分", "q": "∫ x^7 dx 结果中分母为？", "opts": ["8", "7", "9", "1"], "a": 0, "exp": "x^8/8+C。", "id": 321}, {"ch": 5, "type": "single", "lv": 1, "hot": 0, "kp": "幂函数积分", "q": "∫ x^8 dx 结果中分母为？", "opts": ["9", "8", "10", "1"], "a": 0, "exp": "x^9/9+C。", "id": 322}, {"ch": 5, "type": "single", "lv": 1, "hot": 0, "kp": "幂函数积分", "q": "∫ x^9 dx 结果中分母为？", "opts": ["10", "9", "11", "1"], "a": 0, "exp": "x^10/10+C。", "id": 323}, {"ch": 5, "type": "single", "lv": 1, "hot": 0, "kp": "幂函数积分", "q": "∫ x^10 dx 结果中分母为？", "opts": ["11", "10", "12", "1"], "a": 0, "exp": "x^11/11+C。", "id": 324}, {"ch": 5, "type": "single", "lv": 1, "hot": 0, "kp": "幂函数积分", "q": "∫ x^11 dx 结果中分母为？", "opts": ["12", "11", "13", "1"], "a": 0, "exp": "x^12/12+C。", "id": 325}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(0→1) x^3 dx 为？（保留3位小数）", "opts": ["0.500", "1.250", "0.250", "1.000"], "a": 2, "exp": "=0.250。", "id": 326}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(0→2) x^3 dx 为？（保留3位小数）", "opts": ["8.000", "4.000", "5.000", "2.000"], "a": 1, "exp": "=4.000。", "id": 327}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(0→3) x^3 dx 为？（保留3位小数）", "opts": ["3.000", "21.250", "40.500", "20.250"], "a": 3, "exp": "=20.250。", "id": 328}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(0→4) x^0 dx 为？（保留3位小数）", "opts": ["8.000", "6.400", "4.000", "5.000"], "a": 2, "exp": "=4.000。", "id": 329}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(0→4) x^1 dx 为？（保留3位小数）", "opts": ["4.000", "8.000", "9.000", "16.000"], "a": 1, "exp": "=8.000。", "id": 330}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(0→4) x^2 dx 为？（保留3位小数）", "opts": ["22.333", "4.000", "42.667", "21.333"], "a": 3, "exp": "=21.333。", "id": 331}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(0→4) x^3 dx 为？（保留3位小数）", "opts": ["128.000", "64.000", "65.000", "4.000"], "a": 1, "exp": "=64.000。", "id": 332}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(1→1) x^3 dx 为？（保留3位小数）", "opts": ["3.000", "1.000", "5.000", "0.000"], "a": 3, "exp": "=0.000。", "id": 333}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(1→2) x^3 dx 为？（保留3位小数）", "opts": ["1.000", "7.500", "4.750", "3.750"], "a": 3, "exp": "=3.750。", "id": 334}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(1→3) x^3 dx 为？（保留3位小数）", "opts": ["2.000", "21.000", "40.000", "20.000"], "a": 3, "exp": "=20.000。", "id": 335}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(1→4) x^0 dx 为？（保留3位小数）", "opts": ["4.800", "4.000", "6.000", "3.000"], "a": 3, "exp": "=3.000。", "id": 336}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(1→4) x^1 dx 为？（保留3位小数）", "opts": ["8.500", "7.500", "15.000", "3.000"], "a": 1, "exp": "=7.500。", "id": 337}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(1→4) x^2 dx 为？（保留3位小数）", "opts": ["21.000", "3.000", "42.000", "22.000"], "a": 0, "exp": "=21.000。", "id": 338}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(1→4) x^3 dx 为？（保留3位小数）", "opts": ["63.750", "127.500", "64.750", "3.000"], "a": 0, "exp": "=63.750。", "id": 339}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "变上限积分", "q": "d/dx ∫₀^x f(t)dt 等于？", "opts": ["f(x)", "f′(x)", "0", "F(x)"], "a": 0, "exp": "变上限求导=被积函数在上限处。", "id": 340}, {"ch": 6, "type": "judge", "lv": 1, "hot": 0, "kp": "定积分性质", "q": "交换定积分上下限，积分值变号。", "opts": ["正确", "错误"], "a": 0, "exp": "∫ₐ^b=−∫ᵇₐ。", "id": 341}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "底 1、高 2 三角形面积为？（保留1位小数）", "opts": ["2.0", "3.0", "0.7", "1.0"], "a": 3, "exp": "=1.0。", "id": 342}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "底 1、高 3 三角形面积为？（保留1位小数）", "opts": ["3.0", "1.7", "1.5", "4.0"], "a": 2, "exp": "=1.5。", "id": 343}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "底 1、高 4 三角形面积为？（保留1位小数）", "opts": ["2.0", "3.6", "4.0", "5.0"], "a": 0, "exp": "=2.0。", "id": 344}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "底 1、高 6 三角形面积为？（保留1位小数）", "opts": ["7.0", "2.5", "3.0", "6.0"], "a": 2, "exp": "=3.0。", "id": 345}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "底 2、高 2 三角形面积为？（保留1位小数）", "opts": ["4.0", "2.0", "1.4", "2.8"], "a": 1, "exp": "=2.0。", "id": 346}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "底 2、高 3 三角形面积为？（保留1位小数）", "opts": ["3.0", "3.8", "6.0", "5.0"], "a": 0, "exp": "=3.0。", "id": 347}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "底 2、高 4 三角形面积为？（保留1位小数）", "opts": ["8.0", "6.0", "4.5", "4.0"], "a": 3, "exp": "=4.0。", "id": 348}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "底 2、高 6 三角形面积为？（保留1位小数）", "opts": ["6.0", "8.0", "4.5", "12.0"], "a": 0, "exp": "=6.0。", "id": 349}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "底 3、高 2 三角形面积为？（保留1位小数）", "opts": ["5.0", "3.0", "5.4", "6.0"], "a": 1, "exp": "=3.0。", "id": 350}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "底 3、高 3 三角形面积为？（保留1位小数）", "opts": ["9.0", "6.0", "5.0", "4.5"], "a": 3, "exp": "=4.5。", "id": 351}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "底 3、高 4 三角形面积为？（保留1位小数）", "opts": ["7.0", "6.0", "12.0", "7.5"], "a": 1, "exp": "=6.0。", "id": 352}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "底 3、高 6 三角形面积为？（保留1位小数）", "opts": ["10.1", "9.0", "18.0", "5.0"], "a": 1, "exp": "=9.0。", "id": 353}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "底 4、高 2 三角形面积为？（保留1位小数）", "opts": ["8.0", "4.0", "6.0", "6.4"], "a": 1, "exp": "=4.0。", "id": 354}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "底 4、高 3 三角形面积为？（保留1位小数）", "opts": ["7.0", "6.0", "12.0", "8.4"], "a": 1, "exp": "=6.0。", "id": 355}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "底 4、高 4 三角形面积为？（保留1位小数）", "opts": ["16.0", "8.0", "12.0", "12.8"], "a": 1, "exp": "=8.0。", "id": 356}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "底 4、高 6 三角形面积为？（保留1位小数）", "opts": ["12.0", "10.0", "16.8", "24.0"], "a": 0, "exp": "=12.0。", "id": 357}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "旋转体", "q": "f=x 绕 x 轴 0→1 旋转体体积为？（保留3位小数）", "opts": ["2.094", "1.000", "3.142", "1.047"], "a": 3, "exp": "πb³/3=1.047。", "id": 358}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "旋转体", "q": "f=x 绕 x 轴 0→2 旋转体体积为？（保留3位小数）", "opts": ["8.378", "25.133", "16.755", "8.000"], "a": 0, "exp": "πb³/3=8.378。", "id": 359}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "旋转体", "q": "f=x 绕 x 轴 0→3 旋转体体积为？（保留3位小数）", "opts": ["28.274", "84.823", "56.549", "27.000"], "a": 0, "exp": "πb³/3=28.274。", "id": 360}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "旋转体", "q": "f=x 绕 x 轴 0→4 旋转体体积为？（保留3位小数）", "opts": ["64.000", "134.041", "201.062", "67.021"], "a": 3, "exp": "πb³/3=67.021。", "id": 361}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→5) (1 x+1)/(1 x+2) 为？（保留3位小数）", "opts": ["0.857", "1.714", "1.167", "13.000"], "a": 0, "exp": "代入=0.857。", "id": 362}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→5) (1 x+1)/(2 x+2) 为？（保留3位小数）", "opts": ["1.000", "0.500", "18.000", "2.000"], "a": 1, "exp": "代入=0.500。", "id": 363}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→5) (1 x+1)/(3 x+2) 为？（保留3位小数）", "opts": ["0.353", "23.000", "2.833", "0.706"], "a": 0, "exp": "代入=0.353。", "id": 364}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→5) (2 x+1)/(1 x+2) 为？（保留3位小数）", "opts": ["3.143", "18.000", "1.571", "0.636"], "a": 2, "exp": "代入=1.571。", "id": 365}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→5) (2 x+1)/(2 x+2) 为？（保留3位小数）", "opts": ["1.091", "23.000", "1.833", "0.917"], "a": 3, "exp": "代入=0.917。", "id": 366}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→5) (2 x+1)/(3 x+2) 为？（保留3位小数）", "opts": ["28.000", "1.545", "1.294", "0.647"], "a": 3, "exp": "代入=0.647。", "id": 367}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→5) (3 x+1)/(1 x+2) 为？（保留3位小数）", "opts": ["4.571", "0.438", "2.286", "23.000"], "a": 2, "exp": "代入=2.286。", "id": 368}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→5) (3 x+1)/(2 x+2) 为？（保留3位小数）", "opts": ["0.750", "2.667", "28.000", "1.333"], "a": 3, "exp": "代入=1.333。", "id": 369}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→5) (3 x+1)/(3 x+2) 为？（保留3位小数）", "opts": ["33.000", "0.941", "1.062", "1.882"], "a": 1, "exp": "代入=0.941。", "id": 370}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→6) (1 x+1)/(1 x+2) 为？（保留3位小数）", "opts": ["1.143", "15.000", "0.875", "1.750"], "a": 2, "exp": "代入=0.875。", "id": 371}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→6) (1 x+1)/(2 x+2) 为？（保留3位小数）", "opts": ["2.000", "21.000", "0.500", "1.000"], "a": 2, "exp": "代入=0.500。", "id": 372}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→6) (1 x+1)/(3 x+2) 为？（保留3位小数）", "opts": ["27.000", "0.700", "2.857", "0.350"], "a": 3, "exp": "代入=0.350。", "id": 373}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→6) (2 x+1)/(1 x+2) 为？（保留3位小数）", "opts": ["21.000", "0.615", "3.250", "1.625"], "a": 3, "exp": "代入=1.625。", "id": 374}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→6) (2 x+1)/(2 x+2) 为？（保留3位小数）", "opts": ["1.857", "1.077", "0.929", "27.000"], "a": 2, "exp": "代入=0.929。", "id": 375}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→6) (2 x+1)/(3 x+2) 为？（保留3位小数）", "opts": ["1.300", "0.650", "1.538", "33.000"], "a": 1, "exp": "代入=0.650。", "id": 376}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→6) (3 x+1)/(1 x+2) 为？（保留3位小数）", "opts": ["0.421", "4.750", "2.375", "27.000"], "a": 2, "exp": "代入=2.375。", "id": 377}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→6) (3 x+1)/(2 x+2) 为？（保留3位小数）", "opts": ["0.737", "1.357", "2.714", "33.000"], "a": 1, "exp": "代入=1.357。", "id": 378}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "极限代入", "q": "lim(x→6) (3 x+1)/(3 x+2) 为？（保留3位小数）", "opts": ["0.950", "1.053", "1.900", "39.000"], "a": 0, "exp": "代入=0.950。", "id": 379}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "平均变化率", "q": "f=x² 在 [0,3] 平均变化率为？（保留2位小数）", "opts": ["3.36", "4.00", "3.00", "2.00"], "a": 2, "exp": "=3.00。", "id": 380}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "平均变化率", "q": "f=x² 在 [0,4] 平均变化率为？（保留2位小数）", "opts": ["5.00", "3.00", "4.48", "4.00"], "a": 3, "exp": "=4.00。", "id": 381}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "平均变化率", "q": "f=x² 在 [0,5] 平均变化率为？（保留2位小数）", "opts": ["6.00", "4.25", "5.00", "4.00"], "a": 2, "exp": "=5.00。", "id": 382}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "平均变化率", "q": "f=x² 在 [1,3] 平均变化率为？（保留2位小数）", "opts": ["3.00", "5.00", "2.00", "4.00"], "a": 3, "exp": "=4.00。", "id": 383}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "平均变化率", "q": "f=x² 在 [1,4] 平均变化率为？（保留2位小数）", "opts": ["6.00", "3.00", "4.00", "5.00"], "a": 3, "exp": "=5.00。", "id": 384}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "平均变化率", "q": "f=x² 在 [1,5] 平均变化率为？（保留2位小数）", "opts": ["7.00", "6.00", "4.00", "5.00"], "a": 1, "exp": "=6.00。", "id": 385}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "平均变化率", "q": "f=x² 在 [2,3] 平均变化率为？（保留2位小数）", "opts": ["6.00", "5.00", "1.00", "4.00"], "a": 1, "exp": "=5.00。", "id": 386}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "平均变化率", "q": "f=x² 在 [2,4] 平均变化率为？（保留2位小数）", "opts": ["2.00", "6.00", "7.00", "5.00"], "a": 1, "exp": "=6.00。", "id": 387}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "平均变化率", "q": "f=x² 在 [2,5] 平均变化率为？（保留2位小数）", "opts": ["6.00", "7.00", "8.00", "3.00"], "a": 1, "exp": "=7.00。", "id": 388}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(0→5) x^1 dx 为？（保留3位小数）", "opts": ["25.000", "12.500", "5.000", "13.500"], "a": 1, "exp": "=12.500。", "id": 389}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(0→5) x^2 dx 为？（保留3位小数）", "opts": ["41.667", "42.667", "5.000", "83.333"], "a": 0, "exp": "=41.667。", "id": 390}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(0→6) x^1 dx 为？（保留3位小数）", "opts": ["36.000", "19.000", "6.000", "18.000"], "a": 3, "exp": "=18.000。", "id": 391}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(0→6) x^2 dx 为？（保留3位小数）", "opts": ["6.000", "73.000", "72.000", "144.000"], "a": 2, "exp": "=72.000。", "id": 392}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(0→7) x^1 dx 为？（保留3位小数）", "opts": ["24.500", "7.000", "49.000", "25.500"], "a": 0, "exp": "=24.500。", "id": 393}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(0→7) x^2 dx 为？（保留3位小数）", "opts": ["114.333", "7.000", "115.333", "228.667"], "a": 0, "exp": "=114.333。", "id": 394}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(1→5) x^1 dx 为？（保留3位小数）", "opts": ["24.000", "12.000", "13.000", "4.000"], "a": 1, "exp": "=12.000。", "id": 395}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(1→5) x^2 dx 为？（保留3位小数）", "opts": ["41.333", "4.000", "82.667", "42.333"], "a": 0, "exp": "=41.333。", "id": 396}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(1→6) x^1 dx 为？（保留3位小数）", "opts": ["35.000", "17.500", "5.000", "18.500"], "a": 1, "exp": "=17.500。", "id": 397}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(1→6) x^2 dx 为？（保留3位小数）", "opts": ["71.667", "143.333", "72.667", "5.000"], "a": 0, "exp": "=71.667。", "id": 398}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(1→7) x^1 dx 为？（保留3位小数）", "opts": ["48.000", "6.000", "24.000", "25.000"], "a": 2, "exp": "=24.000。", "id": 399}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "定积分", "q": "∫(1→7) x^2 dx 为？（保留3位小数）", "opts": ["228.000", "6.000", "114.000", "115.000"], "a": 2, "exp": "=114.000。", "id": 400}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "旋转体", "q": "f=x 绕 x 轴 0→5 体积为？（保留3位小数）", "opts": ["130.900", "392.699", "125.000", "261.799"], "a": 0, "exp": "πb³/3=130.900。", "id": 401}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "旋转体", "q": "f=x 绕 x 轴 0→6 体积为？（保留3位小数）", "opts": ["216.000", "452.389", "226.195", "678.584"], "a": 2, "exp": "πb³/3=226.195。", "id": 402}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "旋转体", "q": "f=x 绕 x 轴 0→7 体积为？（保留3位小数）", "opts": ["718.378", "359.189", "1077.566", "343.000"], "a": 1, "exp": "πb³/3=359.189。", "id": 403}, {"ch": 1, "type": "judge", "lv": 1, "hot": 0, "kp": "极限", "q": "若数列收敛，则其极限唯一。", "opts": ["正确", "错误"], "a": 0, "exp": "收敛极限唯一。", "id": 404}, {"ch": 3, "type": "judge", "lv": 2, "hot": 0, "kp": "微分", "q": "可微与可导对一元函数是等价的。", "opts": ["正确", "错误"], "a": 0, "exp": "一元函数可微即可导。", "id": 405}, {"ch": 5, "type": "judge", "lv": 1, "hot": 0, "kp": "原函数", "q": "连续函数一定存在原函数。", "opts": ["正确", "错误"], "a": 0, "exp": "连续即可积、有原函数。", "id": 406}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "弧长", "q": "弧长公式中的被积函数是？", "opts": ["√(1+f′²)", "1+f′", "f²", "f′"], "a": 0, "exp": "s=∫√(1+f′²)dx。", "id": 407}, {"ch": 4, "type": "single", "lv": 1, "hot": 0, "kp": "拐点", "q": "拐点处二阶导数满足？", "opts": ["f″变号(常为0)", "f″恒正", "f″恒负", "f′=0"], "a": 0, "exp": "拐点 f″ 变号。", "id": 408}];
+
+/* ============ 通用复习系统引擎（数据驱动，COURSE + BANK_FULL） ============ */
+(function(){
+"use strict";
+/* 应用课程主题色（覆盖 CSS 变量） */
+if(COURSE.theme){var _r=document.documentElement;Object.keys(COURSE.theme).forEach(function(k){_r.style.setProperty(k,COURSE.theme[k]);});}
+var BANK = BANK_FULL;
+var CH_META = COURSE.chapters;
+var CH_N = CH_META.length;
+var P = "sys_" + COURSE.key + "_";
+var KEYS={done:P+"done",wrong:P+"wrong",stat:P+"stat",plan:P+"plan",examdate:P+"examdate"};
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v));}
+function $(s,ctx){return (ctx||document).querySelector(s);}
+function $$(s,ctx){return Array.prototype.slice.call((ctx||document).querySelectorAll(s));}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function stars(n){var s="";for(var i=0;i<3;i++){s+= i<n ? "★" : "☆";}return s;}
+function chName(id){var m=CH_META.filter(function(x){return x.id===id;})[0];return m?m.name:"";}
+function pad(n){return n<10?"0"+n:""+n;}
+
+/* 折叠（事件委托） */
+document.addEventListener("click",function(e){
+ var head=e.target.closest(".acc-head");
+ if(!head)return;
+ var acc=head.parentElement;
+ if(acc&&acc.classList.contains("acc"))acc.classList.toggle("open");
+});
+/* 单图动态/静态 */
+var figBtns=$$(".fig-switch");
+figBtns.forEach(function(btn){
+ btn.addEventListener("click",function(e){
+  e.stopPropagation();
+  var fig=btn.closest(".figure");if(!fig)return;
+  var f=fig.classList.toggle("frozen");
+  btn.textContent=f?"切换动态":"切换静态";
+ });
+});
+/* 章节完成按钮 */
+function isDone(id){return load(KEYS.done,[]).indexOf(id)>=0;}
+function toggleDone(id){var d=load(KEYS.done,[]);var i=d.indexOf(id);if(i>=0)d.splice(i,1);else d.push(id);save(KEYS.done,d);}
+$$("main .chapter").forEach(function(ch){
+ var id=Number(ch.id.replace("ch",""));
+ var inner=$(".ch-body .inner",ch);if(!inner)return;
+ var box=document.createElement("div");box.style.cssText="margin-top:18px;text-align:right";
+ var btn=document.createElement("button");btn.type="button";btn.className="mini-btn";
+ function paint(){btn.textContent=isDone(id)?"✓ 已掌握（取消标记）":"标记本章已掌握";}
+ btn.addEventListener("click",function(){toggleDone(id);paint();if(route()==="home")renderHome();});
+ box.appendChild(btn);inner.appendChild(box);paint();
+});
+
+/* 路由 */
+function route(){return location.hash.replace("#/","")||"home";}
+function showView(name){
+ $$(".view").forEach(function(v){v.classList.remove("active");});
+ var el=$("#view-"+name);if(el)el.classList.add("active");
+ $$("#navLinks a").forEach(function(a){a.classList.toggle("active",a.getAttribute("data-route")===name);});
+ window.scrollTo(0,0);
+ if(name==="home")renderHome();
+ if(name==="quiz")initQuiz();
+ if(name==="wrong")renderWrong();
+ if(name==="plan")renderPlan();
+ if(name==="exam")resetExam();
+}
+window.addEventListener("hashchange",function(){showView(route());});
+
+/* 首页 */
+function todayStr(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function daysBetween(a,b){return Math.round((new Date(b)-new Date(a))/86400000);}
+function renderHome(){
+ var done=load(KEYS.done,[]),wrong=load(KEYS.wrong,[]),stat=load(KEYS.stat,{total:0,correct:0});
+ $("#homeChDone").textContent=done.length+"/"+CH_N;
+ $("#homeBank").textContent=BANK.length;
+ $("#homeRate").textContent=stat.total?Math.round(stat.correct/stat.total*100)+"%":"--";
+ $("#homeWrong").textContent=wrong.length;
+ var pct=Math.round(done.length/CH_N*100);
+ $("#homePct").textContent=pct+"%";$("#homeBar").style.width=pct+"%";
+ var dstr=load(KEYS.examdate,null);
+ if(dstr)$("#examDateInput").value=dstr;
+ $("#cdNum").textContent=dstr?daysBetween(todayStr(),dstr):"--";
+ var chips=$("#homeChips");chips.innerHTML="";
+ CH_META.forEach(function(m){
+  var a=document.createElement("a");
+  a.className="chip-card"+(isDone(m.id)?" done":"");a.href="#/study";
+  a.innerHTML='<div class="cc-no">第'+m.id+"章"+'</div><div class="cc-name">'+esc(m.name)+'</div><div class="cc-meta">题库 '+BANK.filter(function(q){return q.ch===m.id;}).length+' 题</div>';
+  chips.appendChild(a);
+ });
+}
+$("#saveExamDate").addEventListener("click",function(){var v=$("#examDateInput").value;if(v){save(KEYS.examdate,v);renderHome();}});
+
+/* 在线测试 */
+var quizState={list:[],picked:{}};
+function initQuiz(){
+ var sel=$("#fCh");
+ if(sel.options.length===1){CH_META.forEach(function(m){var o=document.createElement("option");o.value=m.id;o.textContent="第"+m.id+"章";sel.appendChild(o);});}
+ $("#quizBanner").classList.remove("show");$("#quizRetry").style.display="none";
+ $("#quizMount").innerHTML='<div class="empty-state"><div class="es-icon">📝</div>选择章节与难度后点击“开始练习”</div>';
+ $("#quizSummary").textContent="共 "+BANK.length+" 题可选";
+}
+function filterBank(){
+ var c=Number($("#fCh").value),t=$("#fType").value,l=Number($("#fLevel").value);
+ if(t==="0")t="";
+ return BANK.filter(function(q){return (!c||q.ch===c)&&(!t||q.type===t)&&(!l||q.lv===l);});
+}
+$("#quizStart").addEventListener("click",function(){
+ var list=filterBank();
+ if(!list.length){$("#quizMount").innerHTML='<div class="empty-state">该条件下暂无题目</div>';return;}
+ quizState={list:list.slice(),picked:{}};
+ $("#quizBanner").classList.remove("show");$("#quizRetry").style.display="inline-block";
+ renderQuizList();
+});
+$("#quizRetry").addEventListener("click",function(){quizState.picked={};$("#quizBanner").classList.remove("show");renderQuizList();});
+function renderQuizList(){
+ var mount=$("#quizMount");mount.innerHTML="";var an=0;
+ quizState.list.forEach(function(q,i){mount.appendChild(buildQCard(q,i,"practice"));if(quizState.picked[q.id]!=null)an++;});
+ $("#quizSummary").textContent="已答 "+an+" / "+quizState.list.length+" 题";
+}
+function buildQCard(q,idx,mode){
+ var card=document.createElement("div");card.className="q-card";card.setAttribute("data-qid",q.id);
+ var tn=q.type==="judge"?"判断题":"选择题";
+ var head='<div class="q-head"><span class="q-index">'+(idx+1)+'.</span><div class="q-text">'+esc(q.q)+'</div>'+
+  '<div class="q-badges"><span class="tag know">第'+q.ch+"章</span><span class=\"stars\">"+stars(q.lv)+'</span><span class="tag '+(q.hot?"hot":"know")+'">'+(q.hot?"高频":"")+tn+'</span></div></div>';
+ var opts='<div class="opt-list">';
+ q.opts.forEach(function(op,oi){opts+='<div class="opt" data-oi="'+oi+'"><span class="opt-key">'+(q.type==="judge"?(oi===0?"√":"×"):String.fromCharCode(65+oi))+'</span><span>'+esc(op)+'</span></div>';});
+ opts+='</div><div class="q-exp"><span class="qe-t">解析</span>'+esc(q.exp)+'</div>';
+ card.innerHTML=head+opts;
+ $$(".opt",card).forEach(function(opt){opt.addEventListener("click",function(){
+  if(mode==="practice")answerPractice(q,card,Number(opt.getAttribute("data-oi")));
+  else pickExam(q,card,Number(opt.getAttribute("data-oi")));});});
+ if(quizState.picked[q.id]!=null&&mode==="exam")$$(".opt",card)[quizState.picked[q.id]].classList.add("selected");
+ return card;
+}
+function answerPractice(q,card,oi){
+ if(quizState.picked[q.id]!=null)return;
+ quizState.picked[q.id]=oi;
+ var opts=$$(".opt",card),correct=oi===q.a;
+ opts.forEach(function(o,i){o.classList.add("disabled");if(i===q.a)o.classList.add("correct");});
+ if(!correct)opts[oi].classList.add("wrong");
+ $(".q-exp",card).classList.add("show");
+ var st=load(KEYS.stat,{total:0,correct:0});st.total++;if(correct)st.correct++;save(KEYS.stat,st);
+ if(!correct)addWrong(q.id,oi);else removeWrong(q.id);
+ renderQuizSummary();
+ if(allAnswered())showQuizBanner();
+}
+function renderQuizSummary(){var an=quizState.list.filter(function(q){return quizState.picked[q.id]!=null;}).length;$("#quizSummary").textContent="已答 "+an+" / "+quizState.list.length+" 题";}
+function allAnswered(){return quizState.list.every(function(q){return quizState.picked[q.id]!=null;});}
+function showQuizBanner(){
+ var c=quizState.list.filter(function(q){return quizState.picked[q.id]===q.a;}).length,t=quizState.list.length,sc=Math.round(c/t*100);
+ var b=$("#quizBanner");b.className="result-banner show "+(sc>=80?"good":sc>=60?"mid":"low");
+ $("#rbScore").textContent=sc+" 分";$("#rbText").textContent="答对 "+c+" / "+t+" 题，错题已自动收录";
+}
+
+/* 错题 */
+function addWrong(id,picked){var w=load(KEYS.wrong,[]);var ex=w.filter(function(x){return x.id===id;})[0];if(ex)ex.picked=picked;else w.push({id:id,picked:picked});save(KEYS.wrong,w);}
+function removeWrong(id){save(KEYS.wrong,load(KEYS.wrong,[]).filter(function(x){return x.id!==id;}));}
+function renderWrong(){
+ var w=load(KEYS.wrong,[]),mount=$("#wrongMount");mount.innerHTML="";
+ $("#wrongSummary").textContent=w.length?"共 "+w.length+" 道错题":"暂无错题";
+ if(!w.length){mount.innerHTML='<div class="empty-state"><div class="es-icon">🎉</div>还没有错题，去在线测试练一练</div>';return;}
+ w.forEach(function(item){
+  var q=BANK.filter(function(x){return x.id===item.id;})[0];if(!q)return;
+  var d=document.createElement("div");d.className="wrong-item";
+  var opts='<div class="opt-list">';
+  q.opts.forEach(function(op,oi){var cls="opt disabled";if(oi===q.a)cls+=" correct";if(oi===item.picked&&oi!==q.a)cls+=" wrong";opts+='<div class="'+cls+'"><span class="opt-key">'+String.fromCharCode(65+oi)+'</span><span>'+esc(op)+'</span></div>';});
+ opts+='</div><div class="q-exp show"><span class="qe-t">解析</span>'+esc(q.exp)+'</div>';
+ d.innerHTML='<div class="wi-meta">第'+q.ch+"章 · "+esc(chName(q.ch))+" · "+stars(q.lv)+'</div><div class="q-text" style="margin-bottom:6px">'+esc(q.q)+'</div>'+opts+'<div class="q-actions"><button class="mini-btn" data-rm="'+q.id+'" type="button">移除该题</button></div>';
+ mount.appendChild(d);
+ });
+ $$("[data-rm]",mount).forEach(function(b){b.addEventListener("click",function(){removeWrong(Number(b.getAttribute("data-rm")));renderWrong();});});
+}
+$("#wrongClear").addEventListener("click",function(){if(load(KEYS.wrong,[]).length){save(KEYS.wrong,[]);renderWrong();}});
+
+/* 模拟考试 */
+var examState={list:[],picked:{},timer:null,left:COURSE.examMinutes*60};
+function resetExam(){clearInterval(examState.timer);$("#examSetup").style.display="block";$("#examPanel").style.display="none";$("#examBack").style.display="none";$("#examBanner").classList.remove("show");}
+$$(".exam-mode").forEach(function(m){m.addEventListener("click",function(){startExam(m.getAttribute("data-mode"));});});
+function pickPool(mode){
+ if(mode==="basic")return BANK.filter(function(q){return q.lv<=2;});
+ if(mode==="advanced")return BANK.filter(function(q){return q.lv>=2;});
+ return BANK.filter(function(q){return q.hot;});
+}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function startExam(mode){
+ var pool=shuffle(pickPool(mode).slice());
+ if(pool.length<COURSE.examCount)pool=shuffle(BANK.slice());
+ examState={list:pool.slice(0,COURSE.examCount),picked:{},timer:null,left:COURSE.examMinutes*60};
+ $("#examSetup").style.display="none";$("#examPanel").style.display="block";$("#examBack").style.display="none";$("#examBanner").classList.remove("show");
+ $("#examInfo").textContent={basic:"基础模拟卷",advanced:"进阶模拟卷",keynote:"考前押重点卷"}[mode]+" · 共 "+COURSE.examCount+" 题";
+ var mount=$("#examMount");mount.innerHTML="";
+ examState.list.forEach(function(q,i){mount.appendChild(buildQCard(q,i,"exam"));});
+ examState.timer=setInterval(tick,1000);updateTimerText();
+}
+function tick(){examState.left--;updateTimerText();if(examState.left<=0){clearInterval(examState.timer);submitExam();}}
+function updateTimerText(){$("#examTimer").textContent=pad(Math.floor(examState.left/60))+":"+pad(examState.left%60);}
+function pickExam(q,card,oi){examState.picked[q.id]=oi;$$(".opt",card).forEach(function(o,i){o.classList.toggle("selected",i===oi);});}
+$("#examSubmit").addEventListener("click",function(){clearInterval(examState.timer);submitExam();});
+function submitExam(){
+ var mount=$("#examMount"),c=0;
+ examState.list.forEach(function(q){
+  var card=$('.q-card[data-qid="'+q.id+'"]',mount),picked=examState.picked[q.id],opts=$$(".opt",card);
+  opts.forEach(function(o,i){o.classList.add("disabled");o.classList.remove("selected");if(i===q.a)o.classList.add("correct");});
+  if(picked===q.a)c++;else{if(picked!=null)opts[picked].classList.add("wrong");addWrong(q.id,picked);}
+  $(".q-exp",card).classList.add("show");
+ });
+ var sc=Math.round(c/COURSE.examCount*100);
+ var b=$("#examBanner");b.className="result-banner show "+(sc>=80?"good":sc>=60?"mid":"low");
+ $("#examScore").textContent=sc+" 分";$("#examText").textContent="答对 "+c+" / "+COURSE.examCount+" 题，错题已收录";
+ $("#examBack").style.display="inline-block";
+}
+$("#examBack").addEventListener("click",resetExam);
+
+/* 学习计划 */
+function renderPlan(){
+ var done=load(KEYS.plan,{}),mount=$("#planMount");mount.innerHTML="";var total=0,fin=0;
+ COURSE.plan.forEach(function(d,di){
+  var box=document.createElement("div");box.className="plan-day";var html="<h4>"+esc(d.day)+"</h4>";
+  d.tasks.forEach(function(t,ti){total++;var key=di+"_"+ti,on=done[key];if(on)fin++;
+   html+='<label class="plan-task'+(on?" done":"")+'"><input type="checkbox" '+(on?"checked":"")+' data-k="'+key+'"><span>'+esc(t)+'</span></label>';});
+  box.innerHTML=html;mount.appendChild(box);
+ });
+ $$("input[type=checkbox]",mount).forEach(function(cb){cb.addEventListener("change",function(){
+  var d=load(KEYS.plan,{});if(cb.checked)d[cb.getAttribute("data-k")]=1;else delete d[cb.getAttribute("data-k")];
+  save(KEYS.plan,d);renderPlan();});});
+ var pct=total?Math.round(fin/total*100):0;
+ $("#planPct").textContent=pct+"%";$("#planBar").style.width=pct+"%";
+}
+
+/* 速记 tab */
+$$("#sprintTabs .tab-btn").forEach(function(b){b.addEventListener("click",function(){
+ $$("#sprintTabs .tab-btn").forEach(function(x){x.classList.remove("active");});
+ $$(".tab-pane").forEach(function(x){x.classList.remove("active");});
+ b.classList.add("active");$("#"+b.getAttribute("data-tab")).classList.add("active");});});
+
+showView(route());
+})();
+
+</script>
+</body>
+</html>

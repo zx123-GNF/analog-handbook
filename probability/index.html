@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>概率论 · 期末复习系统</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e7490'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23a5f3fc' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%2322d3ee'/%3E%3C/svg%3E">
+<style>
+
+/* ============ 通用复习系统样式（6 门课复用，主题色由 COURSE 覆盖） ============ */
+:root{
+  --primary:#0e7490; --primary-d:#155e75; --cyan:#0891b2; --cyan-l:#22d3ee;
+  --pale:#ecfeff; --pale-2:#f0f9ff; --bg:#f4fbfd; --white:#fff;
+  --ink:#0f2a33; --ink-2:#335663; --line:#cfeaf2;
+  --t-must:#dc2626; --t-hot:#ea580c; --t-hard:#7c3aed; --t-easy:#059669; --t-know:#64748b;
+  --major:#f59e0b; --minor:#0891b2;
+  --nav-h:60px; --ok:#059669; --bad:#dc2626; --warn:#d97706;
+  --shadow:0 10px 30px rgba(14,116,144,.10); --shadow-s:0 4px 14px rgba(14,116,144,.08);
+  --font-title:"STZhongsong","华文中宋","SimSun",serif;
+  --font-body:"STFangsong","华文仿宋","FangSong",serif;
+  --font-kai:"KaiTi","楷体",serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--ink);background:var(--bg);padding-top:var(--nav-h);
+  background-image:radial-gradient(circle at 12% 8%,rgba(34,211,238,.10),transparent 42%),
+                   radial-gradient(circle at 88% 4%,rgba(14,116,144,.09),transparent 40%);
+  line-height:1.85;font-size:16px}
+::selection{background:rgba(34,211,238,.35)}
+button{font-family:inherit}
+
+/* ---- 导航 ---- */
+.topnav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:500;background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 20px;gap:6px;
+  box-shadow:0 2px 12px rgba(14,116,144,.06)}
+.topnav .brand{font-family:var(--font-title);font-size:18px;color:var(--primary-d);letter-spacing:.06em;
+  display:flex;align-items:center;gap:9px;margin-right:14px;white-space:nowrap}
+.topnav .brand .logo{width:26px;height:26px;border-radius:7px;background:linear-gradient(150deg,var(--primary),var(--cyan));
+  display:grid;place-items:center;color:#fff;font-size:14px}
+.topnav .nav-links{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
+.topnav .nav-links::-webkit-scrollbar{display:none}
+.topnav .nav-links a{font-family:var(--font-kai);font-size:15px;color:var(--ink-2);text-decoration:none;
+  padding:8px 14px;border-radius:10px;white-space:nowrap;transition:all .2s}
+.topnav .nav-links a:hover{background:var(--pale);color:var(--primary)}
+.topnav .nav-links a.active{background:linear-gradient(150deg,var(--primary),var(--cyan));color:#fff}
+
+/* ---- 视图 ---- */
+.view{display:none;animation:viewIn .35s ease}
+.view.active{display:block}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 22px 60px}
+
+/* ---- 通用折叠 ---- */
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.22,1,.36,1)}
+.acc-body>.inner{overflow:hidden;min-height:0}
+.acc.open>.acc-body{grid-template-rows:1fr}
+.chev{transition:transform .35s;flex:none}
+.acc.open>.acc-head .chev{transform:rotate(90deg)}
+
+/* ---- 章 ---- */
+.chapter{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:22px;box-shadow:var(--shadow);overflow:hidden}
+.ch-head{display:flex;align-items:center;gap:14px;padding:20px 24px;cursor:pointer;
+  background:linear-gradient(90deg,var(--primary),var(--cyan));color:#ecfeff}
+.ch-num{font-family:var(--font-title);font-size:22px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+  border-radius:10px;padding:4px 14px;letter-spacing:.08em}
+.ch-name{font-family:var(--font-title);font-size:20px;letter-spacing:.08em;flex:1}
+.ch-head .chev{stroke:#e6fbff}
+.ch-body .inner{padding:8px 18px 16px}
+
+/* ---- 小节 ---- */
+.section{border:1px solid var(--line);border-radius:12px;margin-top:12px;background:var(--pale-2)}
+.sec-head{display:flex;align-items:center;gap:10px;padding:14px 18px;cursor:pointer}
+.sec-head .bar{width:5px;height:20px;border-radius:3px;background:var(--cyan)}
+.sec-head h3{font-family:var(--font-title);font-size:17px;color:var(--primary-d);flex:1;letter-spacing:.04em}
+.sec-head .chev{stroke:var(--cyan)}
+.sec-body .inner{padding:2px 16px 14px}
+
+/* ---- 知识点 ---- */
+.kp{background:#fff;border:1px solid var(--line);border-radius:11px;margin-top:12px}
+.kp-head{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer}
+.kp-head h4{font-family:var(--font-kai);font-size:16.5px;font-weight:bold;flex:1;color:var(--ink)}
+.kp-head .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.kp-head .chev{stroke:var(--primary)}
+.kp-body .inner{padding:0 18px 18px}
+.define{font-size:15.5px;padding:10px 14px;background:var(--pale);border-left:4px solid var(--cyan);border-radius:0 8px 8px 0}
+.plain{margin-top:12px;background:#fffbeb;border:1px solid #fde68a;border-left:4px solid var(--major);border-radius:0 10px 10px 0;
+  padding:12px 16px;font-family:var(--font-kai);font-size:15.5px}
+.plain .p-t{font-family:var(--font-title);color:#b45309;display:block;margin-bottom:4px;letter-spacing:.1em}
+.key-list{margin-top:12px;padding-left:4px}
+.key-list li{list-style:none;position:relative;padding-left:20px;margin-top:7px;font-size:15px}
+.key-list li::before{content:"";position:absolute;left:2px;top:12px;width:8px;height:8px;border-radius:2px;background:var(--cyan-l);transform:rotate(45deg)}
+
+/* ---- 标签 ---- */
+.tag{display:inline-block;font-family:var(--font-kai);font-size:13px;padding:2px 11px;border-radius:12px;white-space:nowrap;border:1px solid transparent}
+.tag.must{color:var(--t-must);background:#fef2f2;border-color:#fecaca}
+.tag.hot{color:var(--t-hot);background:#fff7ed;border-color:#fed7aa}
+.tag.hard{color:var(--t-hard);background:#f5f3ff;border-color:#ddd6fe}
+.tag.easy{color:var(--t-easy);background:#ecfdf5;border-color:#a7f3d0}
+.tag.know{color:var(--t-know);background:#f8fafc;border-color:#e2e8f0}
+
+/* ---- 对比表 / 图解 ---- */
+.cmp{width:100%;border-collapse:collapse;margin-top:12px;font-size:14.5px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cmp th{background:linear-gradient(150deg,var(--primary),var(--cyan));color:#fff;padding:10px 14px;text-align:left;font-family:var(--font-title)}
+.cmp td{padding:9px 14px;border-bottom:1px solid #e6f1f5}
+.cmp tr:last-child td{border-bottom:none}
+.figure{border:1px solid var(--line);border-radius:12px;margin-top:14px;background:#fff;overflow:hidden}
+.fig-bar{display:flex;align-items:center;gap:12px;padding:11px 16px;background:var(--pale-2);border-bottom:1px solid var(--line)}
+.f-title{font-family:var(--font-title);font-size:15px;color:var(--primary-d);flex:1}
+.fig-switch{border:1px solid var(--line);background:#fff;color:var(--primary-d);border-radius:16px;padding:5px 14px;cursor:pointer;font-size:13px;font-family:var(--font-kai)}
+.fig-stage{padding:16px;display:grid;place-items:center}
+.fig-note{padding:8px 16px 14px;font-family:var(--font-kai);font-size:13.5px;color:var(--ink-2)}
+
+/* ---- 首页 ---- */
+.home-hero{background:linear-gradient(150deg,#083344,#0e5066 60%,var(--primary));border-radius:22px;padding:42px 38px;color:#e6fbff;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.home-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.35),transparent 70%)}
+.home-hero h2{font-family:var(--font-title);font-size:clamp(24px,4vw,34px);letter-spacing:.1em;position:relative;z-index:1}
+.home-hero p{font-family:var(--font-kai);margin-top:14px;color:#b9e6f2;max-width:660px;line-height:1.9;position:relative;z-index:1}
+.hero-actions{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;font-family:var(--font-kai);font-size:15px;padding:11px 22px;border-radius:24px;transition:all .22s;text-decoration:none}
+.btn-primary{background:#22d3ee;color:#06303d;font-weight:bold}
+.btn-primary:hover{background:#67e8f9;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#e6fbff;border:1px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.22)}
+.btn-line{background:#fff;color:var(--primary-d);border:1px solid var(--line);box-shadow:var(--shadow-s)}
+.btn-line:hover{border-color:var(--cyan);color:var(--cyan)}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:22px}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow-s)}
+.sc-label{font-family:var(--font-kai);color:var(--ink-2);font-size:14px}
+.sc-value{font-family:var(--font-title);font-size:30px;color:var(--primary-d);margin-top:6px}
+.sc-sub{font-size:13px;color:var(--t-know);margin-top:4px;font-family:var(--font-kai)}
+.section-title{font-family:var(--font-title);font-size:20px;color:var(--primary-d);margin:34px 0 14px;display:flex;align-items:center;gap:10px;letter-spacing:.05em}
+.section-title::before{content:"";width:6px;height:22px;border-radius:3px;background:linear-gradient(var(--primary),var(--cyan))}
+.progress-bar{height:10px;background:#e3f2f7;border-radius:6px;overflow:hidden;margin-top:10px}
+.progress-bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--cyan-l));border-radius:6px;transition:width .6s cubic-bezier(.22,1,.36,1)}
+.chip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.chip-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:all .22s;box-shadow:var(--shadow-s);text-decoration:none;color:var(--ink);display:block}
+.chip-card:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 10px 24px rgba(14,116,144,.14)}
+.cc-no{font-family:var(--font-title);color:var(--cyan);font-size:14px}
+.cc-name{font-family:var(--font-kai);font-size:16px;font-weight:bold;margin-top:5px}
+.cc-meta{font-size:12.5px;color:var(--t-know);margin-top:8px}
+.chip-card.done .cc-no::after{content:" ✓";color:var(--ok)}
+.countdown-box{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.countdown-num{font-family:var(--font-title);font-size:46px;color:var(--warn);line-height:1}
+.countdown-label{font-family:var(--font-kai);color:var(--ink-2)}
+.inline-input{border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-family:var(--font-kai);font-size:14px;background:#fff;color:var(--ink)}
+
+/* ---- 测试 ---- */
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.filter-bar select{border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-family:var(--font-kai);font-size:14px;background:#fff;cursor:pointer}
+.q-summary{font-family:var(--font-kai);color:var(--ink-2);font-size:14px;margin-left:auto}
+.q-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:16px;box-shadow:var(--shadow-s)}
+.q-head{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.q-index{font-family:var(--font-title);color:var(--primary);font-weight:bold;flex:none}
+.q-text{font-family:var(--font-kai);font-size:16.5px;font-weight:bold;flex:1;min-width:200px;line-height:1.7}
+.q-badges{display:flex;gap:6px;flex-wrap:wrap}
+.stars{color:var(--major);letter-spacing:1px;font-size:13px}
+.opt-list{margin-top:16px;display:grid;gap:10px}
+.opt{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 16px;cursor:pointer;transition:all .18s;font-family:var(--font-kai);font-size:15.5px;background:#fbfdfe}
+.opt:hover{border-color:var(--cyan);background:var(--pale)}
+.opt-key{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);flex:none;display:grid;place-items:center;font-size:13px;color:var(--ink-2)}
+.opt.selected{border-color:var(--primary);background:var(--pale)}
+.opt.selected .opt-key{background:var(--primary);color:#fff;border-color:var(--primary)}
+.opt.correct{border-color:var(--ok);background:#ecfdf5}
+.opt.correct .opt-key{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:#fef2f2}
+.opt.wrong .opt-key{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt.disabled{cursor:default;pointer-events:none}
+.q-exp{margin-top:14px;padding:14px 16px;border-radius:10px;background:#f0f9ff;border-left:4px var(--cyan) solid;font-family:var(--font-kai);font-size:14.5px;display:none;line-height:1.8}
+.q-exp.show{display:block}
+.qe-t{font-family:var(--font-title);color:var(--primary-d);display:block;margin-bottom:4px}
+.q-actions{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.mini-btn{border:1px solid var(--line);background:#fff;color:var(--primary-d);border-radius:18px;padding:7px 16px;cursor:pointer;font-family:var(--font-kai);font-size:13.5px;transition:all .2s}
+.mini-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.result-banner{border-radius:16px;padding:24px;text-align:center;margin-bottom:18px;color:#fff;display:none}
+.result-banner.show{display:block}
+.rb-score{font-family:var(--font-title);font-size:44px}
+.result-banner.good{background:linear-gradient(150deg,#059669,#10b981)}
+.result-banner.mid{background:linear-gradient(150deg,#d97706,#f59e0b)}
+.result-banner.low{background:linear-gradient(150deg,#dc2626,#ef4444)}
+
+/* ---- 考试 ---- */
+.exam-setup{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:var(--shadow-s)}
+.exam-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.exam-mode{border:1px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;transition:all .2s;background:#fbfdfe}
+.exam-mode:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.exam-mode h4{font-family:var(--font-title);color:var(--primary-d);font-size:17px}
+.exam-mode p{font-family:var(--font-kai);font-size:13.5px;color:var(--ink-2);margin-top:8px;line-height:1.7}
+.exam-bar{position:sticky;top:var(--nav-h);z-index:40;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;display:flex;align-items:center;gap:14px;margin-bottom:16px;box-shadow:var(--shadow-s)}
+.exam-timer{font-family:var(--font-title);font-size:22px;color:var(--bad);font-variant-numeric:tabular-nums}
+
+/* ---- 错题 ---- */
+.empty-state{text-align:center;padding:60px 20px;color:var(--t-know);font-family:var(--font-kai)}
+.es-icon{font-size:52px;margin-bottom:12px}
+.wrong-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:14px;box-shadow:var(--shadow-s)}
+.wi-meta{font-size:13px;color:var(--t-know);font-family:var(--font-kai);margin-bottom:8px}
+
+/* ---- 计划 ---- */
+.plan-day{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:14px;box-shadow:var(--shadow-s)}
+.plan-day.done{background:#f6fef9}
+.plan-day h4{font-family:var(--font-title);color:var(--primary-d);font-size:17px;display:flex;align-items:center;gap:10px}
+.plan-task{display:flex;gap:11px;align-items:flex-start;margin-top:11px;font-family:var(--font-kai);font-size:15px;cursor:pointer}
+.plan-task input{margin-top:5px;width:17px;height:17px;accent-color:var(--primary);flex:none}
+.plan-task.done{color:var(--t-know);text-decoration:line-through}
+
+/* ---- 速记 tab ---- */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab-btn{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:20px;padding:9px 20px;cursor:pointer;font-family:var(--font-kai);font-size:15px;transition:all .2s}
+.tab-btn.active{background:linear-gradient(150deg,var(--primary),var(--cyan));color:#fff;border-color:transparent}
+.tab-pane{display:none}.tab-pane.active{display:block}
+.err-block{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:16px;overflow:hidden;box-shadow:var(--shadow-s)}
+.eb-head{background:linear-gradient(90deg,#7f1d1d,#dc2626);color:#fff;padding:14px 22px;font-family:var(--font-title);font-size:16.5px;display:flex;align-items:center;gap:10px}
+.eb-body{padding:18px 24px}
+.err-row{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:9px 0;border-bottom:1px dashed #e2eef3;font-family:var(--font-kai);font-size:14.5px}
+.err-row:last-child{border-bottom:none}
+.er-k{color:var(--primary-d);font-family:var(--font-title);font-size:14px}
+.err-row.bad .er-k{color:var(--bad)}.err-row.good .er-k{color:var(--ok)}
+.tpl-block{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:16px;box-shadow:var(--shadow-s)}
+.tpl-block h4{font-family:var(--font-title);color:var(--primary-d);font-size:18px;margin-bottom:12px}
+.tpl-steps{counter-reset:tpl}
+.tpl-steps li{list-style:none;position:relative;padding-left:38px;margin-top:11px;font-family:var(--font-kai);font-size:15px;line-height:1.7}
+.tpl-steps li::before{counter-increment:tpl;content:counter(tpl);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--pale);border:1px solid var(--cyan);color:var(--primary);display:grid;place-items:center;font-family:var(--font-title);font-size:13px}
+.formula-tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--shadow-s);margin-bottom:18px}
+.formula-tbl th{background:linear-gradient(150deg,var(--primary),var(--cyan));color:#fff;font-family:var(--font-title);padding:12px 16px;text-align:left;font-size:15px}
+.formula-tbl td{padding:13px 16px;border-bottom:1px solid #e6f1f5;font-family:var(--font-kai);font-size:14.5px;vertical-align:top}
+.formula-tbl tr:last-child td{border-bottom:none}
+.f-eq{font-family:"Cambria Math","Times New Roman",serif;font-size:16px;color:var(--primary-d);white-space:nowrap}
+.f-cond{color:var(--warn);font-size:13.5px}
+.sprint-list{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 24px;box-shadow:var(--shadow-s);margin-bottom:16px}
+.sprint-list li{list-style:none;padding:11px 0;border-bottom:1px dashed #e2eef3;font-family:var(--font-kai);font-size:15px;line-height:1.7}
+.sprint-list li:last-child{border-bottom:none}
+.sprint-list li b{color:var(--primary-d)}
+
+/* ---- 响应式 ---- */
+@media (max-width:760px){
+  .wrap{padding:20px 14px 50px}
+  .home-hero{padding:30px 22px}
+  .q-card,.wrong-item,.tpl-block,.plan-day{padding:18px 16px}
+  .err-row{grid-template-columns:1fr;gap:4px}
+  .formula-tbl{display:block;overflow-x:auto}
+  .topnav{padding:0 12px}
+  .topnav .brand{margin-right:8px;font-size:16px}
+  .topnav .nav-links a{padding:7px 10px;font-size:14px}
+}
+
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand"><span class="logo">概率</span>概率论复习系统</div>
+  <div class="nav-links" id="navLinks">
+    <a href="#/home" data-route="home">首页</a>
+    <a href="#/study" data-route="study">章节学习</a>
+    <a href="#/quiz" data-route="quiz">在线测试</a>
+    <a href="#/exam" data-route="exam">模拟考试</a>
+    <a href="#/wrong" data-route="wrong">错题本</a>
+    <a href="#/sprint" data-route="sprint">速记专区</a>
+    <a href="#/plan" data-route="plan">学习计划</a>
+    <a href="../courses/" style="color:#fff;background:linear-gradient(150deg,var(--primary),var(--cyan));margin-left:6px">课程中心</a>
+  </div>
+</nav>
+
+<!-- 首页 -->
+<div class="view" id="view-home">
+  <div class="wrap">
+    <div class="home-hero">
+      <h2>概率论 · 期末复习系统</h2>
+      <p>以浙江大学《概率论与数理统计》概率论部分为蓝本，覆盖随机事件与概率、条件概率与独立性、一维离散/连续随机变量、多维随机变量、数字特征以及大数定律与中心极限定理。按“理解概念 → 掌握方法 → 学会解题 → 发现错误 → 综合训练 → 考前复习”的路径，把概率模型与计算转化为解题与应考能力。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#/study">开始复习 →</a>
+        <a class="btn btn-ghost" href="#/quiz">知识点自测</a>
+        <a class="btn btn-ghost" href="#/exam">模拟考试</a>
+      </div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="sc-label">章节进度</div><div class="sc-value" id="homeChDone">0</div><div class="sc-sub">已完成章节</div></div>
+      <div class="stat-card"><div class="sc-label">题库规模</div><div class="sc-value" id="homeBank">0</div><div class="sc-sub">在线测试题</div></div>
+      <div class="stat-card"><div class="sc-label">测试正确率</div><div class="sc-value" id="homeRate">--</div><div class="sc-sub">累计作答</div></div>
+      <div class="stat-card"><div class="sc-label">错题本</div><div class="sc-value" id="homeWrong">0</div><div class="sc-sub">待攻克错题</div></div>
+    </div>
+    <div class="section-title">整体复习进度</div>
+    <div class="stat-card">
+      <div style="display:flex;justify-content:space-between;font-family:var(--font-kai);font-size:14px;color:var(--ink-2)"><span>章节内容掌握情况</span><span id="homePct">0%</span></div>
+      <div class="progress-bar"><i id="homeBar" style="width:0%"></i></div>
+    </div>
+    <div class="section-title">考前倒计时</div>
+    <div class="stat-card countdown-box">
+      <div class="countdown-num" id="cdNum">--</div>
+      <div class="countdown-label">天<br><span style="font-size:12.5px;color:var(--t-know)">距离考试</span></div>
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <input type="date" class="inline-input" id="examDateInput">
+        <button class="mini-btn" id="saveExamDate" type="button">保存考试日期</button>
+      </div>
+    </div>
+    <div class="section-title">知识体系 · 点击进入章节</div>
+    <div class="chip-grid" id="homeChips"></div>
+  </div>
+</div>
+
+<!-- 在线测试 -->
+<div class="view" id="view-quiz">
+  <div class="wrap">
+    <div class="section-title" style="margin-top:4px">知识点在线自测</div>
+    <div class="filter-bar">
+      <select id="fCh"><option value="0">全部章节</option></select>
+      <select id="fType"><option value="0">全部题型</option><option value="single">选择题</option><option value="judge">判断题</option></select>
+      <select id="fLevel"><option value="0">全部难度</option><option value="1">★ 基础题</option><option value="2">★★ 提高题</option><option value="3">★★★ 综合题</option></select>
+      <button class="mini-btn" id="quizStart" type="button">开始练习</button>
+      <span class="q-summary" id="quizSummary"></span>
+    </div>
+    <div class="result-banner" id="quizBanner"><div class="rb-score" id="rbScore"></div><div id="rbText" style="font-family:var(--font-kai);margin-top:6px"></div></div>
+    <div id="quizMount"></div>
+    <div style="text-align:center;margin-top:8px"><button class="btn btn-line" id="quizRetry" type="button" style="display:none">再练一遍</button></div>
+  </div>
+</div>
+
+<!-- 模拟考试 -->
+<div class="view" id="view-exam">
+  <div class="wrap">
+    <div class="section-title" style="margin-top:4px">综合模拟考试</div>
+    <div class="exam-setup" id="examSetup">
+      <p style="font-family:var(--font-kai);color:var(--ink-2)">从题库随机抽题组卷，限时作答、交卷评分。以下试卷为基于课程重点的预测性练习，不代表真实考试真题。</p>
+      <div class="exam-modes">
+        <div class="exam-mode" data-mode="basic"><h4>基础模拟卷</h4><p>覆盖核心知识，以基础与提高题为主，用于查漏补缺。</p></div>
+        <div class="exam-mode" data-mode="advanced"><h4>进阶模拟卷</h4><p>提高与综合题占比更高，强化综合计算与分析。</p></div>
+        <div class="exam-mode" data-mode="keynote"><h4>考前押重点卷</h4><p>优先抽取高频考点题，围绕必考结论集中训练。</p></div>
+      </div>
+    </div>
+    <div id="examPanel" style="display:none">
+      <div class="exam-bar">
+        <div class="exam-timer" id="examTimer">00:00</div>
+        <div style="font-family:var(--font-kai);font-size:14px;color:var(--ink-2)" id="examInfo"></div>
+        <button class="btn btn-primary" id="examSubmit" type="button" style="margin-left:auto;padding:8px 18px">交卷</button>
+      </div>
+      <div id="examMount"></div>
+      <div class="result-banner" id="examBanner"><div class="rb-score" id="examScore"></div><div id="examText" style="font-family:var(--font-kai);margin-top:6px"></div></div>
+    </div>
+    <div style="text-align:center;margin-top:14px"><button class="btn btn-line" id="examBack" type="button" style="display:none">返回选择试卷</button></div>
+  </div>
+</div>
+
+<!-- 错题本 -->
+<div class="view" id="view-wrong">
+  <div class="wrap">
+    <div class="section-title" style="margin-top:4px">我的错题本</div>
+    <div class="filter-bar">
+      <button class="mini-btn" id="wrongClear" type="button">清空错题本</button>
+      <span class="q-summary" id="wrongSummary"></span>
+    </div>
+    <div id="wrongMount"></div>
+  </div>
+</div>
+
+<!-- 学习计划 -->
+<div class="view" id="view-plan">
+  <div class="wrap">
+    <div class="section-title" style="margin-top:4px">7 天复习计划</div>
+    <div class="stat-card" style="margin-bottom:18px">
+      <div style="display:flex;justify-content:space-between;font-family:var(--font-kai);font-size:14px;color:var(--ink-2)"><span>每日任务完成情况</span><span id="planPct">0%</span></div>
+      <div class="progress-bar"><i id="planBar" style="width:0%"></i></div>
+    </div>
+    <div id="planMount"></div>
+  </div>
+</div>
+
+<!-- 速记专区 -->
+<div class="view" id="view-sprint">
+  <div class="wrap">
+    <div class="section-title" style="margin-top:4px">考前速记 · 高频易错 · 解题模板 · 公式大全</div>
+<div class="tabs" id="sprintTabs">
+  <button class="tab-btn active" data-tab="t1" type="button">考前速记</button>
+  <button class="tab-btn" data-tab="t2" type="button">高频易错</button>
+  <button class="tab-btn" data-tab="t3" type="button">解题模板</button>
+  <button class="tab-btn" data-tab="t4" type="button">公式大全</button>
+</div>
+
+<div class="tab-pane active" id="t1">
+  <ul class="sprint-list">
+    <li><b>事件关系：</b>对立一定互斥、互斥未必对立；对立 P(A)+P(A′)=1；德摩根 (A∪B)′=A′B′。</li>
+    <li><b>加法公式：</b>P(A∪B)=P(A)+P(B)−P(AB)，互斥时 P(AB)=0。</li>
+    <li><b>古典/几何：</b>古典=有利数/总数；几何=有利测度/总测度，前提等可能。</li>
+    <li><b>条件与乘法：</b>P(B|A)=P(AB)/P(A)，P(AB)=P(A)P(B|A)。</li>
+    <li><b>全概率/贝叶斯：</b>全概率由因求果 P(A)=ΣP(Bi)P(A|Bi)，贝叶斯由果溯因。</li>
+    <li><b>独立性：</b>P(AB)=P(A)P(B)；独立与互斥在概率为正时不能同时成立。</li>
+    <li><b>常见分布：</b>二项 B(n,p)、泊松 P(λ)、均匀 U(a,b)、指数(无记忆)、正态 N(μ,σ²)。</li>
+    <li><b>数字特征：</b>E(X)=Σxp/∫xf，D(X)=E(X²)−[E(X)]²，ρ=Cov/(σ_Xσ_Y)。</li>
+    <li><b>极限定理：</b>切比雪夫 P(|X−EX|≥ε)≤DX/ε²；中心极限 ΣX_i 近似 N(nμ,nσ²)。</li>
+  </ul>
+</div>
+
+<div class="tab-pane" id="t2">
+  <div class="err-block">
+    <div class="eb-head">易错点 1 · 互斥与独立混淆</div>
+    <div class="eb-body">
+      <div class="err-row bad"><span class="er-k">错误认识</span><span>把"互不相容"当成"相互独立"，认为互斥事件互不影响。</span></div>
+      <div class="err-row good"><span class="er-k">正确结论</span><span>互斥指不能同时发生（AB=∅），独立指发生概率互不影响；P(A),P(B)&gt;0 时互斥则 P(AB)=0≠P(A)P(B)，必不独立。</span></div>
+    </div>
+  </div>
+  <div class="err-block">
+    <div class="eb-head">易错点 2 · 条件概率方向</div>
+    <div class="eb-body">
+      <div class="err-row bad"><span class="er-k">错误认识</span><span>把 P(A|B) 与 P(B|A) 当成同一个概率。</span></div>
+      <div class="err-row good"><span class="er-k">正确结论</span><span>二者一般不等，需用贝叶斯公式换算：P(A|B)=P(B|A)P(A)/P(B)。</span></div>
+    </div>
+  </div>
+  <div class="err-block">
+    <div class="eb-head">易错点 3 · 连续型取等号</div>
+    <div class="eb-body">
+      <div class="err-row bad"><span class="er-k">错误认识</span><span>认为连续随机变量 P(X=c) 有非零值，或纠结区间端点开闭。</span></div>
+      <div class="err-row good"><span class="er-k">正确结论</span><span>连续型 P(X=c)=0，故 P(a≤X≤b)=P(a&lt;X&lt;b)，端点不影响结果。</span></div>
+    </div>
+  </div>
+  <div class="err-block">
+    <div class="eb-head">易错点 4 · 不相关与独立</div>
+    <div class="eb-body">
+      <div class="err-row bad"><span class="er-k">错误认识</span><span>看到相关系数 ρ=0 就断言 X、Y 独立。</span></div>
+      <div class="err-row good"><span class="er-k">正确结论</span><span>ρ=0 只表示无线性关系（不相关），一般不能推出独立；仅二维正态分布时二者等价。</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="tab-pane" id="t3">
+  <div class="tpl-block">
+    <h4>模板一 · 全概率与贝叶斯</h4>
+    <ol class="tpl-steps">
+      <li>找出导致结果 A 的完备原因组 B1…Bn（互斥且并为 Ω）。</li>
+      <li>确定各先验 P(Bi) 与条件 P(A|Bi)。</li>
+      <li>全概率求 P(A)=Σ P(Bi)P(A|Bi)。</li>
+      <li>贝叶斯求 P(Bk|A)=P(Bk)P(A|Bk)/P(A)。</li>
+    </ol>
+  </div>
+  <div class="tpl-block">
+    <h4>模板二 · 正态概率计算</h4>
+    <ol class="tpl-steps">
+      <li>明确 X~N(μ,σ²)，写出所求概率对应的区间。</li>
+      <li>标准化 Z=(X−μ)/σ，把区间端点换成 z 值。</li>
+      <li>用标准正态表 Φ(z)，注意 Φ(−z)=1−Φ(z)。</li>
+      <li>相减得到区间概率。</li>
+    </ol>
+  </div>
+  <div class="tpl-block">
+    <h4>模板三 · 中心极限近似</h4>
+    <ol class="tpl-steps">
+      <li>确认 n 个独立同分布变量及共同 μ、σ²。</li>
+      <li>写出和 S=ΣX_i，其均值 nμ、方差 nσ²。</li>
+      <li>标准化 Z=(S−nμ)/(σ√n)，近似 N(0,1)。</li>
+      <li>用 Φ 表求近似概率。</li>
+    </ol>
+  </div>
+</div>
+
+<div class="tab-pane" id="t4">
+  <table class="formula-tbl">
+    <thead><tr><th>公式</th><th>含义</th><th>条件</th></tr></thead>
+    <tbody>
+      <tr><td class="f-eq">P(A∪B)=P(A)+P(B)−P(AB)</td><td>加法公式</td><td class="f-cond">任意两事件</td></tr>
+      <tr><td class="f-eq">P(B|A)=P(AB)/P(A)</td><td>条件概率</td><td class="f-cond">P(A)&gt;0</td></tr>
+      <tr><td class="f-eq">P(AB)=P(A)P(B|A)</td><td>乘法公式</td><td class="f-cond">两事件</td></tr>
+      <tr><td class="f-eq">P(A)=ΣP(Bi)P(A|Bi)</td><td>全概率公式</td><td class="f-cond">完备组</td></tr>
+      <tr><td class="f-eq">P(X=k)=C(n,k)p^k(1−p)^(n−k)</td><td>二项分布</td><td class="f-cond">B(n,p)</td></tr>
+      <tr><td class="f-eq">D(X)=E(X²)−[E(X)]²</td><td>方差</td><td class="f-cond">存在时</td></tr>
+      <tr><td class="f-eq">ρ=Cov(X,Y)/(σ_Xσ_Y)</td><td>相关系数</td><td class="f-cond">方差非零</td></tr>
+      <tr><td class="f-eq">P(|X−EX|≥ε)≤DX/ε²</td><td>切比雪夫不等式</td><td class="f-cond">方差存在</td></tr>
+    </tbody>
+  </table>
+</div>
+
+  </div>
+</div>
+
+<!-- 章节学习 -->
+<div class="view" id="view-study">
+<main>
+<!-- ===== 章节学习：概率论 ===== -->
+<section class="chapter acc" id="ch1">
+  <div class="ch-head acc-head"><span class="ch-num">第一章</span><span class="ch-name">随机事件与概率</span>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ch-body acc-body"><div class="inner">
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>1.1 随机事件及其关系</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>样本空间、事件运算与互斥对立</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">样本空间 Ω 是所有基本结果的集合，随机事件是 Ω 的子集。事件并 A∪B（至少一个发生）、交 AB（同时发生）、差 A−B；互斥（互不相容）AB=∅，对立事件满足 A∪B=Ω 且 AB=∅，此时 B=A′、P(A)+P(A′)=1。</p>
+            <ul class="key-list">
+              <li>对立一定互斥，互斥不一定对立</li>
+              <li>德摩根：(A∪B)′=A′B′，(AB)′=A′∪B′</li>
+            </ul>
+          </div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>1.2 概率的性质与古典概型</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>加法公式、古典概型与几何概型</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">概率满足 0≤P(A)≤1、P(Ω)=1、可列可加。一般加法公式 P(A∪B)=P(A)+P(B)−P(AB)。古典概型中各基本事件等可能，P(A)=A 包含基本事件数/总数；几何概型 P(A)=A 的测度（长度/面积/体积）/总测度。</p>
+            <div class="plain"><span class="p-t">大白话</span>古典概型就是"有利情况数 ÷ 总情况数"，前提是每种结果机会均等；几何概型把"数个数"换成"量长度/面积"。</div>
+          </div></div>
+        </div>
+      </div></div>
+    </div>
+
+  </div></div>
+</section>
+
+<section class="chapter acc" id="ch2">
+  <div class="ch-head acc-head"><span class="ch-num">第二章</span><span class="ch-name">条件概率与事件的独立性</span>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ch-body acc-body"><div class="inner">
+    <div class="kp acc">
+      <div class="kp-head acc-head"><h4>条件概率、乘法、全概率与贝叶斯</h4><span class="tags"><span class="tag must">必考</span></span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="kp-body acc-body"><div class="inner">
+        <p class="define">条件概率 P(B|A)=P(AB)/P(A)；乘法公式 P(AB)=P(A)P(B|A)。若 B1…Bn 构成完备事件组，全概率公式 P(A)=Σ P(Bi)P(A|Bi)；贝叶斯公式 P(Bk|A)=P(Bk)P(A|Bk)/P(A)。A、B 独立指 P(AB)=P(A)P(B)，即一事件发生与否不影响另一事件概率。</p>
+        <ul class="key-list">
+          <li>全概率：由因求果；贝叶斯：由果溯因</li>
+          <li>独立与互斥是两回事：P(A),P(B)&gt;0 时独立必不互斥</li>
+        </ul>
+      </div></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="chapter acc" id="ch3">
+  <div class="ch-head acc-head"><span class="ch-num">第三章</span><span class="ch-name">一维离散型随机变量及其分布</span>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ch-body acc-body"><div class="inner">
+    <div class="kp acc">
+      <div class="kp-head acc-head"><h4>分布律、分布函数与常见离散分布</h4><span class="tags"><span class="tag must">必考</span></span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="kp-body acc-body"><div class="inner">
+        <p class="define">分布律 P(X=x_k)=p_k 满足 p_k≥0、Σp_k=1；分布函数 F(x)=P(X≤x)，单调不减、右连续。0-1 分布 Bern(1,p)；二项分布 X~B(n,p)，P(X=k)=C(n,k)p^k(1−p)^(n−k)；泊松分布 X~P(λ)，P(X=k)=λ^k e^(−λ)/k!，用于稀有事件计数。</p>
+        <div class="plain"><span class="p-t">大白话</span>二项分布是"n 次独立成败试验中成功几次"，泊松是"单位时间/空间内稀有事件发生几次"，n 大 p 小时二项可用泊松近似。</div>
+      </div></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="chapter acc" id="ch4">
+  <div class="ch-head acc-head"><span class="ch-num">第四章</span><span class="ch-name">连续型随机变量及其分布</span>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ch-body acc-body"><div class="inner">
+    <div class="kp acc">
+      <div class="kp-head acc-head"><h4>密度函数与均匀、指数、正态分布</h4><span class="tags"><span class="tag must">必考</span></span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="kp-body acc-body"><div class="inner">
+        <p class="define">密度 f(x) 满足 f≥0、∫f=1，F(x)=∫₋∞^x f(t)dt，P(a&lt;X≤b)=∫ₐ^b f。均匀 U(a,b) 密度为 1/(b−a)；指数分布 f=λe^(−λx)（x≥0），具有无记忆性；正态 X~N(μ,σ²)，标准化 Z=(X−μ)/σ~N(0,1)，查 Φ 表计算。</p>
+        <ul class="key-list">
+          <li>连续型 P(X=c)=0，区间端点开闭不影响概率</li>
+          <li>正态对称：Φ(−z)=1−Φ(z)，3σ 原则</li>
+        </ul>
+      </div></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="chapter acc" id="ch5">
+  <div class="ch-head acc-head"><span class="ch-num">第五章</span><span class="ch-name">多维随机变量及其分布</span>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ch-body acc-body"><div class="inner">
+    <div class="kp acc">
+      <div class="kp-head acc-head"><h4>联合分布、边缘分布与独立性</h4><span class="tags"><span class="tag hot">高频</span></span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="kp-body acc-body"><div class="inner">
+        <p class="define">离散联合分布律 p_ij=P(X=x_i,Y=y_j)，边缘 p_i·=Σ_j p_ij、p·j=Σ_i p_ij；连续联合密度 f(x,y)，边缘 f_X(x)=∫f(x,y)dy。X、Y 独立当且仅当联合=边缘之积（离散 p_ij=p_i·p·j，连续 f=f_X f_Y）。</p>
+        <div class="plain"><span class="p-t">大白话</span>边缘分布就是把另一个变量"积掉/求和掉"，只看一个变量；独立时联合分布能拆成两个一维分布相乘。</div>
+      </div></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="chapter acc" id="ch6">
+  <div class="ch-head acc-head"><span class="ch-num">第六章</span><span class="ch-name">随机变量的数字特征</span>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ch-body acc-body"><div class="inner">
+    <div class="kp acc">
+      <div class="kp-head acc-head"><h4>期望、方差、协方差与相关系数</h4><span class="tags"><span class="tag must">必考</span></span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="kp-body acc-body"><div class="inner">
+        <p class="define">离散 E(X)=Σ x_k p_k，连续 E(X)=∫x f(x)dx；方差 D(X)=E[(X−EX)²]=E(X²)−[E(X)]²。性质 E(aX+b)=aEX+b、D(aX+b)=a²DX。协方差 Cov(X,Y)=E(XY)−EX·EY，相关系数 ρ=Cov/(σ_X σ_Y)，|ρ|≤1，|ρ|=1 为线性相关、ρ=0 为不相关。</p>
+        <ul class="key-list">
+          <li>独立一定不相关，不相关不一定独立（正态例外：等价）</li>
+          <li>D(X±Y)=DX+DY±2Cov(X,Y)</li>
+        </ul>
+      </div></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="chapter acc" id="ch7">
+  <div class="ch-head acc-head"><span class="ch-num">第七章</span><span class="ch-name">大数定律与中心极限定理</span>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ch-body acc-body"><div class="inner">
+    <div class="kp acc">
+      <div class="kp-head acc-head"><h4>切比雪夫不等式、大数定律与中心极限定理</h4><span class="tags"><span class="tag hot">高频</span></span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="kp-body acc-body"><div class="inner">
+        <p class="define">切比雪夫不等式 P(|X−EX|≥ε)≤DX/ε²。大数定律：n→∞ 时样本均值依概率收敛于期望（频率稳定于概率）。中心极限定理：独立同分布、均值 μ、方差 σ² 的 n 个变量之和（或均值）标准化后渐近 N(0,1)，即 ΣX_i 近似 N(nμ,nσ²)。</p>
+        <div class="plain"><span class="p-t">大白话</span>大数定律说"样本越多平均越准"，中心极限定理说"不管原来什么分布，大量独立量加起来近似正态"，用于 n 较大时的近似计算。</div>
+      </div></div>
+    </div>
+  </div></div>
+</section>
+
+</main>
+</div>
+
+<script>
+var COURSE={
+  key:"prob",
+  name:"概率论",
+  brand:"概率",
+  intro:"以浙江大学《概率论与数理统计》概率论部分为蓝本，覆盖随机事件与概率、条件概率与独立性、一维离散/连续随机变量、多维随机变量、数字特征以及大数定律与中心极限定理。按“理解概念 → 掌握方法 → 学会解题 → 发现错误 → 综合训练 → 考前复习”的路径，把概率模型与计算转化为解题与应考能力。",
+  theme:{"--primary":"#be185d","--primary-d":"#9d174d","--cyan":"#db2777","--cyan-l":"#f9a8d4"},
+  examCount:20, examMinutes:40,
+  chapters:[
+    {id:1,name:"随机事件与概率"},
+    {id:2,name:"条件概率与事件的独立性"},
+    {id:3,name:"一维离散型随机变量及其分布"},
+    {id:4,name:"连续型随机变量及其分布"},
+    {id:5,name:"多维随机变量及其分布"},
+    {id:6,name:"随机变量的数字特征"},
+    {id:7,name:"大数定律与中心极限定理"}
+  ],
+  plan:[
+    {day:"第 1 天 · 随机事件与概率",tasks:["掌握样本空间与事件关系","理解概率性质与加法公式","掌握古典概型与几何概型","完成第 1 章自测"]},
+    {day:"第 2 天 · 条件概率",tasks:["掌握条件概率与乘法公式","学会全概率公式","掌握贝叶斯公式与独立性","完成第 2 章练习"]},
+    {day:"第 3 天 · 离散随机变量",tasks:["理解分布律与分布函数","掌握 0-1、二项、泊松分布","会算离散型概率","完成第 3 章练习"]},
+    {day:"第 4 天 · 连续随机变量",tasks:["理解密度与分布函数","掌握均匀、指数、正态分布","会标准化与查表","完成第 4 章提高题"]},
+    {day:"第 5 天 · 多维随机变量",tasks:["掌握联合分布与边缘分布","理解条件分布与独立性","会求二维概率","完成第 5 章练习"]},
+    {day:"第 6 天 · 数字特征",tasks:["掌握期望与方差的计算","学会性质与常见分布数字特征","理解协方差与相关系数","完成第 6 章提高题"]},
+    {day:"第 7 天 · 极限定理冲刺",tasks:["理解切比雪夫不等式","掌握大数定律","掌握中心极限定理应用","完成一套模拟考试并回顾错题"]}
+  ]
+};
+
+var BANK_FULL = [{"ch": 1, "type": "single", "lv": 1, "hot": 1, "kp": "事件关系", "q": "若 AB=∅ 且 A∪B=Ω，则 A、B 为？", "opts": ["互斥", "对立事件", "独立", "相等"], "a": 1, "exp": "对立既互斥又并为全集。", "id": 1}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "事件关系", "q": "对立事件 A′ 与 A 的概率之和为？", "opts": ["0", "0.5", "1", "2"], "a": 2, "exp": "P(A)+P(A′)=1。", "id": 2}, {"ch": 1, "type": "judge", "lv": 1, "hot": 0, "kp": "事件关系", "q": "对立事件一定互斥，互斥事件不一定对立。", "opts": ["正确", "错误"], "a": 0, "exp": "对立是互斥的特殊情形。", "id": 3}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "古典概型", "q": "古典概型要求各基本事件？", "opts": ["等可能", "互异即可", "可重复", "按序"], "a": 0, "exp": "等可能且有限。", "id": 4}, {"ch": 2, "type": "single", "lv": 1, "hot": 1, "kp": "条件概率", "q": "P(B|A) 的计算公式是？", "opts": ["P(AB)/P(A)", "P(A)/P(B)", "P(A)P(B)", "P(A)+P(B)"], "a": 0, "exp": "条件概率定义。", "id": 5}, {"ch": 2, "type": "single", "lv": 2, "hot": 1, "kp": "独立性", "q": "A、B 独立时 P(AB)=？", "opts": ["0", "P(A)P(B)", "P(A)+P(B)", "1"], "a": 1, "exp": "独立定义。", "id": 6}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "全概率", "q": "全概率公式主要用于？", "opts": ["由因求果", "由果溯因", "求方差", "求期望"], "a": 0, "exp": "全概率由各原因求总结果。", "id": 7}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "贝叶斯", "q": "贝叶斯公式主要用于？", "opts": ["由果溯因", "由因求果", "求和", "标准化"], "a": 0, "exp": "贝叶斯反求后验。", "id": 8}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "分布律", "q": "离散分布律必须满足 Σp_k=？", "opts": ["0", "0.5", "1", "∞"], "a": 2, "exp": "概率归一。", "id": 9}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "n 次独立成败试验中成功次数服从？", "opts": ["二项分布", "泊松", "均匀", "正态"], "a": 0, "exp": "X~B(n,p)。", "id": 10}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "泊松", "q": "单位时间稀有事件发生次数常用？", "opts": ["泊松分布", "0-1", "均匀", "指数"], "a": 0, "exp": "泊松描述计数。", "id": 11}, {"ch": 4, "type": "single", "lv": 1, "hot": 0, "kp": "密度", "q": "连续型密度 f(x) 的全轴积分等于？", "opts": ["0", "1", "∞", "x"], "a": 1, "exp": "∫f=1。", "id": 12}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "指数", "q": "指数分布的重要性质是？", "opts": ["无记忆性", "可加性", "对称性", "离散"], "a": 0, "exp": "P(X>s+t|X>s)=P(X>t)。", "id": 13}, {"ch": 4, "type": "single", "lv": 2, "hot": 1, "kp": "正态", "q": "正态分布标准化 Z=(X−μ)/？", "opts": ["σ", "σ²", "μ", "1"], "a": 0, "exp": "除以标准差 σ。", "id": 14}, {"ch": 4, "type": "judge", "lv": 1, "hot": 0, "kp": "连续型", "q": "连续型随机变量 P(X=c)=0。", "opts": ["正确", "错误"], "a": 0, "exp": "单点概率为零。", "id": 15}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "边缘分布", "q": "求边缘分布需要对另一变量？", "opts": ["求和/积分", "取平均", "忽略方差", "标准化"], "a": 0, "exp": "离散求和、连续积分。", "id": 16}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "独立性", "q": "X、Y 独立时联合分布等于？", "opts": ["边缘之积", "边缘之和", "边缘之差", "1"], "a": 0, "exp": "f=f_Xf_Y。", "id": 17}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "期望", "q": "离散 E(X)=？", "opts": ["Σx_kp_k", "Σp_k", "Σx_k", "∫f"], "a": 0, "exp": "期望定义。", "id": 18}, {"ch": 6, "type": "single", "lv": 1, "hot": 1, "kp": "方差", "q": "D(X)=E(X²)−？", "opts": ["[E(X)]²", "E(X)", "1", "0"], "a": 0, "exp": "方差计算式。", "id": 19}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "相关系数", "q": "相关系数 |ρ| 的取值不超过？", "opts": ["1", "0", "2", "∞"], "a": 0, "exp": "|ρ|≤1。", "id": 20}, {"ch": 6, "type": "judge", "lv": 2, "hot": 0, "kp": "不相关", "q": "独立一定不相关，不相关不一定独立。", "opts": ["正确", "错误"], "a": 0, "exp": "一般情形下独立蕴含不相关。", "id": 21}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "大数定律", "q": "大数定律说明样本均值依概率收敛于？", "opts": ["期望", "方差", "0", "1"], "a": 0, "exp": "均值收敛于期望。", "id": 22}, {"ch": 7, "type": "single", "lv": 3, "hot": 1, "kp": "中心极限", "q": "大量独立同分布变量之和近似服从？", "opts": ["正态分布", "泊松", "均匀", "二项"], "a": 0, "exp": "中心极限定理。", "id": 23}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "组合数", "q": "从 4 个不同元素中任取 1 个（不考虑顺序），组合数 C(4,1) 为？", "opts": ["3", "4", "6", "1"], "a": 1, "exp": "C(4,1)=4。", "id": 24}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "组合数", "q": "从 4 个不同元素中任取 2 个（不考虑顺序），组合数 C(4,2) 为？", "opts": ["4", "10", "12", "6"], "a": 3, "exp": "C(4,2)=6。", "id": 25}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "组合数", "q": "从 5 个不同元素中任取 1 个（不考虑顺序），组合数 C(5,1) 为？", "opts": ["7", "10", "1", "5"], "a": 3, "exp": "C(5,1)=5。", "id": 26}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "组合数", "q": "从 5 个不同元素中任取 2 个（不考虑顺序），组合数 C(5,2) 为？", "opts": ["16", "10", "20", "5"], "a": 1, "exp": "C(5,2)=10。", "id": 27}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "组合数", "q": "从 6 个不同元素中任取 1 个（不考虑顺序），组合数 C(6,1) 为？", "opts": ["6", "10", "1", "15"], "a": 0, "exp": "C(6,1)=6。", "id": 28}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "组合数", "q": "从 6 个不同元素中任取 2 个（不考虑顺序），组合数 C(6,2) 为？", "opts": ["15", "6", "20", "30"], "a": 0, "exp": "C(6,2)=15。", "id": 29}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "组合数", "q": "从 6 个不同元素中任取 3 个（不考虑顺序），组合数 C(6,3) 为？", "opts": ["20", "15", "120", "22"], "a": 0, "exp": "C(6,3)=20。", "id": 30}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "组合数", "q": "从 7 个不同元素中任取 1 个（不考虑顺序），组合数 C(7,1) 为？", "opts": ["7", "21", "1", "10"], "a": 0, "exp": "C(7,1)=7。", "id": 31}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "组合数", "q": "从 7 个不同元素中任取 2 个（不考虑顺序），组合数 C(7,2) 为？", "opts": ["35", "42", "21", "7"], "a": 2, "exp": "C(7,2)=21。", "id": 32}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "组合数", "q": "从 7 个不同元素中任取 3 个（不考虑顺序），组合数 C(7,3) 为？", "opts": ["35", "210", "39", "21"], "a": 0, "exp": "C(7,3)=35。", "id": 33}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "组合数", "q": "从 8 个不同元素中任取 1 个（不考虑顺序），组合数 C(8,1) 为？", "opts": ["8", "1", "6", "28"], "a": 0, "exp": "C(8,1)=8。", "id": 34}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "组合数", "q": "从 8 个不同元素中任取 2 个（不考虑顺序），组合数 C(8,2) 为？", "opts": ["28", "56", "8", "31"], "a": 0, "exp": "C(8,2)=28。", "id": 35}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "组合数", "q": "从 8 个不同元素中任取 3 个（不考虑顺序），组合数 C(8,3) 为？", "opts": ["56", "70", "336", "28"], "a": 0, "exp": "C(8,3)=56。", "id": 36}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "组合数", "q": "从 8 个不同元素中任取 4 个（不考虑顺序），组合数 C(8,4) 为？", "opts": ["78", "1680", "70", "56"], "a": 2, "exp": "C(8,4)=70。", "id": 37}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "组合数", "q": "从 9 个不同元素中任取 1 个（不考虑顺序），组合数 C(9,1) 为？", "opts": ["1", "9", "36", "5"], "a": 1, "exp": "C(9,1)=9。", "id": 38}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "组合数", "q": "从 9 个不同元素中任取 2 个（不考虑顺序），组合数 C(9,2) 为？", "opts": ["84", "72", "9", "36"], "a": 3, "exp": "C(9,2)=36。", "id": 39}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "组合数", "q": "从 9 个不同元素中任取 3 个（不考虑顺序），组合数 C(9,3) 为？", "opts": ["504", "84", "126", "36"], "a": 1, "exp": "C(9,3)=84。", "id": 40}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "组合数", "q": "从 9 个不同元素中任取 4 个（不考虑顺序），组合数 C(9,4) 为？", "opts": ["84", "3024", "126", "202"], "a": 2, "exp": "C(9,4)=126。", "id": 41}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "组合数", "q": "从 10 个不同元素中任取 1 个（不考虑顺序），组合数 C(10,1) 为？", "opts": ["45", "8", "1", "10"], "a": 3, "exp": "C(10,1)=10。", "id": 42}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "组合数", "q": "从 10 个不同元素中任取 2 个（不考虑顺序），组合数 C(10,2) 为？", "opts": ["45", "10", "90", "120"], "a": 0, "exp": "C(10,2)=45。", "id": 43}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "组合数", "q": "从 10 个不同元素中任取 3 个（不考虑顺序），组合数 C(10,3) 为？", "opts": ["210", "120", "45", "720"], "a": 1, "exp": "C(10,3)=120。", "id": 44}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "组合数", "q": "从 10 个不同元素中任取 4 个（不考虑顺序），组合数 C(10,4) 为？", "opts": ["252", "120", "5040", "210"], "a": 3, "exp": "C(10,4)=210。", "id": 45}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "组合数", "q": "从 10 个不同元素中任取 5 个（不考虑顺序），组合数 C(10,5) 为？", "opts": ["378", "252", "210", "30240"], "a": 1, "exp": "C(10,5)=252。", "id": 46}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "对立", "q": "P(A)=0.2，对立事件 A′ 的概率为？（保留1位小数）", "opts": ["1.0", "0.8", "0.2", "1.6"], "a": 1, "exp": "P(A′)=1−0.2=0.8。", "id": 47}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "对立", "q": "P(A)=0.3，对立事件 A′ 的概率为？（保留1位小数）", "opts": ["0.7", "0.9", "0.3", "1.4"], "a": 0, "exp": "P(A′)=1−0.3=0.7。", "id": 48}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "对立", "q": "P(A)=0.5，对立事件 A′ 的概率为？（保留1位小数）", "opts": ["0.3", "1.0", "0.7", "0.5"], "a": 3, "exp": "P(A′)=1−0.5=0.5。", "id": 49}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "对立", "q": "P(A)=0.7，对立事件 A′ 的概率为？（保留1位小数）", "opts": ["0.3", "0.7", "0.2", "0.5"], "a": 0, "exp": "P(A′)=1−0.7=0.3。", "id": 50}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "对立", "q": "P(A)=0.8，对立事件 A′ 的概率为？（保留1位小数）", "opts": ["0.2", "0.3", "0.4", "0.8"], "a": 0, "exp": "P(A′)=1−0.8=0.2。", "id": 51}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "加法公式", "q": "P(A)=0.3、P(B)=0.4、P(AB)=0.1，求 P(A∪B)。（保留2位小数）", "opts": ["0.70", "0.10", "0.51", "0.60"], "a": 3, "exp": "P(A∪B)=0.3+0.4−0.1=0.60。", "id": 52}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "加法公式", "q": "P(A)=0.3、P(B)=0.4、P(AB)=0.2，求 P(A∪B)。（保留2位小数）", "opts": ["0.50", "0.60", "0.20", "0.70"], "a": 0, "exp": "P(A∪B)=0.3+0.4−0.2=0.50。", "id": 53}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "加法公式", "q": "P(A)=0.3、P(B)=0.5、P(AB)=0.1，求 P(A∪B)。（保留2位小数）", "opts": ["0.70", "0.10", "0.53", "0.80"], "a": 0, "exp": "P(A∪B)=0.3+0.5−0.1=0.70。", "id": 54}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "加法公式", "q": "P(A)=0.3、P(B)=0.5、P(AB)=0.2，求 P(A∪B)。（保留2位小数）", "opts": ["0.20", "0.80", "0.70", "0.60"], "a": 3, "exp": "P(A∪B)=0.3+0.5−0.2=0.60。", "id": 55}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "加法公式", "q": "P(A)=0.3、P(B)=0.7、P(AB)=0.1，求 P(A∪B)。（保留2位小数）", "opts": ["0.90", "0.10", "1.62", "1.00"], "a": 0, "exp": "P(A∪B)=0.3+0.7−0.1=0.90。", "id": 56}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "加法公式", "q": "P(A)=0.3、P(B)=0.7、P(AB)=0.2，求 P(A∪B)。（保留2位小数）", "opts": ["0.20", "1.00", "0.80", "0.90"], "a": 2, "exp": "P(A∪B)=0.3+0.7−0.2=0.80。", "id": 57}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "加法公式", "q": "P(A)=0.5、P(B)=0.4、P(AB)=0.1，求 P(A∪B)。（保留2位小数）", "opts": ["0.10", "0.44", "0.80", "0.90"], "a": 2, "exp": "P(A∪B)=0.5+0.4−0.1=0.80。", "id": 58}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "加法公式", "q": "P(A)=0.5、P(B)=0.4、P(AB)=0.2，求 P(A∪B)。（保留2位小数）", "opts": ["0.20", "0.70", "0.90", "0.80"], "a": 1, "exp": "P(A∪B)=0.5+0.4−0.2=0.70。", "id": 59}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "加法公式", "q": "P(A)=0.5、P(B)=0.5、P(AB)=0.1，求 P(A∪B)。（保留2位小数）", "opts": ["1.00", "0.90", "1.26", "0.10"], "a": 1, "exp": "P(A∪B)=0.5+0.5−0.1=0.90。", "id": 60}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "加法公式", "q": "P(A)=0.5、P(B)=0.5、P(AB)=0.2，求 P(A∪B)。（保留2位小数）", "opts": ["0.90", "1.00", "0.20", "0.80"], "a": 3, "exp": "P(A∪B)=0.5+0.5−0.2=0.80。", "id": 61}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "加法公式", "q": "P(A)=0.5、P(B)=0.7、P(AB)=0.2，求 P(A∪B)。（保留2位小数）", "opts": ["1.20", "0.20", "1.10", "1.00"], "a": 3, "exp": "P(A∪B)=0.5+0.7−0.2=1.00。", "id": 62}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "加法公式", "q": "P(A)=0.6、P(B)=0.4、P(AB)=0.1，求 P(A∪B)。（保留2位小数）", "opts": ["0.10", "0.90", "1.12", "1.00"], "a": 1, "exp": "P(A∪B)=0.6+0.4−0.1=0.90。", "id": 63}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "加法公式", "q": "P(A)=0.6、P(B)=0.4、P(AB)=0.2，求 P(A∪B)。（保留2位小数）", "opts": ["0.20", "1.00", "0.90", "0.80"], "a": 3, "exp": "P(A∪B)=0.6+0.4−0.2=0.80。", "id": 64}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "加法公式", "q": "P(A)=0.6、P(B)=0.5、P(AB)=0.1，求 P(A∪B)。（保留2位小数）", "opts": ["1.10", "0.10", "1.12", "1.00"], "a": 3, "exp": "P(A∪B)=0.6+0.5−0.1=1.00。", "id": 65}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "加法公式", "q": "P(A)=0.6、P(B)=0.5、P(AB)=0.2，求 P(A∪B)。（保留2位小数）", "opts": ["0.90", "1.00", "1.10", "0.20"], "a": 0, "exp": "P(A∪B)=0.6+0.5−0.2=0.90。", "id": 66}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "古典概型", "q": "同时掷两枚均匀骰子，点数之和等于 2 的概率为？（保留4位小数）", "opts": ["0.0278", "0.1667", "0.0200", "0.0556"], "a": 0, "exp": "有利结果 1 种，共36种，=0.0278。", "id": 67}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "古典概型", "q": "同时掷两枚均匀骰子，点数之和等于 3 的概率为？（保留4位小数）", "opts": ["0.0833", "0.0278", "0.0556", "0.1667"], "a": 2, "exp": "有利结果 2 种，共36种，=0.0556。", "id": 68}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "古典概型", "q": "同时掷两枚均匀骰子，点数之和等于 4 的概率为？（保留4位小数）", "opts": ["0.0556", "0.0833", "0.1667", "0.1111"], "a": 1, "exp": "有利结果 3 种，共36种，=0.0833。", "id": 69}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "古典概型", "q": "同时掷两枚均匀骰子，点数之和等于 5 的概率为？（保留4位小数）", "opts": ["0.0833", "0.1111", "0.1667", "0.1389"], "a": 1, "exp": "有利结果 4 种，共36种，=0.1111。", "id": 70}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "古典概型", "q": "同时掷两枚均匀骰子，点数之和等于 6 的概率为？（保留4位小数）", "opts": ["0.2222", "0.1111", "0.1667", "0.1389"], "a": 3, "exp": "有利结果 5 种，共36种，=0.1389。", "id": 71}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "古典概型", "q": "同时掷两枚均匀骰子，点数之和等于 7 的概率为？（保留4位小数）", "opts": ["0.1944", "0.1667", "0.1417", "0.1389"], "a": 1, "exp": "有利结果 6 种，共36种，=0.1667。", "id": 72}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "古典概型", "q": "同时掷两枚均匀骰子，点数之和等于 8 的概率为？（保留4位小数）", "opts": ["0.1111", "0.1389", "0.1667", "0.1042"], "a": 1, "exp": "有利结果 5 种，共36种，=0.1389。", "id": 73}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "古典概型", "q": "同时掷两枚均匀骰子，点数之和等于 9 的概率为？（保留4位小数）", "opts": ["0.1389", "0.1111", "0.0833", "0.1667"], "a": 1, "exp": "有利结果 4 种，共36种，=0.1111。", "id": 74}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "古典概型", "q": "同时掷两枚均匀骰子，点数之和等于 10 的概率为？（保留4位小数）", "opts": ["0.0833", "0.0556", "0.1111", "0.1667"], "a": 0, "exp": "有利结果 3 种，共36种，=0.0833。", "id": 75}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "古典概型", "q": "同时掷两枚均匀骰子，点数之和等于 11 的概率为？（保留4位小数）", "opts": ["0.1667", "0.0833", "0.0556", "0.0278"], "a": 2, "exp": "有利结果 2 种，共36种，=0.0556。", "id": 76}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "古典概型", "q": "同时掷两枚均匀骰子，点数之和等于 12 的概率为？（保留4位小数）", "opts": ["0.0556", "0.1667", "0.0278", "0.0200"], "a": 2, "exp": "有利结果 1 种，共36种，=0.0278。", "id": 77}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "条件概率", "q": "P(AB)=0.1、P(A)=0.5，求 P(B|A)。（保留3位小数）", "opts": ["0.100", "5.000", "0.400", "0.200"], "a": 3, "exp": "P(B|A)=0.1/0.5=0.200。", "id": 78}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "条件概率", "q": "P(AB)=0.1、P(A)=0.6，求 P(B|A)。（保留3位小数）", "opts": ["0.100", "0.333", "0.167", "6.000"], "a": 2, "exp": "P(B|A)=0.1/0.6=0.167。", "id": 79}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "条件概率", "q": "P(AB)=0.1、P(A)=0.8，求 P(B|A)。（保留3位小数）", "opts": ["8.000", "0.250", "0.100", "0.125"], "a": 3, "exp": "P(B|A)=0.1/0.8=0.125。", "id": 80}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "条件概率", "q": "P(AB)=0.2、P(A)=0.5，求 P(B|A)。（保留3位小数）", "opts": ["0.400", "2.500", "0.800", "0.200"], "a": 0, "exp": "P(B|A)=0.2/0.5=0.400。", "id": 81}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "条件概率", "q": "P(AB)=0.2、P(A)=0.6，求 P(B|A)。（保留3位小数）", "opts": ["3.000", "0.667", "0.200", "0.333"], "a": 3, "exp": "P(B|A)=0.2/0.6=0.333。", "id": 82}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "条件概率", "q": "P(AB)=0.2、P(A)=0.8，求 P(B|A)。（保留3位小数）", "opts": ["4.000", "0.200", "0.250", "0.500"], "a": 2, "exp": "P(B|A)=0.2/0.8=0.250。", "id": 83}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "条件概率", "q": "P(AB)=0.3、P(A)=0.5，求 P(B|A)。（保留3位小数）", "opts": ["1.200", "1.667", "0.300", "0.600"], "a": 3, "exp": "P(B|A)=0.3/0.5=0.600。", "id": 84}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "条件概率", "q": "P(AB)=0.3、P(A)=0.6，求 P(B|A)。（保留3位小数）", "opts": ["0.500", "1.000", "2.000", "0.300"], "a": 0, "exp": "P(B|A)=0.3/0.6=0.500。", "id": 85}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "条件概率", "q": "P(AB)=0.3、P(A)=0.8，求 P(B|A)。（保留3位小数）", "opts": ["2.667", "0.300", "0.375", "0.750"], "a": 2, "exp": "P(B|A)=0.3/0.8=0.375。", "id": 86}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "条件概率", "q": "P(AB)=0.4、P(A)=0.5，求 P(B|A)。（保留3位小数）", "opts": ["0.400", "0.800", "1.600", "1.250"], "a": 1, "exp": "P(B|A)=0.4/0.5=0.800。", "id": 87}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "条件概率", "q": "P(AB)=0.4、P(A)=0.6，求 P(B|A)。（保留3位小数）", "opts": ["1.333", "1.500", "0.667", "0.400"], "a": 2, "exp": "P(B|A)=0.4/0.6=0.667。", "id": 88}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "条件概率", "q": "P(AB)=0.4、P(A)=0.8，求 P(B|A)。（保留3位小数）", "opts": ["1.000", "0.500", "2.000", "0.400"], "a": 1, "exp": "P(B|A)=0.4/0.8=0.500。", "id": 89}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "独立性", "q": "A、B 相互独立，P(A)=0.2、P(B)=0.4，求 P(AB)。（保留3位小数）", "opts": ["0.200", "0.600", "0.160", "0.080"], "a": 3, "exp": "P(AB)=0.2×0.4=0.080。", "id": 90}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "独立性", "q": "A、B 相互独立，P(A)=0.2、P(B)=0.5，求 P(AB)。（保留3位小数）", "opts": ["0.100", "0.125", "0.200", "0.700"], "a": 0, "exp": "P(AB)=0.2×0.5=0.100。", "id": 91}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "独立性", "q": "A、B 相互独立，P(A)=0.2、P(B)=0.7，求 P(AB)。（保留3位小数）", "opts": ["0.280", "0.900", "0.140", "0.200"], "a": 2, "exp": "P(AB)=0.2×0.7=0.140。", "id": 92}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "独立性", "q": "A、B 相互独立，P(A)=0.3、P(B)=0.4，求 P(AB)。（保留3位小数）", "opts": ["0.240", "0.700", "0.300", "0.120"], "a": 3, "exp": "P(AB)=0.3×0.4=0.120。", "id": 93}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "独立性", "q": "A、B 相互独立，P(A)=0.3、P(B)=0.5，求 P(AB)。（保留3位小数）", "opts": ["0.300", "0.800", "0.150", "0.210"], "a": 2, "exp": "P(AB)=0.3×0.5=0.150。", "id": 94}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "独立性", "q": "A、B 相互独立，P(A)=0.3、P(B)=0.7，求 P(AB)。（保留3位小数）", "opts": ["1.000", "0.210", "0.300", "0.420"], "a": 1, "exp": "P(AB)=0.3×0.7=0.210。", "id": 95}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "独立性", "q": "A、B 相互独立，P(A)=0.5、P(B)=0.4，求 P(AB)。（保留3位小数）", "opts": ["0.400", "0.200", "0.900", "0.500"], "a": 1, "exp": "P(AB)=0.5×0.4=0.200。", "id": 96}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "独立性", "q": "A、B 相互独立，P(A)=0.5、P(B)=0.5，求 P(AB)。（保留3位小数）", "opts": ["0.250", "1.000", "0.500", "0.312"], "a": 0, "exp": "P(AB)=0.5×0.5=0.250。", "id": 97}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "独立性", "q": "A、B 相互独立，P(A)=0.5、P(B)=0.7，求 P(AB)。（保留3位小数）", "opts": ["0.500", "0.350", "1.200", "0.700"], "a": 1, "exp": "P(AB)=0.5×0.7=0.350。", "id": 98}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "独立性", "q": "A、B 相互独立，P(A)=0.6、P(B)=0.4，求 P(AB)。（保留3位小数）", "opts": ["1.000", "0.600", "0.240", "0.480"], "a": 2, "exp": "P(AB)=0.6×0.4=0.240。", "id": 99}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "独立性", "q": "A、B 相互独立，P(A)=0.6、P(B)=0.5，求 P(AB)。（保留3位小数）", "opts": ["0.300", "1.100", "0.600", "0.255"], "a": 0, "exp": "P(AB)=0.6×0.5=0.300。", "id": 100}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "独立性", "q": "A、B 相互独立，P(A)=0.6、P(B)=0.7，求 P(AB)。（保留3位小数）", "opts": ["0.840", "0.600", "1.300", "0.420"], "a": 3, "exp": "P(AB)=0.6×0.7=0.420。", "id": 101}, {"ch": 2, "type": "single", "lv": 3, "hot": 0, "kp": "全概率", "q": "原因 B1、B2 占比 0.3、0.7，其下 A 发生概率分别 0.2、0.3，求 P(A)。（保留3位小数）", "opts": ["0.540", "0.200", "0.270", "0.250"], "a": 2, "exp": "P(A)=0.3×0.2+0.7×0.3=0.270。", "id": 102}, {"ch": 2, "type": "single", "lv": 3, "hot": 0, "kp": "全概率", "q": "原因 B1、B2 占比 0.3、0.7，其下 A 发生概率分别 0.2、0.6，求 P(A)。（保留3位小数）", "opts": ["0.400", "0.200", "0.960", "0.480"], "a": 3, "exp": "P(A)=0.3×0.2+0.7×0.6=0.480。", "id": 103}, {"ch": 2, "type": "single", "lv": 3, "hot": 0, "kp": "全概率", "q": "原因 B1、B2 占比 0.3、0.7，其下 A 发生概率分别 0.2、0.9，求 P(A)。（保留3位小数）", "opts": ["0.690", "1.380", "0.550", "0.200"], "a": 0, "exp": "P(A)=0.3×0.2+0.7×0.9=0.690。", "id": 104}, {"ch": 2, "type": "single", "lv": 3, "hot": 0, "kp": "全概率", "q": "原因 B1、B2 占比 0.3、0.7，其下 A 发生概率分别 0.4、0.3，求 P(A)。（保留3位小数）", "opts": ["0.350", "0.400", "0.330", "0.660"], "a": 2, "exp": "P(A)=0.3×0.4+0.7×0.3=0.330。", "id": 105}, {"ch": 2, "type": "single", "lv": 3, "hot": 0, "kp": "全概率", "q": "原因 B1、B2 占比 0.3、0.7，其下 A 发生概率分别 0.4、0.6，求 P(A)。（保留3位小数）", "opts": ["0.400", "0.540", "1.080", "0.500"], "a": 1, "exp": "P(A)=0.3×0.4+0.7×0.6=0.540。", "id": 106}, {"ch": 2, "type": "single", "lv": 3, "hot": 0, "kp": "全概率", "q": "原因 B1、B2 占比 0.3、0.7，其下 A 发生概率分别 0.4、0.9，求 P(A)。（保留3位小数）", "opts": ["1.500", "0.650", "0.400", "0.750"], "a": 3, "exp": "P(A)=0.3×0.4+0.7×0.9=0.750。", "id": 107}, {"ch": 2, "type": "single", "lv": 3, "hot": 0, "kp": "全概率", "q": "原因 B1、B2 占比 0.3、0.7，其下 A 发生概率分别 0.8、0.3，求 P(A)。（保留3位小数）", "opts": ["0.450", "0.900", "0.550", "0.800"], "a": 0, "exp": "P(A)=0.3×0.8+0.7×0.3=0.450。", "id": 108}, {"ch": 2, "type": "single", "lv": 3, "hot": 0, "kp": "全概率", "q": "原因 B1、B2 占比 0.3、0.7，其下 A 发生概率分别 0.8、0.6，求 P(A)。（保留3位小数）", "opts": ["0.660", "0.800", "0.700", "1.320"], "a": 0, "exp": "P(A)=0.3×0.8+0.7×0.6=0.660。", "id": 109}, {"ch": 2, "type": "single", "lv": 3, "hot": 0, "kp": "全概率", "q": "原因 B1、B2 占比 0.3、0.7，其下 A 发生概率分别 0.8、0.9，求 P(A)。（保留3位小数）", "opts": ["0.850", "1.740", "0.800", "0.870"], "a": 3, "exp": "P(A)=0.3×0.8+0.7×0.9=0.870。", "id": 110}, {"ch": 2, "type": "single", "lv": 3, "hot": 0, "kp": "全概率", "q": "原因 B1、B2 占比 0.5、0.5，其下 A 发生概率分别 0.2、0.3，求 P(A)。（保留3位小数）", "opts": ["0.500", "0.250", "0.200", "0.188"], "a": 1, "exp": "P(A)=0.5×0.2+0.5×0.3=0.250。", "id": 111}, {"ch": 2, "type": "single", "lv": 3, "hot": 0, "kp": "全概率", "q": "原因 B1、B2 占比 0.5、0.5，其下 A 发生概率分别 0.2、0.6，求 P(A)。（保留3位小数）", "opts": ["0.300", "0.200", "0.400", "0.800"], "a": 2, "exp": "P(A)=0.5×0.2+0.5×0.6=0.400。", "id": 112}, {"ch": 2, "type": "single", "lv": 3, "hot": 0, "kp": "全概率", "q": "原因 B1、B2 占比 0.5、0.5，其下 A 发生概率分别 0.2、0.9，求 P(A)。（保留3位小数）", "opts": ["0.550", "0.200", "0.468", "1.100"], "a": 0, "exp": "P(A)=0.5×0.2+0.5×0.9=0.550。", "id": 113}, {"ch": 2, "type": "single", "lv": 3, "hot": 0, "kp": "全概率", "q": "原因 B1、B2 占比 0.5、0.5，其下 A 发生概率分别 0.4、0.3，求 P(A)。（保留3位小数）", "opts": ["0.400", "0.350", "0.700", "0.193"], "a": 1, "exp": "P(A)=0.5×0.4+0.5×0.3=0.350。", "id": 114}, {"ch": 2, "type": "single", "lv": 3, "hot": 0, "kp": "全概率", "q": "原因 B1、B2 占比 0.5、0.5，其下 A 发生概率分别 0.4、0.6，求 P(A)。（保留3位小数）", "opts": ["0.400", "0.560", "0.500", "1.000"], "a": 2, "exp": "P(A)=0.5×0.4+0.5×0.6=0.500。", "id": 115}, {"ch": 2, "type": "single", "lv": 3, "hot": 0, "kp": "全概率", "q": "原因 B1、B2 占比 0.5、0.5，其下 A 发生概率分别 0.4、0.9，求 P(A)。（保留3位小数）", "opts": ["0.650", "1.300", "0.400", "0.975"], "a": 0, "exp": "P(A)=0.5×0.4+0.5×0.9=0.650。", "id": 116}, {"ch": 2, "type": "single", "lv": 3, "hot": 0, "kp": "全概率", "q": "原因 B1、B2 占比 0.5、0.5，其下 A 发生概率分别 0.8、0.3，求 P(A)。（保留3位小数）", "opts": ["0.550", "0.616", "1.100", "0.800"], "a": 0, "exp": "P(A)=0.5×0.8+0.5×0.3=0.550。", "id": 117}, {"ch": 2, "type": "single", "lv": 3, "hot": 0, "kp": "全概率", "q": "原因 B1、B2 占比 0.5、0.5，其下 A 发生概率分别 0.8、0.6，求 P(A)。（保留3位小数）", "opts": ["1.400", "0.700", "0.800", "0.525"], "a": 1, "exp": "P(A)=0.5×0.8+0.5×0.6=0.700。", "id": 118}, {"ch": 2, "type": "single", "lv": 3, "hot": 0, "kp": "全概率", "q": "原因 B1、B2 占比 0.5、0.5，其下 A 发生概率分别 0.8、0.9，求 P(A)。（保留3位小数）", "opts": ["0.800", "1.700", "1.062", "0.850"], "a": 3, "exp": "P(A)=0.5×0.8+0.5×0.9=0.850。", "id": 119}, {"ch": 2, "type": "single", "lv": 3, "hot": 0, "kp": "全概率", "q": "原因 B1、B2 占比 0.6、0.4，其下 A 发生概率分别 0.2、0.3，求 P(A)。（保留3位小数）", "opts": ["0.250", "0.200", "0.480", "0.240"], "a": 3, "exp": "P(A)=0.6×0.2+0.4×0.3=0.240。", "id": 120}, {"ch": 2, "type": "single", "lv": 3, "hot": 0, "kp": "全概率", "q": "原因 B1、B2 占比 0.6、0.4，其下 A 发生概率分别 0.2、0.6，求 P(A)。（保留3位小数）", "opts": ["0.360", "0.720", "0.400", "0.200"], "a": 0, "exp": "P(A)=0.6×0.2+0.4×0.6=0.360。", "id": 121}, {"ch": 2, "type": "single", "lv": 3, "hot": 0, "kp": "全概率", "q": "原因 B1、B2 占比 0.6、0.4，其下 A 发生概率分别 0.2、0.9，求 P(A)。（保留3位小数）", "opts": ["0.200", "0.550", "0.960", "0.480"], "a": 3, "exp": "P(A)=0.6×0.2+0.4×0.9=0.480。", "id": 122}, {"ch": 2, "type": "single", "lv": 3, "hot": 0, "kp": "全概率", "q": "原因 B1、B2 占比 0.6、0.4，其下 A 发生概率分别 0.4、0.3，求 P(A)。（保留3位小数）", "opts": ["0.350", "0.360", "0.400", "0.720"], "a": 1, "exp": "P(A)=0.6×0.4+0.4×0.3=0.360。", "id": 123}, {"ch": 2, "type": "single", "lv": 3, "hot": 0, "kp": "全概率", "q": "原因 B1、B2 占比 0.6、0.4，其下 A 发生概率分别 0.4、0.6，求 P(A)。（保留3位小数）", "opts": ["0.400", "0.480", "0.500", "0.960"], "a": 1, "exp": "P(A)=0.6×0.4+0.4×0.6=0.480。", "id": 124}, {"ch": 2, "type": "single", "lv": 3, "hot": 0, "kp": "全概率", "q": "原因 B1、B2 占比 0.6、0.4，其下 A 发生概率分别 0.4、0.9，求 P(A)。（保留3位小数）", "opts": ["0.600", "0.400", "1.200", "0.650"], "a": 0, "exp": "P(A)=0.6×0.4+0.4×0.9=0.600。", "id": 125}, {"ch": 2, "type": "single", "lv": 3, "hot": 0, "kp": "全概率", "q": "原因 B1、B2 占比 0.6、0.4，其下 A 发生概率分别 0.8、0.3，求 P(A)。（保留3位小数）", "opts": ["0.600", "0.550", "1.200", "0.800"], "a": 0, "exp": "P(A)=0.6×0.8+0.4×0.3=0.600。", "id": 126}, {"ch": 2, "type": "single", "lv": 3, "hot": 0, "kp": "全概率", "q": "原因 B1、B2 占比 0.6、0.4，其下 A 发生概率分别 0.8、0.6，求 P(A)。（保留3位小数）", "opts": ["1.440", "0.720", "0.800", "0.700"], "a": 1, "exp": "P(A)=0.6×0.8+0.4×0.6=0.720。", "id": 127}, {"ch": 2, "type": "single", "lv": 3, "hot": 0, "kp": "全概率", "q": "原因 B1、B2 占比 0.6、0.4，其下 A 发生概率分别 0.8、0.9，求 P(A)。（保留3位小数）", "opts": ["1.680", "0.840", "0.850", "0.800"], "a": 1, "exp": "P(A)=0.6×0.8+0.4×0.9=0.840。", "id": 128}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(3,0.3)，求 P(X=0)。（保留4位小数）", "opts": ["0.5145", "0.3430", "1.0000", "0.6860"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.3430。", "id": 129}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(3,0.3)，求 P(X=1)。（保留4位小数）", "opts": ["0.4410", "0.8820", "0.9000", "0.6615"], "a": 0, "exp": "C(n,k)p^k(1−p)^(n−k)=0.4410。", "id": 130}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(3,0.3)，求 P(X=2)。（保留4位小数）", "opts": ["0.2835", "0.3780", "0.2700", "0.1890"], "a": 3, "exp": "C(n,k)p^k(1−p)^(n−k)=0.1890。", "id": 131}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(3,0.3)，求 P(X=3)。（保留4位小数）", "opts": ["0.0270", "0.0540", "0.0405", "0.0486"], "a": 0, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0270。", "id": 132}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(3,0.5)，求 P(X=0)。（保留4位小数）", "opts": ["0.1875", "1.0000", "0.2500", "0.1250"], "a": 3, "exp": "C(n,k)p^k(1−p)^(n−k)=0.1250。", "id": 133}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(3,0.5)，求 P(X=1)。（保留4位小数）", "opts": ["1.5000", "0.7500", "0.5625", "0.3750"], "a": 3, "exp": "C(n,k)p^k(1−p)^(n−k)=0.3750。", "id": 134}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(3,0.5)，求 P(X=2)。（保留4位小数）", "opts": ["0.3750", "0.5250", "0.5625", "0.7500"], "a": 0, "exp": "C(n,k)p^k(1−p)^(n−k)=0.3750。", "id": 135}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(3,0.5)，求 P(X=3)。（保留4位小数）", "opts": ["0.1250", "0.1875", "0.2500", "0.1750"], "a": 0, "exp": "C(n,k)p^k(1−p)^(n−k)=0.1250。", "id": 136}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(3,0.7)，求 P(X=0)。（保留4位小数）", "opts": ["0.0270", "1.0000", "0.0540", "0.0405"], "a": 0, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0270。", "id": 137}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(3,0.7)，求 P(X=1)。（保留4位小数）", "opts": ["0.2835", "0.1890", "0.3780", "2.1000"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.1890。", "id": 138}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(3,0.7)，求 P(X=2)。（保留4位小数）", "opts": ["0.4410", "0.8820", "1.4700", "0.6615"], "a": 0, "exp": "C(n,k)p^k(1−p)^(n−k)=0.4410。", "id": 139}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(3,0.7)，求 P(X=3)。（保留4位小数）", "opts": ["0.1886", "0.3430", "0.5145", "0.6860"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.3430。", "id": 140}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(4,0.3)，求 P(X=0)。（保留4位小数）", "opts": ["1.0000", "0.2401", "0.3601", "0.4802"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.2401。", "id": 141}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(4,0.3)，求 P(X=1)。（保留4位小数）", "opts": ["0.8232", "0.4116", "0.6174", "1.2000"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.4116。", "id": 142}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(4,0.3)，求 P(X=2)。（保留4位小数）", "opts": ["0.5292", "0.5400", "0.3969", "0.2646"], "a": 3, "exp": "C(n,k)p^k(1−p)^(n−k)=0.2646。", "id": 143}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(4,0.3)，求 P(X=3)。（保留4位小数）", "opts": ["0.1080", "0.0756", "0.1512", "0.1134"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0756。", "id": 144}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(4,0.3)，求 P(X=4)。（保留4位小数）", "opts": ["0.0091", "0.0081", "0.0162", "0.0121"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0081。", "id": 145}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(4,0.5)，求 P(X=0)。（保留4位小数）", "opts": ["0.0625", "1.0000", "0.1250", "0.0938"], "a": 0, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0625。", "id": 146}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(4,0.5)，求 P(X=1)。（保留4位小数）", "opts": ["0.2500", "0.3750", "0.5000", "2.0000"], "a": 0, "exp": "C(n,k)p^k(1−p)^(n−k)=0.2500。", "id": 147}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(4,0.5)，求 P(X=2)。（保留4位小数）", "opts": ["0.3750", "1.5000", "0.7500", "0.5625"], "a": 0, "exp": "C(n,k)p^k(1−p)^(n−k)=0.3750。", "id": 148}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(4,0.5)，求 P(X=3)。（保留4位小数）", "opts": ["0.1750", "0.3750", "0.5000", "0.2500"], "a": 3, "exp": "C(n,k)p^k(1−p)^(n−k)=0.2500。", "id": 149}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(4,0.5)，求 P(X=4)。（保留4位小数）", "opts": ["0.0938", "0.1250", "0.0875", "0.0625"], "a": 3, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0625。", "id": 150}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(4,0.7)，求 P(X=0)。（保留4位小数）", "opts": ["1.0000", "0.0122", "0.0081", "0.0162"], "a": 2, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0081。", "id": 151}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(4,0.7)，求 P(X=1)。（保留4位小数）", "opts": ["2.8000", "0.0756", "0.1134", "0.1512"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0756。", "id": 152}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(4,0.7)，求 P(X=2)。（保留4位小数）", "opts": ["0.2646", "0.3969", "2.9400", "0.5292"], "a": 0, "exp": "C(n,k)p^k(1−p)^(n−k)=0.2646。", "id": 153}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(4,0.7)，求 P(X=3)。（保留4位小数）", "opts": ["0.8232", "0.6174", "1.3720", "0.4116"], "a": 3, "exp": "C(n,k)p^k(1−p)^(n−k)=0.4116。", "id": 154}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(4,0.7)，求 P(X=4)。（保留4位小数）", "opts": ["0.4802", "0.3601", "0.1801", "0.2401"], "a": 3, "exp": "C(n,k)p^k(1−p)^(n−k)=0.2401。", "id": 155}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(5,0.3)，求 P(X=0)。（保留4位小数）", "opts": ["0.3361", "0.1681", "0.2521", "1.0000"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.1681。", "id": 156}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(5,0.3)，求 P(X=1)。（保留4位小数）", "opts": ["0.3601", "1.5000", "0.7203", "0.5402"], "a": 0, "exp": "C(n,k)p^k(1−p)^(n−k)=0.3601。", "id": 157}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(5,0.3)，求 P(X=2)。（保留4位小数）", "opts": ["0.4630", "0.9000", "0.3087", "0.6174"], "a": 2, "exp": "C(n,k)p^k(1−p)^(n−k)=0.3087。", "id": 158}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(5,0.3)，求 P(X=3)。（保留4位小数）", "opts": ["0.2700", "0.1984", "0.2646", "0.1323"], "a": 3, "exp": "C(n,k)p^k(1−p)^(n−k)=0.1323。", "id": 159}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(5,0.3)，求 P(X=4)。（保留4位小数）", "opts": ["0.0425", "0.0567", "0.0405", "0.0283"], "a": 3, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0283。", "id": 160}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(5,0.3)，求 P(X=5)。（保留4位小数）", "opts": ["0.0021", "0.0036", "0.0049", "0.0024"], "a": 3, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0024。", "id": 161}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(5,0.5)，求 P(X=0)。（保留4位小数）", "opts": ["1.0000", "0.0312", "0.0625", "0.0469"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0312。", "id": 162}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(5,0.5)，求 P(X=1)。（保留4位小数）", "opts": ["0.1562", "0.2344", "2.5000", "0.3125"], "a": 0, "exp": "C(n,k)p^k(1−p)^(n−k)=0.1562。", "id": 163}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(5,0.5)，求 P(X=2)。（保留4位小数）", "opts": ["0.6250", "0.4688", "0.3125", "2.5000"], "a": 2, "exp": "C(n,k)p^k(1−p)^(n−k)=0.3125。", "id": 164}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(5,0.5)，求 P(X=3)。（保留4位小数）", "opts": ["0.3125", "0.4688", "0.6250", "1.2500"], "a": 0, "exp": "C(n,k)p^k(1−p)^(n−k)=0.3125。", "id": 165}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(5,0.5)，求 P(X=4)。（保留4位小数）", "opts": ["0.2344", "0.3125", "0.1328", "0.1562"], "a": 3, "exp": "C(n,k)p^k(1−p)^(n−k)=0.1562。", "id": 166}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(5,0.5)，求 P(X=5)。（保留4位小数）", "opts": ["0.0563", "0.0312", "0.0625", "0.0469"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0312。", "id": 167}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(5,0.7)，求 P(X=0)。（保留4位小数）", "opts": ["1.0000", "0.0024", "0.0036", "0.0049"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0024。", "id": 168}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(5,0.7)，求 P(X=1)。（保留4位小数）", "opts": ["0.0567", "0.0425", "3.5000", "0.0284"], "a": 3, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0284。", "id": 169}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(5,0.7)，求 P(X=2)。（保留4位小数）", "opts": ["0.1985", "0.2646", "0.1323", "4.9000"], "a": 2, "exp": "C(n,k)p^k(1−p)^(n−k)=0.1323。", "id": 170}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(5,0.7)，求 P(X=3)。（保留4位小数）", "opts": ["0.4631", "0.3087", "0.6174", "3.4300"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.3087。", "id": 171}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(5,0.7)，求 P(X=4)。（保留4位小数）", "opts": ["1.2005", "0.7203", "0.5402", "0.3601"], "a": 3, "exp": "C(n,k)p^k(1−p)^(n−k)=0.3601。", "id": 172}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(5,0.7)，求 P(X=5)。（保留4位小数）", "opts": ["0.2521", "0.3361", "0.1681", "0.2101"], "a": 2, "exp": "C(n,k)p^k(1−p)^(n−k)=0.1681。", "id": 173}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(6,0.3)，求 P(X=0)。（保留4位小数）", "opts": ["0.1176", "0.2353", "1.0000", "0.1765"], "a": 0, "exp": "C(n,k)p^k(1−p)^(n−k)=0.1176。", "id": 174}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(6,0.3)，求 P(X=1)。（保留4位小数）", "opts": ["1.8000", "0.4538", "0.6051", "0.3025"], "a": 3, "exp": "C(n,k)p^k(1−p)^(n−k)=0.3025。", "id": 175}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(6,0.3)，求 P(X=2)。（保留4位小数）", "opts": ["0.4862", "0.6483", "0.3241", "1.3500"], "a": 2, "exp": "C(n,k)p^k(1−p)^(n−k)=0.3241。", "id": 176}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(6,0.3)，求 P(X=3)。（保留4位小数）", "opts": ["0.3704", "0.1852", "0.2778", "0.5400"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.1852。", "id": 177}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(6,0.3)，求 P(X=4)。（保留4位小数）", "opts": ["0.0893", "0.0595", "0.1215", "0.1191"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0595。", "id": 178}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(6,0.3)，求 P(X=5)。（保留4位小数）", "opts": ["0.0102", "0.0153", "0.0204", "0.0146"], "a": 0, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0102。", "id": 179}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(6,0.5)，求 P(X=0)。（保留4位小数）", "opts": ["0.0312", "0.0156", "1.0000", "0.0234"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0156。", "id": 180}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(6,0.5)，求 P(X=1)。（保留4位小数）", "opts": ["3.0000", "0.0938", "0.1875", "0.1406"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0938。", "id": 181}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(6,0.5)，求 P(X=2)。（保留4位小数）", "opts": ["0.3516", "0.4688", "0.2344", "3.7500"], "a": 2, "exp": "C(n,k)p^k(1−p)^(n−k)=0.2344。", "id": 182}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(6,0.5)，求 P(X=3)。（保留4位小数）", "opts": ["2.5000", "0.4688", "0.6250", "0.3125"], "a": 3, "exp": "C(n,k)p^k(1−p)^(n−k)=0.3125。", "id": 183}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(6,0.5)，求 P(X=4)。（保留4位小数）", "opts": ["0.4688", "0.2344", "0.3516", "0.9375"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.2344。", "id": 184}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(6,0.5)，求 P(X=5)。（保留4位小数）", "opts": ["0.1875", "0.0656", "0.1406", "0.0938"], "a": 3, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0938。", "id": 185}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(6,0.5)，求 P(X=6)。（保留4位小数）", "opts": ["0.0312", "0.0156", "0.0086", "0.0234"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0156。", "id": 186}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(6,0.7)，求 P(X=1)。（保留4位小数）", "opts": ["0.0102", "0.0204", "4.2000", "0.0153"], "a": 0, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0102。", "id": 187}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(6,0.7)，求 P(X=2)。（保留4位小数）", "opts": ["0.0893", "7.3500", "0.0595", "0.1191"], "a": 2, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0595。", "id": 188}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(6,0.7)，求 P(X=3)。（保留4位小数）", "opts": ["0.3704", "0.1852", "0.2778", "6.8600"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.1852。", "id": 189}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(6,0.7)，求 P(X=4)。（保留4位小数）", "opts": ["0.6483", "3.6015", "0.4862", "0.3241"], "a": 3, "exp": "C(n,k)p^k(1−p)^(n−k)=0.3241。", "id": 190}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(6,0.7)，求 P(X=5)。（保留4位小数）", "opts": ["0.6051", "1.0084", "0.3025", "0.4538"], "a": 2, "exp": "C(n,k)p^k(1−p)^(n−k)=0.3025。", "id": 191}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(6,0.7)，求 P(X=6)。（保留4位小数）", "opts": ["0.1765", "0.0647", "0.2353", "0.1176"], "a": 3, "exp": "C(n,k)p^k(1−p)^(n−k)=0.1176。", "id": 192}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(8,0.3)，求 P(X=0)。（保留4位小数）", "opts": ["0.0865", "1.0000", "0.0576", "0.1153"], "a": 2, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0576。", "id": 193}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(8,0.3)，求 P(X=1)。（保留4位小数）", "opts": ["2.4000", "0.1977", "0.3953", "0.2965"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.1977。", "id": 194}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(8,0.3)，求 P(X=2)。（保留4位小数）", "opts": ["0.5930", "0.4447", "0.2965", "2.5200"], "a": 2, "exp": "C(n,k)p^k(1−p)^(n−k)=0.2965。", "id": 195}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(8,0.3)，求 P(X=3)。（保留4位小数）", "opts": ["0.3812", "1.5120", "0.2541", "0.5082"], "a": 2, "exp": "C(n,k)p^k(1−p)^(n−k)=0.2541。", "id": 196}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(8,0.3)，求 P(X=4)。（保留4位小数）", "opts": ["0.1361", "0.5670", "0.2723", "0.2042"], "a": 0, "exp": "C(n,k)p^k(1−p)^(n−k)=0.1361。", "id": 197}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(8,0.3)，求 P(X=5)。（保留4位小数）", "opts": ["0.1361", "0.0700", "0.0467", "0.0934"], "a": 2, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0467。", "id": 198}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(8,0.3)，求 P(X=6)。（保留4位小数）", "opts": ["0.0100", "0.0204", "0.0150", "0.0200"], "a": 0, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0100。", "id": 199}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(8,0.3)，求 P(X=7)。（保留4位小数）", "opts": ["0.0007", "0.0012", "0.0024", "0.0018"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0012。", "id": 200}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(8,0.5)，求 P(X=0)。（保留4位小数）", "opts": ["0.0059", "0.0078", "0.0039", "1.0000"], "a": 2, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0039。", "id": 201}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(8,0.5)，求 P(X=1)。（保留4位小数）", "opts": ["0.0469", "0.0312", "0.0625", "4.0000"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0312。", "id": 202}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(8,0.5)，求 P(X=2)。（保留4位小数）", "opts": ["0.2188", "0.1641", "0.1094", "7.0000"], "a": 2, "exp": "C(n,k)p^k(1−p)^(n−k)=0.1094。", "id": 203}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(8,0.5)，求 P(X=3)。（保留4位小数）", "opts": ["0.4375", "0.2188", "0.3281", "7.0000"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.2188。", "id": 204}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(8,0.5)，求 P(X=4)。（保留4位小数）", "opts": ["0.5469", "0.4102", "4.3750", "0.2734"], "a": 3, "exp": "C(n,k)p^k(1−p)^(n−k)=0.2734。", "id": 205}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(8,0.5)，求 P(X=5)。（保留4位小数）", "opts": ["0.3281", "0.2188", "0.4375", "1.7500"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.2188。", "id": 206}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(8,0.5)，求 P(X=6)。（保留4位小数）", "opts": ["0.2188", "0.4375", "0.1094", "0.1641"], "a": 2, "exp": "C(n,k)p^k(1−p)^(n−k)=0.1094。", "id": 207}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(8,0.5)，求 P(X=7)。（保留4位小数）", "opts": ["0.0500", "0.0469", "0.0625", "0.0312"], "a": 3, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0312。", "id": 208}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(8,0.5)，求 P(X=8)。（保留4位小数）", "opts": ["0.0078", "0.0039", "0.0059", "0.0027"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0039。", "id": 209}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(8,0.7)，求 P(X=1)。（保留4位小数）", "opts": ["0.0024", "0.0012", "5.6000", "0.0018"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0012。", "id": 210}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(8,0.7)，求 P(X=2)。（保留4位小数）", "opts": ["0.0200", "13.7200", "0.0150", "0.0100"], "a": 3, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0100。", "id": 211}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(8,0.7)，求 P(X=3)。（保留4位小数）", "opts": ["0.0467", "0.0934", "19.2080", "0.0700"], "a": 0, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0467。", "id": 212}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(8,0.7)，求 P(X=4)。（保留4位小数）", "opts": ["16.8070", "0.1361", "0.2042", "0.2723"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.1361。", "id": 213}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(8,0.7)，求 P(X=5)。（保留4位小数）", "opts": ["0.3812", "0.5082", "0.2541", "9.4119"], "a": 2, "exp": "C(n,k)p^k(1−p)^(n−k)=0.2541。", "id": 214}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(8,0.7)，求 P(X=6)。（保留4位小数）", "opts": ["0.4447", "0.2965", "3.2942", "0.5930"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.2965。", "id": 215}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(8,0.7)，求 P(X=7)。（保留4位小数）", "opts": ["0.6588", "0.1977", "0.2965", "0.3953"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.1977。", "id": 216}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二项分布", "q": "X~B(8,0.7)，求 P(X=8)。（保留4位小数）", "opts": ["0.0646", "0.0576", "0.0865", "0.1153"], "a": 1, "exp": "C(n,k)p^k(1−p)^(n−k)=0.0576。", "id": 217}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "泊松", "q": "X~P(λ=1)，求 P(X=0)。（保留4位小数）", "opts": ["0.5518", "1.0000", "0.3679", "0.7358"], "a": 2, "exp": "λ^k e^(−λ)/k!=0.3679。", "id": 218}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "泊松", "q": "X~P(λ=1)，求 P(X=1)。（保留4位小数）", "opts": ["0.5518", "0.3679", "0.7358", "1.0000"], "a": 1, "exp": "λ^k e^(−λ)/k!=0.3679。", "id": 219}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "泊松", "q": "X~P(λ=1)，求 P(X=2)。（保留4位小数）", "opts": ["0.2759", "0.3679", "0.5000", "0.1839"], "a": 3, "exp": "λ^k e^(−λ)/k!=0.1839。", "id": 220}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "泊松", "q": "X~P(λ=1)，求 P(X=3)。（保留4位小数）", "opts": ["0.0613", "0.0920", "0.1667", "0.1226"], "a": 0, "exp": "λ^k e^(−λ)/k!=0.0613。", "id": 221}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "泊松", "q": "X~P(λ=1)，求 P(X=4)。（保留4位小数）", "opts": ["0.0153", "0.0307", "0.0230", "0.0417"], "a": 0, "exp": "λ^k e^(−λ)/k!=0.0153。", "id": 222}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "泊松", "q": "X~P(λ=1)，求 P(X=5)。（保留4位小数）", "opts": ["0.0083", "0.0031", "0.0061", "0.0046"], "a": 1, "exp": "λ^k e^(−λ)/k!=0.0031。", "id": 223}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "泊松", "q": "X~P(λ=2)，求 P(X=0)。（保留4位小数）", "opts": ["0.1353", "0.2707", "1.0000", "0.2030"], "a": 0, "exp": "λ^k e^(−λ)/k!=0.1353。", "id": 224}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "泊松", "q": "X~P(λ=2)，求 P(X=1)。（保留4位小数）", "opts": ["0.5413", "0.2707", "0.4060", "2.0000"], "a": 1, "exp": "λ^k e^(−λ)/k!=0.2707。", "id": 225}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "泊松", "q": "X~P(λ=2)，求 P(X=2)。（保留4位小数）", "opts": ["2.0000", "0.2707", "0.5413", "0.4060"], "a": 1, "exp": "λ^k e^(−λ)/k!=0.2707。", "id": 226}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "泊松", "q": "X~P(λ=2)，求 P(X=3)。（保留4位小数）", "opts": ["0.1804", "0.2707", "0.3609", "1.3333"], "a": 0, "exp": "λ^k e^(−λ)/k!=0.1804。", "id": 227}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "泊松", "q": "X~P(λ=2)，求 P(X=4)。（保留4位小数）", "opts": ["0.0902", "0.1353", "0.1804", "0.6667"], "a": 0, "exp": "λ^k e^(−λ)/k!=0.0902。", "id": 228}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "泊松", "q": "X~P(λ=2)，求 P(X=5)。（保留4位小数）", "opts": ["0.0541", "0.0361", "0.2667", "0.0722"], "a": 1, "exp": "λ^k e^(−λ)/k!=0.0361。", "id": 229}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "泊松", "q": "X~P(λ=3)，求 P(X=0)。（保留4位小数）", "opts": ["0.0498", "0.0996", "1.0000", "0.0747"], "a": 0, "exp": "λ^k e^(−λ)/k!=0.0498。", "id": 230}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "泊松", "q": "X~P(λ=3)，求 P(X=1)。（保留4位小数）", "opts": ["0.2987", "0.1494", "3.0000", "0.2240"], "a": 1, "exp": "λ^k e^(−λ)/k!=0.1494。", "id": 231}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "泊松", "q": "X~P(λ=3)，求 P(X=2)。（保留4位小数）", "opts": ["0.4481", "0.3361", "0.2240", "4.5000"], "a": 2, "exp": "λ^k e^(−λ)/k!=0.2240。", "id": 232}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "泊松", "q": "X~P(λ=3)，求 P(X=3)。（保留4位小数）", "opts": ["0.4481", "4.5000", "0.2240", "0.3361"], "a": 2, "exp": "λ^k e^(−λ)/k!=0.2240。", "id": 233}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "泊松", "q": "X~P(λ=3)，求 P(X=4)。（保留4位小数）", "opts": ["0.2520", "0.1680", "3.3750", "0.3361"], "a": 1, "exp": "λ^k e^(−λ)/k!=0.1680。", "id": 234}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "泊松", "q": "X~P(λ=3)，求 P(X=5)。（保留4位小数）", "opts": ["0.1512", "2.0250", "0.2016", "0.1008"], "a": 3, "exp": "λ^k e^(−λ)/k!=0.1008。", "id": 235}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "泊松", "q": "X~P(λ=4)，求 P(X=0)。（保留4位小数）", "opts": ["0.0183", "0.0366", "0.0275", "1.0000"], "a": 0, "exp": "λ^k e^(−λ)/k!=0.0183。", "id": 236}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "泊松", "q": "X~P(λ=4)，求 P(X=1)。（保留4位小数）", "opts": ["4.0000", "0.0733", "0.1099", "0.1465"], "a": 1, "exp": "λ^k e^(−λ)/k!=0.0733。", "id": 237}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "泊松", "q": "X~P(λ=4)，求 P(X=2)。（保留4位小数）", "opts": ["8.0000", "0.1465", "0.2931", "0.2198"], "a": 1, "exp": "λ^k e^(−λ)/k!=0.1465。", "id": 238}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "泊松", "q": "X~P(λ=4)，求 P(X=3)。（保留4位小数）", "opts": ["0.3907", "10.6667", "0.1954", "0.2931"], "a": 2, "exp": "λ^k e^(−λ)/k!=0.1954。", "id": 239}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "泊松", "q": "X~P(λ=4)，求 P(X=4)。（保留4位小数）", "opts": ["10.6667", "0.2931", "0.3907", "0.1954"], "a": 3, "exp": "λ^k e^(−λ)/k!=0.1954。", "id": 240}, {"ch": 3, "type": "single", "lv": 3, "hot": 0, "kp": "泊松", "q": "X~P(λ=4)，求 P(X=5)。（保留4位小数）", "opts": ["0.2344", "0.1563", "0.3126", "8.5333"], "a": 1, "exp": "λ^k e^(−λ)/k!=0.1563。", "id": 241}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(0,5)，求 P(1&lt;X&lt;3)。（保留3位小数）", "opts": ["2.500", "0.400", "0.800", "1.000"], "a": 1, "exp": "长度之比=0.400。", "id": 242}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(0,5)，求 P(1&lt;X&lt;4)。（保留3位小数）", "opts": ["1.200", "0.600", "1.667", "1.000"], "a": 1, "exp": "长度之比=0.600。", "id": 243}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(0,5)，求 P(2&lt;X&lt;3)。（保留3位小数）", "opts": ["0.200", "1.000", "5.000", "0.400"], "a": 0, "exp": "长度之比=0.200。", "id": 244}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(0,5)，求 P(2&lt;X&lt;4)。（保留3位小数）", "opts": ["1.000", "0.800", "0.400", "2.500"], "a": 2, "exp": "长度之比=0.400。", "id": 245}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(0,10)，求 P(1&lt;X&lt;8)。（保留3位小数）", "opts": ["0.700", "1.429", "1.000", "1.400"], "a": 0, "exp": "长度之比=0.700。", "id": 246}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(0,10)，求 P(1&lt;X&lt;9)。（保留3位小数）", "opts": ["1.600", "1.250", "1.000", "0.800"], "a": 3, "exp": "长度之比=0.800。", "id": 247}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(0,10)，求 P(2&lt;X&lt;8)。（保留3位小数）", "opts": ["0.600", "1.000", "1.200", "1.667"], "a": 0, "exp": "长度之比=0.600。", "id": 248}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(0,10)，求 P(2&lt;X&lt;9)。（保留3位小数）", "opts": ["1.429", "1.000", "1.400", "0.700"], "a": 3, "exp": "长度之比=0.700。", "id": 249}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(0,20)，求 P(1&lt;X&lt;18)。（保留3位小数）", "opts": ["1.176", "1.000", "1.700", "0.850"], "a": 3, "exp": "长度之比=0.850。", "id": 250}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(0,20)，求 P(1&lt;X&lt;19)。（保留3位小数）", "opts": ["1.000", "1.800", "1.111", "0.900"], "a": 3, "exp": "长度之比=0.900。", "id": 251}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(0,20)，求 P(2&lt;X&lt;18)。（保留3位小数）", "opts": ["0.800", "1.600", "1.000", "1.250"], "a": 0, "exp": "长度之比=0.800。", "id": 252}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(0,20)，求 P(2&lt;X&lt;19)。（保留3位小数）", "opts": ["1.176", "1.700", "0.850", "1.000"], "a": 2, "exp": "长度之比=0.850。", "id": 253}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(1,5)，求 P(2&lt;X&lt;3)。（保留3位小数）", "opts": ["1.000", "0.250", "4.000", "0.500"], "a": 1, "exp": "长度之比=0.250。", "id": 254}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(1,5)，求 P(2&lt;X&lt;4)。（保留3位小数）", "opts": ["1.000", "0.750", "2.000", "0.500"], "a": 3, "exp": "长度之比=0.500。", "id": 255}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(1,5)，求 P(3&lt;X&lt;4)。（保留3位小数）", "opts": ["0.500", "0.250", "4.000", "1.000"], "a": 1, "exp": "长度之比=0.250。", "id": 256}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(1,10)，求 P(2&lt;X&lt;8)。（保留3位小数）", "opts": ["1.500", "1.333", "1.000", "0.667"], "a": 3, "exp": "长度之比=0.667。", "id": 257}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(1,10)，求 P(2&lt;X&lt;9)。（保留3位小数）", "opts": ["1.286", "1.556", "0.778", "1.000"], "a": 2, "exp": "长度之比=0.778。", "id": 258}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(1,10)，求 P(3&lt;X&lt;8)。（保留3位小数）", "opts": ["0.556", "1.111", "1.800", "1.000"], "a": 0, "exp": "长度之比=0.556。", "id": 259}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(1,10)，求 P(3&lt;X&lt;9)。（保留3位小数）", "opts": ["1.333", "0.667", "1.500", "1.000"], "a": 1, "exp": "长度之比=0.667。", "id": 260}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(1,20)，求 P(2&lt;X&lt;18)。（保留3位小数）", "opts": ["1.684", "1.188", "0.842", "1.000"], "a": 2, "exp": "长度之比=0.842。", "id": 261}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(1,20)，求 P(2&lt;X&lt;19)。（保留3位小数）", "opts": ["1.000", "1.118", "0.895", "1.789"], "a": 2, "exp": "长度之比=0.895。", "id": 262}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(1,20)，求 P(3&lt;X&lt;18)。（保留3位小数）", "opts": ["1.267", "1.579", "1.000", "0.789"], "a": 3, "exp": "长度之比=0.789。", "id": 263}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(1,20)，求 P(3&lt;X&lt;19)。（保留3位小数）", "opts": ["1.000", "0.842", "1.684", "1.188"], "a": 1, "exp": "长度之比=0.842。", "id": 264}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(2,5)，求 P(3&lt;X&lt;4)。（保留3位小数）", "opts": ["3.000", "1.000", "0.333", "0.667"], "a": 2, "exp": "长度之比=0.333。", "id": 265}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(2,10)，求 P(3&lt;X&lt;8)。（保留3位小数）", "opts": ["1.250", "1.600", "0.625", "1.000"], "a": 2, "exp": "长度之比=0.625。", "id": 266}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(2,10)，求 P(3&lt;X&lt;9)。（保留3位小数）", "opts": ["1.500", "1.000", "0.750", "1.333"], "a": 2, "exp": "长度之比=0.750。", "id": 267}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(2,10)，求 P(4&lt;X&lt;8)。（保留3位小数）", "opts": ["2.000", "0.800", "0.500", "1.000"], "a": 2, "exp": "长度之比=0.500。", "id": 268}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(2,10)，求 P(4&lt;X&lt;9)。（保留3位小数）", "opts": ["1.000", "0.625", "1.600", "1.250"], "a": 1, "exp": "长度之比=0.625。", "id": 269}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(2,20)，求 P(3&lt;X&lt;18)。（保留3位小数）", "opts": ["1.000", "1.200", "0.833", "1.667"], "a": 2, "exp": "长度之比=0.833。", "id": 270}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(2,20)，求 P(3&lt;X&lt;19)。（保留3位小数）", "opts": ["1.778", "0.889", "1.000", "1.125"], "a": 1, "exp": "长度之比=0.889。", "id": 271}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(2,20)，求 P(4&lt;X&lt;18)。（保留3位小数）", "opts": ["1.556", "0.778", "1.286", "1.000"], "a": 1, "exp": "长度之比=0.778。", "id": 272}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "均匀", "q": "X~U(2,20)，求 P(4&lt;X&lt;19)。（保留3位小数）", "opts": ["1.200", "0.833", "1.667", "1.000"], "a": 1, "exp": "长度之比=0.833。", "id": 273}, {"ch": 4, "type": "single", "lv": 3, "hot": 0, "kp": "指数", "q": "指数分布参数 λ=0.5，求 P(X&gt;1)=e^(−λx)。（保留4位小数）", "opts": ["0.6065", "1.6487", "0.3935", "1.2131"], "a": 0, "exp": "e^(−0.5×1)=0.6065。", "id": 274}, {"ch": 4, "type": "single", "lv": 3, "hot": 0, "kp": "指数", "q": "指数分布参数 λ=0.5，求 P(X&gt;2)=e^(−λx)。（保留4位小数）", "opts": ["0.3679", "0.6321", "2.7183", "0.7358"], "a": 0, "exp": "e^(−0.5×2)=0.3679。", "id": 275}, {"ch": 4, "type": "single", "lv": 3, "hot": 0, "kp": "指数", "q": "指数分布参数 λ=0.5，求 P(X&gt;3)=e^(−λx)。（保留4位小数）", "opts": ["0.7769", "0.4463", "4.4817", "0.2231"], "a": 3, "exp": "e^(−0.5×3)=0.2231。", "id": 276}, {"ch": 4, "type": "single", "lv": 3, "hot": 0, "kp": "指数", "q": "指数分布参数 λ=1，求 P(X&gt;1)=e^(−λx)。（保留4位小数）", "opts": ["2.7183", "0.7358", "0.6321", "0.3679"], "a": 3, "exp": "e^(−1×1)=0.3679。", "id": 277}, {"ch": 4, "type": "single", "lv": 3, "hot": 0, "kp": "指数", "q": "指数分布参数 λ=1，求 P(X&gt;2)=e^(−λx)。（保留4位小数）", "opts": ["0.2707", "0.8647", "7.3891", "0.1353"], "a": 3, "exp": "e^(−1×2)=0.1353。", "id": 278}, {"ch": 4, "type": "single", "lv": 3, "hot": 0, "kp": "指数", "q": "指数分布参数 λ=1，求 P(X&gt;3)=e^(−λx)。（保留4位小数）", "opts": ["0.0996", "0.0498", "0.9502", "20.0855"], "a": 1, "exp": "e^(−1×3)=0.0498。", "id": 279}, {"ch": 4, "type": "single", "lv": 3, "hot": 0, "kp": "指数", "q": "指数分布参数 λ=2，求 P(X&gt;1)=e^(−λx)。（保留4位小数）", "opts": ["0.1353", "0.2707", "0.8647", "7.3891"], "a": 0, "exp": "e^(−2×1)=0.1353。", "id": 280}, {"ch": 4, "type": "single", "lv": 3, "hot": 0, "kp": "指数", "q": "指数分布参数 λ=2，求 P(X&gt;2)=e^(−λx)。（保留4位小数）", "opts": ["0.9817", "54.5982", "0.0183", "0.0366"], "a": 2, "exp": "e^(−2×2)=0.0183。", "id": 281}, {"ch": 4, "type": "single", "lv": 3, "hot": 0, "kp": "指数", "q": "指数分布参数 λ=2，求 P(X&gt;3)=e^(−λx)。（保留4位小数）", "opts": ["403.4288", "0.0050", "0.0025", "0.9975"], "a": 2, "exp": "e^(−2×3)=0.0025。", "id": 282}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "正态", "q": "X~N(0,1²)，x=1 的标准化值 z=(x−μ)/σ 为？（保留2位小数）", "opts": ["1.25", "0.70", "1.00", "2.00"], "a": 2, "exp": "z=(1−0)/1=1.00。", "id": 283}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "正态", "q": "X~N(0,1²)，x=2 的标准化值 z=(x−μ)/σ 为？（保留2位小数）", "opts": ["1.70", "4.00", "2.00", "3.00"], "a": 2, "exp": "z=(2−0)/1=2.00。", "id": 284}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "正态", "q": "X~N(0,1²)，x=-1 的标准化值 z=(x−μ)/σ 为？（保留2位小数）", "opts": ["-1.00", "4.00", "6.00", "2.00"], "a": 0, "exp": "z=(-1−0)/1=-1.00。", "id": 285}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "正态", "q": "X~N(0,2²)，x=2 的标准化值 z=(x−μ)/σ 为？（保留2位小数）", "opts": ["1.00", "0.55", "2.00", "0.50"], "a": 0, "exp": "z=(2−0)/2=1.00。", "id": 286}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "正态", "q": "X~N(0,2²)，x=4 的标准化值 z=(x−μ)/σ 为？（保留2位小数）", "opts": ["4.00", "2.00", "1.00", "3.00"], "a": 1, "exp": "z=(4−0)/2=2.00。", "id": 287}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "正态", "q": "X~N(0,2²)，x=-2 的标准化值 z=(x−μ)/σ 为？（保留2位小数）", "opts": ["4.00", "-1.00", "2.00", "6.00"], "a": 1, "exp": "z=(-2−0)/2=-1.00。", "id": 288}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "正态", "q": "X~N(0,5²)，x=5 的标准化值 z=(x−μ)/σ 为？（保留2位小数）", "opts": ["0.20", "1.00", "0.75", "2.00"], "a": 1, "exp": "z=(5−0)/5=1.00。", "id": 289}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "正态", "q": "X~N(0,5²)，x=10 的标准化值 z=(x−μ)/σ 为？（保留2位小数）", "opts": ["4.00", "3.00", "0.40", "2.00"], "a": 3, "exp": "z=(10−0)/5=2.00。", "id": 290}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "正态", "q": "X~N(0,5²)，x=-5 的标准化值 z=(x−μ)/σ 为？（保留2位小数）", "opts": ["-1.00", "4.00", "2.00", "6.00"], "a": 0, "exp": "z=(-5−0)/5=-1.00。", "id": 291}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "正态", "q": "X~N(10,1²)，x=11 的标准化值 z=(x−μ)/σ 为？（保留2位小数）", "opts": ["0.55", "1.12", "1.00", "2.00"], "a": 2, "exp": "z=(11−10)/1=1.00。", "id": 292}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "正态", "q": "X~N(10,1²)，x=12 的标准化值 z=(x−μ)/σ 为？（保留2位小数）", "opts": ["3.00", "2.00", "4.00", "1.40"], "a": 1, "exp": "z=(12−10)/1=2.00。", "id": 293}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "正态", "q": "X~N(10,1²)，x=9 的标准化值 z=(x−μ)/σ 为？（保留2位小数）", "opts": ["-1.00", "4.00", "2.00", "6.00"], "a": 0, "exp": "z=(9−10)/1=-1.00。", "id": 294}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "正态", "q": "X~N(10,2²)，x=12 的标准化值 z=(x−μ)/σ 为？（保留2位小数）", "opts": ["1.00", "2.00", "0.50", "0.85"], "a": 0, "exp": "z=(12−10)/2=1.00。", "id": 295}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "正态", "q": "X~N(10,2²)，x=14 的标准化值 z=(x−μ)/σ 为？（保留2位小数）", "opts": ["3.00", "2.00", "1.00", "4.00"], "a": 1, "exp": "z=(14−10)/2=2.00。", "id": 296}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "正态", "q": "X~N(10,2²)，x=8 的标准化值 z=(x−μ)/σ 为？（保留2位小数）", "opts": ["2.00", "4.00", "-1.00", "6.00"], "a": 2, "exp": "z=(8−10)/2=-1.00。", "id": 297}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "正态", "q": "X~N(10,5²)，x=15 的标准化值 z=(x−μ)/σ 为？（保留2位小数）", "opts": ["1.00", "0.20", "2.00", "1.50"], "a": 0, "exp": "z=(15−10)/5=1.00。", "id": 298}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "正态", "q": "X~N(10,5²)，x=20 的标准化值 z=(x−μ)/σ 为？（保留2位小数）", "opts": ["2.00", "3.00", "4.00", "0.40"], "a": 0, "exp": "z=(20−10)/5=2.00。", "id": 299}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "正态", "q": "X~N(10,5²)，x=5 的标准化值 z=(x−μ)/σ 为？（保留2位小数）", "opts": ["6.00", "2.00", "4.00", "-1.00"], "a": 3, "exp": "z=(5−10)/5=-1.00。", "id": 300}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "正态", "q": "X~N(50,1²)，x=51 的标准化值 z=(x−μ)/σ 为？（保留2位小数）", "opts": ["2.00", "1.00", "1.80", "0.85"], "a": 1, "exp": "z=(51−50)/1=1.00。", "id": 301}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "正态", "q": "X~N(50,1²)，x=52 的标准化值 z=(x−μ)/σ 为？（保留2位小数）", "opts": ["2.00", "2.24", "3.00", "4.00"], "a": 0, "exp": "z=(52−50)/1=2.00。", "id": 302}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "正态", "q": "X~N(50,1²)，x=49 的标准化值 z=(x−μ)/σ 为？（保留2位小数）", "opts": ["2.00", "-1.00", "4.00", "6.00"], "a": 1, "exp": "z=(49−50)/1=-1.00。", "id": 303}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "正态", "q": "X~N(50,2²)，x=52 的标准化值 z=(x−μ)/σ 为？（保留2位小数）", "opts": ["0.50", "1.12", "1.00", "2.00"], "a": 2, "exp": "z=(52−50)/2=1.00。", "id": 304}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "正态", "q": "X~N(50,2²)，x=54 的标准化值 z=(x−μ)/σ 为？（保留2位小数）", "opts": ["2.00", "3.00", "1.00", "4.00"], "a": 0, "exp": "z=(54−50)/2=2.00。", "id": 305}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "正态", "q": "X~N(50,2²)，x=48 的标准化值 z=(x−μ)/σ 为？（保留2位小数）", "opts": ["-1.00", "2.00", "6.00", "4.00"], "a": 0, "exp": "z=(48−50)/2=-1.00。", "id": 306}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "正态", "q": "X~N(50,5²)，x=55 的标准化值 z=(x−μ)/σ 为？（保留2位小数）", "opts": ["0.20", "2.00", "1.40", "1.00"], "a": 3, "exp": "z=(55−50)/5=1.00。", "id": 307}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "正态", "q": "X~N(50,5²)，x=60 的标准化值 z=(x−μ)/σ 为？（保留2位小数）", "opts": ["3.00", "2.00", "0.40", "4.00"], "a": 1, "exp": "z=(60−50)/5=2.00。", "id": 308}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "正态", "q": "X~N(50,5²)，x=45 的标准化值 z=(x−μ)/σ 为？（保留2位小数）", "opts": ["6.00", "2.00", "-1.00", "4.00"], "a": 2, "exp": "z=(45−50)/5=-1.00。", "id": 309}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "期望", "q": "X 取 1(概率0.3)、4(概率0.7)，求 E(X)。（保留2位小数）", "opts": ["5.00", "0.30", "3.10", "6.20"], "a": 2, "exp": "E=1×0.3+4×0.7=3.10。", "id": 310}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "期望", "q": "X 取 1(概率0.5)、4(概率0.5)，求 E(X)。（保留2位小数）", "opts": ["5.00", "3.75", "0.50", "2.50"], "a": 3, "exp": "E=1×0.5+4×0.5=2.50。", "id": 311}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "期望", "q": "X 取 1(概率0.7)、4(概率0.30000000000000004)，求 E(X)。（保留2位小数）", "opts": ["0.70", "3.80", "1.90", "5.00"], "a": 2, "exp": "E=1×0.7+4×0.30000000000000004=1.90。", "id": 312}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "期望", "q": "X 取 1(概率0.3)、5(概率0.7)，求 E(X)。（保留2位小数）", "opts": ["6.00", "3.80", "7.60", "0.30"], "a": 1, "exp": "E=1×0.3+5×0.7=3.80。", "id": 313}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "期望", "q": "X 取 1(概率0.5)、5(概率0.5)，求 E(X)。（保留2位小数）", "opts": ["6.00", "3.00", "4.50", "0.50"], "a": 1, "exp": "E=1×0.5+5×0.5=3.00。", "id": 314}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "期望", "q": "X 取 1(概率0.7)、5(概率0.30000000000000004)，求 E(X)。（保留2位小数）", "opts": ["6.00", "2.20", "4.40", "0.70"], "a": 1, "exp": "E=1×0.7+5×0.30000000000000004=2.20。", "id": 315}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "期望", "q": "X 取 1(概率0.3)、6(概率0.7)，求 E(X)。（保留2位小数）", "opts": ["9.00", "7.00", "0.30", "4.50"], "a": 3, "exp": "E=1×0.3+6×0.7=4.50。", "id": 316}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "期望", "q": "X 取 1(概率0.5)、6(概率0.5)，求 E(X)。（保留2位小数）", "opts": ["0.50", "7.00", "2.45", "3.50"], "a": 3, "exp": "E=1×0.5+6×0.5=3.50。", "id": 317}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "期望", "q": "X 取 1(概率0.7)、6(概率0.30000000000000004)，求 E(X)。（保留2位小数）", "opts": ["5.00", "0.70", "7.00", "2.50"], "a": 3, "exp": "E=1×0.7+6×0.30000000000000004=2.50。", "id": 318}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "期望", "q": "X 取 2(概率0.3)、4(概率0.7)，求 E(X)。（保留2位小数）", "opts": ["6.00", "0.30", "3.40", "6.80"], "a": 2, "exp": "E=2×0.3+4×0.7=3.40。", "id": 319}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "期望", "q": "X 取 2(概率0.5)、4(概率0.5)，求 E(X)。（保留2位小数）", "opts": ["0.50", "3.00", "5.40", "6.00"], "a": 1, "exp": "E=2×0.5+4×0.5=3.00。", "id": 320}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "期望", "q": "X 取 2(概率0.7)、4(概率0.30000000000000004)，求 E(X)。（保留2位小数）", "opts": ["0.70", "5.20", "6.00", "2.60"], "a": 3, "exp": "E=2×0.7+4×0.30000000000000004=2.60。", "id": 321}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "期望", "q": "X 取 2(概率0.3)、5(概率0.7)，求 E(X)。（保留2位小数）", "opts": ["7.00", "4.10", "0.30", "8.20"], "a": 1, "exp": "E=2×0.3+5×0.7=4.10。", "id": 322}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "期望", "q": "X 取 2(概率0.5)、5(概率0.5)，求 E(X)。（保留2位小数）", "opts": ["4.38", "0.50", "3.50", "7.00"], "a": 2, "exp": "E=2×0.5+5×0.5=3.50。", "id": 323}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "期望", "q": "X 取 2(概率0.7)、5(概率0.30000000000000004)，求 E(X)。（保留2位小数）", "opts": ["7.00", "5.80", "2.90", "0.70"], "a": 2, "exp": "E=2×0.7+5×0.30000000000000004=2.90。", "id": 324}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "期望", "q": "X 取 2(概率0.3)、6(概率0.7)，求 E(X)。（保留2位小数）", "opts": ["4.80", "9.60", "8.00", "0.30"], "a": 0, "exp": "E=2×0.3+6×0.7=4.80。", "id": 325}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "期望", "q": "X 取 2(概率0.5)、6(概率0.5)，求 E(X)。（保留2位小数）", "opts": ["0.50", "8.00", "2.80", "4.00"], "a": 3, "exp": "E=2×0.5+6×0.5=4.00。", "id": 326}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "期望", "q": "X 取 2(概率0.7)、6(概率0.30000000000000004)，求 E(X)。（保留2位小数）", "opts": ["6.40", "8.00", "0.70", "3.20"], "a": 3, "exp": "E=2×0.7+6×0.30000000000000004=3.20。", "id": 327}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "期望", "q": "X 取 3(概率0.3)、4(概率0.7)，求 E(X)。（保留2位小数）", "opts": ["0.30", "7.40", "7.00", "3.70"], "a": 3, "exp": "E=3×0.3+4×0.7=3.70。", "id": 328}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "期望", "q": "X 取 3(概率0.5)、4(概率0.5)，求 E(X)。（保留2位小数）", "opts": ["3.50", "0.50", "2.45", "7.00"], "a": 0, "exp": "E=3×0.5+4×0.5=3.50。", "id": 329}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "期望", "q": "X 取 3(概率0.7)、4(概率0.30000000000000004)，求 E(X)。（保留2位小数）", "opts": ["6.60", "7.00", "0.70", "3.30"], "a": 3, "exp": "E=3×0.7+4×0.30000000000000004=3.30。", "id": 330}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "期望", "q": "X 取 3(概率0.3)、5(概率0.7)，求 E(X)。（保留2位小数）", "opts": ["8.80", "0.30", "4.40", "8.00"], "a": 2, "exp": "E=3×0.3+5×0.7=4.40。", "id": 331}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "期望", "q": "X 取 3(概率0.5)、5(概率0.5)，求 E(X)。（保留2位小数）", "opts": ["0.50", "2.20", "8.00", "4.00"], "a": 3, "exp": "E=3×0.5+5×0.5=4.00。", "id": 332}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "期望", "q": "X 取 3(概率0.7)、5(概率0.30000000000000004)，求 E(X)。（保留2位小数）", "opts": ["0.70", "7.20", "3.60", "8.00"], "a": 2, "exp": "E=3×0.7+5×0.30000000000000004=3.60。", "id": 333}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "期望", "q": "X 取 3(概率0.3)、6(概率0.7)，求 E(X)。（保留2位小数）", "opts": ["10.20", "0.30", "9.00", "5.10"], "a": 3, "exp": "E=3×0.3+6×0.7=5.10。", "id": 334}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "期望", "q": "X 取 3(概率0.5)、6(概率0.5)，求 E(X)。（保留2位小数）", "opts": ["7.20", "0.50", "9.00", "4.50"], "a": 3, "exp": "E=3×0.5+6×0.5=4.50。", "id": 335}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "期望", "q": "X 取 3(概率0.7)、6(概率0.30000000000000004)，求 E(X)。（保留2位小数）", "opts": ["0.70", "3.90", "9.00", "7.80"], "a": 1, "exp": "E=3×0.7+6×0.30000000000000004=3.90。", "id": 336}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "二项期望", "q": "X~B(5,0.3)，求 E(X)=np。（保留1位小数）", "opts": ["1.5", "3.0", "1.0", "5.0"], "a": 0, "exp": "np=5×0.3=1.5。", "id": 337}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "二项方差", "q": "X~B(5,0.3)，求 D(X)=np(1−p)。（保留2位小数）", "opts": ["1.05", "1.50", "5.00", "2.10"], "a": 0, "exp": "np(1−p)=1.05。", "id": 338}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "二项期望", "q": "X~B(5,0.5)，求 E(X)=np。（保留1位小数）", "opts": ["1.2", "5.0", "1.8", "2.5"], "a": 3, "exp": "np=5×0.5=2.5。", "id": 339}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "二项方差", "q": "X~B(5,0.5)，求 D(X)=np(1−p)。（保留2位小数）", "opts": ["2.50", "1.40", "1.25", "5.00"], "a": 2, "exp": "np(1−p)=1.25。", "id": 340}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "二项期望", "q": "X~B(5,0.8)，求 E(X)=np。（保留1位小数）", "opts": ["4.0", "5.0", "0.8", "8.0"], "a": 0, "exp": "np=5×0.8=4.0。", "id": 341}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "二项方差", "q": "X~B(5,0.8)，求 D(X)=np(1−p)。（保留2位小数）", "opts": ["1.60", "5.00", "0.80", "4.00"], "a": 2, "exp": "np(1−p)=0.80。", "id": 342}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "二项期望", "q": "X~B(10,0.3)，求 E(X)=np。（保留1位小数）", "opts": ["2.1", "3.0", "10.0", "6.0"], "a": 1, "exp": "np=10×0.3=3.0。", "id": 343}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "二项方差", "q": "X~B(10,0.3)，求 D(X)=np(1−p)。（保留2位小数）", "opts": ["2.10", "10.00", "3.00", "4.20"], "a": 0, "exp": "np(1−p)=2.10。", "id": 344}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "二项期望", "q": "X~B(10,0.5)，求 E(X)=np。（保留1位小数）", "opts": ["2.5", "10.0", "5.6", "5.0"], "a": 3, "exp": "np=10×0.5=5.0。", "id": 345}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "二项方差", "q": "X~B(10,0.5)，求 D(X)=np(1−p)。（保留2位小数）", "opts": ["2.50", "10.00", "1.88", "5.00"], "a": 0, "exp": "np(1−p)=2.50。", "id": 346}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "二项期望", "q": "X~B(10,0.8)，求 E(X)=np。（保留1位小数）", "opts": ["16.0", "8.0", "10.0", "1.6"], "a": 1, "exp": "np=10×0.8=8.0。", "id": 347}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "二项方差", "q": "X~B(10,0.8)，求 D(X)=np(1−p)。（保留2位小数）", "opts": ["8.00", "3.20", "10.00", "1.60"], "a": 3, "exp": "np(1−p)=1.60。", "id": 348}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "二项期望", "q": "X~B(20,0.3)，求 E(X)=np。（保留1位小数）", "opts": ["12.0", "6.0", "4.2", "20.0"], "a": 1, "exp": "np=20×0.3=6.0。", "id": 349}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "二项方差", "q": "X~B(20,0.3)，求 D(X)=np(1−p)。（保留2位小数）", "opts": ["8.40", "4.20", "6.00", "20.00"], "a": 1, "exp": "np(1−p)=4.20。", "id": 350}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "二项期望", "q": "X~B(20,0.5)，求 E(X)=np。（保留1位小数）", "opts": ["5.0", "10.0", "20.0", "16.0"], "a": 1, "exp": "np=20×0.5=10.0。", "id": 351}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "二项方差", "q": "X~B(20,0.5)，求 D(X)=np(1−p)。（保留2位小数）", "opts": ["20.00", "5.00", "10.00", "7.00"], "a": 1, "exp": "np(1−p)=5.00。", "id": 352}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "二项期望", "q": "X~B(20,0.8)，求 E(X)=np。（保留1位小数）", "opts": ["3.2", "16.0", "20.0", "32.0"], "a": 1, "exp": "np=20×0.8=16.0。", "id": 353}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "二项方差", "q": "X~B(20,0.8)，求 D(X)=np(1−p)。（保留2位小数）", "opts": ["3.20", "6.40", "20.00", "16.00"], "a": 0, "exp": "np(1−p)=3.20。", "id": 354}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "均匀期望", "q": "X~U(0,4)，求 E(X)=(a+b)/2。（保留2位小数）", "opts": ["3.60", "2.24", "4.00", "2.00"], "a": 3, "exp": "(0+4)/2=2.00。", "id": 355}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "均匀期望", "q": "X~U(0,10)，求 E(X)=(a+b)/2。（保留2位小数）", "opts": ["5.00", "10.00", "3.75", "4.25"], "a": 0, "exp": "(0+10)/2=5.00。", "id": 356}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "均匀期望", "q": "X~U(0,20)，求 E(X)=(a+b)/2。（保留2位小数）", "opts": ["10.00", "20.00", "14.00", "11.20"], "a": 0, "exp": "(0+20)/2=10.00。", "id": 357}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "均匀期望", "q": "X~U(2,4)，求 E(X)=(a+b)/2。（保留2位小数）", "opts": ["4.50", "6.00", "2.00", "3.00"], "a": 3, "exp": "(2+4)/2=3.00。", "id": 358}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "均匀期望", "q": "X~U(2,10)，求 E(X)=(a+b)/2。（保留2位小数）", "opts": ["6.00", "12.00", "8.00", "4.20"], "a": 0, "exp": "(2+10)/2=6.00。", "id": 359}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "均匀期望", "q": "X~U(2,20)，求 E(X)=(a+b)/2。（保留2位小数）", "opts": ["22.00", "11.00", "12.32", "18.00"], "a": 1, "exp": "(2+20)/2=11.00。", "id": 360}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "切比雪夫", "q": "D(X)=1，用切比雪夫不等式估计 P(|X−EX|≥1) 的上界。（保留3位小数）", "opts": ["1.000", "0.700", "2.000", "0.500"], "a": 0, "exp": "DX/ε²=1/1=1.000。", "id": 361}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "切比雪夫", "q": "D(X)=1，用切比雪夫不等式估计 P(|X−EX|≥2) 的上界。（保留3位小数）", "opts": ["2.000", "0.125", "0.250", "0.500"], "a": 2, "exp": "DX/ε²=1/4=0.250。", "id": 362}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "切比雪夫", "q": "D(X)=4，用切比雪夫不等式估计 P(|X−EX|≥2) 的上界。（保留3位小数）", "opts": ["2.000", "1.120", "0.500", "1.000"], "a": 3, "exp": "DX/ε²=4/4=1.000。", "id": 363}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "切比雪夫", "q": "D(X)=1，用切比雪夫不等式估计 P(|X−EX|≥4) 的上界。（保留3位小数）", "opts": ["0.031", "0.125", "4.000", "0.062"], "a": 3, "exp": "DX/ε²=1/16=0.062。", "id": 364}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "切比雪夫", "q": "D(X)=4，用切比雪夫不等式估计 P(|X−EX|≥4) 的上界。（保留3位小数）", "opts": ["1.000", "0.500", "0.250", "0.125"], "a": 2, "exp": "DX/ε²=4/16=0.250。", "id": 365}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "切比雪夫", "q": "D(X)=9，用切比雪夫不等式估计 P(|X−EX|≥4) 的上界。（保留3位小数）", "opts": ["1.125", "0.444", "0.281", "0.562"], "a": 3, "exp": "DX/ε²=9/16=0.562。", "id": 366}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "边缘分布", "q": "二维联合表(第1组)中 P(X=x1,Y=y1)=0.1、P(X=x1,Y=y2)=0.2，求边缘 P(X=x1)。（保留2位小数）", "opts": ["0.23", "0.30", "0.40", "0.10"], "a": 1, "exp": "P(X=x1)=0.1+0.2=0.30。", "id": 367}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "边缘分布", "q": "同组中 P(X=x1,Y=y1)=0.1、P(X=x2,Y=y1)=0.3，求边缘 P(Y=y1)。（保留2位小数）", "opts": ["0.30", "0.56", "0.40", "0.50"], "a": 2, "exp": "P(Y=y1)=0.1+0.3=0.40。", "id": 368}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "边缘分布", "q": "二维联合表(第2组)中 P(X=x1,Y=y1)=0.2、P(X=x1,Y=y2)=0.3，求边缘 P(X=x1)。（保留2位小数）", "opts": ["0.30", "0.20", "0.50", "0.60"], "a": 2, "exp": "P(X=x1)=0.2+0.3=0.50。", "id": 369}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "边缘分布", "q": "同组中 P(X=x1,Y=y1)=0.2、P(X=x2,Y=y1)=0.1，求边缘 P(Y=y1)。（保留2位小数）", "opts": ["0.10", "0.40", "0.50", "0.30"], "a": 3, "exp": "P(Y=y1)=0.2+0.1=0.30。", "id": 370}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "边缘分布", "q": "二维联合表(第3组)中 P(X=x1,Y=y1)=0.25、P(X=x1,Y=y2)=0.25，求边缘 P(X=x1)。（保留2位小数）", "opts": ["0.62", "0.60", "0.25", "0.50"], "a": 3, "exp": "P(X=x1)=0.25+0.25=0.50。", "id": 371}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "边缘分布", "q": "同组中 P(X=x1,Y=y1)=0.25、P(X=x2,Y=y1)=0.25，求边缘 P(Y=y1)。（保留2位小数）", "opts": ["0.25", "0.60", "0.50", "0.56"], "a": 2, "exp": "P(Y=y1)=0.25+0.25=0.50。", "id": 372}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "边缘分布", "q": "二维联合表(第4组)中 P(X=x1,Y=y1)=0.1、P(X=x1,Y=y2)=0.4，求边缘 P(X=x1)。（保留2位小数）", "opts": ["0.60", "0.50", "0.30", "0.10"], "a": 1, "exp": "P(X=x1)=0.1+0.4=0.50。", "id": 373}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "边缘分布", "q": "同组中 P(X=x1,Y=y1)=0.1、P(X=x2,Y=y1)=0.2，求边缘 P(Y=y1)。（保留2位小数）", "opts": ["0.50", "0.40", "0.30", "0.20"], "a": 2, "exp": "P(Y=y1)=0.1+0.2=0.30。", "id": 374}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "边缘分布", "q": "二维联合表(第5组)中 P(X=x1,Y=y1)=0.3、P(X=x1,Y=y2)=0.1，求边缘 P(X=x1)。（保留2位小数）", "opts": ["0.50", "0.40", "0.30", "0.60"], "a": 1, "exp": "P(X=x1)=0.3+0.1=0.40。", "id": 375}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "边缘分布", "q": "同组中 P(X=x1,Y=y1)=0.3、P(X=x2,Y=y1)=0.2，求边缘 P(Y=y1)。（保留2位小数）", "opts": ["0.50", "0.40", "0.60", "0.20"], "a": 0, "exp": "P(Y=y1)=0.3+0.2=0.50。", "id": 376}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "边缘分布", "q": "二维联合表(第6组)中 P(X=x1,Y=y1)=0.05、P(X=x1,Y=y2)=0.45，求边缘 P(X=x1)。（保留2位小数）", "opts": ["0.05", "0.35", "0.50", "0.60"], "a": 2, "exp": "P(X=x1)=0.05+0.45=0.50。", "id": 377}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "边缘分布", "q": "同组中 P(X=x1,Y=y1)=0.05、P(X=x2,Y=y1)=0.3，求边缘 P(Y=y1)。（保留2位小数）", "opts": ["0.50", "0.45", "0.30", "0.35"], "a": 3, "exp": "P(Y=y1)=0.05+0.3=0.35。", "id": 378}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "边缘分布", "q": "二维联合表(第7组)中 P(X=x1,Y=y1)=0.2、P(X=x1,Y=y2)=0.1，求边缘 P(X=x1)。（保留2位小数）", "opts": ["0.60", "0.20", "0.30", "0.40"], "a": 2, "exp": "P(X=x1)=0.2+0.1=0.30。", "id": 379}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "边缘分布", "q": "同组中 P(X=x1,Y=y1)=0.2、P(X=x2,Y=y1)=0.4，求边缘 P(Y=y1)。（保留2位小数）", "opts": ["0.70", "0.30", "0.40", "0.60"], "a": 3, "exp": "P(Y=y1)=0.2+0.4=0.60。", "id": 380}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "边缘分布", "q": "二维联合表(第8组)中 P(X=x1,Y=y1)=0.15、P(X=x1,Y=y2)=0.35，求边缘 P(X=x1)。（保留2位小数）", "opts": ["0.40", "0.15", "0.60", "0.50"], "a": 3, "exp": "P(X=x1)=0.15+0.35=0.50。", "id": 381}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "边缘分布", "q": "同组中 P(X=x1,Y=y1)=0.15、P(X=x2,Y=y1)=0.25，求边缘 P(Y=y1)。（保留2位小数）", "opts": ["0.50", "0.40", "0.28", "0.25"], "a": 1, "exp": "P(Y=y1)=0.15+0.25=0.40。", "id": 382}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "边缘分布", "q": "二维联合表(第9组)中 P(X=x1,Y=y1)=0.4、P(X=x1,Y=y2)=0.1，求边缘 P(X=x1)。（保留2位小数）", "opts": ["0.60", "0.50", "0.38", "0.40"], "a": 1, "exp": "P(X=x1)=0.4+0.1=0.50。", "id": 383}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "边缘分布", "q": "同组中 P(X=x1,Y=y1)=0.4、P(X=x2,Y=y1)=0.1，求边缘 P(Y=y1)。（保留2位小数）", "opts": ["0.38", "0.50", "0.60", "0.10"], "a": 1, "exp": "P(Y=y1)=0.4+0.1=0.50。", "id": 384}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "边缘分布", "q": "二维联合表(第10组)中 P(X=x1,Y=y1)=0.12、P(X=x1,Y=y2)=0.28，求边缘 P(X=x1)。（保留2位小数）", "opts": ["0.50", "0.40", "0.44", "0.12"], "a": 1, "exp": "P(X=x1)=0.12+0.28=0.40。", "id": 385}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "边缘分布", "q": "同组中 P(X=x1,Y=y1)=0.12、P(X=x2,Y=y1)=0.32，求边缘 P(Y=y1)。（保留2位小数）", "opts": ["0.40", "0.44", "0.54", "0.32"], "a": 1, "exp": "P(Y=y1)=0.12+0.32=0.44。", "id": 386}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "独立性", "q": "X、Y 独立，P(X=x1)=0.2、P(Y=y1)=0.4，求 P(X=x1,Y=y1)。（保留3位小数）", "opts": ["0.080", "0.200", "0.160", "0.600"], "a": 0, "exp": "联合=边缘之积=0.2×0.4=0.080。", "id": 387}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "独立性", "q": "X、Y 独立，P(X=x1)=0.2、P(Y=y1)=0.5，求 P(X=x1,Y=y1)。（保留3位小数）", "opts": ["0.700", "0.075", "0.200", "0.100"], "a": 3, "exp": "联合=边缘之积=0.2×0.5=0.100。", "id": 388}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "独立性", "q": "X、Y 独立，P(X=x1)=0.2、P(Y=y1)=0.7，求 P(X=x1,Y=y1)。（保留3位小数）", "opts": ["0.280", "0.200", "0.140", "0.900"], "a": 2, "exp": "联合=边缘之积=0.2×0.7=0.140。", "id": 389}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "独立性", "q": "X、Y 独立，P(X=x1)=0.3、P(Y=y1)=0.4，求 P(X=x1,Y=y1)。（保留3位小数）", "opts": ["0.120", "0.240", "0.700", "0.300"], "a": 0, "exp": "联合=边缘之积=0.3×0.4=0.120。", "id": 390}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "独立性", "q": "X、Y 独立，P(X=x1)=0.3、P(Y=y1)=0.5，求 P(X=x1,Y=y1)。（保留3位小数）", "opts": ["0.150", "0.300", "0.083", "0.800"], "a": 0, "exp": "联合=边缘之积=0.3×0.5=0.150。", "id": 391}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "独立性", "q": "X、Y 独立，P(X=x1)=0.3、P(Y=y1)=0.7，求 P(X=x1,Y=y1)。（保留3位小数）", "opts": ["1.000", "0.210", "0.300", "0.420"], "a": 1, "exp": "联合=边缘之积=0.3×0.7=0.210。", "id": 392}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "独立性", "q": "X、Y 独立，P(X=x1)=0.5、P(Y=y1)=0.4，求 P(X=x1,Y=y1)。（保留3位小数）", "opts": ["0.200", "0.400", "0.900", "0.500"], "a": 0, "exp": "联合=边缘之积=0.5×0.4=0.200。", "id": 393}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "独立性", "q": "X、Y 独立，P(X=x1)=0.5、P(Y=y1)=0.5，求 P(X=x1,Y=y1)。（保留3位小数）", "opts": ["1.000", "0.250", "0.500", "0.312"], "a": 1, "exp": "联合=边缘之积=0.5×0.5=0.250。", "id": 394}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "独立性", "q": "X、Y 独立，P(X=x1)=0.5、P(Y=y1)=0.7，求 P(X=x1,Y=y1)。（保留3位小数）", "opts": ["0.350", "1.200", "0.500", "0.700"], "a": 0, "exp": "联合=边缘之积=0.5×0.7=0.350。", "id": 395}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "独立性", "q": "X、Y 独立，P(X=x1)=0.6、P(Y=y1)=0.4，求 P(X=x1,Y=y1)。（保留3位小数）", "opts": ["1.000", "0.480", "0.240", "0.600"], "a": 2, "exp": "联合=边缘之积=0.6×0.4=0.240。", "id": 396}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "独立性", "q": "X、Y 独立，P(X=x1)=0.6、P(Y=y1)=0.5，求 P(X=x1,Y=y1)。（保留3位小数）", "opts": ["1.100", "0.600", "0.300", "0.165"], "a": 2, "exp": "联合=边缘之积=0.6×0.5=0.300。", "id": 397}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "独立性", "q": "X、Y 独立，P(X=x1)=0.6、P(Y=y1)=0.7，求 P(X=x1,Y=y1)。（保留3位小数）", "opts": ["0.420", "1.300", "0.600", "0.840"], "a": 0, "exp": "联合=边缘之积=0.6×0.7=0.420。", "id": 398}, {"ch": 5, "type": "single", "lv": 1, "hot": 0, "kp": "二维均匀", "q": "二维均匀分布于单位正方形，事件区域面积占 0.25，该事件概率为？（保留2位小数）", "opts": ["0.35", "0.75", "0.25", "0.50"], "a": 2, "exp": "均匀时概率=面积比=0.25。", "id": 399}, {"ch": 5, "type": "single", "lv": 1, "hot": 0, "kp": "二维均匀", "q": "二维均匀分布于单位正方形，事件区域面积占 0.5，该事件概率为？（保留2位小数）", "opts": ["0.60", "0.50", "1.00", "0.62"], "a": 1, "exp": "均匀时概率=面积比=0.50。", "id": 400}, {"ch": 5, "type": "single", "lv": 1, "hot": 0, "kp": "二维均匀", "q": "二维均匀分布于单位正方形，事件区域面积占 0.75，该事件概率为？（保留2位小数）", "opts": ["0.75", "0.85", "0.25", "1.50"], "a": 0, "exp": "均匀时概率=面积比=0.75。", "id": 401}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "中心极限", "q": "10 个独立同分布变量(σ=1)之和 S 的标准差 σ√n 为？（保留2位小数）", "opts": ["6.32", "1.00", "3.16", "10.00"], "a": 2, "exp": "σ√n=1×√10=3.16。", "id": 402}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "中心极限", "q": "10 个独立同分布变量(σ=2)之和 S 的标准差 σ√n 为？（保留2位小数）", "opts": ["2.00", "12.65", "6.32", "20.00"], "a": 2, "exp": "σ√n=2×√10=6.32。", "id": 403}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "中心极限", "q": "10 个独立同分布变量(σ=3)之和 S 的标准差 σ√n 为？（保留2位小数）", "opts": ["3.00", "9.49", "18.97", "30.00"], "a": 1, "exp": "σ√n=3×√10=9.49。", "id": 404}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "中心极限", "q": "20 个独立同分布变量(σ=1)之和 S 的标准差 σ√n 为？（保留2位小数）", "opts": ["20.00", "4.47", "8.94", "1.00"], "a": 1, "exp": "σ√n=1×√20=4.47。", "id": 405}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "中心极限", "q": "20 个独立同分布变量(σ=2)之和 S 的标准差 σ√n 为？（保留2位小数）", "opts": ["2.00", "8.94", "40.00", "17.89"], "a": 1, "exp": "σ√n=2×√20=8.94。", "id": 406}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "中心极限", "q": "20 个独立同分布变量(σ=3)之和 S 的标准差 σ√n 为？（保留2位小数）", "opts": ["13.42", "3.00", "26.83", "60.00"], "a": 0, "exp": "σ√n=3×√20=13.42。", "id": 407}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "中心极限", "q": "30 个独立同分布变量(σ=1)之和 S 的标准差 σ√n 为？（保留2位小数）", "opts": ["10.95", "1.00", "5.48", "30.00"], "a": 2, "exp": "σ√n=1×√30=5.48。", "id": 408}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "中心极限", "q": "30 个独立同分布变量(σ=2)之和 S 的标准差 σ√n 为？（保留2位小数）", "opts": ["60.00", "10.95", "2.00", "21.91"], "a": 1, "exp": "σ√n=2×√30=10.95。", "id": 409}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "中心极限", "q": "30 个独立同分布变量(σ=3)之和 S 的标准差 σ√n 为？（保留2位小数）", "opts": ["3.00", "90.00", "32.86", "16.43"], "a": 3, "exp": "σ√n=3×√30=16.43。", "id": 410}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "中心极限", "q": "50 个独立同分布变量(σ=1)之和 S 的标准差 σ√n 为？（保留2位小数）", "opts": ["1.00", "50.00", "14.14", "7.07"], "a": 3, "exp": "σ√n=1×√50=7.07。", "id": 411}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "中心极限", "q": "50 个独立同分布变量(σ=2)之和 S 的标准差 σ√n 为？（保留2位小数）", "opts": ["14.14", "100.00", "28.28", "2.00"], "a": 0, "exp": "σ√n=2×√50=14.14。", "id": 412}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "中心极限", "q": "50 个独立同分布变量(σ=3)之和 S 的标准差 σ√n 为？（保留2位小数）", "opts": ["150.00", "21.21", "3.00", "42.43"], "a": 1, "exp": "σ√n=3×√50=21.21。", "id": 413}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "中心极限", "q": "100 个独立同分布变量(σ=1)之和 S 的标准差 σ√n 为？（保留2位小数）", "opts": ["100.00", "20.00", "10.00", "1.00"], "a": 2, "exp": "σ√n=1×√100=10.00。", "id": 414}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "中心极限", "q": "100 个独立同分布变量(σ=2)之和 S 的标准差 σ√n 为？（保留2位小数）", "opts": ["200.00", "20.00", "2.00", "40.00"], "a": 1, "exp": "σ√n=2×√100=20.00。", "id": 415}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "中心极限", "q": "100 个独立同分布变量(σ=3)之和 S 的标准差 σ√n 为？（保留2位小数）", "opts": ["3.00", "300.00", "30.00", "60.00"], "a": 2, "exp": "σ√n=3×√100=30.00。", "id": 416}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "正态近似", "q": "二项 B(20,0.3)用正态近似时，标准差 √(np(1−p)) 为？（保留3位小数）", "opts": ["4.472", "2.049", "6.000", "4.099"], "a": 1, "exp": "√(20×0.3×0.7)=2.049。", "id": 417}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "正态近似", "q": "二项 B(20,0.5)用正态近似时，标准差 √(np(1−p)) 为？（保留3位小数）", "opts": ["2.236", "4.472", "3.130", "10.000"], "a": 0, "exp": "√(20×0.5×0.5)=2.236。", "id": 418}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "正态近似", "q": "二项 B(20,0.7)用正态近似时，标准差 √(np(1−p)) 为？（保留3位小数）", "opts": ["2.049", "4.472", "4.099", "14.000"], "a": 0, "exp": "√(20×0.7×0.30000000000000004)=2.049。", "id": 419}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "正态近似", "q": "二项 B(30,0.3)用正态近似时，标准差 √(np(1−p)) 为？（保留3位小数）", "opts": ["9.000", "2.510", "5.020", "5.477"], "a": 1, "exp": "√(30×0.3×0.7)=2.510。", "id": 420}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "正态近似", "q": "二项 B(30,0.5)用正态近似时，标准差 √(np(1−p)) 为？（保留3位小数）", "opts": ["4.108", "2.739", "5.477", "15.000"], "a": 1, "exp": "√(30×0.5×0.5)=2.739。", "id": 421}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "正态近似", "q": "二项 B(30,0.7)用正态近似时，标准差 √(np(1−p)) 为？（保留3位小数）", "opts": ["5.020", "5.477", "21.000", "2.510"], "a": 3, "exp": "√(30×0.7×0.30000000000000004)=2.510。", "id": 422}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "正态近似", "q": "二项 B(50,0.3)用正态近似时，标准差 √(np(1−p)) 为？（保留3位小数）", "opts": ["3.240", "15.000", "6.481", "7.071"], "a": 0, "exp": "√(50×0.3×0.7)=3.240。", "id": 423}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "正态近似", "q": "二项 B(50,0.5)用正态近似时，标准差 √(np(1−p)) 为？（保留3位小数）", "opts": ["3.536", "25.000", "7.071", "2.475"], "a": 0, "exp": "√(50×0.5×0.5)=3.536。", "id": 424}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "正态近似", "q": "二项 B(50,0.7)用正态近似时，标准差 √(np(1−p)) 为？（保留3位小数）", "opts": ["6.481", "35.000", "7.071", "3.240"], "a": 3, "exp": "√(50×0.7×0.30000000000000004)=3.240。", "id": 425}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "正态近似", "q": "二项 B(100,0.3)用正态近似时，标准差 √(np(1−p)) 为？（保留3位小数）", "opts": ["30.000", "10.000", "9.165", "4.583"], "a": 3, "exp": "√(100×0.3×0.7)=4.583。", "id": 426}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "正态近似", "q": "二项 B(100,0.5)用正态近似时，标准差 √(np(1−p)) 为？（保留3位小数）", "opts": ["6.250", "10.000", "50.000", "5.000"], "a": 3, "exp": "√(100×0.5×0.5)=5.000。", "id": 427}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "正态近似", "q": "二项 B(100,0.7)用正态近似时，标准差 √(np(1−p)) 为？（保留3位小数）", "opts": ["4.583", "10.000", "9.165", "70.000"], "a": 0, "exp": "√(100×0.7×0.30000000000000004)=4.583。", "id": 428}, {"ch": 7, "type": "judge", "lv": 2, "hot": 0, "kp": "中心极限", "q": "中心极限定理成立不要求原变量本身服从正态分布。", "opts": ["正确", "错误"], "a": 0, "exp": "只要独立同分布、方差有限即可。", "id": 429}, {"ch": 7, "type": "judge", "lv": 1, "hot": 0, "kp": "大数定律", "q": "样本量越大，样本均值一般越接近总体期望。", "opts": ["正确", "错误"], "a": 0, "exp": "大数定律的直观含义。", "id": 430}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "依概率收敛", "q": "随机变量序列 X_n 依概率收敛于 a 指对任意 ε&gt;0，P(|X_n−a|&gt;ε)趋于？", "opts": ["0", "1", "a", "∞"], "a": 0, "exp": "概率趋于 0 即依概率收敛。", "id": 431}];
+
+/* ============ 通用复习系统引擎（数据驱动，COURSE + BANK_FULL） ============ */
+(function(){
+"use strict";
+/* 应用课程主题色（覆盖 CSS 变量） */
+if(COURSE.theme){var _r=document.documentElement;Object.keys(COURSE.theme).forEach(function(k){_r.style.setProperty(k,COURSE.theme[k]);});}
+var BANK = BANK_FULL;
+var CH_META = COURSE.chapters;
+var CH_N = CH_META.length;
+var P = "sys_" + COURSE.key + "_";
+var KEYS={done:P+"done",wrong:P+"wrong",stat:P+"stat",plan:P+"plan",examdate:P+"examdate"};
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v));}
+function $(s,ctx){return (ctx||document).querySelector(s);}
+function $$(s,ctx){return Array.prototype.slice.call((ctx||document).querySelectorAll(s));}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function stars(n){var s="";for(var i=0;i<3;i++){s+= i<n ? "★" : "☆";}return s;}
+function chName(id){var m=CH_META.filter(function(x){return x.id===id;})[0];return m?m.name:"";}
+function pad(n){return n<10?"0"+n:""+n;}
+
+/* 折叠（事件委托） */
+document.addEventListener("click",function(e){
+ var head=e.target.closest(".acc-head");
+ if(!head)return;
+ var acc=head.parentElement;
+ if(acc&&acc.classList.contains("acc"))acc.classList.toggle("open");
+});
+/* 单图动态/静态 */
+var figBtns=$$(".fig-switch");
+figBtns.forEach(function(btn){
+ btn.addEventListener("click",function(e){
+  e.stopPropagation();
+  var fig=btn.closest(".figure");if(!fig)return;
+  var f=fig.classList.toggle("frozen");
+  btn.textContent=f?"切换动态":"切换静态";
+ });
+});
+/* 章节完成按钮 */
+function isDone(id){return load(KEYS.done,[]).indexOf(id)>=0;}
+function toggleDone(id){var d=load(KEYS.done,[]);var i=d.indexOf(id);if(i>=0)d.splice(i,1);else d.push(id);save(KEYS.done,d);}
+$$("main .chapter").forEach(function(ch){
+ var id=Number(ch.id.replace("ch",""));
+ var inner=$(".ch-body .inner",ch);if(!inner)return;
+ var box=document.createElement("div");box.style.cssText="margin-top:18px;text-align:right";
+ var btn=document.createElement("button");btn.type="button";btn.className="mini-btn";
+ function paint(){btn.textContent=isDone(id)?"✓ 已掌握（取消标记）":"标记本章已掌握";}
+ btn.addEventListener("click",function(){toggleDone(id);paint();if(route()==="home")renderHome();});
+ box.appendChild(btn);inner.appendChild(box);paint();
+});
+
+/* 路由 */
+function route(){return location.hash.replace("#/","")||"home";}
+function showView(name){
+ $$(".view").forEach(function(v){v.classList.remove("active");});
+ var el=$("#view-"+name);if(el)el.classList.add("active");
+ $$("#navLinks a").forEach(function(a){a.classList.toggle("active",a.getAttribute("data-route")===name);});
+ window.scrollTo(0,0);
+ if(name==="home")renderHome();
+ if(name==="quiz")initQuiz();
+ if(name==="wrong")renderWrong();
+ if(name==="plan")renderPlan();
+ if(name==="exam")resetExam();
+}
+window.addEventListener("hashchange",function(){showView(route());});
+
+/* 首页 */
+function todayStr(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function daysBetween(a,b){return Math.round((new Date(b)-new Date(a))/86400000);}
+function renderHome(){
+ var done=load(KEYS.done,[]),wrong=load(KEYS.wrong,[]),stat=load(KEYS.stat,{total:0,correct:0});
+ $("#homeChDone").textContent=done.length+"/"+CH_N;
+ $("#homeBank").textContent=BANK.length;
+ $("#homeRate").textContent=stat.total?Math.round(stat.correct/stat.total*100)+"%":"--";
+ $("#homeWrong").textContent=wrong.length;
+ var pct=Math.round(done.length/CH_N*100);
+ $("#homePct").textContent=pct+"%";$("#homeBar").style.width=pct+"%";
+ var dstr=load(KEYS.examdate,null);
+ if(dstr)$("#examDateInput").value=dstr;
+ $("#cdNum").textContent=dstr?daysBetween(todayStr(),dstr):"--";
+ var chips=$("#homeChips");chips.innerHTML="";
+ CH_META.forEach(function(m){
+  var a=document.createElement("a");
+  a.className="chip-card"+(isDone(m.id)?" done":"");a.href="#/study";
+  a.innerHTML='<div class="cc-no">第'+m.id+"章"+'</div><div class="cc-name">'+esc(m.name)+'</div><div class="cc-meta">题库 '+BANK.filter(function(q){return q.ch===m.id;}).length+' 题</div>';
+  chips.appendChild(a);
+ });
+}
+$("#saveExamDate").addEventListener("click",function(){var v=$("#examDateInput").value;if(v){save(KEYS.examdate,v);renderHome();}});
+
+/* 在线测试 */
+var quizState={list:[],picked:{}};
+function initQuiz(){
+ var sel=$("#fCh");
+ if(sel.options.length===1){CH_META.forEach(function(m){var o=document.createElement("option");o.value=m.id;o.textContent="第"+m.id+"章";sel.appendChild(o);});}
+ $("#quizBanner").classList.remove("show");$("#quizRetry").style.display="none";
+ $("#quizMount").innerHTML='<div class="empty-state"><div class="es-icon">📝</div>选择章节与难度后点击“开始练习”</div>';
+ $("#quizSummary").textContent="共 "+BANK.length+" 题可选";
+}
+function filterBank(){
+ var c=Number($("#fCh").value),t=$("#fType").value,l=Number($("#fLevel").value);
+ if(t==="0")t="";
+ return BANK.filter(function(q){return (!c||q.ch===c)&&(!t||q.type===t)&&(!l||q.lv===l);});
+}
+$("#quizStart").addEventListener("click",function(){
+ var list=filterBank();
+ if(!list.length){$("#quizMount").innerHTML='<div class="empty-state">该条件下暂无题目</div>';return;}
+ quizState={list:list.slice(),picked:{}};
+ $("#quizBanner").classList.remove("show");$("#quizRetry").style.display="inline-block";
+ renderQuizList();
+});
+$("#quizRetry").addEventListener("click",function(){quizState.picked={};$("#quizBanner").classList.remove("show");renderQuizList();});
+function renderQuizList(){
+ var mount=$("#quizMount");mount.innerHTML="";var an=0;
+ quizState.list.forEach(function(q,i){mount.appendChild(buildQCard(q,i,"practice"));if(quizState.picked[q.id]!=null)an++;});
+ $("#quizSummary").textContent="已答 "+an+" / "+quizState.list.length+" 题";
+}
+function buildQCard(q,idx,mode){
+ var card=document.createElement("div");card.className="q-card";card.setAttribute("data-qid",q.id);
+ var tn=q.type==="judge"?"判断题":"选择题";
+ var head='<div class="q-head"><span class="q-index">'+(idx+1)+'.</span><div class="q-text">'+esc(q.q)+'</div>'+
+  '<div class="q-badges"><span class="tag know">第'+q.ch+"章</span><span class=\"stars\">"+stars(q.lv)+'</span><span class="tag '+(q.hot?"hot":"know")+'">'+(q.hot?"高频":"")+tn+'</span></div></div>';
+ var opts='<div class="opt-list">';
+ q.opts.forEach(function(op,oi){opts+='<div class="opt" data-oi="'+oi+'"><span class="opt-key">'+(q.type==="judge"?(oi===0?"√":"×"):String.fromCharCode(65+oi))+'</span><span>'+esc(op)+'</span></div>';});
+ opts+='</div><div class="q-exp"><span class="qe-t">解析</span>'+esc(q.exp)+'</div>';
+ card.innerHTML=head+opts;
+ $$(".opt",card).forEach(function(opt){opt.addEventListener("click",function(){
+  if(mode==="practice")answerPractice(q,card,Number(opt.getAttribute("data-oi")));
+  else pickExam(q,card,Number(opt.getAttribute("data-oi")));});});
+ if(quizState.picked[q.id]!=null&&mode==="exam")$$(".opt",card)[quizState.picked[q.id]].classList.add("selected");
+ return card;
+}
+function answerPractice(q,card,oi){
+ if(quizState.picked[q.id]!=null)return;
+ quizState.picked[q.id]=oi;
+ var opts=$$(".opt",card),correct=oi===q.a;
+ opts.forEach(function(o,i){o.classList.add("disabled");if(i===q.a)o.classList.add("correct");});
+ if(!correct)opts[oi].classList.add("wrong");
+ $(".q-exp",card).classList.add("show");
+ var st=load(KEYS.stat,{total:0,correct:0});st.total++;if(correct)st.correct++;save(KEYS.stat,st);
+ if(!correct)addWrong(q.id,oi);else removeWrong(q.id);
+ renderQuizSummary();
+ if(allAnswered())showQuizBanner();
+}
+function renderQuizSummary(){var an=quizState.list.filter(function(q){return quizState.picked[q.id]!=null;}).length;$("#quizSummary").textContent="已答 "+an+" / "+quizState.list.length+" 题";}
+function allAnswered(){return quizState.list.every(function(q){return quizState.picked[q.id]!=null;});}
+function showQuizBanner(){
+ var c=quizState.list.filter(function(q){return quizState.picked[q.id]===q.a;}).length,t=quizState.list.length,sc=Math.round(c/t*100);
+ var b=$("#quizBanner");b.className="result-banner show "+(sc>=80?"good":sc>=60?"mid":"low");
+ $("#rbScore").textContent=sc+" 分";$("#rbText").textContent="答对 "+c+" / "+t+" 题，错题已自动收录";
+}
+
+/* 错题 */
+function addWrong(id,picked){var w=load(KEYS.wrong,[]);var ex=w.filter(function(x){return x.id===id;})[0];if(ex)ex.picked=picked;else w.push({id:id,picked:picked});save(KEYS.wrong,w);}
+function removeWrong(id){save(KEYS.wrong,load(KEYS.wrong,[]).filter(function(x){return x.id!==id;}));}
+function renderWrong(){
+ var w=load(KEYS.wrong,[]),mount=$("#wrongMount");mount.innerHTML="";
+ $("#wrongSummary").textContent=w.length?"共 "+w.length+" 道错题":"暂无错题";
+ if(!w.length){mount.innerHTML='<div class="empty-state"><div class="es-icon">🎉</div>还没有错题，去在线测试练一练</div>';return;}
+ w.forEach(function(item){
+  var q=BANK.filter(function(x){return x.id===item.id;})[0];if(!q)return;
+  var d=document.createElement("div");d.className="wrong-item";
+  var opts='<div class="opt-list">';
+  q.opts.forEach(function(op,oi){var cls="opt disabled";if(oi===q.a)cls+=" correct";if(oi===item.picked&&oi!==q.a)cls+=" wrong";opts+='<div class="'+cls+'"><span class="opt-key">'+String.fromCharCode(65+oi)+'</span><span>'+esc(op)+'</span></div>';});
+ opts+='</div><div class="q-exp show"><span class="qe-t">解析</span>'+esc(q.exp)+'</div>';
+ d.innerHTML='<div class="wi-meta">第'+q.ch+"章 · "+esc(chName(q.ch))+" · "+stars(q.lv)+'</div><div class="q-text" style="margin-bottom:6px">'+esc(q.q)+'</div>'+opts+'<div class="q-actions"><button class="mini-btn" data-rm="'+q.id+'" type="button">移除该题</button></div>';
+ mount.appendChild(d);
+ });
+ $$("[data-rm]",mount).forEach(function(b){b.addEventListener("click",function(){removeWrong(Number(b.getAttribute("data-rm")));renderWrong();});});
+}
+$("#wrongClear").addEventListener("click",function(){if(load(KEYS.wrong,[]).length){save(KEYS.wrong,[]);renderWrong();}});
+
+/* 模拟考试 */
+var examState={list:[],picked:{},timer:null,left:COURSE.examMinutes*60};
+function resetExam(){clearInterval(examState.timer);$("#examSetup").style.display="block";$("#examPanel").style.display="none";$("#examBack").style.display="none";$("#examBanner").classList.remove("show");}
+$$(".exam-mode").forEach(function(m){m.addEventListener("click",function(){startExam(m.getAttribute("data-mode"));});});
+function pickPool(mode){
+ if(mode==="basic")return BANK.filter(function(q){return q.lv<=2;});
+ if(mode==="advanced")return BANK.filter(function(q){return q.lv>=2;});
+ return BANK.filter(function(q){return q.hot;});
+}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function startExam(mode){
+ var pool=shuffle(pickPool(mode).slice());
+ if(pool.length<COURSE.examCount)pool=shuffle(BANK.slice());
+ examState={list:pool.slice(0,COURSE.examCount),picked:{},timer:null,left:COURSE.examMinutes*60};
+ $("#examSetup").style.display="none";$("#examPanel").style.display="block";$("#examBack").style.display="none";$("#examBanner").classList.remove("show");
+ $("#examInfo").textContent={basic:"基础模拟卷",advanced:"进阶模拟卷",keynote:"考前押重点卷"}[mode]+" · 共 "+COURSE.examCount+" 题";
+ var mount=$("#examMount");mount.innerHTML="";
+ examState.list.forEach(function(q,i){mount.appendChild(buildQCard(q,i,"exam"));});
+ examState.timer=setInterval(tick,1000);updateTimerText();
+}
+function tick(){examState.left--;updateTimerText();if(examState.left<=0){clearInterval(examState.timer);submitExam();}}
+function updateTimerText(){$("#examTimer").textContent=pad(Math.floor(examState.left/60))+":"+pad(examState.left%60);}
+function pickExam(q,card,oi){examState.picked[q.id]=oi;$$(".opt",card).forEach(function(o,i){o.classList.toggle("selected",i===oi);});}
+$("#examSubmit").addEventListener("click",function(){clearInterval(examState.timer);submitExam();});
+function submitExam(){
+ var mount=$("#examMount"),c=0;
+ examState.list.forEach(function(q){
+  var card=$('.q-card[data-qid="'+q.id+'"]',mount),picked=examState.picked[q.id],opts=$$(".opt",card);
+  opts.forEach(function(o,i){o.classList.add("disabled");o.classList.remove("selected");if(i===q.a)o.classList.add("correct");});
+  if(picked===q.a)c++;else{if(picked!=null)opts[picked].classList.add("wrong");addWrong(q.id,picked);}
+  $(".q-exp",card).classList.add("show");
+ });
+ var sc=Math.round(c/COURSE.examCount*100);
+ var b=$("#examBanner");b.className="result-banner show "+(sc>=80?"good":sc>=60?"mid":"low");
+ $("#examScore").textContent=sc+" 分";$("#examText").textContent="答对 "+c+" / "+COURSE.examCount+" 题，错题已收录";
+ $("#examBack").style.display="inline-block";
+}
+$("#examBack").addEventListener("click",resetExam);
+
+/* 学习计划 */
+function renderPlan(){
+ var done=load(KEYS.plan,{}),mount=$("#planMount");mount.innerHTML="";var total=0,fin=0;
+ COURSE.plan.forEach(function(d,di){
+  var box=document.createElement("div");box.className="plan-day";var html="<h4>"+esc(d.day)+"</h4>";
+  d.tasks.forEach(function(t,ti){total++;var key=di+"_"+ti,on=done[key];if(on)fin++;
+   html+='<label class="plan-task'+(on?" done":"")+'"><input type="checkbox" '+(on?"checked":"")+' data-k="'+key+'"><span>'+esc(t)+'</span></label>';});
+  box.innerHTML=html;mount.appendChild(box);
+ });
+ $$("input[type=checkbox]",mount).forEach(function(cb){cb.addEventListener("change",function(){
+  var d=load(KEYS.plan,{});if(cb.checked)d[cb.getAttribute("data-k")]=1;else delete d[cb.getAttribute("data-k")];
+  save(KEYS.plan,d);renderPlan();});});
+ var pct=total?Math.round(fin/total*100):0;
+ $("#planPct").textContent=pct+"%";$("#planBar").style.width=pct+"%";
+}
+
+/* 速记 tab */
+$$("#sprintTabs .tab-btn").forEach(function(b){b.addEventListener("click",function(){
+ $$("#sprintTabs .tab-btn").forEach(function(x){x.classList.remove("active");});
+ $$(".tab-pane").forEach(function(x){x.classList.remove("active");});
+ b.classList.add("active");$("#"+b.getAttribute("data-tab")).classList.add("active");});});
+
+showView(route());
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高等数学下 · 期末复习系统</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e7490'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23a5f3fc' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%2322d3ee'/%3E%3C/svg%3E">
+<style>
+
+/* ============ 通用复习系统样式（6 门课复用，主题色由 COURSE 覆盖） ============ */
+:root{
+  --primary:#0e7490; --primary-d:#155e75; --cyan:#0891b2; --cyan-l:#22d3ee;
+  --pale:#ecfeff; --pale-2:#f0f9ff; --bg:#f4fbfd; --white:#fff;
+  --ink:#0f2a33; --ink-2:#335663; --line:#cfeaf2;
+  --t-must:#dc2626; --t-hot:#ea580c; --t-hard:#7c3aed; --t-easy:#059669; --t-know:#64748b;
+  --major:#f59e0b; --minor:#0891b2;
+  --nav-h:60px; --ok:#059669; --bad:#dc2626; --warn:#d97706;
+  --shadow:0 10px 30px rgba(14,116,144,.10); --shadow-s:0 4px 14px rgba(14,116,144,.08);
+  --font-title:"STZhongsong","华文中宋","SimSun",serif;
+  --font-body:"STFangsong","华文仿宋","FangSong",serif;
+  --font-kai:"KaiTi","楷体",serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--ink);background:var(--bg);padding-top:var(--nav-h);
+  background-image:radial-gradient(circle at 12% 8%,rgba(34,211,238,.10),transparent 42%),
+                   radial-gradient(circle at 88% 4%,rgba(14,116,144,.09),transparent 40%);
+  line-height:1.85;font-size:16px}
+::selection{background:rgba(34,211,238,.35)}
+button{font-family:inherit}
+
+/* ---- 导航 ---- */
+.topnav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:500;background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 20px;gap:6px;
+  box-shadow:0 2px 12px rgba(14,116,144,.06)}
+.topnav .brand{font-family:var(--font-title);font-size:18px;color:var(--primary-d);letter-spacing:.06em;
+  display:flex;align-items:center;gap:9px;margin-right:14px;white-space:nowrap}
+.topnav .brand .logo{width:26px;height:26px;border-radius:7px;background:linear-gradient(150deg,var(--primary),var(--cyan));
+  display:grid;place-items:center;color:#fff;font-size:14px}
+.topnav .nav-links{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
+.topnav .nav-links::-webkit-scrollbar{display:none}
+.topnav .nav-links a{font-family:var(--font-kai);font-size:15px;color:var(--ink-2);text-decoration:none;
+  padding:8px 14px;border-radius:10px;white-space:nowrap;transition:all .2s}
+.topnav .nav-links a:hover{background:var(--pale);color:var(--primary)}
+.topnav .nav-links a.active{background:linear-gradient(150deg,var(--primary),var(--cyan));color:#fff}
+
+/* ---- 视图 ---- */
+.view{display:none;animation:viewIn .35s ease}
+.view.active{display:block}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 22px 60px}
+
+/* ---- 通用折叠 ---- */
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.22,1,.36,1)}
+.acc-body>.inner{overflow:hidden;min-height:0}
+.acc.open>.acc-body{grid-template-rows:1fr}
+.chev{transition:transform .35s;flex:none}
+.acc.open>.acc-head .chev{transform:rotate(90deg)}
+
+/* ---- 章 ---- */
+.chapter{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:22px;box-shadow:var(--shadow);overflow:hidden}
+.ch-head{display:flex;align-items:center;gap:14px;padding:20px 24px;cursor:pointer;
+  background:linear-gradient(90deg,var(--primary),var(--cyan));color:#ecfeff}
+.ch-num{font-family:var(--font-title);font-size:22px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+  border-radius:10px;padding:4px 14px;letter-spacing:.08em}
+.ch-name{font-family:var(--font-title);font-size:20px;letter-spacing:.08em;flex:1}
+.ch-head .chev{stroke:#e6fbff}
+.ch-body .inner{padding:8px 18px 16px}
+
+/* ---- 小节 ---- */
+.section{border:1px solid var(--line);border-radius:12px;margin-top:12px;background:var(--pale-2)}
+.sec-head{display:flex;align-items:center;gap:10px;padding:14px 18px;cursor:pointer}
+.sec-head .bar{width:5px;height:20px;border-radius:3px;background:var(--cyan)}
+.sec-head h3{font-family:var(--font-title);font-size:17px;color:var(--primary-d);flex:1;letter-spacing:.04em}
+.sec-head .chev{stroke:var(--cyan)}
+.sec-body .inner{padding:2px 16px 14px}
+
+/* ---- 知识点 ---- */
+.kp{background:#fff;border:1px solid var(--line);border-radius:11px;margin-top:12px}
+.kp-head{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer}
+.kp-head h4{font-family:var(--font-kai);font-size:16.5px;font-weight:bold;flex:1;color:var(--ink)}
+.kp-head .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.kp-head .chev{stroke:var(--primary)}
+.kp-body .inner{padding:0 18px 18px}
+.define{font-size:15.5px;padding:10px 14px;background:var(--pale);border-left:4px solid var(--cyan);border-radius:0 8px 8px 0}
+.plain{margin-top:12px;background:#fffbeb;border:1px solid #fde68a;border-left:4px solid var(--major);border-radius:0 10px 10px 0;
+  padding:12px 16px;font-family:var(--font-kai);font-size:15.5px}
+.plain .p-t{font-family:var(--font-title);color:#b45309;display:block;margin-bottom:4px;letter-spacing:.1em}
+.key-list{margin-top:12px;padding-left:4px}
+.key-list li{list-style:none;position:relative;padding-left:20px;margin-top:7px;font-size:15px}
+.key-list li::before{content:"";position:absolute;left:2px;top:12px;width:8px;height:8px;border-radius:2px;background:var(--cyan-l);transform:rotate(45deg)}
+
+/* ---- 标签 ---- */
+.tag{display:inline-block;font-family:var(--font-kai);font-size:13px;padding:2px 11px;border-radius:12px;white-space:nowrap;border:1px solid transparent}
+.tag.must{color:var(--t-must);background:#fef2f2;border-color:#fecaca}
+.tag.hot{color:var(--t-hot);background:#fff7ed;border-color:#fed7aa}
+.tag.hard{color:var(--t-hard);background:#f5f3ff;border-color:#ddd6fe}
+.tag.easy{color:var(--t-easy);background:#ecfdf5;border-color:#a7f3d0}
+.tag.know{color:var(--t-know);background:#f8fafc;border-color:#e2e8f0}
+
+/* ---- 对比表 / 图解 ---- */
+.cmp{width:100%;border-collapse:collapse;margin-top:12px;font-size:14.5px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cmp th{background:linear-gradient(150deg,var(--primary),var(--cyan));color:#fff;padding:10px 14px;text-align:left;font-family:var(--font-title)}
+.cmp td{padding:9px 14px;border-bottom:1px solid #e6f1f5}
+.cmp tr:last-child td{border-bottom:none}
+.figure{border:1px solid var(--line);border-radius:12px;margin-top:14px;background:#fff;overflow:hidden}
+.fig-bar{display:flex;align-items:center;gap:12px;padding:11px 16px;background:var(--pale-2);border-bottom:1px solid var(--line)}
+.f-title{font-family:var(--font-title);font-size:15px;color:var(--primary-d);flex:1}
+.fig-switch{border:1px solid var(--line);background:#fff;color:var(--primary-d);border-radius:16px;padding:5px 14px;cursor:pointer;font-size:13px;font-family:var(--font-kai)}
+.fig-stage{padding:16px;display:grid;place-items:center}
+.fig-note{padding:8px 16px 14px;font-family:var(--font-kai);font-size:13.5px;color:var(--ink-2)}
+
+/* ---- 首页 ---- */
+.home-hero{background:linear-gradient(150deg,#083344,#0e5066 60%,var(--primary));border-radius:22px;padding:42px 38px;color:#e6fbff;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.home-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.35),transparent 70%)}
+.home-hero h2{font-family:var(--font-title);font-size:clamp(24px,4vw,34px);letter-spacing:.1em;position:relative;z-index:1}
+.home-hero p{font-family:var(--font-kai);margin-top:14px;color:#b9e6f2;max-width:660px;line-height:1.9;position:relative;z-index:1}
+.hero-actions{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;font-family:var(--font-kai);font-size:15px;padding:11px 22px;border-radius:24px;transition:all .22s;text-decoration:none}
+.btn-primary{background:#22d3ee;color:#06303d;font-weight:bold}
+.btn-primary:hover{background:#67e8f9;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#e6fbff;border:1px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.22)}
+.btn-line{background:#fff;color:var(--primary-d);border:1px solid var(--line);box-shadow:var(--shadow-s)}
+.btn-line:hover{border-color:var(--cyan);color:var(--cyan)}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:22px}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow-s)}
+.sc-label{font-family:var(--font-kai);color:var(--ink-2);font-size:14px}
+.sc-value{font-family:var(--font-title);font-size:30px;color:var(--primary-d);margin-top:6px}
+.sc-sub{font-size:13px;color:var(--t-know);margin-top:4px;font-family:var(--font-kai)}
+.section-title{font-family:var(--font-title);font-size:20px;color:var(--primary-d);margin:34px 0 14px;display:flex;align-items:center;gap:10px;letter-spacing:.05em}
+.section-title::before{content:"";width:6px;height:22px;border-radius:3px;background:linear-gradient(var(--primary),var(--cyan))}
+.progress-bar{height:10px;background:#e3f2f7;border-radius:6px;overflow:hidden;margin-top:10px}
+.progress-bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--cyan-l));border-radius:6px;transition:width .6s cubic-bezier(.22,1,.36,1)}
+.chip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.chip-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:all .22s;box-shadow:var(--shadow-s);text-decoration:none;color:var(--ink);display:block}
+.chip-card:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 10px 24px rgba(14,116,144,.14)}
+.cc-no{font-family:var(--font-title);color:var(--cyan);font-size:14px}
+.cc-name{font-family:var(--font-kai);font-size:16px;font-weight:bold;margin-top:5px}
+.cc-meta{font-size:12.5px;color:var(--t-know);margin-top:8px}
+.chip-card.done .cc-no::after{content:" ✓";color:var(--ok)}
+.countdown-box{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.countdown-num{font-family:var(--font-title);font-size:46px;color:var(--warn);line-height:1}
+.countdown-label{font-family:var(--font-kai);color:var(--ink-2)}
+.inline-input{border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-family:var(--font-kai);font-size:14px;background:#fff;color:var(--ink)}
+
+/* ---- 测试 ---- */
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.filter-bar select{border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-family:var(--font-kai);font-size:14px;background:#fff;cursor:pointer}
+.q-summary{font-family:var(--font-kai);color:var(--ink-2);font-size:14px;margin-left:auto}
+.q-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:16px;box-shadow:var(--shadow-s)}
+.q-head{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.q-index{font-family:var(--font-title);color:var(--primary);font-weight:bold;flex:none}
+.q-text{font-family:var(--font-kai);font-size:16.5px;font-weight:bold;flex:1;min-width:200px;line-height:1.7}
+.q-badges{display:flex;gap:6px;flex-wrap:wrap}
+.stars{color:var(--major);letter-spacing:1px;font-size:13px}
+.opt-list{margin-top:16px;display:grid;gap:10px}
+.opt{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 16px;cursor:pointer;transition:all .18s;font-family:var(--font-kai);font-size:15.5px;background:#fbfdfe}
+.opt:hover{border-color:var(--cyan);background:var(--pale)}
+.opt-key{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);flex:none;display:grid;place-items:center;font-size:13px;color:var(--ink-2)}
+.opt.selected{border-color:var(--primary);background:var(--pale)}
+.opt.selected .opt-key{background:var(--primary);color:#fff;border-color:var(--primary)}
+.opt.correct{border-color:var(--ok);background:#ecfdf5}
+.opt.correct .opt-key{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:#fef2f2}
+.opt.wrong .opt-key{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt.disabled{cursor:default;pointer-events:none}
+.q-exp{margin-top:14px;padding:14px 16px;border-radius:10px;background:#f0f9ff;border-left:4px var(--cyan) solid;font-family:var(--font-kai);font-size:14.5px;display:none;line-height:1.8}
+.q-exp.show{display:block}
+.qe-t{font-family:var(--font-title);color:var(--primary-d);display:block;margin-bottom:4px}
+.q-actions{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.mini-btn{border:1px solid var(--line);background:#fff;color:var(--primary-d);border-radius:18px;padding:7px 16px;cursor:pointer;font-family:var(--font-kai);font-size:13.5px;transition:all .2s}
+.mini-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.result-banner{border-radius:16px;padding:24px;text-align:center;margin-bottom:18px;color:#fff;display:none}
+.result-banner.show{display:block}
+.rb-score{font-family:var(--font-title);font-size:44px}
+.result-banner.good{background:linear-gradient(150deg,#059669,#10b981)}
+.result-banner.mid{background:linear-gradient(150deg,#d97706,#f59e0b)}
+.result-banner.low{background:linear-gradient(150deg,#dc2626,#ef4444)}
+
+/* ---- 考试 ---- */
+.exam-setup{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:var(--shadow-s)}
+.exam-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.exam-mode{border:1px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;transition:all .2s;background:#fbfdfe}
+.exam-mode:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.exam-mode h4{font-family:var(--font-title);color:var(--primary-d);font-size:17px}
+.exam-mode p{font-family:var(--font-kai);font-size:13.5px;color:var(--ink-2);margin-top:8px;line-height:1.7}
+.exam-bar{position:sticky;top:var(--nav-h);z-index:40;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;display:flex;align-items:center;gap:14px;margin-bottom:16px;box-shadow:var(--shadow-s)}
+.exam-timer{font-family:var(--font-title);font-size:22px;color:var(--bad);font-variant-numeric:tabular-nums}
+
+/* ---- 错题 ---- */
+.empty-state{text-align:center;padding:60px 20px;color:var(--t-know);font-family:var(--font-kai)}
+.es-icon{font-size:52px;margin-bottom:12px}
+.wrong-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:14px;box-shadow:var(--shadow-s)}
+.wi-meta{font-size:13px;color:var(--t-know);font-family:var(--font-kai);margin-bottom:8px}
+
+/* ---- 计划 ---- */
+.plan-day{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:14px;box-shadow:var(--shadow-s)}
+.plan-day.done{background:#f6fef9}
+.plan-day h4{font-family:var(--font-title);color:var(--primary-d);font-size:17px;display:flex;align-items:center;gap:10px}
+.plan-task{display:flex;gap:11px;align-items:flex-start;margin-top:11px;font-family:var(--font-kai);font-size:15px;cursor:pointer}
+.plan-task input{margin-top:5px;width:17px;height:17px;accent-color:var(--primary);flex:none}
+.plan-task.done{color:var(--t-know);text-decoration:line-through}
+
+/* ---- 速记 tab ---- */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab-btn{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:20px;padding:9px 20px;cursor:pointer;font-family:var(--font-kai);font-size:15px;transition:all .2s}
+.tab-btn.active{background:linear-gradient(150deg,var(--primary),var(--cyan));color:#fff;border-color:transparent}
+.tab-pane{display:none}.tab-pane.active{display:block}
+.err-block{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:16px;overflow:hidden;box-shadow:var(--shadow-s)}
+.eb-head{background:linear-gradient(90deg,#7f1d1d,#dc2626);color:#fff;padding:14px 22px;font-family:var(--font-title);font-size:16.5px;display:flex;align-items:center;gap:10px}
+.eb-body{padding:18px 24px}
+.err-row{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:9px 0;border-bottom:1px dashed #e2eef3;font-family:var(--font-kai);font-size:14.5px}
+.err-row:last-child{border-bottom:none}
+.er-k{color:var(--primary-d);font-family:var(--font-title);font-size:14px}
+.err-row.bad .er-k{color:var(--bad)}.err-row.good .er-k{color:var(--ok)}
+.tpl-block{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:16px;box-shadow:var(--shadow-s)}
+.tpl-block h4{font-family:var(--font-title);color:var(--primary-d);font-size:18px;margin-bottom:12px}
+.tpl-steps{counter-reset:tpl}
+.tpl-steps li{list-style:none;position:relative;padding-left:38px;margin-top:11px;font-family:var(--font-kai);font-size:15px;line-height:1.7}
+.tpl-steps li::before{counter-increment:tpl;content:counter(tpl);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--pale);border:1px solid var(--cyan);color:var(--primary);display:grid;place-items:center;font-family:var(--font-title);font-size:13px}
+.formula-tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--shadow-s);margin-bottom:18px}
+.formula-tbl th{background:linear-gradient(150deg,var(--primary),var(--cyan));color:#fff;font-family:var(--font-title);padding:12px 16px;text-align:left;font-size:15px}
+.formula-tbl td{padding:13px 16px;border-bottom:1px solid #e6f1f5;font-family:var(--font-kai);font-size:14.5px;vertical-align:top}
+.formula-tbl tr:last-child td{border-bottom:none}
+.f-eq{font-family:"Cambria Math","Times New Roman",serif;font-size:16px;color:var(--primary-d);white-space:nowrap}
+.f-cond{color:var(--warn);font-size:13.5px}
+.sprint-list{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 24px;box-shadow:var(--shadow-s);margin-bottom:16px}
+.sprint-list li{list-style:none;padding:11px 0;border-bottom:1px dashed #e2eef3;font-family:var(--font-kai);font-size:15px;line-height:1.7}
+.sprint-list li:last-child{border-bottom:none}
+.sprint-list li b{color:var(--primary-d)}
+
+/* ---- 响应式 ---- */
+@media (max-width:760px){
+  .wrap{padding:20px 14px 50px}
+  .home-hero{padding:30px 22px}
+  .q-card,.wrong-item,.tpl-block,.plan-day{padding:18px 16px}
+  .err-row{grid-template-columns:1fr;gap:4px}
+  .formula-tbl{display:block;overflow-x:auto}
+  .topnav{padding:0 12px}
+  .topnav .brand{margin-right:8px;font-size:16px}
+  .topnav .nav-links a{padding:7px 10px;font-size:14px}
+}
+
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand"><span class="logo">高数下</span>高等数学下复习系统</div>
+  <div class="nav-links" id="navLinks">
+    <a href="#/home" data-route="home">首页</a>
+    <a href="#/study" data-route="study">章节学习</a>
+    <a href="#/quiz" data-route="quiz">在线测试</a>
+    <a href="#/exam" data-route="exam">模拟考试</a>
+    <a href="#/wrong" data-route="wrong">错题本</a>
+    <a href="#/sprint" data-route="sprint">速记专区</a>
+    <a href="#/plan" data-route="plan">学习计划</a>
+    <a href="../courses/" style="color:#fff;background:linear-gradient(150deg,var(--primary),var(--cyan));margin-left:6px">课程中心</a>
+  </div>
+</nav>
+
+<!-- 首页 -->
+<div class="view" id="view-home">
+  <div class="wrap">
+    <div class="home-hero">
+      <h2>高等数学下 · 期末复习系统</h2>
+      <p>以同济大学《高等数学》下册为蓝本，覆盖空间解析几何与向量代数、多元函数微分、重积分、曲线曲面积分、无穷级数以及一阶与高阶微分方程。按“理解概念 → 掌握方法 → 学会解题 → 发现错误 → 综合训练 → 考前复习”的路径，把多元微积分、级数与微分方程转化为解题与应考能力。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#/study">开始复习 →</a>
+        <a class="btn btn-ghost" href="#/quiz">知识点自测</a>
+        <a class="btn btn-ghost" href="#/exam">模拟考试</a>
+      </div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="sc-label">章节进度</div><div class="sc-value" id="homeChDone">0</div><div class="sc-sub">已完成章节</div></div>
+      <div class="stat-card"><div class="sc-label">题库规模</div><div class="sc-value" id="homeBank">0</div><div class="sc-sub">在线测试题</div></div>
+      <div class="stat-card"><div class="sc-label">测试正确率</div><div class="sc-value" id="homeRate">--</div><div class="sc-sub">累计作答</div></div>
+      <div class="stat-card"><div class="sc-label">错题本</div><div class="sc-value" id="homeWrong">0</div><div class="sc-sub">待攻克错题</div></div>
+    </div>
+    <div class="section-title">整体复习进度</div>
+    <div class="stat-card">
+      <div style="display:flex;justify-content:space-between;font-family:var(--font-kai);font-size:14px;color:var(--ink-2)"><span>章节内容掌握情况</span><span id="homePct">0%</span></div>
+      <div class="progress-bar"><i id="homeBar" style="width:0%"></i></div>
+    </div>
+    <div class="section-title">考前倒计时</div>
+    <div class="stat-card countdown-box">
+      <div class="countdown-num" id="cdNum">--</div>
+      <div class="countdown-label">天<br><span style="font-size:12.5px;color:var(--t-know)">距离考试</span></div>
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <input type="date" class="inline-input" id="examDateInput">
+        <button class="mini-btn" id="saveExamDate" type="button">保存考试日期</button>
+      </div>
+    </div>
+    <div class="section-title">知识体系 · 点击进入章节</div>
+    <div class="chip-grid" id="homeChips"></div>
+  </div>
+</div>
+
+<!-- 在线测试 -->
+<div class="view" id="view-quiz">
+  <div class="wrap">
+    <div class="section-title" style="margin-top:4px">知识点在线自测</div>
+    <div class="filter-bar">
+      <select id="fCh"><option value="0">全部章节</option></select>
+      <select id="fType"><option value="0">全部题型</option><option value="single">选择题</option><option value="judge">判断题</option></select>
+      <select id="fLevel"><option value="0">全部难度</option><option value="1">★ 基础题</option><option value="2">★★ 提高题</option><option value="3">★★★ 综合题</option></select>
+      <button class="mini-btn" id="quizStart" type="button">开始练习</button>
+      <span class="q-summary" id="quizSummary"></span>
+    </div>
+    <div class="result-banner" id="quizBanner"><div class="rb-score" id="rbScore"></div><div id="rbText" style="font-family:var(--font-kai);margin-top:6px"></div></div>
+    <div id="quizMount"></div>
+    <div style="text-align:center;margin-top:8px"><button class="btn btn-line" id="quizRetry" type="button" style="display:none">再练一遍</button></div>
+  </div>
+</div>
+
+<!-- 模拟考试 -->
+<div class="view" id="view-exam">
+  <div class="wrap">
+    <div class="section-title" style="margin-top:4px">综合模拟考试</div>
+    <div class="exam-setup" id="examSetup">
+      <p style="font-family:var(--font-kai);color:var(--ink-2)">从题库随机抽题组卷，限时作答、交卷评分。以下试卷为基于课程重点的预测性练习，不代表真实考试真题。</p>
+      <div class="exam-modes">
+        <div class="exam-mode" data-mode="basic"><h4>基础模拟卷</h4><p>覆盖核心知识，以基础与提高题为主，用于查漏补缺。</p></div>
+        <div class="exam-mode" data-mode="advanced"><h4>进阶模拟卷</h4><p>提高与综合题占比更高，强化综合计算与分析。</p></div>
+        <div class="exam-mode" data-mode="keynote"><h4>考前押重点卷</h4><p>优先抽取高频考点题，围绕必考结论集中训练。</p></div>
+      </div>
+    </div>
+    <div id="examPanel" style="display:none">
+      <div class="exam-bar">
+        <div class="exam-timer" id="examTimer">00:00</div>
+        <div style="font-family:var(--font-kai);font-size:14px;color:var(--ink-2)" id="examInfo"></div>
+        <button class="btn btn-primary" id="examSubmit" type="button" style="margin-left:auto;padding:8px 18px">交卷</button>
+      </div>
+      <div id="examMount"></div>
+      <div class="result-banner" id="examBanner"><div class="rb-score" id="examScore"></div><div id="examText" style="font-family:var(--font-kai);margin-top:6px"></div></div>
+    </div>
+    <div style="text-align:center;margin-top:14px"><button class="btn btn-line" id="examBack" type="button" style="display:none">返回选择试卷</button></div>
+  </div>
+</div>
+
+<!-- 错题本 -->
+<div class="view" id="view-wrong">
+  <div class="wrap">
+    <div class="section-title" style="margin-top:4px">我的错题本</div>
+    <div class="filter-bar">
+      <button class="mini-btn" id="wrongClear" type="button">清空错题本</button>
+      <span class="q-summary" id="wrongSummary"></span>
+    </div>
+    <div id="wrongMount"></div>
+  </div>
+</div>
+
+<!-- 学习计划 -->
+<div class="view" id="view-plan">
+  <div class="wrap">
+    <div class="section-title" style="margin-top:4px">7 天复习计划</div>
+    <div class="stat-card" style="margin-bottom:18px">
+      <div style="display:flex;justify-content:space-between;font-family:var(--font-kai);font-size:14px;color:var(--ink-2)"><span>每日任务完成情况</span><span id="planPct">0%</span></div>
+      <div class="progress-bar"><i id="planBar" style="width:0%"></i></div>
+    </div>
+    <div id="planMount"></div>
+  </div>
+</div>
+
+<!-- 速记专区 -->
+<div class="view" id="view-sprint">
+  <div class="wrap">
+    <div class="section-title" style="margin-top:4px">考前速记 · 高频易错 · 解题模板 · 公式大全</div>
+<div class="tabs" id="sprintTabs">
+  <button class="tab-btn active" data-tab="t1" type="button">考前速记</button>
+  <button class="tab-btn" data-tab="t2" type="button">高频易错</button>
+  <button class="tab-btn" data-tab="t3" type="button">解题模板</button>
+  <button class="tab-btn" data-tab="t4" type="button">公式大全</button>
+</div>
+
+<div class="tab-pane active" id="t1">
+  <ul class="sprint-list">
+    <li><b>向量：</b>a·b=Σa_i b_i（垂直则0）；a×b 模=|a||b|sinθ，方向右手定则。</li>
+    <li><b>平面直线：</b>平面点法式 A(x−x0)+…；直线对称式除以方向向量。</li>
+    <li><b>偏导全微分：</b>偏导按住其他变量；dz=z_x dx+z_y dy；隐函数 dy/dx=−F_x/F_y。</li>
+    <li><b>多元极值：</b>f_x=f_y=0 后用 AC−B² 判别。</li>
+    <li><b>二重积分：</b>化累次积分；极坐标 dσ=r dr dθ，f=1 得面积。</li>
+    <li><b>三大公式：</b>格林(平面闭曲线)、高斯(闭曲面)、斯托克斯(空间闭曲线)，边界换内部。</li>
+    <li><b>级数：</b>收敛必要条件通项→0；几何 |q|&lt;1 收敛；p 级数 p&gt;1 收敛。</li>
+    <li><b>一阶方程：</b>可分离直接积分；线性 y′+Py=Q 用公式。</li>
+    <li><b>二阶常系数：</b>解特征 r²+pr+q=0，按判别式定通解。</li>
+  </ul>
+</div>
+
+<div class="tab-pane" id="t2">
+  <div class="err-block">
+    <div class="eb-head">易错点 1 · 点积与叉积混淆</div>
+    <div class="eb-body">
+      <div class="err-row bad"><span class="er-k">错误认识</span><span>把向量积当成标量，或用点积求面积。</span></div>
+      <div class="err-row good"><span class="er-k">正确结论</span><span>点积结果是数（判垂直、夹角），叉积结果是向量（判平行、求面积），方向用右手定则。</span></div>
+    </div>
+  </div>
+  <div class="err-block">
+    <div class="eb-head">易错点 2 · 极坐标漏乘 r</div>
+    <div class="eb-body">
+      <div class="err-row bad"><span class="er-k">错误认识</span><span>极坐标二重积分直接写 dr dθ，漏掉雅可比因子。</span></div>
+      <div class="err-row good"><span class="er-k">正确结论</span><span>面积元素 dσ=r dr dθ，必须乘 r；积分限按 r、θ 范围确定。</span></div>
+    </div>
+  </div>
+  <div class="err-block">
+    <div class="eb-head">易错点 3 · 级数判敛</div>
+    <div class="eb-body">
+      <div class="err-row bad"><span class="er-k">错误认识</span><span>看到通项趋于 0 就断定级数收敛。</span></div>
+      <div class="err-row good"><span class="er-k">正确结论</span><span>通项趋于 0 只是必要不充分条件（如调和级数 1/n 发散），还需比值/比较等判别。</span></div>
+    </div>
+  </div>
+  <div class="err-block">
+    <div class="eb-head">易错点 4 · 特征根与通解</div>
+    <div class="eb-body">
+      <div class="err-row bad"><span class="er-k">错误认识</span><span>重根时仍写两个相同指数项，或复根写成实指数。</span></div>
+      <div class="err-row good"><span class="er-k">正确结论</span><span>重根第二项乘 x；复根 α±iβ 对应 e^(αx)(C1 cosβx+C2 sinβx)。</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="tab-pane" id="t3">
+  <div class="tpl-block">
+    <h4>模板一 · 二重积分计算</h4>
+    <ol class="tpl-steps">
+      <li>画出区域 D，确定边界交点。</li>
+      <li>选择积分次序，写出各变量上下限。</li>
+      <li>圆形/扇形改用极坐标，dσ=r dr dθ。</li>
+      <li>先算内层再算外层，得到结果。</li>
+    </ol>
+  </div>
+  <div class="tpl-block">
+    <h4>模板二 · 一阶线性微分方程</h4>
+    <ol class="tpl-steps">
+      <li>写成标准形 y′+P(x)y=Q(x)。</li>
+      <li>求积分因子 e^(∫P dx)。</li>
+      <li>两边乘因子后左端为全微分，积分。</li>
+      <li>整理并加常数 C，得通解。</li>
+    </ol>
+  </div>
+  <div class="tpl-block">
+    <h4>模板三 · 二阶常系数齐次方程</h4>
+    <ol class="tpl-steps">
+      <li>写出特征方程 r²+pr+q=0。</li>
+      <li>求判别式与两个特征根。</li>
+      <li>按两实根/重根/共轭复根选通解形式。</li>
+      <li>非齐次再求特解并与齐次通解相加。</li>
+    </ol>
+  </div>
+</div>
+
+<div class="tab-pane" id="t4">
+  <table class="formula-tbl">
+    <thead><tr><th>公式</th><th>含义</th><th>条件</th></tr></thead>
+    <tbody>
+      <tr><td class="f-eq">a·b=|a||b|cosθ</td><td>数量积</td><td class="f-cond">两向量</td></tr>
+      <tr><td class="f-eq">|a×b|=|a||b|sinθ</td><td>向量积模</td><td class="f-cond">两向量</td></tr>
+      <tr><td class="f-eq">dz=z_x dx+z_y dy</td><td>全微分</td><td class="f-cond">可微</td></tr>
+      <tr><td class="f-eq">∮Pdx+Qdy=∫∫(Q_x−P_y)dσ</td><td>格林公式</td><td class="f-cond">闭曲线</td></tr>
+      <tr><td class="f-eq">Σq^n=1/(1−q)</td><td>几何级数和</td><td class="f-cond">|q|&lt;1</td></tr>
+      <tr><td class="f-eq">y=e^(−∫P)[∫Qe^(∫P)+C]</td><td>一阶线性通解</td><td class="f-cond">标准形</td></tr>
+      <tr><td class="f-eq">r²+pr+q=0</td><td>特征方程</td><td class="f-cond">二阶常系数</td></tr>
+    </tbody>
+  </table>
+</div>
+
+  </div>
+</div>
+
+<!-- 章节学习 -->
+<div class="view" id="view-study">
+<main>
+<!-- ===== 章节学习：高等数学下 ===== -->
+<section class="chapter acc" id="ch1">
+  <div class="ch-head acc-head"><span class="ch-num">第一章</span><span class="ch-name">空间解析几何与向量代数</span>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ch-body acc-body"><div class="inner">
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>1.1 向量运算与数量积、向量积</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>向量的模、方向余弦与点积叉积</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">向量 a=(a_x,a_y,a_z)，模 |a|=√(a_x²+a_y²+a_z²)。数量积 a·b=|a||b|cosθ=Σa_i b_i，结果为标量，垂直时点积为 0。向量积 a×b 模为 |a||b|sinθ、方向由右手定则确定，结果为向量且垂直于 a、b。</p>
+            <ul class="key-list">
+              <li>点积判垂直：a·b=0 ⇔ a⊥b</li>
+              <li>叉积模等于以两向量为邻边的平行四边形面积</li>
+            </ul>
+          </div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>1.2 平面、空间直线与二次曲面</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>平面点法式与直线对称式</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">平面点法式 A(x−x0)+B(y−y0)+C(z−z0)=0，法向量 n=(A,B,C)。直线对称式 (x−x0)/m=(y−y0)/n=(z−z0)/p，方向向量 s=(m,n,p)。常见曲面：球面、椭球面、锥面、柱面，以及旋转抛物面等。</p>
+          </div></div>
+        </div>
+      </div></div>
+    </div>
+
+  </div></div>
+</section>
+
+<section class="chapter acc" id="ch2">
+  <div class="ch-head acc-head"><span class="ch-num">第二章</span><span class="ch-name">多元函数微分法及其应用</span>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ch-body acc-body"><div class="inner">
+    <div class="kp acc">
+      <div class="kp-head acc-head"><h4>偏导数、全微分、链式法则与极值</h4><span class="tags"><span class="tag must">必考</span></span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="kp-body acc-body"><div class="inner">
+        <p class="define">偏导数把其余变量当常数对一个变量求导；全微分 dz=z_x dx+z_y dy。多元链式法则注意各条路径相乘、相加。隐函数 F(x,y)=0 有 dy/dx=−F_x/F_y。极值必要条件 f_x=f_y=0，再用二阶判别式 AC−B² 判断极大极小。</p>
+        <div class="plain"><span class="p-t">大白话</span>偏导就是"只对一个变量求导、其他都按住不动"；判别多元极值看 AC−B² 的正负，和一元看二阶导类似。</div>
+      </div></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="chapter acc" id="ch3">
+  <div class="ch-head acc-head"><span class="ch-num">第三章</span><span class="ch-name">重积分</span>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ch-body acc-body"><div class="inner">
+    <div class="kp acc">
+      <div class="kp-head acc-head"><h4>二重积分的直角坐标与极坐标计算</h4><span class="tags"><span class="tag must">必考</span></span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="kp-body acc-body"><div class="inner">
+        <p class="define">二重积分化为累次积分：∫∫_D f dσ=∫dx∫f dy（或先 x 后 y）。矩形区域上下限为常数最方便。极坐标 x=r cosθ、y=r sinθ，dσ=r dr dθ，适合圆形、扇形区域。三重积分可化为一次二重加一次定积分。</p>
+        <ul class="key-list">
+          <li>几何意义：f=1 时二重积分=区域 D 的面积</li>
+          <li>极坐标别忘了乘 r</li>
+        </ul>
+      </div></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="chapter acc" id="ch4">
+  <div class="ch-head acc-head"><span class="ch-num">第四章</span><span class="ch-name">曲线积分与曲面积分</span>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24"fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ch-body acc-body"><div class="inner">
+    <div class="kp acc">
+      <div class="kp-head acc-head"><h4>两类曲线积分、格林公式与高斯、斯托克斯</h4><span class="tags"><span class="tag hot">高频</span></span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="kp-body acc-body"><div class="inner">
+        <p class="define">第一类（对弧长）标量、第二类（对坐标）与方向有关。格林公式 ∮_C P dx+Q dy=∫∫_D (Q_x−P_y)dσ，把闭曲线积分化为区域二重积分。高斯公式把闭曲面积分化为区域三重积分，斯托克斯公式把空间闭曲线积分化为曲面积分。</p>
+        <div class="plain"><span class="p-t">大白话</span>这三个公式都是"把边界上的积分换成内部的积分"，本质是高维的牛顿-莱布尼茨公式。</div>
+      </div></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="chapter acc" id="ch5">
+  <div class="ch-head acc-head"><span class="ch-num">第五章</span><span class="ch-name">无穷级数</span>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ch-body acc-body"><div class="inner">
+    <div class="kp acc">
+      <div class="kp-head acc-head"><h4>常数项级数判敛、幂级数与傅里叶级数</h4><span class="tags"><span class="tag must">必考</span></span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="kp-body acc-body"><div class="inner">
+        <p class="define">级数收敛的必要条件是通项趋于 0。正项级数用比较、比值、根值判别；交错级数用莱布尼茨判别。幂级数 Σa_n x^n 有收敛半径 R，区间内逐项可导可积。傅里叶级数把周期函数展开成正弦余弦之和，系数由正交性积分得到。</p>
+        <ul class="key-list">
+          <li>几何级数 Σq^n：|q|&lt;1 收敛，和=1/(1−q)</li>
+          <li>p 级数 Σ1/n^p：p&gt;1 收敛</li>
+        </ul>
+      </div></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="chapter acc" id="ch6">
+  <div class="ch-head acc-head"><span class="ch-num">第六章</span><span class="ch-name">一阶微分方程</span>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ch-body acc-body"><div class="inner">
+    <div class="kp acc">
+      <div class="kp-head acc-head"><h4>可分离变量、齐次与一阶线性方程</h4><span class="tags"><span class="tag must">必考</span></span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="kp-body acc-body"><div class="inner">
+        <p class="define">可分离变量方程把 x、y 各移一边再积分。齐次方程 y′=f(y/x) 令 u=y/x 化为可分离型。一阶线性 y′+P(x)y=Q(x) 用通解公式 y=e^(−∫P)[∫Q e^(∫P)dx+C]，Q=0 时为齐次线性。</p>
+      </div></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="chapter acc" id="ch7">
+  <div class="ch-head acc-head"><span class="ch-num">第七章</span><span class="ch-name">高阶微分方程</span>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ch-body acc-body"><div class="inner">
+    <div class="kp acc">
+      <div class="kp-head acc-head"><h4>可降阶类型与二阶常系数线性方程</h4><span class="tags"><span class="tag must">必考</span></span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="kp-body acc-body"><div class="inner">
+        <p class="define">可降阶：y″=f(x) 直接积分；不显含 y 时令 p=y′；不显含 x 时令 p=y′ 且 y″=p dp/dy。二阶常系数齐次 y″+p y′+q y=0，解特征方程 r²+pr+q=0：两实根、重根、共轭复根对应不同通解形式。</p>
+        <ul class="key-list">
+          <li>判别式 &gt;0 两实根；=0 重根(乘 x)；&lt;0 复根(含 e^(αx)cosβx)</li>
+          <li>非齐次特解按右端形式待定系数</li>
+        </ul>
+      </div></div>
+    </div>
+  </div></div>
+</section>
+
+</main>
+</div>
+
+<script>
+var COURSE={
+  key:"math2",
+  name:"高等数学下",
+  brand:"高数下",
+  intro:"以同济大学《高等数学》下册为蓝本，覆盖空间解析几何与向量代数、多元函数微分、重积分、曲线曲面积分、无穷级数以及一阶与高阶微分方程。按“理解概念 → 掌握方法 → 学会解题 → 发现错误 → 综合训练 → 考前复习”的路径，把多元微积分、级数与微分方程转化为解题与应考能力。",
+  theme:{"--primary":"#155e75","--primary-d":"#164e63","--cyan":"#0891b2","--cyan-l":"#67e8f9"},
+  examCount:20, examMinutes:40,
+  chapters:[
+    {id:1,name:"空间解析几何与向量代数"},
+    {id:2,name:"多元函数微分法及其应用"},
+    {id:3,name:"重积分"},
+    {id:4,name:"曲线积分与曲面积分"},
+    {id:5,name:"无穷级数"},
+    {id:6,name:"一阶微分方程"},
+    {id:7,name:"高阶微分方程"}
+  ],
+  plan:[
+    {day:"第 1 天 · 向量与解析几何",tasks:["掌握向量运算与数量/向量积","会求平面与直线方程","识别常见二次曲面","完成第 1 章自测"]},
+    {day:"第 2 天 · 多元微分",tasks:["理解偏导数与全微分","掌握链式法则与隐函数求导","会求多元极值","完成第 2 章练习"]},
+    {day:"第 3 天 · 重积分",tasks:["掌握二重积分计算","会换极坐标","了解三重积分","完成第 3 章练习"]},
+    {day:"第 4 天 · 曲线曲面积分",tasks:["掌握两类曲线积分","会用格林公式","了解高斯/斯托克斯公式","完成第 4 章提高题"]},
+    {day:"第 5 天 · 无穷级数",tasks:["掌握常数项级数判敛","会求幂级数收敛域","了解傅里叶级数","完成第 5 章练习"]},
+    {day:"第 6 天 · 一阶微分方程",tasks:["掌握可分离变量方程","会解齐次与一阶线性方程","理解通解特解","完成第 6 章练习"]},
+    {day:"第 7 天 · 高阶方程冲刺",tasks:["掌握可降阶类型","会求二阶常系数线性方程","完成一套模拟考试","回顾错题与速记"]}
+  ]
+};
+
+var BANK_FULL = [{"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "数量积", "q": "两向量垂直时数量积为？", "opts": ["0", "1", "-1", "模"], "a": 0, "exp": "a·b=0 即垂直。", "id": 1}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "向量积", "q": "向量积 a×b 的方向由什么确定？", "opts": ["右手定则", "左手", "随机", "x轴"], "a": 0, "exp": "右手定则。", "id": 2}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "平面", "q": "平面点法式中的法向量有几个分量？", "opts": ["3", "2", "1", "4"], "a": 0, "exp": "空间向量 (A,B,C)。", "id": 3}, {"ch": 1, "type": "judge", "lv": 1, "hot": 0, "kp": "向量", "q": "叉积的模等于两向量构成平行四边形的面积。", "opts": ["正确", "错误"], "a": 0, "exp": "面积=|a||b|sinθ。", "id": 4}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "偏导数", "q": "求偏导时对一个变量求导，其余变量？", "opts": ["当常数", "也求导", "取0", "取反"], "a": 0, "exp": "其余视为常数。", "id": 5}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "全微分", "q": "二元全微分 dz=z_x dx+？", "opts": ["z_y dy", "z_y", "dy", "z_x dy"], "a": 0, "exp": "两个偏微分之和。", "id": 6}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "隐函数", "q": "F(x,y)=0 隐函数 dy/dx=？", "opts": ["−F_x/F_y", "F_x/F_y", "F_y/F_x", "0"], "a": 0, "exp": "隐函数求导公式。", "id": 7}, {"ch": 2, "type": "single", "lv": 3, "hot": 0, "kp": "极值", "q": "多元极值判别用 AC−B²，&gt;0 且 A&lt;0 为？", "opts": ["极大值", "极小值", "鞍点", "拐点"], "a": 0, "exp": "判别式正、A负为极大。", "id": 8}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "二重积分", "q": "f=1 时二重积分等于区域的？", "opts": ["面积", "周长", "体积", "弧长"], "a": 0, "exp": "积分=面积。", "id": 9}, {"ch": 3, "type": "single", "lv": 2, "hot": 1, "kp": "极坐标", "q": "极坐标面积元素 dσ=？", "opts": ["r dr dθ", "dr dθ", "drdθ/r", "r²drdθ"], "a": 0, "exp": "雅可比得 r。", "id": 10}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "格林公式把闭曲线积分化为？", "opts": ["二重积分", "三重积分", "导数", "级数"], "a": 0, "exp": "边界换区域。", "id": 11}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "高斯公式", "q": "高斯公式把闭曲面积分化为？", "opts": ["三重积分", "曲线积分", "定积分", "微分"], "a": 0, "exp": "闭曲面换空间区域。", "id": 12}, {"ch": 5, "type": "single", "lv": 1, "hot": 0, "kp": "级数收敛", "q": "级数收敛的必要条件是通项趋于？", "opts": ["0", "1", "∞", "-1"], "a": 0, "exp": "通项→0。", "id": 13}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "几何级数 Σq^n 收敛条件是？", "opts": ["|q|&lt;1", "q=1", "q&gt;1", "q=2"], "a": 0, "exp": "公比绝对值小于1。", "id": 14}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "p级数", "q": "p 级数 Σ1/n^p 收敛条件是？", "opts": ["p&gt;1", "p=1", "p&lt;1", "p=0"], "a": 0, "exp": "p&gt;1 收敛。", "id": 15}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "微分方程", "q": "含未知函数导数的方程称？", "opts": ["微分方程", "代数方程", "积分方程", "差分"], "a": 0, "exp": "微分方程定义。", "id": 16}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "可分离变量方程通过什么求解？", "opts": ["两边分别积分", "求导", "取极限", "级数"], "a": 0, "exp": "分离后积分。", "id": 17}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "一阶线性", "q": "一阶线性标准形 y′+P(x)y=？", "opts": ["Q(x)", "0", "1", "P(x)"], "a": 0, "exp": "标准形右端 Q。", "id": 18}, {"ch": 7, "type": "single", "lv": 2, "hot": 1, "kp": "特征方程", "q": "二阶常系数齐次方程对应特征方程是？", "opts": ["r²+pr+q=0", "r+p=0", "r²=1", "r=0"], "a": 0, "exp": "以 r 代 y。", "id": 19}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "重根", "q": "特征方程有重根时第二个解要乘？", "opts": ["x", "e^x", "常数", "x²"], "a": 0, "exp": "重根乘 x。", "id": 20}, {"ch": 7, "type": "judge", "lv": 2, "hot": 0, "kp": "复根", "q": "共轭复根 α±iβ 对应含 cosβx、sinβx 的解。", "opts": ["正确", "错误"], "a": 0, "exp": "复根解含三角函数。", "id": 21}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(1,1) 的模为？（保留2位小数）", "opts": ["1.06", "1.41", "2.83", "2.00"], "a": 1, "exp": "√(1²+1²)=1.41。", "id": 22}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(1,2) 的模为？（保留2位小数）", "opts": ["3.00", "1.73", "4.47", "2.24"], "a": 3, "exp": "√(1²+2²)=2.24。", "id": 23}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(1,3) 的模为？（保留2位小数）", "opts": ["2.83", "6.32", "4.00", "3.16"], "a": 3, "exp": "√(1²+3²)=3.16。", "id": 24}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(1,4) 的模为？（保留2位小数）", "opts": ["3.87", "4.12", "8.25", "5.00"], "a": 1, "exp": "√(1²+4²)=4.12。", "id": 25}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(1,5) 的模为？（保留2位小数）", "opts": ["5.10", "4.90", "6.00", "10.20"], "a": 0, "exp": "√(1²+5²)=5.10。", "id": 26}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(2,1) 的模为？（保留2位小数）", "opts": ["2.24", "3.00", "4.47", "1.73"], "a": 0, "exp": "√(2²+1²)=2.24。", "id": 27}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(2,2) 的模为？（保留2位小数）", "opts": ["2.83", "4.00", "5.66", "2.12"], "a": 0, "exp": "√(2²+2²)=2.83。", "id": 28}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(2,3) 的模为？（保留2位小数）", "opts": ["3.61", "7.21", "5.00", "2.24"], "a": 0, "exp": "√(2²+3²)=3.61。", "id": 29}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(2,4) 的模为？（保留2位小数）", "opts": ["8.94", "3.46", "4.47", "6.00"], "a": 2, "exp": "√(2²+4²)=4.47。", "id": 30}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(2,5) 的模为？（保留2位小数）", "opts": ["5.39", "10.77", "4.58", "7.00"], "a": 0, "exp": "√(2²+5²)=5.39。", "id": 31}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(3,1) 的模为？（保留2位小数）", "opts": ["3.16", "4.00", "2.83", "6.32"], "a": 0, "exp": "√(3²+1²)=3.16。", "id": 32}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(3,2) 的模为？（保留2位小数）", "opts": ["3.61", "7.21", "5.00", "2.24"], "a": 0, "exp": "√(3²+2²)=3.61。", "id": 33}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(3,3) 的模为？（保留2位小数）", "opts": ["4.24", "8.49", "6.36", "6.00"], "a": 0, "exp": "√(3²+3²)=4.24。", "id": 34}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(3,4) 的模为？（保留2位小数）", "opts": ["2.65", "10.00", "5.00", "7.00"], "a": 2, "exp": "√(3²+4²)=5.00。", "id": 35}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(3,5) 的模为？（保留2位小数）", "opts": ["8.00", "5.83", "11.66", "4.00"], "a": 1, "exp": "√(3²+5²)=5.83。", "id": 36}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(4,1) 的模为？（保留2位小数）", "opts": ["8.25", "3.87", "5.00", "4.12"], "a": 3, "exp": "√(4²+1²)=4.12。", "id": 37}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(4,2) 的模为？（保留2位小数）", "opts": ["3.46", "4.47", "8.94", "6.00"], "a": 1, "exp": "√(4²+2²)=4.47。", "id": 38}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(4,3) 的模为？（保留2位小数）", "opts": ["7.00", "10.00", "5.00", "2.65"], "a": 2, "exp": "√(4²+3²)=5.00。", "id": 39}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(4,4) 的模为？（保留2位小数）", "opts": ["11.31", "4.81", "8.00", "5.66"], "a": 3, "exp": "√(4²+4²)=5.66。", "id": 40}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(4,5) 的模为？（保留2位小数）", "opts": ["6.40", "9.00", "3.00", "12.81"], "a": 0, "exp": "√(4²+5²)=6.40。", "id": 41}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(5,1) 的模为？（保留2位小数）", "opts": ["10.20", "5.10", "6.00", "4.90"], "a": 1, "exp": "√(5²+1²)=5.10。", "id": 42}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(5,2) 的模为？（保留2位小数）", "opts": ["10.77", "7.00", "4.58", "5.39"], "a": 3, "exp": "√(5²+2²)=5.39。", "id": 43}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(5,3) 的模为？（保留2位小数）", "opts": ["4.00", "5.83", "8.00", "11.66"], "a": 1, "exp": "√(5²+3²)=5.83。", "id": 44}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(5,4) 的模为？（保留2位小数）", "opts": ["3.00", "6.40", "9.00", "12.81"], "a": 1, "exp": "√(5²+4²)=6.40。", "id": 45}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(5,5) 的模为？（保留2位小数）", "opts": ["7.07", "5.30", "10.00", "14.14"], "a": 0, "exp": "√(5²+5²)=7.07。", "id": 46}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(6,1) 的模为？（保留2位小数）", "opts": ["5.92", "7.00", "12.17", "6.08"], "a": 3, "exp": "√(6²+1²)=6.08。", "id": 47}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(6,2) 的模为？（保留2位小数）", "opts": ["6.32", "8.00", "5.66", "12.65"], "a": 0, "exp": "√(6²+2²)=6.32。", "id": 48}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(6,3) 的模为？（保留2位小数）", "opts": ["6.71", "5.20", "13.42", "9.00"], "a": 0, "exp": "√(6²+3²)=6.71。", "id": 49}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(6,4) 的模为？（保留2位小数）", "opts": ["10.00", "14.42", "4.47", "7.21"], "a": 3, "exp": "√(6²+4²)=7.21。", "id": 50}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "模", "q": "向量 a=(6,5) 的模为？（保留2位小数）", "opts": ["7.81", "3.32", "15.62", "11.00"], "a": 0, "exp": "√(6²+5²)=7.81。", "id": 51}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(1,1,1)、b=(1,1,1) 的数量积为？", "opts": ["3", "2", "6", "4"], "a": 0, "exp": "对应分量相乘求和=3。", "id": 52}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(1,1,1)、b=(1,2,1) 的数量积为？", "opts": ["3", "5", "8", "4"], "a": 3, "exp": "对应分量相乘求和=4。", "id": 53}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(1,2,1)、b=(1,1,1) 的数量积为？", "opts": ["4", "3", "8", "5"], "a": 0, "exp": "对应分量相乘求和=4。", "id": 54}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(1,2,1)、b=(1,2,1) 的数量积为？", "opts": ["5", "7", "6", "12"], "a": 2, "exp": "对应分量相乘求和=6。", "id": 55}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(1,1,1)、b=(2,1,1) 的数量积为？", "opts": ["3", "8", "4", "5"], "a": 2, "exp": "对应分量相乘求和=4。", "id": 56}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(1,1,1)、b=(2,2,1) 的数量积为？", "opts": ["4", "5", "6", "10"], "a": 1, "exp": "对应分量相乘求和=5。", "id": 57}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(1,2,1)、b=(2,1,1) 的数量积为？", "opts": ["6", "5", "10", "4"], "a": 1, "exp": "对应分量相乘求和=5。", "id": 58}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(1,2,1)、b=(2,2,1) 的数量积为？", "opts": ["14", "8", "6", "7"], "a": 3, "exp": "对应分量相乘求和=7。", "id": 59}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(2,1,1)、b=(1,1,1) 的数量积为？", "opts": ["5", "3", "8", "4"], "a": 3, "exp": "对应分量相乘求和=4。", "id": 60}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(2,1,1)、b=(1,2,1) 的数量积为？", "opts": ["4", "5", "10", "6"], "a": 1, "exp": "对应分量相乘求和=5。", "id": 61}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(2,2,1)、b=(1,1,1) 的数量积为？", "opts": ["4", "6", "10", "5"], "a": 3, "exp": "对应分量相乘求和=5。", "id": 62}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(2,2,1)、b=(1,2,1) 的数量积为？", "opts": ["8", "6", "14", "7"], "a": 3, "exp": "对应分量相乘求和=7。", "id": 63}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(2,1,1)、b=(2,1,1) 的数量积为？", "opts": ["6", "12", "7", "5"], "a": 0, "exp": "对应分量相乘求和=6。", "id": 64}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(2,1,1)、b=(2,2,1) 的数量积为？", "opts": ["7", "14", "6", "8"], "a": 0, "exp": "对应分量相乘求和=7。", "id": 65}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(2,2,1)、b=(2,1,1) 的数量积为？", "opts": ["8", "6", "7", "14"], "a": 2, "exp": "对应分量相乘求和=7。", "id": 66}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(2,2,1)、b=(2,2,1) 的数量积为？", "opts": ["8", "9", "18", "10"], "a": 1, "exp": "对应分量相乘求和=9。", "id": 67}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(3,1,1)、b=(1,1,1) 的数量积为？", "opts": ["4", "5", "10", "6"], "a": 1, "exp": "对应分量相乘求和=5。", "id": 68}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(3,1,1)、b=(1,2,1) 的数量积为？", "opts": ["12", "5", "7", "6"], "a": 3, "exp": "对应分量相乘求和=6。", "id": 69}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(3,2,1)、b=(1,1,1) 的数量积为？", "opts": ["7", "6", "12", "5"], "a": 1, "exp": "对应分量相乘求和=6。", "id": 70}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(3,2,1)、b=(1,2,1) 的数量积为？", "opts": ["7", "8", "9", "16"], "a": 1, "exp": "对应分量相乘求和=8。", "id": 71}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(3,1,1)、b=(2,1,1) 的数量积为？", "opts": ["9", "8", "7", "16"], "a": 1, "exp": "对应分量相乘求和=8。", "id": 72}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(3,1,1)、b=(2,2,1) 的数量积为？", "opts": ["9", "8", "10", "18"], "a": 0, "exp": "对应分量相乘求和=9。", "id": 73}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(3,2,1)、b=(2,1,1) 的数量积为？", "opts": ["18", "10", "9", "8"], "a": 2, "exp": "对应分量相乘求和=9。", "id": 74}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(3,2,1)、b=(2,2,1) 的数量积为？", "opts": ["12", "22", "11", "10"], "a": 2, "exp": "对应分量相乘求和=11。", "id": 75}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^1 y^1 在点 (1,1) 对 x 的偏导为？", "opts": ["6", "2", "4", "1"], "a": 3, "exp": "m x^(m−1)y^n 在(1,1)=1。", "id": 76}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^1 y^2 在点 (1,1) 对 x 的偏导为？", "opts": ["6", "4", "1", "2"], "a": 2, "exp": "m x^(m−1)y^n 在(1,1)=1。", "id": 77}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^1 y^3 在点 (1,1) 对 x 的偏导为？", "opts": ["3", "2", "4", "1"], "a": 3, "exp": "m x^(m−1)y^n 在(1,1)=1。", "id": 78}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^2 y^1 在点 (1,1) 对 x 的偏导为？", "opts": ["2", "1", "3", "4"], "a": 0, "exp": "m x^(m−1)y^n 在(1,1)=2。", "id": 79}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^2 y^2 在点 (1,1) 对 x 的偏导为？", "opts": ["3", "1", "4", "2"], "a": 3, "exp": "m x^(m−1)y^n 在(1,1)=2。", "id": 80}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^2 y^3 在点 (1,1) 对 x 的偏导为？", "opts": ["3", "4", "2", "1"], "a": 2, "exp": "m x^(m−1)y^n 在(1,1)=2。", "id": 81}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^3 y^1 在点 (1,1) 对 x 的偏导为？", "opts": ["4", "1", "2", "3"], "a": 3, "exp": "m x^(m−1)y^n 在(1,1)=3。", "id": 82}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^3 y^2 在点 (1,1) 对 x 的偏导为？", "opts": ["3", "4", "2", "5"], "a": 0, "exp": "m x^(m−1)y^n 在(1,1)=3。", "id": 83}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^3 y^3 在点 (1,1) 对 x 的偏导为？", "opts": ["4", "5", "3", "2"], "a": 2, "exp": "m x^(m−1)y^n 在(1,1)=3。", "id": 84}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^4 y^1 在点 (1,1) 对 x 的偏导为？", "opts": ["3", "4", "5", "1"], "a": 1, "exp": "m x^(m−1)y^n 在(1,1)=4。", "id": 85}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^4 y^2 在点 (1,1) 对 x 的偏导为？", "opts": ["5", "2", "4", "3"], "a": 2, "exp": "m x^(m−1)y^n 在(1,1)=4。", "id": 86}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^4 y^3 在点 (1,1) 对 x 的偏导为？", "opts": ["5", "4", "3", "7"], "a": 1, "exp": "m x^(m−1)y^n 在(1,1)=4。", "id": 87}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^5 y^1 在点 (1,1) 对 x 的偏导为？", "opts": ["4", "1", "6", "5"], "a": 3, "exp": "m x^(m−1)y^n 在(1,1)=5。", "id": 88}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^5 y^2 在点 (1,1) 对 x 的偏导为？", "opts": ["5", "4", "6", "2"], "a": 0, "exp": "m x^(m−1)y^n 在(1,1)=5。", "id": 89}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^5 y^3 在点 (1,1) 对 x 的偏导为？", "opts": ["6", "3", "5", "4"], "a": 2, "exp": "m x^(m−1)y^n 在(1,1)=5。", "id": 90}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^6 y^1 在点 (1,1) 对 x 的偏导为？", "opts": ["7", "1", "5", "6"], "a": 3, "exp": "m x^(m−1)y^n 在(1,1)=6。", "id": 91}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^6 y^2 在点 (1,1) 对 x 的偏导为？", "opts": ["7", "2", "6", "5"], "a": 2, "exp": "m x^(m−1)y^n 在(1,1)=6。", "id": 92}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^6 y^3 在点 (1,1) 对 x 的偏导为？", "opts": ["3", "6", "5", "7"], "a": 1, "exp": "m x^(m−1)y^n 在(1,1)=6。", "id": 93}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^7 y^1 在点 (1,1) 对 x 的偏导为？", "opts": ["8", "7", "1", "6"], "a": 1, "exp": "m x^(m−1)y^n 在(1,1)=7。", "id": 94}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^7 y^2 在点 (1,1) 对 x 的偏导为？", "opts": ["7", "2", "8", "6"], "a": 0, "exp": "m x^(m−1)y^n 在(1,1)=7。", "id": 95}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^7 y^3 在点 (1,1) 对 x 的偏导为？", "opts": ["6", "7", "3", "8"], "a": 1, "exp": "m x^(m−1)y^n 在(1,1)=7。", "id": 96}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^1 y^1 在 (1,1) 对 y 的偏导为？", "opts": ["2", "6", "1", "4"], "a": 2, "exp": "n x^m y^(n−1) 在(1,1)=1。", "id": 97}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^1 y^2 在 (1,1) 对 y 的偏导为？", "opts": ["2", "1", "3", "4"], "a": 0, "exp": "n x^m y^(n−1) 在(1,1)=2。", "id": 98}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^1 y^3 在 (1,1) 对 y 的偏导为？", "opts": ["4", "2", "1", "3"], "a": 3, "exp": "n x^m y^(n−1) 在(1,1)=3。", "id": 99}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^1 y^4 在 (1,1) 对 y 的偏导为？", "opts": ["5", "1", "4", "3"], "a": 2, "exp": "n x^m y^(n−1) 在(1,1)=4。", "id": 100}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^1 y^5 在 (1,1) 对 y 的偏导为？", "opts": ["4", "1", "6", "5"], "a": 3, "exp": "n x^m y^(n−1) 在(1,1)=5。", "id": 101}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^1 y^6 在 (1,1) 对 y 的偏导为？", "opts": ["6", "7", "5", "1"], "a": 0, "exp": "n x^m y^(n−1) 在(1,1)=6。", "id": 102}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^1 y^7 在 (1,1) 对 y 的偏导为？", "opts": ["6", "1", "7", "8"], "a": 2, "exp": "n x^m y^(n−1) 在(1,1)=7。", "id": 103}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^2 y^1 在 (1,1) 对 y 的偏导为？", "opts": ["2", "1", "4", "6"], "a": 1, "exp": "n x^m y^(n−1) 在(1,1)=1。", "id": 104}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^2 y^2 在 (1,1) 对 y 的偏导为？", "opts": ["1", "4", "3", "2"], "a": 3, "exp": "n x^m y^(n−1) 在(1,1)=2。", "id": 105}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^2 y^3 在 (1,1) 对 y 的偏导为？", "opts": ["3", "4", "5", "2"], "a": 0, "exp": "n x^m y^(n−1) 在(1,1)=3。", "id": 106}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^2 y^4 在 (1,1) 对 y 的偏导为？", "opts": ["4", "2", "3", "5"], "a": 0, "exp": "n x^m y^(n−1) 在(1,1)=4。", "id": 107}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^2 y^5 在 (1,1) 对 y 的偏导为？", "opts": ["4", "6", "2", "5"], "a": 3, "exp": "n x^m y^(n−1) 在(1,1)=5。", "id": 108}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^2 y^6 在 (1,1) 对 y 的偏导为？", "opts": ["7", "6", "2", "5"], "a": 1, "exp": "n x^m y^(n−1) 在(1,1)=6。", "id": 109}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^2 y^7 在 (1,1) 对 y 的偏导为？", "opts": ["6", "2", "7", "8"], "a": 2, "exp": "n x^m y^(n−1) 在(1,1)=7。", "id": 110}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^3 y^1 在 (1,1) 对 y 的偏导为？", "opts": ["1", "3", "4", "2"], "a": 0, "exp": "n x^m y^(n−1) 在(1,1)=1。", "id": 111}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^3 y^2 在 (1,1) 对 y 的偏导为？", "opts": ["3", "2", "1", "4"], "a": 1, "exp": "n x^m y^(n−1) 在(1,1)=2。", "id": 112}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^3 y^3 在 (1,1) 对 y 的偏导为？", "opts": ["4", "5", "3", "2"], "a": 2, "exp": "n x^m y^(n−1) 在(1,1)=3。", "id": 113}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^3 y^4 在 (1,1) 对 y 的偏导为？", "opts": ["4", "5", "3", "6"], "a": 0, "exp": "n x^m y^(n−1) 在(1,1)=4。", "id": 114}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^3 y^5 在 (1,1) 对 y 的偏导为？", "opts": ["5", "4", "6", "3"], "a": 0, "exp": "n x^m y^(n−1) 在(1,1)=5。", "id": 115}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^3 y^6 在 (1,1) 对 y 的偏导为？", "opts": ["7", "6", "3", "5"], "a": 1, "exp": "n x^m y^(n−1) 在(1,1)=6。", "id": 116}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^3 y^7 在 (1,1) 对 y 的偏导为？", "opts": ["3", "8", "6", "7"], "a": 3, "exp": "n x^m y^(n−1) 在(1,1)=7。", "id": 117}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "偏导", "q": "f=x^2（一元视作多元特例）对 x 导数系数为？", "opts": ["2", "1", "3", "1"], "a": 0, "exp": "系数=2。", "id": 118}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "偏导", "q": "f=x^3（一元视作多元特例）对 x 导数系数为？", "opts": ["3", "2", "4", "1"], "a": 0, "exp": "系数=3。", "id": 119}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "偏导", "q": "f=x^4（一元视作多元特例）对 x 导数系数为？", "opts": ["4", "3", "5", "1"], "a": 0, "exp": "系数=4。", "id": 120}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "二重积分", "q": "矩形区域 [0,1]×[0,1] 上 ∫∫1 dσ（面积）为？", "opts": ["6", "2", "4", "1"], "a": 3, "exp": "长×宽=1。", "id": 121}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "二重积分", "q": "矩形区域 [0,1]×[0,2] 上 ∫∫1 dσ（面积）为？", "opts": ["2", "1", "4", "3"], "a": 0, "exp": "长×宽=2。", "id": 122}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "二重积分", "q": "矩形区域 [0,1]×[0,3] 上 ∫∫1 dσ（面积）为？", "opts": ["4", "5", "2", "3"], "a": 3, "exp": "长×宽=3。", "id": 123}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "二重积分", "q": "矩形区域 [0,1]×[0,4] 上 ∫∫1 dσ（面积）为？", "opts": ["6", "4", "5", "3"], "a": 1, "exp": "长×宽=4。", "id": 124}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "二重积分", "q": "矩形区域 [0,2]×[0,1] 上 ∫∫1 dσ（面积）为？", "opts": ["3", "2", "4", "1"], "a": 1, "exp": "长×宽=2。", "id": 125}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "二重积分", "q": "矩形区域 [0,2]×[0,2] 上 ∫∫1 dσ（面积）为？", "opts": ["4", "5", "3", "6"], "a": 0, "exp": "长×宽=4。", "id": 126}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "二重积分", "q": "矩形区域 [0,2]×[0,3] 上 ∫∫1 dσ（面积）为？", "opts": ["6", "4", "5", "7"], "a": 0, "exp": "长×宽=6。", "id": 127}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "二重积分", "q": "矩形区域 [0,2]×[0,4] 上 ∫∫1 dσ（面积）为？", "opts": ["7", "8", "9", "6"], "a": 1, "exp": "长×宽=8。", "id": 128}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "二重积分", "q": "矩形区域 [0,3]×[0,1] 上 ∫∫1 dσ（面积）为？", "opts": ["2", "3", "5", "4"], "a": 1, "exp": "长×宽=3。", "id": 129}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "二重积分", "q": "矩形区域 [0,3]×[0,2] 上 ∫∫1 dσ（面积）为？", "opts": ["5", "6", "4", "7"], "a": 1, "exp": "长×宽=6。", "id": 130}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "二重积分", "q": "矩形区域 [0,3]×[0,3] 上 ∫∫1 dσ（面积）为？", "opts": ["9", "10", "6", "8"], "a": 0, "exp": "长×宽=9。", "id": 131}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "二重积分", "q": "矩形区域 [0,3]×[0,4] 上 ∫∫1 dσ（面积）为？", "opts": ["11", "13", "7", "12"], "a": 3, "exp": "长×宽=12。", "id": 132}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "二重积分", "q": "矩形区域 [0,4]×[0,1] 上 ∫∫1 dσ（面积）为？", "opts": ["4", "5", "3", "7"], "a": 0, "exp": "长×宽=4。", "id": 133}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "二重积分", "q": "矩形区域 [0,4]×[0,2] 上 ∫∫1 dσ（面积）为？", "opts": ["7", "6", "9", "8"], "a": 3, "exp": "长×宽=8。", "id": 134}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "二重积分", "q": "矩形区域 [0,4]×[0,3] 上 ∫∫1 dσ（面积）为？", "opts": ["7", "13", "11", "12"], "a": 3, "exp": "长×宽=12。", "id": 135}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "二重积分", "q": "矩形区域 [0,4]×[0,4] 上 ∫∫1 dσ（面积）为？", "opts": ["16", "8", "15", "17"], "a": 0, "exp": "长×宽=16。", "id": 136}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "边长 2 的正方形区域面积（∫∫1）为？", "opts": ["4", "5", "8", "3"], "a": 0, "exp": "边长平方=4。", "id": 137}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "边长 3 的正方形区域面积（∫∫1）为？", "opts": ["9", "8", "12", "10"], "a": 0, "exp": "边长平方=9。", "id": 138}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "边长 4 的正方形区域面积（∫∫1）为？", "opts": ["15", "16", "17", "24"], "a": 1, "exp": "边长平方=16。", "id": 139}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "边长 5 的正方形区域面积（∫∫1）为？", "opts": ["25", "20", "24", "26"], "a": 0, "exp": "边长平方=25。", "id": 140}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "公比 q=0.1 的无穷几何级数和 1/(1−q) 为？（保留3位小数）", "opts": ["0.909", "1.111", "2.222", "0.900"], "a": 1, "exp": "1/(1−0.1)=1.111。", "id": 141}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "公比 q=0.2 的无穷几何级数和 1/(1−q) 为？（保留3位小数）", "opts": ["0.833", "1.250", "2.500", "0.800"], "a": 1, "exp": "1/(1−0.2)=1.250。", "id": 142}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "公比 q=0.25 的无穷几何级数和 1/(1−q) 为？（保留3位小数）", "opts": ["0.750", "1.333", "2.667", "0.800"], "a": 1, "exp": "1/(1−0.25)=1.333。", "id": 143}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "公比 q=0.5 的无穷几何级数和 1/(1−q) 为？（保留3位小数）", "opts": ["0.500", "0.667", "4.000", "2.000"], "a": 3, "exp": "1/(1−0.5)=2.000。", "id": 144}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "公比 q=0.75 的无穷几何级数和 1/(1−q) 为？（保留3位小数）", "opts": ["0.571", "4.000", "0.250", "8.000"], "a": 1, "exp": "1/(1−0.75)=4.000。", "id": 145}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "收敛半径", "q": "幂级数相邻系数 1、1，收敛半径为？（保留2位小数）", "opts": ["1.25", "1.00", "2.00", "1.12"], "a": 1, "exp": "1/1=1.00。", "id": 146}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "收敛半径", "q": "幂级数相邻系数 1、2，收敛半径为？（保留2位小数）", "opts": ["0.50", "1.50", "1.00", "2.00"], "a": 0, "exp": "1/2=0.50。", "id": 147}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "收敛半径", "q": "幂级数相邻系数 2、1，收敛半径为？（保留2位小数）", "opts": ["2.00", "0.50", "4.00", "3.00"], "a": 0, "exp": "2/1=2.00。", "id": 148}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "收敛半径", "q": "幂级数相邻系数 2、2，收敛半径为？（保留2位小数）", "opts": ["1.00", "1.12", "2.00", "0.55"], "a": 0, "exp": "2/2=1.00。", "id": 149}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "收敛半径", "q": "幂级数相邻系数 3、1，收敛半径为？（保留2位小数）", "opts": ["4.00", "0.33", "6.00", "3.00"], "a": 3, "exp": "3/1=3.00。", "id": 150}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "收敛半径", "q": "幂级数相邻系数 3、2，收敛半径为？（保留2位小数）", "opts": ["0.67", "3.00", "2.50", "1.50"], "a": 3, "exp": "3/2=1.50。", "id": 151}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "收敛半径", "q": "幂级数相邻系数 4、1，收敛半径为？（保留2位小数）", "opts": ["5.00", "0.25", "4.00", "8.00"], "a": 2, "exp": "4/1=4.00。", "id": 152}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "收敛半径", "q": "幂级数相邻系数 4、2，收敛半径为？（保留2位小数）", "opts": ["3.00", "2.00", "0.50", "4.00"], "a": 1, "exp": "4/2=2.00。", "id": 153}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "特征根", "q": "特征方程 r²+3 r+2=0 的两个根为？（选根的组合）", "opts": ["r1=-2, r2=-1", "r1=-1, r2=-1", "r1=-2, r2=0", "r1=2, r2=1"], "a": 0, "exp": "因式分解 (r−-2)(r−-1)，根为 -2、-1。", "id": 154}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "特征根", "q": "特征方程 r²+2 r+0=0 的两个根为？（选根的组合）", "opts": ["r1=-2, r2=0", "r1=-1, r2=0", "r1=-2, r2=1", "r1=2, r2=0"], "a": 0, "exp": "因式分解 (r−-2)(r−0)，根为 -2、0。", "id": 155}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "特征根", "q": "特征方程 r²+1 r+-2=0 的两个根为？（选根的组合）", "opts": ["r1=-2, r2=1", "r1=-1, r2=1", "r1=-2, r2=2", "r1=2, r2=-1"], "a": 0, "exp": "因式分解 (r−-2)(r−1)，根为 -2、1。", "id": 156}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "特征根", "q": "特征方程 r²+0 r+-4=0 的两个根为？（选根的组合）", "opts": ["r1=-2, r2=2", "r1=-1, r2=2", "r1=-2, r2=3", "r1=2, r2=-2"], "a": 0, "exp": "因式分解 (r−-2)(r−2)，根为 -2、2。", "id": 157}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "特征根", "q": "特征方程 r²-1 r+-6=0 的两个根为？（选根的组合）", "opts": ["r1=-2, r2=3", "r1=-1, r2=3", "r1=-2, r2=4", "r1=2, r2=-3"], "a": 0, "exp": "因式分解 (r−-2)(r−3)，根为 -2、3。", "id": 158}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "特征根", "q": "特征方程 r²+2 r+1=0 的两个根为？（选根的组合）", "opts": ["r1=-1, r2=-1", "r1=0, r2=-1", "r1=-1, r2=0", "r1=1, r2=1"], "a": 0, "exp": "因式分解 (r−-1)(r−-1)，根为 -1、-1。", "id": 159}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "特征根", "q": "特征方程 r²+1 r+0=0 的两个根为？（选根的组合）", "opts": ["r1=-1, r2=0", "r1=0, r2=0", "r1=-1, r2=1", "r1=1, r2=0"], "a": 0, "exp": "因式分解 (r−-1)(r−0)，根为 -1、0。", "id": 160}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "特征根", "q": "特征方程 r²+0 r+-1=0 的两个根为？（选根的组合）", "opts": ["r1=-1, r2=1", "r1=0, r2=1", "r1=-1, r2=2", "r1=1, r2=-1"], "a": 0, "exp": "因式分解 (r−-1)(r−1)，根为 -1、1。", "id": 161}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "特征根", "q": "特征方程 r²-1 r+-2=0 的两个根为？（选根的组合）", "opts": ["r1=-1, r2=2", "r1=0, r2=2", "r1=-1, r2=3", "r1=1, r2=-2"], "a": 0, "exp": "因式分解 (r−-1)(r−2)，根为 -1、2。", "id": 162}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "特征根", "q": "特征方程 r²-2 r+-3=0 的两个根为？（选根的组合）", "opts": ["r1=-1, r2=3", "r1=0, r2=3", "r1=-1, r2=4", "r1=1, r2=-3"], "a": 0, "exp": "因式分解 (r−-1)(r−3)，根为 -1、3。", "id": 163}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "特征根", "q": "特征方程 r²+0 r+0=0 的两个根为？（选根的组合）", "opts": ["r1=0, r2=0", "r1=1, r2=0", "r1=0, r2=1", "r1=3,r2=0"], "a": 0, "exp": "因式分解 (r−0)(r−0)，根为 0、0。", "id": 164}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "特征根", "q": "特征方程 r²-1 r+0=0 的两个根为？（选根的组合）", "opts": ["r1=0, r2=1", "r1=1, r2=1", "r1=0, r2=2", "r1=0, r2=-1"], "a": 0, "exp": "因式分解 (r−0)(r−1)，根为 0、1。", "id": 165}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "特征根", "q": "特征方程 r²-2 r+0=0 的两个根为？（选根的组合）", "opts": ["r1=0, r2=2", "r1=1, r2=2", "r1=0, r2=3", "r1=0, r2=-2"], "a": 0, "exp": "因式分解 (r−0)(r−2)，根为 0、2。", "id": 166}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "特征根", "q": "特征方程 r²-3 r+0=0 的两个根为？（选根的组合）", "opts": ["r1=0, r2=3", "r1=1, r2=3", "r1=0, r2=4", "r1=0, r2=-3"], "a": 0, "exp": "因式分解 (r−0)(r−3)，根为 0、3。", "id": 167}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "特征根", "q": "特征方程 r²-2 r+1=0 的两个根为？（选根的组合）", "opts": ["r1=1, r2=1", "r1=2, r2=1", "r1=1, r2=2", "r1=-1, r2=-1"], "a": 0, "exp": "因式分解 (r−1)(r−1)，根为 1、1。", "id": 168}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "特征根", "q": "特征方程 r²-3 r+2=0 的两个根为？（选根的组合）", "opts": ["r1=1, r2=2", "r1=2, r2=2", "r1=1, r2=3", "r1=-1, r2=-2"], "a": 0, "exp": "因式分解 (r−1)(r−2)，根为 1、2。", "id": 169}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "特征根", "q": "特征方程 r²-4 r+3=0 的两个根为？（选根的组合）", "opts": ["r1=1, r2=3", "r1=2, r2=3", "r1=1, r2=4", "r1=-1, r2=-3"], "a": 0, "exp": "因式分解 (r−1)(r−3)，根为 1、3。", "id": 170}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "特征根", "q": "特征方程 r²-4 r+4=0 的两个根为？（选根的组合）", "opts": ["r1=2, r2=2", "r1=3, r2=2", "r1=2, r2=3", "r1=-2, r2=-2"], "a": 0, "exp": "因式分解 (r−2)(r−2)，根为 2、2。", "id": 171}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "特征根", "q": "特征方程 r²-5 r+6=0 的两个根为？（选根的组合）", "opts": ["r1=2, r2=3", "r1=3, r2=3", "r1=2, r2=4", "r1=-2, r2=-3"], "a": 0, "exp": "因式分解 (r−2)(r−3)，根为 2、3。", "id": 172}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "判别式", "q": "特征方程 r²+2 r+0 的判别式 p²−4q 为？", "opts": ["4", "3", "2", "5"], "a": 0, "exp": "2²−4×0=4。", "id": 173}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "判别式", "q": "特征方程 r²+2 r+1 的判别式 p²−4q 为？", "opts": ["1", "3", "5", "0"], "a": 3, "exp": "2²−4×1=0。", "id": 174}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "判别式", "q": "特征方程 r²+3 r+0 的判别式 p²−4q 为？", "opts": ["10", "8", "3", "9"], "a": 3, "exp": "3²−4×0=9。", "id": 175}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "判别式", "q": "特征方程 r²+3 r+1 的判别式 p²−4q 为？", "opts": ["6", "5", "4", "9"], "a": 1, "exp": "3²−4×1=5。", "id": 176}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "判别式", "q": "特征方程 r²+4 r+0 的判别式 p²−4q 为？", "opts": ["16", "4", "17", "15"], "a": 0, "exp": "4²−4×0=16。", "id": 177}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "判别式", "q": "特征方程 r²+4 r+1 的判别式 p²−4q 为？", "opts": ["11", "5", "12", "13"], "a": 2, "exp": "4²−4×1=12。", "id": 178}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "通解", "q": "方程 y′=1 的通解中 x 的系数为？", "opts": ["1", "2", "0", "1"], "a": 0, "exp": "积分得 y=1 x+C。", "id": 179}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "通解", "q": "方程 y′=2 的通解中 x 的系数为？", "opts": ["2", "3", "0", "1"], "a": 0, "exp": "积分得 y=2 x+C。", "id": 180}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "通解", "q": "方程 y′=3 的通解中 x 的系数为？", "opts": ["3", "4", "0", "1"], "a": 0, "exp": "积分得 y=3 x+C。", "id": 181}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "方程 dy/dx=1 x 的通解 y=(a/2)x²+C 中 x² 系数为？（保留1位小数）", "opts": ["0.7", "1.5", "1.0", "0.5"], "a": 3, "exp": "积分：(a/2)=0.5。", "id": 182}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "方程 dy/dx=2 x 的通解 y=(a/2)x²+C 中 x² 系数为？（保留1位小数）", "opts": ["0.6", "2.0", "1.6", "1.0"], "a": 3, "exp": "积分：(a/2)=1.0。", "id": 183}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "方程 dy/dx=3 x 的通解 y=(a/2)x²+C 中 x² 系数为？（保留1位小数）", "opts": ["1.3", "2.5", "3.0", "1.5"], "a": 3, "exp": "积分：(a/2)=1.5。", "id": 184}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "方程 dy/dx=4 x 的通解 y=(a/2)x²+C 中 x² 系数为？（保留1位小数）", "opts": ["3.6", "2.0", "4.0", "3.0"], "a": 1, "exp": "积分：(a/2)=2.0。", "id": 185}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "方程 dy/dx=5 x 的通解 y=(a/2)x²+C 中 x² 系数为？（保留1位小数）", "opts": ["2.5", "3.5", "4.0", "5.0"], "a": 0, "exp": "积分：(a/2)=2.5。", "id": 186}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "方程 dy/dx=y 的解含哪种函数？", "opts": ["e^x", "sin x", "ln x", "x²"], "a": 0, "exp": "分离 dy/y=dx 积分得 y=Ce^x。", "id": 187}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "齐次方程", "q": "齐次方程 y′=f(y/x) 常用代换 u=？", "opts": ["y/x", "xy", "x/y", "x+y"], "a": 0, "exp": "令 u=y/x 化为可分离。", "id": 188}, {"ch": 6, "type": "judge", "lv": 1, "hot": 0, "kp": "通解", "q": "n 阶微分方程的通解一般含 n 个独立任意常数。", "opts": ["正确", "错误"], "a": 0, "exp": "通解常数个数=阶数。", "id": 189}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "格林公式中 Q_x−P_y=1（常数）、区域面积=2，闭曲线积分等于？", "opts": ["3", "1", "2", "4"], "a": 2, "exp": "c·A=1×2=2。", "id": 190}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "格林公式中 Q_x−P_y=1（常数）、区域面积=4，闭曲线积分等于？", "opts": ["4", "3", "5", "7"], "a": 0, "exp": "c·A=1×4=4。", "id": 191}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "格林公式中 Q_x−P_y=1（常数）、区域面积=6，闭曲线积分等于？", "opts": ["5", "7", "9", "6"], "a": 3, "exp": "c·A=1×6=6。", "id": 192}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "格林公式中 Q_x−P_y=1（常数）、区域面积=8，闭曲线积分等于？", "opts": ["14", "8", "9", "7"], "a": 1, "exp": "c·A=1×8=8。", "id": 193}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "格林公式中 Q_x−P_y=2（常数）、区域面积=2，闭曲线积分等于？", "opts": ["6", "4", "5", "3"], "a": 1, "exp": "c·A=2×2=4。", "id": 194}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "格林公式中 Q_x−P_y=2（常数）、区域面积=4，闭曲线积分等于？", "opts": ["6", "7", "9", "8"], "a": 3, "exp": "c·A=2×4=8。", "id": 195}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "格林公式中 Q_x−P_y=2（常数）、区域面积=6，闭曲线积分等于？", "opts": ["11", "8", "12", "13"], "a": 2, "exp": "c·A=2×6=12。", "id": 196}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "格林公式中 Q_x−P_y=2（常数）、区域面积=8，闭曲线积分等于？", "opts": ["15", "16", "10", "17"], "a": 1, "exp": "c·A=2×8=16。", "id": 197}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "格林公式中 Q_x−P_y=3（常数）、区域面积=2，闭曲线积分等于？", "opts": ["8", "5", "7", "6"], "a": 3, "exp": "c·A=3×2=6。", "id": 198}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "格林公式中 Q_x−P_y=3（常数）、区域面积=4，闭曲线积分等于？", "opts": ["11", "7", "12", "13"], "a": 2, "exp": "c·A=3×4=12。", "id": 199}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "格林公式中 Q_x−P_y=3（常数）、区域面积=6，闭曲线积分等于？", "opts": ["18", "9", "19", "17"], "a": 0, "exp": "c·A=3×6=18。", "id": 200}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "格林公式中 Q_x−P_y=3（常数）、区域面积=8，闭曲线积分等于？", "opts": ["25", "23", "11", "24"], "a": 3, "exp": "c·A=3×8=24。", "id": 201}, {"ch": 4, "type": "single", "lv": 1, "hot": 0, "kp": "第一类曲线", "q": "对弧长的曲线积分结果与曲线方向？", "opts": ["无关", "有关", "相反", "取反"], "a": 0, "exp": "标量积分不依赖方向。", "id": 202}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "第二类曲线", "q": "对坐标的曲线积分当曲线反向时？", "opts": ["变号", "不变", "加倍", "归零"], "a": 0, "exp": "有向积分反向变号。", "id": 203}, {"ch": 4, "type": "judge", "lv": 2, "hot": 0, "kp": "斯托克斯", "q": "斯托克斯公式把空间闭曲线积分化为曲面积分。", "opts": ["正确", "错误"], "a": 0, "exp": "空间版格林。", "id": 204}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "矩形 [0,1]×[0,1] 上 ∫∫ x dσ 为？（保留2位小数）", "opts": ["0.70", "1.00", "0.50", "0.42"], "a": 2, "exp": "(a²/2)·b=1²/2×1=0.50。", "id": 205}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "矩形 [0,1]×[0,2] 上 ∫∫ x dσ 为？（保留2位小数）", "opts": ["2.00", "1.00", "1.40", "1.80"], "a": 1, "exp": "(a²/2)·b=1²/2×2=1.00。", "id": 206}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "矩形 [0,1]×[0,3] 上 ∫∫ x dσ 为？（保留2位小数）", "opts": ["2.40", "1.50", "1.27", "3.00"], "a": 1, "exp": "(a²/2)·b=1²/2×3=1.50。", "id": 207}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "矩形 [0,2]×[0,1] 上 ∫∫ x dσ 为？（保留2位小数）", "opts": ["2.00", "1.70", "4.00", "3.60"], "a": 0, "exp": "(a²/2)·b=2²/2×1=2.00。", "id": 208}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "矩形 [0,2]×[0,2] 上 ∫∫ x dσ 为？（保留2位小数）", "opts": ["8.00", "4.00", "5.60", "2.80"], "a": 1, "exp": "(a²/2)·b=2²/2×2=4.00。", "id": 209}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "矩形 [0,2]×[0,3] 上 ∫∫ x dσ 为？（保留2位小数）", "opts": ["10.80", "6.00", "12.00", "8.40"], "a": 1, "exp": "(a²/2)·b=2²/2×3=6.00。", "id": 210}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "矩形 [0,3]×[0,1] 上 ∫∫ x dσ 为？（保留2位小数）", "opts": ["9.00", "3.00", "4.50", "5.04"], "a": 2, "exp": "(a²/2)·b=3²/2×1=4.50。", "id": 211}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "矩形 [0,3]×[0,2] 上 ∫∫ x dσ 为？（保留2位小数）", "opts": ["14.40", "18.00", "6.00", "9.00"], "a": 3, "exp": "(a²/2)·b=3²/2×2=9.00。", "id": 212}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "矩形 [0,3]×[0,3] 上 ∫∫ x dσ 为？（保留2位小数）", "opts": ["9.00", "13.50", "27.00", "15.12"], "a": 1, "exp": "(a²/2)·b=3²/2×3=13.50。", "id": 213}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "矩形 [0,4]×[0,1] 上 ∫∫ x dσ 为？（保留2位小数）", "opts": ["4.00", "5.60", "16.00", "8.00"], "a": 3, "exp": "(a²/2)·b=4²/2×1=8.00。", "id": 214}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "矩形 [0,4]×[0,2] 上 ∫∫ x dσ 为？（保留2位小数）", "opts": ["8.00", "16.00", "8.80", "32.00"], "a": 1, "exp": "(a²/2)·b=4²/2×2=16.00。", "id": 215}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "矩形 [0,4]×[0,3] 上 ∫∫ x dσ 为？（保留2位小数）", "opts": ["24.00", "12.00", "38.40", "48.00"], "a": 0, "exp": "(a²/2)·b=4²/2×3=24.00。", "id": 216}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "[0,5]×[0,2] 面积为？", "opts": ["9", "7", "10", "11"], "a": 2, "exp": "5×2=10。", "id": 217}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "[0,5]×[0,3] 面积为？", "opts": ["16", "15", "14", "8"], "a": 1, "exp": "5×3=15。", "id": 218}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "[0,5]×[0,4] 面积为？", "opts": ["21", "9", "19", "20"], "a": 3, "exp": "5×4=20。", "id": 219}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "[0,6]×[0,2] 面积为？", "opts": ["13", "8", "12", "11"], "a": 2, "exp": "6×2=12。", "id": 220}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "[0,6]×[0,3] 面积为？", "opts": ["17", "9", "19", "18"], "a": 3, "exp": "6×3=18。", "id": 221}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "[0,6]×[0,4] 面积为？", "opts": ["23", "10", "24", "25"], "a": 2, "exp": "6×4=24。", "id": 222}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "[0,7]×[0,2] 面积为？", "opts": ["9", "14", "15", "13"], "a": 1, "exp": "7×2=14。", "id": 223}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "[0,7]×[0,3] 面积为？", "opts": ["22", "20", "21", "10"], "a": 2, "exp": "7×3=21。", "id": 224}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "面积", "q": "[0,7]×[0,4] 面积为？", "opts": ["27", "11", "28", "29"], "a": 2, "exp": "7×4=28。", "id": 225}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "几何级数公比 q=0.3，和 1/(1−q) 为？（保留3位小数）", "opts": ["1.429", "0.769", "0.700", "2.857"], "a": 0, "exp": "1/(1−0.3)=1.429。", "id": 226}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "几何级数公比 q=0.4，和 1/(1−q) 为？（保留3位小数）", "opts": ["0.714", "3.333", "1.667", "0.600"], "a": 2, "exp": "1/(1−0.4)=1.667。", "id": 227}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "几何级数公比 q=0.6，和 1/(1−q) 为？（保留3位小数）", "opts": ["2.500", "0.625", "5.000", "0.400"], "a": 0, "exp": "1/(1−0.6)=2.500。", "id": 228}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "几何级数公比 q=0.8，和 1/(1−q) 为？（保留3位小数）", "opts": ["0.556", "5.000", "0.200", "10.000"], "a": 1, "exp": "1/(1−0.8)=5.000。", "id": 229}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "几何级数公比 q=-0.5，和 1/(1−q) 为？（保留3位小数）", "opts": ["1.333", "1.500", "0.667", "2.000"], "a": 2, "exp": "1/(1−-0.5)=0.667。", "id": 230}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "比值判别", "q": "正项级数用比值判别，极限 lim a_{n+1}/a_n&lt;1 则？", "opts": ["收敛", "发散", "=0", "振荡"], "a": 0, "exp": "比值小于1收敛。", "id": 231}, {"ch": 5, "type": "judge", "lv": 1, "hot": 0, "kp": "必要条件", "q": "通项不趋于 0 的级数一定发散。", "opts": ["正确", "错误"], "a": 0, "exp": "违反必要条件即发散。", "id": 232}, {"ch": 5, "type": "single", "lv": 3, "hot": 0, "kp": "傅里叶", "q": "傅里叶级数主要展开哪类函数？", "opts": ["周期函数", "多项式", "指数", "任意离散"], "a": 0, "exp": "周期函数三角展开。", "id": 233}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=2 x^2（y 视为不出现）对 x 偏导在 x=1 处系数为？", "opts": ["5", "4", "3", "6"], "a": 1, "exp": "a·m=2×2=4。", "id": 234}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=2 x^3（y 视为不出现）对 x 偏导在 x=1 处系数为？", "opts": ["5", "7", "6", "10"], "a": 2, "exp": "a·m=2×3=6。", "id": 235}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=3 x^2（y 视为不出现）对 x 偏导在 x=1 处系数为？", "opts": ["5", "6", "7", "4"], "a": 1, "exp": "a·m=3×2=6。", "id": 236}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=3 x^3（y 视为不出现）对 x 偏导在 x=1 处系数为？", "opts": ["6", "8", "10", "9"], "a": 3, "exp": "a·m=3×3=9。", "id": 237}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=4 x^2（y 视为不出现）对 x 偏导在 x=1 处系数为？", "opts": ["7", "8", "6", "9"], "a": 1, "exp": "a·m=4×2=8。", "id": 238}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=4 x^3（y 视为不出现）对 x 偏导在 x=1 处系数为？", "opts": ["7", "13", "12", "11"], "a": 2, "exp": "a·m=4×3=12。", "id": 239}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^8 y 在 (1,1) 对 x 偏导为？", "opts": ["1", "7", "9", "8"], "a": 3, "exp": "m=8。", "id": 240}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^9 y 在 (1,1) 对 x 偏导为？", "opts": ["10", "9", "8", "1"], "a": 1, "exp": "m=9。", "id": 241}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^10 y 在 (1,1) 对 x 偏导为？", "opts": ["11", "10", "1", "9"], "a": 1, "exp": "m=10。", "id": 242}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^11 y 在 (1,1) 对 x 偏导为？", "opts": ["12", "1", "10", "11"], "a": 3, "exp": "m=11。", "id": 243}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^12 y 在 (1,1) 对 x 偏导为？", "opts": ["12", "13", "1", "11"], "a": 0, "exp": "m=12。", "id": 244}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "判别式", "q": "r²+1 r+0 判别式为？", "opts": ["6", "1", "4", "2"], "a": 1, "exp": "1²−4×0=1。", "id": 245}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "判别式", "q": "r²+2 r+0 判别式为？", "opts": ["3", "5", "4", "2"], "a": 2, "exp": "2²−4×0=4。", "id": 246}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "判别式", "q": "r²+2 r+1 判别式为？", "opts": ["3", "0", "5", "1"], "a": 1, "exp": "2²−4×1=0。", "id": 247}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "判别式", "q": "r²+3 r+0 判别式为？", "opts": ["3", "9", "8", "10"], "a": 1, "exp": "3²−4×0=9。", "id": 248}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "判别式", "q": "r²+3 r+1 判别式为？", "opts": ["8", "5", "4", "6"], "a": 1, "exp": "3²−4×1=5。", "id": 249}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "判别式", "q": "r²+3 r+2 判别式为？", "opts": ["4", "5", "1", "2"], "a": 2, "exp": "3²−4×2=1。", "id": 250}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "判别式", "q": "r²+4 r+0 判别式为？", "opts": ["4", "16", "17", "15"], "a": 1, "exp": "4²−4×0=16。", "id": 251}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "判别式", "q": "r²+4 r+1 判别式为？", "opts": ["5", "13", "11", "12"], "a": 3, "exp": "4²−4×1=12。", "id": 252}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "判别式", "q": "r²+4 r+2 判别式为？", "opts": ["8", "6", "7", "9"], "a": 0, "exp": "4²−4×2=8。", "id": 253}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "判别式", "q": "r²+5 r+0 判别式为？", "opts": ["25", "26", "5", "24"], "a": 0, "exp": "5²−4×0=25。", "id": 254}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "判别式", "q": "r²+5 r+1 判别式为？", "opts": ["20", "21", "22", "6"], "a": 1, "exp": "5²−4×1=21。", "id": 255}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "判别式", "q": "r²+5 r+2 判别式为？", "opts": ["17", "18", "16", "7"], "a": 0, "exp": "5²−4×2=17。", "id": 256}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "特征根", "q": "r²-4 r+3=0 的根为？", "opts": ["r1=3,r2=1", "r1=4,r2=1", "r1=3,r2=2", "r1=-3,r2=-1"], "a": 0, "exp": "(r−3)(r−1)，根 3、1。", "id": 257}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "特征根", "q": "r²-5 r+6=0 的根为？", "opts": ["r1=3,r2=2", "r1=4,r2=2", "r1=3,r2=3", "r1=-3,r2=-2"], "a": 0, "exp": "(r−3)(r−2)，根 3、2。", "id": 258}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "特征根", "q": "r²-6 r+9=0 的根为？", "opts": ["r1=3,r2=3", "r1=4,r2=3", "r1=3,r2=4", "r1=-3,r2=-3"], "a": 0, "exp": "(r−3)(r−3)，根 3、3。", "id": 259}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "特征根", "q": "r²-5 r+4=0 的根为？", "opts": ["r1=4,r2=1", "r1=5,r2=1", "r1=4,r2=2", "r1=-4,r2=-1"], "a": 0, "exp": "(r−4)(r−1)，根 4、1。", "id": 260}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "特征根", "q": "r²-6 r+8=0 的根为？", "opts": ["r1=4,r2=2", "r1=5,r2=2", "r1=4,r2=3", "r1=-4,r2=-2"], "a": 0, "exp": "(r−4)(r−2)，根 4、2。", "id": 261}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "特征根", "q": "r²-7 r+12=0 的根为？", "opts": ["r1=4,r2=3", "r1=5,r2=3", "r1=4,r2=4", "r1=-4,r2=-3"], "a": 0, "exp": "(r−4)(r−3)，根 4、3。", "id": 262}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "特征根", "q": "r²-6 r+5=0 的根为？", "opts": ["r1=5,r2=1", "r1=6,r2=1", "r1=5,r2=2", "r1=-5,r2=-1"], "a": 0, "exp": "(r−5)(r−1)，根 5、1。", "id": 263}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "特征根", "q": "r²-7 r+10=0 的根为？", "opts": ["r1=5,r2=2", "r1=6,r2=2", "r1=5,r2=3", "r1=-5,r2=-2"], "a": 0, "exp": "(r−5)(r−2)，根 5、2。", "id": 264}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "特征根", "q": "r²-8 r+15=0 的根为？", "opts": ["r1=5,r2=3", "r1=6,r2=3", "r1=5,r2=4", "r1=-5,r2=-3"], "a": 0, "exp": "(r−5)(r−3)，根 5、3。", "id": 265}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=4、面积=3，闭曲线积分为？", "opts": ["7", "12", "13", "11"], "a": 1, "exp": "c·A=12。", "id": 266}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=4、面积=5，闭曲线积分为？", "opts": ["19", "20", "9", "21"], "a": 1, "exp": "c·A=20。", "id": 267}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=4、面积=7，闭曲线积分为？", "opts": ["28", "29", "11", "27"], "a": 0, "exp": "c·A=28。", "id": 268}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=4、面积=10，闭曲线积分为？", "opts": ["40", "41", "14", "39"], "a": 0, "exp": "c·A=40。", "id": 269}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=5、面积=3，闭曲线积分为？", "opts": ["16", "15", "14", "8"], "a": 1, "exp": "c·A=15。", "id": 270}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=5、面积=5，闭曲线积分为？", "opts": ["25", "10", "24", "26"], "a": 0, "exp": "c·A=25。", "id": 271}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=5、面积=7，闭曲线积分为？", "opts": ["12", "35", "34", "36"], "a": 1, "exp": "c·A=35。", "id": 272}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=5、面积=10，闭曲线积分为？", "opts": ["15", "51", "50", "49"], "a": 2, "exp": "c·A=50。", "id": 273}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=6、面积=3，闭曲线积分为？", "opts": ["9", "17", "18", "19"], "a": 2, "exp": "c·A=18。", "id": 274}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=6、面积=5，闭曲线积分为？", "opts": ["31", "30", "29", "11"], "a": 1, "exp": "c·A=30。", "id": 275}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=6、面积=7，闭曲线积分为？", "opts": ["43", "41", "13", "42"], "a": 3, "exp": "c·A=42。", "id": 276}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=6、面积=10，闭曲线积分为？", "opts": ["60", "16", "61", "59"], "a": 0, "exp": "c·A=60。", "id": 277}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "dy/dx=6 x 通解中 x² 系数为？（保留1位小数）", "opts": ["4.0", "3.0", "5.4", "6.0"], "a": 1, "exp": "a/2=3.0。", "id": 278}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "dy/dx=7 x 通解中 x² 系数为？（保留1位小数）", "opts": ["4.5", "3.5", "7.0", "3.9"], "a": 1, "exp": "a/2=3.5。", "id": 279}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "dy/dx=8 x 通解中 x² 系数为？（保留1位小数）", "opts": ["8.0", "5.0", "4.0", "3.4"], "a": 2, "exp": "a/2=4.0。", "id": 280}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "dy/dx=9 x 通解中 x² 系数为？（保留1位小数）", "opts": ["5.5", "6.8", "9.0", "4.5"], "a": 3, "exp": "a/2=4.5。", "id": 281}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "dy/dx=10 x 通解中 x² 系数为？（保留1位小数）", "opts": ["7.5", "5.0", "10.0", "6.0"], "a": 1, "exp": "a/2=5.0。", "id": 282}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "q=0.05 几何级数和为？（保留3位小数）", "opts": ["0.952", "1.053", "2.105", "0.950"], "a": 1, "exp": "1/(1−0.05)=1.053。", "id": 283}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "q=0.15 几何级数和为？（保留3位小数）", "opts": ["2.353", "1.176", "0.870", "0.850"], "a": 1, "exp": "1/(1−0.15)=1.176。", "id": 284}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "q=0.35 几何级数和为？（保留3位小数）", "opts": ["1.538", "0.650", "0.741", "3.077"], "a": 0, "exp": "1/(1−0.35)=1.538。", "id": 285}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "q=0.45 几何级数和为？（保留3位小数）", "opts": ["0.550", "3.636", "1.818", "0.690"], "a": 2, "exp": "1/(1−0.45)=1.818。", "id": 286}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "q=0.55 几何级数和为？（保留3位小数）", "opts": ["2.222", "0.645", "0.450", "4.444"], "a": 0, "exp": "1/(1−0.55)=2.222。", "id": 287}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "q=0.65 几何级数和为？（保留3位小数）", "opts": ["5.714", "0.606", "0.350", "2.857"], "a": 3, "exp": "1/(1−0.65)=2.857。", "id": 288}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "q=0.85 几何级数和为？（保留3位小数）", "opts": ["6.667", "0.150", "13.333", "0.541"], "a": 0, "exp": "1/(1−0.85)=6.667。", "id": 289}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "[0,5]×[0,2] ∫∫x dσ 为？（保留2位小数）", "opts": ["40.00", "10.00", "50.00", "25.00"], "a": 3, "exp": "a²b/2=25.00。", "id": 290}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "[0,5]×[0,4] ∫∫x dσ 为？（保留2位小数）", "opts": ["80.00", "20.00", "100.00", "50.00"], "a": 3, "exp": "a²b/2=50.00。", "id": 291}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "[0,5]×[0,5] ∫∫x dσ 为？（保留2位小数）", "opts": ["25.00", "125.00", "53.12", "62.50"], "a": 3, "exp": "a²b/2=62.50。", "id": 292}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "[0,6]×[0,2] ∫∫x dσ 为？（保留2位小数）", "opts": ["36.00", "72.00", "12.00", "27.00"], "a": 0, "exp": "a²b/2=36.00。", "id": 293}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "[0,6]×[0,4] ∫∫x dσ 为？（保留2位小数）", "opts": ["129.60", "144.00", "72.00", "24.00"], "a": 2, "exp": "a²b/2=72.00。", "id": 294}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "[0,6]×[0,5] ∫∫x dσ 为？（保留2位小数）", "opts": ["30.00", "90.00", "67.50", "180.00"], "a": 1, "exp": "a²b/2=90.00。", "id": 295}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "[0,7]×[0,2] ∫∫x dσ 为？（保留2位小数）", "opts": ["14.00", "73.50", "98.00", "49.00"], "a": 3, "exp": "a²b/2=49.00。", "id": 296}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "[0,7]×[0,4] ∫∫x dσ 为？（保留2位小数）", "opts": ["196.00", "98.00", "137.20", "28.00"], "a": 1, "exp": "a²b/2=98.00。", "id": 297}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "[0,7]×[0,5] ∫∫x dσ 为？（保留2位小数）", "opts": ["220.50", "245.00", "35.00", "122.50"], "a": 3, "exp": "a²b/2=122.50。", "id": 298}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "判别式", "q": "r²+6r+0 判别式为？", "opts": ["6", "35", "36", "37"], "a": 2, "exp": "p²−4q=36。", "id": 299}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "判别式", "q": "r²+6r+1 判别式为？", "opts": ["32", "31", "7", "33"], "a": 0, "exp": "p²−4q=32。", "id": 300}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "判别式", "q": "r²+6r+4 判别式为？", "opts": ["19", "20", "10", "21"], "a": 1, "exp": "p²−4q=20。", "id": 301}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "判别式", "q": "r²+7r+0 判别式为？", "opts": ["48", "7", "49", "50"], "a": 2, "exp": "p²−4q=49。", "id": 302}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "判别式", "q": "r²+7r+1 判别式为？", "opts": ["46", "8", "45", "44"], "a": 2, "exp": "p²−4q=45。", "id": 303}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "判别式", "q": "r²+7r+4 判别式为？", "opts": ["11", "32", "34", "33"], "a": 3, "exp": "p²−4q=33。", "id": 304}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "判别式", "q": "r²+8r+0 判别式为？", "opts": ["65", "64", "63", "8"], "a": 1, "exp": "p²−4q=64。", "id": 305}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "判别式", "q": "r²+8r+1 判别式为？", "opts": ["9", "61", "60", "59"], "a": 2, "exp": "p²−4q=60。", "id": 306}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "判别式", "q": "r²+8r+4 判别式为？", "opts": ["47", "12", "48", "49"], "a": 2, "exp": "p²−4q=48。", "id": 307}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(4,1,1)、b=(1,1,1) 点积为？", "opts": ["5", "7", "6", "12"], "a": 2, "exp": "对应相乘求和=6。", "id": 308}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(4,1,1)、b=(2,1,1) 点积为？", "opts": ["9", "20", "10", "11"], "a": 2, "exp": "对应相乘求和=10。", "id": 309}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(4,1,1)、b=(3,1,1) 点积为？", "opts": ["15", "14", "28", "13"], "a": 1, "exp": "对应相乘求和=14。", "id": 310}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(5,1,1)、b=(1,1,1) 点积为？", "opts": ["8", "14", "7", "6"], "a": 2, "exp": "对应相乘求和=7。", "id": 311}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(5,1,1)、b=(2,1,1) 点积为？", "opts": ["11", "12", "13", "24"], "a": 1, "exp": "对应相乘求和=12。", "id": 312}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(5,1,1)、b=(3,1,1) 点积为？", "opts": ["16", "17", "34", "18"], "a": 1, "exp": "对应相乘求和=17。", "id": 313}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(6,1,1)、b=(1,1,1) 点积为？", "opts": ["16", "8", "7", "9"], "a": 1, "exp": "对应相乘求和=8。", "id": 314}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(6,1,1)、b=(2,1,1) 点积为？", "opts": ["14", "28", "15", "13"], "a": 0, "exp": "对应相乘求和=14。", "id": 315}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "点积", "q": "a=(6,1,1)、b=(3,1,1) 点积为？", "opts": ["20", "21", "40", "19"], "a": 0, "exp": "对应相乘求和=20。", "id": 316}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^13 y 在(1,1)对x偏导为？", "opts": ["14", "12", "1", "13"], "a": 3, "exp": "m=13。", "id": 317}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^14 y 在(1,1)对x偏导为？", "opts": ["1", "13", "15", "14"], "a": 3, "exp": "m=14。", "id": 318}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^15 y 在(1,1)对x偏导为？", "opts": ["14", "16", "1", "15"], "a": 3, "exp": "m=15。", "id": 319}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^16 y 在(1,1)对x偏导为？", "opts": ["15", "16", "17", "1"], "a": 1, "exp": "m=16。", "id": 320}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^17 y 在(1,1)对x偏导为？", "opts": ["17", "16", "18", "1"], "a": 0, "exp": "m=17。", "id": 321}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^18 y 在(1,1)对x偏导为？", "opts": ["19", "1", "18", "17"], "a": 2, "exp": "m=18。", "id": 322}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "偏导", "q": "f=x^19 y 在(1,1)对x偏导为？", "opts": ["1", "18", "19", "20"], "a": 2, "exp": "m=19。", "id": 323}, {"ch": 1, "type": "judge", "lv": 1, "hot": 0, "kp": "向量", "q": "零向量与任意向量的点积为 0。", "opts": ["正确", "错误"], "a": 0, "exp": "零向量点积恒 0。", "id": 324}, {"ch": 3, "type": "judge", "lv": 1, "hot": 0, "kp": "二重积分", "q": "被积函数为 0 时二重积分为 0。", "opts": ["正确", "错误"], "a": 0, "exp": "零函数积分=0。", "id": 325}, {"ch": 5, "type": "judge", "lv": 1, "hot": 0, "kp": "级数", "q": "绝对值级数收敛则原级数一定收敛（绝对收敛）。", "opts": ["正确", "错误"], "a": 0, "exp": "绝对收敛蕴含收敛。", "id": 326}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "特征根", "q": "特征方程 r²+1=0 的根为？", "opts": ["±i", "±1", "0", "2"], "a": 0, "exp": "r²=−1 得 ±i。", "id": 327}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "微分方程", "q": "y′=0 的解为？", "opts": ["常数 C", "x", "e^x", "sinx"], "a": 0, "exp": "导数为0即常数。", "id": 328}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "dy/dx=11 x 通解 x² 系数为？（保留1位小数）", "opts": ["6.5", "6.9", "5.5", "11.0"], "a": 2, "exp": "a/2=5.5。", "id": 329}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "dy/dx=12 x 通解 x² 系数为？（保留1位小数）", "opts": ["5.1", "12.0", "6.0", "7.0"], "a": 2, "exp": "a/2=6.0。", "id": 330}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "dy/dx=13 x 通解 x² 系数为？（保留1位小数）", "opts": ["6.5", "7.5", "10.4", "13.0"], "a": 0, "exp": "a/2=6.5。", "id": 331}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "dy/dx=14 x 通解 x² 系数为？（保留1位小数）", "opts": ["7.0", "3.9", "14.0", "8.0"], "a": 0, "exp": "a/2=7.0。", "id": 332}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "dy/dx=15 x 通解 x² 系数为？（保留1位小数）", "opts": ["15.0", "7.5", "13.5", "8.5"], "a": 1, "exp": "a/2=7.5。", "id": 333}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "dy/dx=16 x 通解 x² 系数为？（保留1位小数）", "opts": ["9.0", "8.0", "16.0", "10.0"], "a": 1, "exp": "a/2=8.0。", "id": 334}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "dy/dx=17 x 通解 x² 系数为？（保留1位小数）", "opts": ["9.5", "8.5", "6.4", "17.0"], "a": 1, "exp": "a/2=8.5。", "id": 335}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "dy/dx=18 x 通解 x² 系数为？（保留1位小数）", "opts": ["18.0", "10.0", "6.8", "9.0"], "a": 3, "exp": "a/2=9.0。", "id": 336}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "dy/dx=19 x 通解 x² 系数为？（保留1位小数）", "opts": ["9.5", "10.5", "19.0", "6.6"], "a": 0, "exp": "a/2=9.5。", "id": 337}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "dy/dx=20 x 通解 x² 系数为？（保留1位小数）", "opts": ["11.0", "5.5", "10.0", "20.0"], "a": 2, "exp": "a/2=10.0。", "id": 338}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=7、面积=2，积分为？", "opts": ["13", "14", "9", "15"], "a": 1, "exp": "cA=14。", "id": 339}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=7、面积=4，积分为？", "opts": ["28", "27", "11", "29"], "a": 0, "exp": "cA=28。", "id": 340}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=7、面积=6，积分为？", "opts": ["42", "13", "41", "43"], "a": 0, "exp": "cA=42。", "id": 341}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=8、面积=2，积分为？", "opts": ["15", "16", "17", "10"], "a": 1, "exp": "cA=16。", "id": 342}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=8、面积=4，积分为？", "opts": ["12", "31", "32", "33"], "a": 2, "exp": "cA=32。", "id": 343}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=8、面积=6，积分为？", "opts": ["48", "47", "14", "49"], "a": 0, "exp": "cA=48。", "id": 344}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=9、面积=2，积分为？", "opts": ["18", "17", "11", "19"], "a": 0, "exp": "cA=18。", "id": 345}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=9、面积=4，积分为？", "opts": ["37", "13", "35", "36"], "a": 3, "exp": "cA=36。", "id": 346}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=9、面积=6，积分为？", "opts": ["15", "54", "55", "53"], "a": 1, "exp": "cA=54。", "id": 347}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=10、面积=2，积分为？", "opts": ["20", "21", "19", "12"], "a": 0, "exp": "cA=20。", "id": 348}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=10、面积=4，积分为？", "opts": ["14", "40", "39", "41"], "a": 1, "exp": "cA=40。", "id": 349}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=10、面积=6，积分为？", "opts": ["59", "61", "60", "16"], "a": 2, "exp": "cA=60。", "id": 350}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "q=0.12 几何和为？（保留3位小数）", "opts": ["1.136", "2.273", "0.893", "0.880"], "a": 0, "exp": "1/(1−0.12)=1.136。", "id": 351}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "q=0.22 几何和为？（保留3位小数）", "opts": ["1.282", "0.780", "0.820", "2.564"], "a": 0, "exp": "1/(1−0.22)=1.282。", "id": 352}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "q=0.32 几何和为？（保留3位小数）", "opts": ["2.941", "0.680", "0.758", "1.471"], "a": 3, "exp": "1/(1−0.32)=1.471。", "id": 353}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "q=0.42 几何和为？（保留3位小数）", "opts": ["3.448", "1.724", "0.704", "0.580"], "a": 1, "exp": "1/(1−0.42)=1.724。", "id": 354}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "q=0.52 几何和为？（保留3位小数）", "opts": ["0.658", "0.480", "2.083", "4.167"], "a": 2, "exp": "1/(1−0.52)=2.083。", "id": 355}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "q=0.62 几何和为？（保留3位小数）", "opts": ["0.380", "0.617", "2.632", "5.263"], "a": 2, "exp": "1/(1−0.62)=2.632。", "id": 356}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "q=0.72 几何和为？（保留3位小数）", "opts": ["0.280", "0.581", "7.143", "3.571"], "a": 3, "exp": "1/(1−0.72)=3.571。", "id": 357}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "q=0.82 几何和为？（保留3位小数）", "opts": ["0.549", "11.111", "5.556", "0.180"], "a": 2, "exp": "1/(1−0.82)=5.556。", "id": 358}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "q=0.9 几何和为？（保留3位小数）", "opts": ["0.100", "10.000", "20.000", "0.526"], "a": 1, "exp": "1/(1−0.9)=10.000。", "id": 359}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "q=0.95 几何和为？（保留3位小数）", "opts": ["0.050", "20.000", "0.513", "40.000"], "a": 1, "exp": "1/(1−0.95)=20.000。", "id": 360}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "[0,8]×[0,1] ∫∫x 为？（保留2位小数）", "opts": ["8.00", "32.00", "64.00", "35.84"], "a": 1, "exp": "a²b/2=32.00。", "id": 361}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "[0,8]×[0,2] ∫∫x 为？（保留2位小数）", "opts": ["128.00", "16.00", "44.80", "64.00"], "a": 3, "exp": "a²b/2=64.00。", "id": 362}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "[0,8]×[0,3] ∫∫x 为？（保留2位小数）", "opts": ["192.00", "24.00", "67.20", "96.00"], "a": 3, "exp": "a²b/2=96.00。", "id": 363}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "[0,9]×[0,1] ∫∫x 为？（保留2位小数）", "opts": ["81.00", "72.90", "9.00", "40.50"], "a": 3, "exp": "a²b/2=40.50。", "id": 364}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "[0,9]×[0,2] ∫∫x 为？（保留2位小数）", "opts": ["18.00", "129.60", "81.00", "162.00"], "a": 2, "exp": "a²b/2=81.00。", "id": 365}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "[0,9]×[0,3] ∫∫x 为？（保留2位小数）", "opts": ["243.00", "121.50", "218.70", "27.00"], "a": 1, "exp": "a²b/2=121.50。", "id": 366}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "[0,10]×[0,1] ∫∫x 为？（保留2位小数）", "opts": ["80.00", "100.00", "10.00", "50.00"], "a": 3, "exp": "a²b/2=50.00。", "id": 367}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "[0,10]×[0,2] ∫∫x 为？（保留2位小数）", "opts": ["20.00", "100.00", "150.00", "200.00"], "a": 1, "exp": "a²b/2=100.00。", "id": 368}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "二重积分", "q": "[0,10]×[0,3] ∫∫x 为？（保留2位小数）", "opts": ["187.50", "300.00", "150.00", "30.00"], "a": 2, "exp": "a²b/2=150.00。", "id": 369}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "一阶线性", "q": "一阶线性齐次方程 y′+P(x)y=0 用什么方法？", "opts": ["分离变量/积分因子", "求导", "泰勒", "几何"], "a": 0, "exp": "齐次可分离或用积分因子。", "id": 370}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "特解", "q": "给定初始条件确定常数后得到？", "opts": ["特解", "通解", "级数", "导数"], "a": 0, "exp": "初值确定唯一特解。", "id": 371}, {"ch": 4, "type": "judge", "lv": 1, "hot": 0, "kp": "曲线积分", "q": "沿同一路径往返（方向相反）的第二类曲线积分互为相反数。", "opts": ["正确", "错误"], "a": 0, "exp": "有向积分反向变号。", "id": 372}, {"ch": 5, "type": "judge", "lv": 2, "hot": 0, "kp": "幂级数", "q": "幂级数在收敛区间内可逐项求导且收敛半径不变。", "opts": ["正确", "错误"], "a": 0, "exp": "逐项分析性质。", "id": 373}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "交错级数", "q": "交错级数满足莱布尼茨条件时？", "opts": ["收敛", "发散", "归零", "振荡"], "a": 0, "exp": "通项递减趋于0则收敛。", "id": 374}, {"ch": 7, "type": "judge", "lv": 2, "hot": 0, "kp": "线性方程", "q": "二阶齐次方程的两个线性无关解可线性组合成通解。", "opts": ["正确", "错误"], "a": 0, "exp": "解的叠加原理。", "id": 375}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "dy/dx=21 x 通解 x² 系数为？（保留1位小数）", "opts": ["21.0", "11.5", "10.5", "11.8"], "a": 2, "exp": "a/2=10.5。", "id": 376}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "dy/dx=22 x 通解 x² 系数为？（保留1位小数）", "opts": ["11.0", "12.0", "22.0", "17.6"], "a": 0, "exp": "a/2=11.0。", "id": 377}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "dy/dx=23 x 通解 x² 系数为？（保留1位小数）", "opts": ["12.5", "23.0", "8.0", "11.5"], "a": 3, "exp": "a/2=11.5。", "id": 378}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "dy/dx=24 x 通解 x² 系数为？（保留1位小数）", "opts": ["13.0", "24.0", "15.0", "12.0"], "a": 3, "exp": "a/2=12.0。", "id": 379}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "dy/dx=25 x 通解 x² 系数为？（保留1位小数）", "opts": ["10.6", "13.5", "25.0", "12.5"], "a": 3, "exp": "a/2=12.5。", "id": 380}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "dy/dx=26 x 通解 x² 系数为？（保留1位小数）", "opts": ["13.0", "14.0", "9.1", "26.0"], "a": 0, "exp": "a/2=13.0。", "id": 381}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "dy/dx=27 x 通解 x² 系数为？（保留1位小数）", "opts": ["14.5", "27.0", "10.1", "13.5"], "a": 3, "exp": "a/2=13.5。", "id": 382}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "dy/dx=28 x 通解 x² 系数为？（保留1位小数）", "opts": ["15.0", "9.8", "14.0", "28.0"], "a": 2, "exp": "a/2=14.0。", "id": 383}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "dy/dx=29 x 通解 x² 系数为？（保留1位小数）", "opts": ["15.5", "8.0", "29.0", "14.5"], "a": 3, "exp": "a/2=14.5。", "id": 384}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "可分离", "q": "dy/dx=30 x 通解 x² 系数为？（保留1位小数）", "opts": ["18.8", "16.0", "15.0", "30.0"], "a": 2, "exp": "a/2=15.0。", "id": 385}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=11、面积=3，积分为？", "opts": ["32", "34", "14", "33"], "a": 3, "exp": "cA=33。", "id": 386}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=11、面积=5，积分为？", "opts": ["56", "54", "16", "55"], "a": 3, "exp": "cA=55。", "id": 387}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=11、面积=7，积分为？", "opts": ["78", "77", "18", "76"], "a": 1, "exp": "cA=77。", "id": 388}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=12、面积=3，积分为？", "opts": ["36", "35", "15", "37"], "a": 0, "exp": "cA=36。", "id": 389}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=12、面积=5，积分为？", "opts": ["60", "17", "61", "59"], "a": 0, "exp": "cA=60。", "id": 390}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=12、面积=7，积分为？", "opts": ["19", "83", "85", "84"], "a": 3, "exp": "cA=84。", "id": 391}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=13、面积=3，积分为？", "opts": ["16", "40", "39", "38"], "a": 2, "exp": "cA=39。", "id": 392}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=13、面积=5，积分为？", "opts": ["65", "66", "18", "64"], "a": 0, "exp": "cA=65。", "id": 393}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=13、面积=7，积分为？", "opts": ["90", "92", "91", "20"], "a": 2, "exp": "cA=91。", "id": 394}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=14、面积=3，积分为？", "opts": ["17", "42", "43", "41"], "a": 1, "exp": "cA=42。", "id": 395}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=14、面积=5，积分为？", "opts": ["70", "71", "19", "69"], "a": 0, "exp": "cA=70。", "id": 396}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=14、面积=7，积分为？", "opts": ["21", "97", "99", "98"], "a": 3, "exp": "cA=98。", "id": 397}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=15、面积=3，积分为？", "opts": ["45", "44", "46", "18"], "a": 0, "exp": "cA=45。", "id": 398}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=15、面积=5，积分为？", "opts": ["74", "75", "76", "20"], "a": 1, "exp": "cA=75。", "id": 399}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "格林公式", "q": "Q_x−P_y=15、面积=7，积分为？", "opts": ["22", "104", "106", "105"], "a": 3, "exp": "cA=105。", "id": 400}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "q=0.08 几何和为？（保留3位小数）", "opts": ["2.174", "1.087", "0.920", "0.926"], "a": 1, "exp": "1/(1−0.08)=1.087。", "id": 401}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "q=0.18 几何和为？（保留3位小数）", "opts": ["2.439", "1.220", "0.820", "0.847"], "a": 1, "exp": "1/(1−0.18)=1.220。", "id": 402}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "q=0.28 几何和为？（保留3位小数）", "opts": ["0.720", "1.389", "2.778", "0.781"], "a": 1, "exp": "1/(1−0.28)=1.389。", "id": 403}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "q=0.38 几何和为？（保留3位小数）", "opts": ["3.226", "1.613", "0.620", "0.725"], "a": 1, "exp": "1/(1−0.38)=1.613。", "id": 404}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "q=0.48 几何和为？（保留3位小数）", "opts": ["0.520", "1.923", "0.676", "3.846"], "a": 1, "exp": "1/(1−0.48)=1.923。", "id": 405}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "q=0.58 几何和为？（保留3位小数）", "opts": ["2.381", "4.762", "0.633", "0.420"], "a": 0, "exp": "1/(1−0.58)=2.381。", "id": 406}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "q=0.68 几何和为？（保留3位小数）", "opts": ["6.250", "0.595", "0.320", "3.125"], "a": 3, "exp": "1/(1−0.68)=3.125。", "id": 407}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "q=0.78 几何和为？（保留3位小数）", "opts": ["4.545", "0.220", "9.091", "0.562"], "a": 0, "exp": "1/(1−0.78)=4.545。", "id": 408}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "q=0.88 几何和为？（保留3位小数）", "opts": ["8.333", "0.120", "16.667", "0.532"], "a": 0, "exp": "1/(1−0.88)=8.333。", "id": 409}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "几何级数", "q": "q=0.92 几何和为？（保留3位小数）", "opts": ["0.521", "25.000", "0.080", "12.500"], "a": 3, "exp": "1/(1−0.92)=12.500。", "id": 410}, {"ch": 6, "type": "judge", "lv": 2, "hot": 0, "kp": "线性方程", "q": "一阶线性方程的积分因子是 e 的 ∫P(x)dx 次方。", "opts": ["正确", "错误"], "a": 0, "exp": "积分因子法。", "id": 411}, {"ch": 7, "type": "judge", "lv": 1, "hot": 0, "kp": "特征根", "q": "二阶齐次方程特征根只与系数 p、q 有关。", "opts": ["正确", "错误"], "a": 0, "exp": "特征方程由系数决定。", "id": 412}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "高斯", "q": "高斯公式中用到的向量场概念是？", "opts": ["散度", "梯度", "旋度", "曲率"], "a": 0, "exp": "高斯=散度定理。", "id": 413}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "斯托克斯", "q": "斯托克斯公式中用到的是？", "opts": ["旋度", "散度", "梯度", "方向导数"], "a": 0, "exp": "斯托克斯=旋度。", "id": 414}];
+
+/* ============ 通用复习系统引擎（数据驱动，COURSE + BANK_FULL） ============ */
+(function(){
+"use strict";
+/* 应用课程主题色（覆盖 CSS 变量） */
+if(COURSE.theme){var _r=document.documentElement;Object.keys(COURSE.theme).forEach(function(k){_r.style.setProperty(k,COURSE.theme[k]);});}
+var BANK = BANK_FULL;
+var CH_META = COURSE.chapters;
+var CH_N = CH_META.length;
+var P = "sys_" + COURSE.key + "_";
+var KEYS={done:P+"done",wrong:P+"wrong",stat:P+"stat",plan:P+"plan",examdate:P+"examdate"};
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v));}
+function $(s,ctx){return (ctx||document).querySelector(s);}
+function $$(s,ctx){return Array.prototype.slice.call((ctx||document).querySelectorAll(s));}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function stars(n){var s="";for(var i=0;i<3;i++){s+= i<n ? "★" : "☆";}return s;}
+function chName(id){var m=CH_META.filter(function(x){return x.id===id;})[0];return m?m.name:"";}
+function pad(n){return n<10?"0"+n:""+n;}
+
+/* 折叠（事件委托） */
+document.addEventListener("click",function(e){
+ var head=e.target.closest(".acc-head");
+ if(!head)return;
+ var acc=head.parentElement;
+ if(acc&&acc.classList.contains("acc"))acc.classList.toggle("open");
+});
+/* 单图动态/静态 */
+var figBtns=$$(".fig-switch");
+figBtns.forEach(function(btn){
+ btn.addEventListener("click",function(e){
+  e.stopPropagation();
+  var fig=btn.closest(".figure");if(!fig)return;
+  var f=fig.classList.toggle("frozen");
+  btn.textContent=f?"切换动态":"切换静态";
+ });
+});
+/* 章节完成按钮 */
+function isDone(id){return load(KEYS.done,[]).indexOf(id)>=0;}
+function toggleDone(id){var d=load(KEYS.done,[]);var i=d.indexOf(id);if(i>=0)d.splice(i,1);else d.push(id);save(KEYS.done,d);}
+$$("main .chapter").forEach(function(ch){
+ var id=Number(ch.id.replace("ch",""));
+ var inner=$(".ch-body .inner",ch);if(!inner)return;
+ var box=document.createElement("div");box.style.cssText="margin-top:18px;text-align:right";
+ var btn=document.createElement("button");btn.type="button";btn.className="mini-btn";
+ function paint(){btn.textContent=isDone(id)?"✓ 已掌握（取消标记）":"标记本章已掌握";}
+ btn.addEventListener("click",function(){toggleDone(id);paint();if(route()==="home")renderHome();});
+ box.appendChild(btn);inner.appendChild(box);paint();
+});
+
+/* 路由 */
+function route(){return location.hash.replace("#/","")||"home";}
+function showView(name){
+ $$(".view").forEach(function(v){v.classList.remove("active");});
+ var el=$("#view-"+name);if(el)el.classList.add("active");
+ $$("#navLinks a").forEach(function(a){a.classList.toggle("active",a.getAttribute("data-route")===name);});
+ window.scrollTo(0,0);
+ if(name==="home")renderHome();
+ if(name==="quiz")initQuiz();
+ if(name==="wrong")renderWrong();
+ if(name==="plan")renderPlan();
+ if(name==="exam")resetExam();
+}
+window.addEventListener("hashchange",function(){showView(route());});
+
+/* 首页 */
+function todayStr(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function daysBetween(a,b){return Math.round((new Date(b)-new Date(a))/86400000);}
+function renderHome(){
+ var done=load(KEYS.done,[]),wrong=load(KEYS.wrong,[]),stat=load(KEYS.stat,{total:0,correct:0});
+ $("#homeChDone").textContent=done.length+"/"+CH_N;
+ $("#homeBank").textContent=BANK.length;
+ $("#homeRate").textContent=stat.total?Math.round(stat.correct/stat.total*100)+"%":"--";
+ $("#homeWrong").textContent=wrong.length;
+ var pct=Math.round(done.length/CH_N*100);
+ $("#homePct").textContent=pct+"%";$("#homeBar").style.width=pct+"%";
+ var dstr=load(KEYS.examdate,null);
+ if(dstr)$("#examDateInput").value=dstr;
+ $("#cdNum").textContent=dstr?daysBetween(todayStr(),dstr):"--";
+ var chips=$("#homeChips");chips.innerHTML="";
+ CH_META.forEach(function(m){
+  var a=document.createElement("a");
+  a.className="chip-card"+(isDone(m.id)?" done":"");a.href="#/study";
+  a.innerHTML='<div class="cc-no">第'+m.id+"章"+'</div><div class="cc-name">'+esc(m.name)+'</div><div class="cc-meta">题库 '+BANK.filter(function(q){return q.ch===m.id;}).length+' 题</div>';
+  chips.appendChild(a);
+ });
+}
+$("#saveExamDate").addEventListener("click",function(){var v=$("#examDateInput").value;if(v){save(KEYS.examdate,v);renderHome();}});
+
+/* 在线测试 */
+var quizState={list:[],picked:{}};
+function initQuiz(){
+ var sel=$("#fCh");
+ if(sel.options.length===1){CH_META.forEach(function(m){var o=document.createElement("option");o.value=m.id;o.textContent="第"+m.id+"章";sel.appendChild(o);});}
+ $("#quizBanner").classList.remove("show");$("#quizRetry").style.display="none";
+ $("#quizMount").innerHTML='<div class="empty-state"><div class="es-icon">📝</div>选择章节与难度后点击“开始练习”</div>';
+ $("#quizSummary").textContent="共 "+BANK.length+" 题可选";
+}
+function filterBank(){
+ var c=Number($("#fCh").value),t=$("#fType").value,l=Number($("#fLevel").value);
+ if(t==="0")t="";
+ return BANK.filter(function(q){return (!c||q.ch===c)&&(!t||q.type===t)&&(!l||q.lv===l);});
+}
+$("#quizStart").addEventListener("click",function(){
+ var list=filterBank();
+ if(!list.length){$("#quizMount").innerHTML='<div class="empty-state">该条件下暂无题目</div>';return;}
+ quizState={list:list.slice(),picked:{}};
+ $("#quizBanner").classList.remove("show");$("#quizRetry").style.display="inline-block";
+ renderQuizList();
+});
+$("#quizRetry").addEventListener("click",function(){quizState.picked={};$("#quizBanner").classList.remove("show");renderQuizList();});
+function renderQuizList(){
+ var mount=$("#quizMount");mount.innerHTML="";var an=0;
+ quizState.list.forEach(function(q,i){mount.appendChild(buildQCard(q,i,"practice"));if(quizState.picked[q.id]!=null)an++;});
+ $("#quizSummary").textContent="已答 "+an+" / "+quizState.list.length+" 题";
+}
+function buildQCard(q,idx,mode){
+ var card=document.createElement("div");card.className="q-card";card.setAttribute("data-qid",q.id);
+ var tn=q.type==="judge"?"判断题":"选择题";
+ var head='<div class="q-head"><span class="q-index">'+(idx+1)+'.</span><div class="q-text">'+esc(q.q)+'</div>'+
+  '<div class="q-badges"><span class="tag know">第'+q.ch+"章</span><span class=\"stars\">"+stars(q.lv)+'</span><span class="tag '+(q.hot?"hot":"know")+'">'+(q.hot?"高频":"")+tn+'</span></div></div>';
+ var opts='<div class="opt-list">';
+ q.opts.forEach(function(op,oi){opts+='<div class="opt" data-oi="'+oi+'"><span class="opt-key">'+(q.type==="judge"?(oi===0?"√":"×"):String.fromCharCode(65+oi))+'</span><span>'+esc(op)+'</span></div>';});
+ opts+='</div><div class="q-exp"><span class="qe-t">解析</span>'+esc(q.exp)+'</div>';
+ card.innerHTML=head+opts;
+ $$(".opt",card).forEach(function(opt){opt.addEventListener("click",function(){
+  if(mode==="practice")answerPractice(q,card,Number(opt.getAttribute("data-oi")));
+  else pickExam(q,card,Number(opt.getAttribute("data-oi")));});});
+ if(quizState.picked[q.id]!=null&&mode==="exam")$$(".opt",card)[quizState.picked[q.id]].classList.add("selected");
+ return card;
+}
+function answerPractice(q,card,oi){
+ if(quizState.picked[q.id]!=null)return;
+ quizState.picked[q.id]=oi;
+ var opts=$$(".opt",card),correct=oi===q.a;
+ opts.forEach(function(o,i){o.classList.add("disabled");if(i===q.a)o.classList.add("correct");});
+ if(!correct)opts[oi].classList.add("wrong");
+ $(".q-exp",card).classList.add("show");
+ var st=load(KEYS.stat,{total:0,correct:0});st.total++;if(correct)st.correct++;save(KEYS.stat,st);
+ if(!correct)addWrong(q.id,oi);else removeWrong(q.id);
+ renderQuizSummary();
+ if(allAnswered())showQuizBanner();
+}
+function renderQuizSummary(){var an=quizState.list.filter(function(q){return quizState.picked[q.id]!=null;}).length;$("#quizSummary").textContent="已答 "+an+" / "+quizState.list.length+" 题";}
+function allAnswered(){return quizState.list.every(function(q){return quizState.picked[q.id]!=null;});}
+function showQuizBanner(){
+ var c=quizState.list.filter(function(q){return quizState.picked[q.id]===q.a;}).length,t=quizState.list.length,sc=Math.round(c/t*100);
+ var b=$("#quizBanner");b.className="result-banner show "+(sc>=80?"good":sc>=60?"mid":"low");
+ $("#rbScore").textContent=sc+" 分";$("#rbText").textContent="答对 "+c+" / "+t+" 题，错题已自动收录";
+}
+
+/* 错题 */
+function addWrong(id,picked){var w=load(KEYS.wrong,[]);var ex=w.filter(function(x){return x.id===id;})[0];if(ex)ex.picked=picked;else w.push({id:id,picked:picked});save(KEYS.wrong,w);}
+function removeWrong(id){save(KEYS.wrong,load(KEYS.wrong,[]).filter(function(x){return x.id!==id;}));}
+function renderWrong(){
+ var w=load(KEYS.wrong,[]),mount=$("#wrongMount");mount.innerHTML="";
+ $("#wrongSummary").textContent=w.length?"共 "+w.length+" 道错题":"暂无错题";
+ if(!w.length){mount.innerHTML='<div class="empty-state"><div class="es-icon">🎉</div>还没有错题，去在线测试练一练</div>';return;}
+ w.forEach(function(item){
+  var q=BANK.filter(function(x){return x.id===item.id;})[0];if(!q)return;
+  var d=document.createElement("div");d.className="wrong-item";
+  var opts='<div class="opt-list">';
+  q.opts.forEach(function(op,oi){var cls="opt disabled";if(oi===q.a)cls+=" correct";if(oi===item.picked&&oi!==q.a)cls+=" wrong";opts+='<div class="'+cls+'"><span class="opt-key">'+String.fromCharCode(65+oi)+'</span><span>'+esc(op)+'</span></div>';});
+ opts+='</div><div class="q-exp show"><span class="qe-t">解析</span>'+esc(q.exp)+'</div>';
+ d.innerHTML='<div class="wi-meta">第'+q.ch+"章 · "+esc(chName(q.ch))+" · "+stars(q.lv)+'</div><div class="q-text" style="margin-bottom:6px">'+esc(q.q)+'</div>'+opts+'<div class="q-actions"><button class="mini-btn" data-rm="'+q.id+'" type="button">移除该题</button></div>';
+ mount.appendChild(d);
+ });
+ $$("[data-rm]",mount).forEach(function(b){b.addEventListener("click",function(){removeWrong(Number(b.getAttribute("data-rm")));renderWrong();});});
+}
+$("#wrongClear").addEventListener("click",function(){if(load(KEYS.wrong,[]).length){save(KEYS.wrong,[]);renderWrong();}});
+
+/* 模拟考试 */
+var examState={list:[],picked:{},timer:null,left:COURSE.examMinutes*60};
+function resetExam(){clearInterval(examState.timer);$("#examSetup").style.display="block";$("#examPanel").style.display="none";$("#examBack").style.display="none";$("#examBanner").classList.remove("show");}
+$$(".exam-mode").forEach(function(m){m.addEventListener("click",function(){startExam(m.getAttribute("data-mode"));});});
+function pickPool(mode){
+ if(mode==="basic")return BANK.filter(function(q){return q.lv<=2;});
+ if(mode==="advanced")return BANK.filter(function(q){return q.lv>=2;});
+ return BANK.filter(function(q){return q.hot;});
+}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function startExam(mode){
+ var pool=shuffle(pickPool(mode).slice());
+ if(pool.length<COURSE.examCount)pool=shuffle(BANK.slice());
+ examState={list:pool.slice(0,COURSE.examCount),picked:{},timer:null,left:COURSE.examMinutes*60};
+ $("#examSetup").style.display="none";$("#examPanel").style.display="block";$("#examBack").style.display="none";$("#examBanner").classList.remove("show");
+ $("#examInfo").textContent={basic:"基础模拟卷",advanced:"进阶模拟卷",keynote:"考前押重点卷"}[mode]+" · 共 "+COURSE.examCount+" 题";
+ var mount=$("#examMount");mount.innerHTML="";
+ examState.list.forEach(function(q,i){mount.appendChild(buildQCard(q,i,"exam"));});
+ examState.timer=setInterval(tick,1000);updateTimerText();
+}
+function tick(){examState.left--;updateTimerText();if(examState.left<=0){clearInterval(examState.timer);submitExam();}}
+function updateTimerText(){$("#examTimer").textContent=pad(Math.floor(examState.left/60))+":"+pad(examState.left%60);}
+function pickExam(q,card,oi){examState.picked[q.id]=oi;$$(".opt",card).forEach(function(o,i){o.classList.toggle("selected",i===oi);});}
+$("#examSubmit").addEventListener("click",function(){clearInterval(examState.timer);submitExam();});
+function submitExam(){
+ var mount=$("#examMount"),c=0;
+ examState.list.forEach(function(q){
+  var card=$('.q-card[data-qid="'+q.id+'"]',mount),picked=examState.picked[q.id],opts=$$(".opt",card);
+  opts.forEach(function(o,i){o.classList.add("disabled");o.classList.remove("selected");if(i===q.a)o.classList.add("correct");});
+  if(picked===q.a)c++;else{if(picked!=null)opts[picked].classList.add("wrong");addWrong(q.id,picked);}
+  $(".q-exp",card).classList.add("show");
+ });
+ var sc=Math.round(c/COURSE.examCount*100);
+ var b=$("#examBanner");b.className="result-banner show "+(sc>=80?"good":sc>=60?"mid":"low");
+ $("#examScore").textContent=sc+" 分";$("#examText").textContent="答对 "+c+" / "+COURSE.examCount+" 题，错题已收录";
+ $("#examBack").style.display="inline-block";
+}
+$("#examBack").addEventListener("click",resetExam);
+
+/* 学习计划 */
+function renderPlan(){
+ var done=load(KEYS.plan,{}),mount=$("#planMount");mount.innerHTML="";var total=0,fin=0;
+ COURSE.plan.forEach(function(d,di){
+  var box=document.createElement("div");box.className="plan-day";var html="<h4>"+esc(d.day)+"</h4>";
+  d.tasks.forEach(function(t,ti){total++;var key=di+"_"+ti,on=done[key];if(on)fin++;
+   html+='<label class="plan-task'+(on?" done":"")+'"><input type="checkbox" '+(on?"checked":"")+' data-k="'+key+'"><span>'+esc(t)+'</span></label>';});
+  box.innerHTML=html;mount.appendChild(box);
+ });
+ $$("input[type=checkbox]",mount).forEach(function(cb){cb.addEventListener("change",function(){
+  var d=load(KEYS.plan,{});if(cb.checked)d[cb.getAttribute("data-k")]=1;else delete d[cb.getAttribute("data-k")];
+  save(KEYS.plan,d);renderPlan();});});
+ var pct=total?Math.round(fin/total*100):0;
+ $("#planPct").textContent=pct+"%";$("#planBar").style.width=pct+"%";
+}
+
+/* 速记 tab */
+$$("#sprintTabs .tab-btn").forEach(function(b){b.addEventListener("click",function(){
+ $$("#sprintTabs .tab-btn").forEach(function(x){x.classList.remove("active");});
+ $$(".tab-pane").forEach(function(x){x.classList.remove("active");});
+ b.classList.add("active");$("#"+b.getAttribute("data-tab")).classList.add("active");});});
+
+showView(route());
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大学课程复习中心 · 期末复习系统</title>
+<meta name="description" content="大学工科课程期末复习系统：7 门课程、50 个章节、3140 道题，含章节学习、在线测试、模拟考试、错题本与速记专区。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e7490'/%3E%3Cpath d='M9 11h6v10H9zM17 11h6v10h-6z' fill='none' stroke='%23a5f3fc' stroke-width='2'/%3E%3Ccircle cx='12' cy='16' r='2' fill='%23fbbf24'/%3E%3Ccircle cx='20' cy='16' r='2' fill='none' stroke='%23a5f3fc' stroke-width='1.6'/%3E%3C/svg%3E">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#0e7490; --primary-d:#155e75; --cyan:#0891b2; --cyan-l:#22d3ee;
+  --pale:#ecfeff; --bg:#f4fbfd; --white:#fff;
+  --ink:#0f2a33; --ink-2:#335663; --line:#cfeaf2;
+  --font-title:"STZhongsong","华文中宋","SimSun",serif;
+  --font-body:"STFangsong","华文仿宋","FangSong",serif;
+  --font-kai:"KaiTi","楷体",serif;
+  --nav-h:60px;
+  --shadow:0 10px 30px rgba(14,116,144,.10);
+  --shadow-s:0 4px 14px rgba(14,116,144,.08);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);color:var(--ink);background:var(--bg);padding-top:var(--nav-h);
+  background-image:radial-gradient(circle at 12% 8%,rgba(34,211,238,.10),transparent 42%),
+                   radial-gradient(circle at 88% 4%,rgba(8,145,178,.09),transparent 40%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---- 顶部导航 ---- */
+.topnav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:500;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 20px;gap:6px;
+  box-shadow:0 2px 12px rgba(14,116,144,.06)}
+.brand{font-family:var(--font-title);font-size:18px;color:var(--primary-d);letter-spacing:.06em;
+  display:flex;align-items:center;gap:9px;margin-right:14px;white-space:nowrap}
+.logo{width:26px;height:26px;border-radius:7px;background:linear-gradient(150deg,var(--primary),var(--cyan));
+  display:grid;place-items:center;color:#fff;font-size:14px}
+.nav-links{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{font-family:var(--font-kai);font-size:15px;color:var(--ink-2);text-decoration:none;
+  padding:8px 14px;border-radius:10px;white-space:nowrap;transition:all .2s}
+.nav-links a:hover{background:var(--pale);color:var(--primary)}
+.nav-links a.active{background:linear-gradient(150deg,var(--primary),var(--cyan));color:#fff}
+
+/* ---- 页面容器 ---- */
+.wrap{max-width:1080px;margin:0 auto;padding:26px 22px 60px}
+
+/* ---- 首屏 ---- */
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:42px 38px;color:#e6fbff;
+  background:linear-gradient(150deg,#083344,#0e5066 58%,var(--primary));box-shadow:var(--shadow)}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,rgba(34,211,238,.30),transparent 68%);pointer-events:none}
+.hero h1{font-family:var(--font-title);font-size:32px;letter-spacing:.06em;font-weight:normal}
+.hero .sub{margin-top:12px;font-size:15px;line-height:1.9;color:rgba(230,251,255,.86);max-width:640px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:38px;margin-top:28px;position:relative;z-index:1}
+.hs .n{font-family:var(--font-title);font-size:26px;color:#a5f3fc;line-height:1.2}
+.hs .l{font-family:var(--font-kai);font-size:12.5px;color:rgba(230,251,255,.72);margin-top:4px;letter-spacing:.08em}
+
+/* ---- 区块标题 ---- */
+.section-title{font-family:var(--font-title);font-size:20px;color:var(--primary-d);
+  margin:34px 0 16px;display:flex;align-items:center;gap:10px;letter-spacing:.05em}
+.section-title::before{content:"";width:4px;height:18px;border-radius:2px;
+  background:linear-gradient(180deg,var(--cyan-l),var(--primary))}
+
+/* ---- 课程卡片 ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;gap:11px;background:#fff;
+  border:1px solid var(--line);border-radius:16px;padding:22px 20px 18px;text-decoration:none;
+  color:inherit;box-shadow:var(--shadow-s);overflow:hidden;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;
+  background:linear-gradient(90deg,var(--c),var(--c2))}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--c2)}
+.card-head{display:flex;align-items:center;gap:10px}
+.badge{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;
+  font-family:var(--font-title);font-size:20px;line-height:1;
+  background:linear-gradient(150deg,var(--c),var(--c2));box-shadow:0 6px 14px rgba(14,116,144,.18)}
+.tag{margin-left:auto;font-family:var(--font-kai);font-size:12.5px;color:var(--ink-2);
+  background:var(--pale);border:1px solid var(--line);border-radius:20px;padding:4px 10px;white-space:nowrap}
+.pin{margin-left:auto;font-family:var(--font-kai);font-size:12.5px;color:#fff;
+  background:linear-gradient(150deg,var(--c),var(--c2));border-radius:20px;padding:4px 10px;white-space:nowrap;
+  letter-spacing:.06em}
+.name{font-family:var(--font-title);font-size:19px;color:var(--ink);letter-spacing:.04em;font-weight:normal}
+.desc{font-size:13.5px;line-height:1.78;color:var(--ink-2);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.foot{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;
+  font-family:var(--font-kai);font-size:14px;color:var(--c);letter-spacing:.04em}
+.arrow{transition:transform .2s ease}
+.card:hover .arrow{transform:translateX(5px)}
+.card.main{grid-column:span 2}
+.card.main .desc{-webkit-line-clamp:2}
+
+/* ---- 说明 ---- */
+.note{margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:20px 22px;box-shadow:var(--shadow-s)}
+.note h4{font-family:var(--font-title);font-size:16px;color:var(--primary-d);
+  font-weight:normal;letter-spacing:.05em;margin-bottom:10px}
+.note ul{list-style:none;display:grid;gap:8px}
+.note li{font-size:13.5px;line-height:1.8;color:var(--ink-2);padding-left:16px;position:relative}
+.note li::before{content:"·";position:absolute;left:4px;color:var(--cyan);font-weight:bold}
+.footer{margin-top:34px;text-align:center;font-family:var(--font-kai);font-size:12.5px;
+  color:#7d9aa4;letter-spacing:.08em}
+
+@media (max-width:760px){
+  .wrap{padding:20px 14px 50px}
+  .hero{padding:30px 22px}
+  .hero h1{font-size:24px}
+  .hero .sub{font-size:14px}
+  .hero-stats{gap:26px;margin-top:22px}
+  .hs .n{font-size:22px}
+  .topnav{padding:0 12px}
+  .brand{margin-right:8px;font-size:16px}
+  .nav-links a{padding:7px 10px;font-size:14px}
+  .card.main{grid-column:span 1}
+}
+@media (prefers-reduced-motion:reduce){
+  .card,.arrow{transition:none}
+  .card:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand"><span class="logo">学</span>大学课程复习中心</div>
+  <div class="nav-links" id="navLinks">
+    <a href="./" class="active">课程总览</a>
+    <a href="../">模拟电子技术</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>期末复习系统 · 课程中心</h1>
+    <p class="sub">把课本体系拆成章节、题库与模拟卷，按「理解概念 → 掌握方法 → 学会解题 → 发现错误 → 综合训练 → 考前复习」的路径走一遍。</p>
+    <div class="hero-stats">
+      <div class="hs"><div class="n">7</div><div class="l">门课程</div></div>
+      <div class="hs"><div class="n">50</div><div class="l">个章节</div></div>
+      <div class="hs"><div class="n">3140</div><div class="l">道题库</div></div>
+      <div class="hs"><div class="n">7</div><div class="l">天复习计划</div></div>
+    </div>
+  </div>
+
+  <div class="section-title">全部课程</div>
+  <div class="grid">
+      <a class="card main" href="../" style="--c:#0e7490;--c2:#22d3ee">
+        <div class="card-head">
+          <span class="badge">模</span>
+          <span class="pin">主站</span>
+        </div>
+        <h3 class="name">模拟电子技术</h3>
+        <p class="desc">以童诗白《模拟电子技术基础》体系为蓝本，覆盖半导体器件、基本放大电路、多级放大与频率响应、集成运放、反馈放大电路、信号运算与处理、波形发生以及直流电源。</p>
+        <div class="foot"><span>进入复习</span><span class="arrow">→</span></div>
+      </a>
+      <a class="card" href="../calculus-1/" style="--c:#b45309;--c2:#d97706">
+        <div class="card-head">
+          <span class="badge">上</span>
+          <span class="tag">7 章 · 408 题</span>
+        </div>
+        <h3 class="name">高等数学上</h3>
+        <p class="desc">以同济大学《高等数学》上册为蓝本，覆盖函数与极限、连续与导数、求导法则与微分、中值定理与导数应用、不定积分、定积分以及定积分应用与反常积分。按“理解概念 → 掌握方法 → 学会解题 → 发现错误 → 综合训练 → 考前复习”的路径，把极限、求导、积分三大运算转化为解题与应考能力。</p>
+        <div class="foot"><span>进入复习</span><span class="arrow">→</span></div>
+      </a>
+      <a class="card" href="../calculus-2/" style="--c:#155e75;--c2:#0891b2">
+        <div class="card-head">
+          <span class="badge">下</span>
+          <span class="tag">7 章 · 414 题</span>
+        </div>
+        <h3 class="name">高等数学下</h3>
+        <p class="desc">以同济大学《高等数学》下册为蓝本，覆盖空间解析几何与向量代数、多元函数微分、重积分、曲线曲面积分、无穷级数以及一阶与高阶微分方程。按“理解概念 → 掌握方法 → 学会解题 → 发现错误 → 综合训练 → 考前复习”的路径，把多元微积分、级数与微分方程转化为解题与应考能力。</p>
+        <div class="foot"><span>进入复习</span><span class="arrow">→</span></div>
+      </a>
+      <a class="card" href="../complex-analysis/" style="--c:#0f766e;--c2:#14b8a6">
+        <div class="card-head">
+          <span class="badge">复</span>
+          <span class="tag">7 章 · 413 题</span>
+        </div>
+        <h3 class="name">复变函数</h3>
+        <p class="desc">以西安交通大学《复变函数》体系为蓝本，覆盖复数与复变函数、解析函数与柯西-黎曼方程、初等函数、复积分、级数、留数与共形映射。按“理解概念 → 掌握方法 → 学会解题 → 发现错误 → 综合训练 → 考前复习”的路径，把复分析的理论与计算转化为解题与应考能力。</p>
+        <div class="foot"><span>进入复习</span><span class="arrow">→</span></div>
+      </a>
+      <a class="card" href="../probability/" style="--c:#be185d;--c2:#db2777">
+        <div class="card-head">
+          <span class="badge">率</span>
+          <span class="tag">7 章 · 431 题</span>
+        </div>
+        <h3 class="name">概率论</h3>
+        <p class="desc">以浙江大学《概率论与数理统计》概率论部分为蓝本，覆盖随机事件与概率、条件概率与独立性、一维离散/连续随机变量、多维随机变量、数字特征以及大数定律与中心极限定理。按“理解概念 → 掌握方法 → 学会解题 → 发现错误 → 综合训练 → 考前复习”的路径，把概率模型与计算转化为解题与应考能力。</p>
+        <div class="foot"><span>进入复习</span><span class="arrow">→</span></div>
+      </a>
+      <a class="card" href="../circuit-analysis/" style="--c:#1d4ed8;--c2:#2563eb">
+        <div class="card-head">
+          <span class="badge">路</span>
+          <span class="tag">7 章 · 451 题</span>
+        </div>
+        <h3 class="name">电路分析基础</h3>
+        <p class="desc">以邱关源《电路》体系为蓝本，覆盖电路基本定律、等效变换、一般分析方法、电路定理、一阶暂态与正弦稳态。按“理解概念 → 掌握方法 → 学会解题 → 发现错误 → 综合训练 → 考前复习”的路径，把知识转化为解题与应考能力。</p>
+        <div class="foot"><span>进入复习</span><span class="arrow">→</span></div>
+      </a>
+      <a class="card" href="../digital-circuits/" style="--c:#4f46e5;--c2:#6366f1">
+        <div class="card-head">
+          <span class="badge">数</span>
+          <span class="tag">7 章 · 430 题</span>
+        </div>
+        <h3 class="name">数字电路</h3>
+        <p class="desc">以阎石《数字电子技术基础》体系为蓝本，覆盖数制码制、逻辑代数、门电路、组合逻辑、触发器、时序逻辑与脉冲/模数转换。按“理解概念 → 掌握方法 → 学会解题 → 发现错误 → 综合训练 → 考前复习”的路径，把逻辑分析与电路设计转化为解题与应考能力。</p>
+        <div class="foot"><span>进入复习</span><span class="arrow">→</span></div>
+      </a>
+  </div>
+
+  <div class="note">
+    <h4>使用说明</h4>
+    <ul>
+      <li>每门课都是完整的单页应用，包含章节学习、在线测试、模拟考试、错题本、速记专区与学习计划。</li>
+      <li>进度、错题、考试日期等记录保存在本机浏览器本地存储中，换设备或清理浏览器数据后不会保留。</li>
+      <li>全部页面零外部依赖，不加载任何第三方脚本或字体，弱网下也能一次打开。</li>
+    </ul>
+  </div>
+
+  <div class="footer">7 门课程 · 50 章 · 3140 题</div>
+</div>
+
+</body>
+</html>

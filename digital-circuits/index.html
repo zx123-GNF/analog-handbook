@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数字电路 · 期末复习系统</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e7490'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23a5f3fc' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%2322d3ee'/%3E%3C/svg%3E">
+<style>
+
+/* ============ 通用复习系统样式（6 门课复用，主题色由 COURSE 覆盖） ============ */
+:root{
+  --primary:#0e7490; --primary-d:#155e75; --cyan:#0891b2; --cyan-l:#22d3ee;
+  --pale:#ecfeff; --pale-2:#f0f9ff; --bg:#f4fbfd; --white:#fff;
+  --ink:#0f2a33; --ink-2:#335663; --line:#cfeaf2;
+  --t-must:#dc2626; --t-hot:#ea580c; --t-hard:#7c3aed; --t-easy:#059669; --t-know:#64748b;
+  --major:#f59e0b; --minor:#0891b2;
+  --nav-h:60px; --ok:#059669; --bad:#dc2626; --warn:#d97706;
+  --shadow:0 10px 30px rgba(14,116,144,.10); --shadow-s:0 4px 14px rgba(14,116,144,.08);
+  --font-title:"STZhongsong","华文中宋","SimSun",serif;
+  --font-body:"STFangsong","华文仿宋","FangSong",serif;
+  --font-kai:"KaiTi","楷体",serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--ink);background:var(--bg);padding-top:var(--nav-h);
+  background-image:radial-gradient(circle at 12% 8%,rgba(34,211,238,.10),transparent 42%),
+                   radial-gradient(circle at 88% 4%,rgba(14,116,144,.09),transparent 40%);
+  line-height:1.85;font-size:16px}
+::selection{background:rgba(34,211,238,.35)}
+button{font-family:inherit}
+
+/* ---- 导航 ---- */
+.topnav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:500;background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 20px;gap:6px;
+  box-shadow:0 2px 12px rgba(14,116,144,.06)}
+.topnav .brand{font-family:var(--font-title);font-size:18px;color:var(--primary-d);letter-spacing:.06em;
+  display:flex;align-items:center;gap:9px;margin-right:14px;white-space:nowrap}
+.topnav .brand .logo{width:26px;height:26px;border-radius:7px;background:linear-gradient(150deg,var(--primary),var(--cyan));
+  display:grid;place-items:center;color:#fff;font-size:14px}
+.topnav .nav-links{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
+.topnav .nav-links::-webkit-scrollbar{display:none}
+.topnav .nav-links a{font-family:var(--font-kai);font-size:15px;color:var(--ink-2);text-decoration:none;
+  padding:8px 14px;border-radius:10px;white-space:nowrap;transition:all .2s}
+.topnav .nav-links a:hover{background:var(--pale);color:var(--primary)}
+.topnav .nav-links a.active{background:linear-gradient(150deg,var(--primary),var(--cyan));color:#fff}
+
+/* ---- 视图 ---- */
+.view{display:none;animation:viewIn .35s ease}
+.view.active{display:block}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 22px 60px}
+
+/* ---- 通用折叠 ---- */
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.22,1,.36,1)}
+.acc-body>.inner{overflow:hidden;min-height:0}
+.acc.open>.acc-body{grid-template-rows:1fr}
+.chev{transition:transform .35s;flex:none}
+.acc.open>.acc-head .chev{transform:rotate(90deg)}
+
+/* ---- 章 ---- */
+.chapter{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:22px;box-shadow:var(--shadow);overflow:hidden}
+.ch-head{display:flex;align-items:center;gap:14px;padding:20px 24px;cursor:pointer;
+  background:linear-gradient(90deg,var(--primary),var(--cyan));color:#ecfeff}
+.ch-num{font-family:var(--font-title);font-size:22px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+  border-radius:10px;padding:4px 14px;letter-spacing:.08em}
+.ch-name{font-family:var(--font-title);font-size:20px;letter-spacing:.08em;flex:1}
+.ch-head .chev{stroke:#e6fbff}
+.ch-body .inner{padding:8px 18px 16px}
+
+/* ---- 小节 ---- */
+.section{border:1px solid var(--line);border-radius:12px;margin-top:12px;background:var(--pale-2)}
+.sec-head{display:flex;align-items:center;gap:10px;padding:14px 18px;cursor:pointer}
+.sec-head .bar{width:5px;height:20px;border-radius:3px;background:var(--cyan)}
+.sec-head h3{font-family:var(--font-title);font-size:17px;color:var(--primary-d);flex:1;letter-spacing:.04em}
+.sec-head .chev{stroke:var(--cyan)}
+.sec-body .inner{padding:2px 16px 14px}
+
+/* ---- 知识点 ---- */
+.kp{background:#fff;border:1px solid var(--line);border-radius:11px;margin-top:12px}
+.kp-head{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer}
+.kp-head h4{font-family:var(--font-kai);font-size:16.5px;font-weight:bold;flex:1;color:var(--ink)}
+.kp-head .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.kp-head .chev{stroke:var(--primary)}
+.kp-body .inner{padding:0 18px 18px}
+.define{font-size:15.5px;padding:10px 14px;background:var(--pale);border-left:4px solid var(--cyan);border-radius:0 8px 8px 0}
+.plain{margin-top:12px;background:#fffbeb;border:1px solid #fde68a;border-left:4px solid var(--major);border-radius:0 10px 10px 0;
+  padding:12px 16px;font-family:var(--font-kai);font-size:15.5px}
+.plain .p-t{font-family:var(--font-title);color:#b45309;display:block;margin-bottom:4px;letter-spacing:.1em}
+.key-list{margin-top:12px;padding-left:4px}
+.key-list li{list-style:none;position:relative;padding-left:20px;margin-top:7px;font-size:15px}
+.key-list li::before{content:"";position:absolute;left:2px;top:12px;width:8px;height:8px;border-radius:2px;background:var(--cyan-l);transform:rotate(45deg)}
+
+/* ---- 标签 ---- */
+.tag{display:inline-block;font-family:var(--font-kai);font-size:13px;padding:2px 11px;border-radius:12px;white-space:nowrap;border:1px solid transparent}
+.tag.must{color:var(--t-must);background:#fef2f2;border-color:#fecaca}
+.tag.hot{color:var(--t-hot);background:#fff7ed;border-color:#fed7aa}
+.tag.hard{color:var(--t-hard);background:#f5f3ff;border-color:#ddd6fe}
+.tag.easy{color:var(--t-easy);background:#ecfdf5;border-color:#a7f3d0}
+.tag.know{color:var(--t-know);background:#f8fafc;border-color:#e2e8f0}
+
+/* ---- 对比表 / 图解 ---- */
+.cmp{width:100%;border-collapse:collapse;margin-top:12px;font-size:14.5px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cmp th{background:linear-gradient(150deg,var(--primary),var(--cyan));color:#fff;padding:10px 14px;text-align:left;font-family:var(--font-title)}
+.cmp td{padding:9px 14px;border-bottom:1px solid #e6f1f5}
+.cmp tr:last-child td{border-bottom:none}
+.figure{border:1px solid var(--line);border-radius:12px;margin-top:14px;background:#fff;overflow:hidden}
+.fig-bar{display:flex;align-items:center;gap:12px;padding:11px 16px;background:var(--pale-2);border-bottom:1px solid var(--line)}
+.f-title{font-family:var(--font-title);font-size:15px;color:var(--primary-d);flex:1}
+.fig-switch{border:1px solid var(--line);background:#fff;color:var(--primary-d);border-radius:16px;padding:5px 14px;cursor:pointer;font-size:13px;font-family:var(--font-kai)}
+.fig-stage{padding:16px;display:grid;place-items:center}
+.fig-note{padding:8px 16px 14px;font-family:var(--font-kai);font-size:13.5px;color:var(--ink-2)}
+
+/* ---- 首页 ---- */
+.home-hero{background:linear-gradient(150deg,#083344,#0e5066 60%,var(--primary));border-radius:22px;padding:42px 38px;color:#e6fbff;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.home-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.35),transparent 70%)}
+.home-hero h2{font-family:var(--font-title);font-size:clamp(24px,4vw,34px);letter-spacing:.1em;position:relative;z-index:1}
+.home-hero p{font-family:var(--font-kai);margin-top:14px;color:#b9e6f2;max-width:660px;line-height:1.9;position:relative;z-index:1}
+.hero-actions{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;font-family:var(--font-kai);font-size:15px;padding:11px 22px;border-radius:24px;transition:all .22s;text-decoration:none}
+.btn-primary{background:#22d3ee;color:#06303d;font-weight:bold}
+.btn-primary:hover{background:#67e8f9;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#e6fbff;border:1px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.22)}
+.btn-line{background:#fff;color:var(--primary-d);border:1px solid var(--line);box-shadow:var(--shadow-s)}
+.btn-line:hover{border-color:var(--cyan);color:var(--cyan)}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:22px}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow-s)}
+.sc-label{font-family:var(--font-kai);color:var(--ink-2);font-size:14px}
+.sc-value{font-family:var(--font-title);font-size:30px;color:var(--primary-d);margin-top:6px}
+.sc-sub{font-size:13px;color:var(--t-know);margin-top:4px;font-family:var(--font-kai)}
+.section-title{font-family:var(--font-title);font-size:20px;color:var(--primary-d);margin:34px 0 14px;display:flex;align-items:center;gap:10px;letter-spacing:.05em}
+.section-title::before{content:"";width:6px;height:22px;border-radius:3px;background:linear-gradient(var(--primary),var(--cyan))}
+.progress-bar{height:10px;background:#e3f2f7;border-radius:6px;overflow:hidden;margin-top:10px}
+.progress-bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--cyan-l));border-radius:6px;transition:width .6s cubic-bezier(.22,1,.36,1)}
+.chip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.chip-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:all .22s;box-shadow:var(--shadow-s);text-decoration:none;color:var(--ink);display:block}
+.chip-card:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 10px 24px rgba(14,116,144,.14)}
+.cc-no{font-family:var(--font-title);color:var(--cyan);font-size:14px}
+.cc-name{font-family:var(--font-kai);font-size:16px;font-weight:bold;margin-top:5px}
+.cc-meta{font-size:12.5px;color:var(--t-know);margin-top:8px}
+.chip-card.done .cc-no::after{content:" ✓";color:var(--ok)}
+.countdown-box{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.countdown-num{font-family:var(--font-title);font-size:46px;color:var(--warn);line-height:1}
+.countdown-label{font-family:var(--font-kai);color:var(--ink-2)}
+.inline-input{border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-family:var(--font-kai);font-size:14px;background:#fff;color:var(--ink)}
+
+/* ---- 测试 ---- */
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.filter-bar select{border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-family:var(--font-kai);font-size:14px;background:#fff;cursor:pointer}
+.q-summary{font-family:var(--font-kai);color:var(--ink-2);font-size:14px;margin-left:auto}
+.q-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:16px;box-shadow:var(--shadow-s)}
+.q-head{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.q-index{font-family:var(--font-title);color:var(--primary);font-weight:bold;flex:none}
+.q-text{font-family:var(--font-kai);font-size:16.5px;font-weight:bold;flex:1;min-width:200px;line-height:1.7}
+.q-badges{display:flex;gap:6px;flex-wrap:wrap}
+.stars{color:var(--major);letter-spacing:1px;font-size:13px}
+.opt-list{margin-top:16px;display:grid;gap:10px}
+.opt{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 16px;cursor:pointer;transition:all .18s;font-family:var(--font-kai);font-size:15.5px;background:#fbfdfe}
+.opt:hover{border-color:var(--cyan);background:var(--pale)}
+.opt-key{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);flex:none;display:grid;place-items:center;font-size:13px;color:var(--ink-2)}
+.opt.selected{border-color:var(--primary);background:var(--pale)}
+.opt.selected .opt-key{background:var(--primary);color:#fff;border-color:var(--primary)}
+.opt.correct{border-color:var(--ok);background:#ecfdf5}
+.opt.correct .opt-key{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:#fef2f2}
+.opt.wrong .opt-key{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt.disabled{cursor:default;pointer-events:none}
+.q-exp{margin-top:14px;padding:14px 16px;border-radius:10px;background:#f0f9ff;border-left:4px var(--cyan) solid;font-family:var(--font-kai);font-size:14.5px;display:none;line-height:1.8}
+.q-exp.show{display:block}
+.qe-t{font-family:var(--font-title);color:var(--primary-d);display:block;margin-bottom:4px}
+.q-actions{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.mini-btn{border:1px solid var(--line);background:#fff;color:var(--primary-d);border-radius:18px;padding:7px 16px;cursor:pointer;font-family:var(--font-kai);font-size:13.5px;transition:all .2s}
+.mini-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.result-banner{border-radius:16px;padding:24px;text-align:center;margin-bottom:18px;color:#fff;display:none}
+.result-banner.show{display:block}
+.rb-score{font-family:var(--font-title);font-size:44px}
+.result-banner.good{background:linear-gradient(150deg,#059669,#10b981)}
+.result-banner.mid{background:linear-gradient(150deg,#d97706,#f59e0b)}
+.result-banner.low{background:linear-gradient(150deg,#dc2626,#ef4444)}
+
+/* ---- 考试 ---- */
+.exam-setup{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:var(--shadow-s)}
+.exam-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.exam-mode{border:1px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;transition:all .2s;background:#fbfdfe}
+.exam-mode:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.exam-mode h4{font-family:var(--font-title);color:var(--primary-d);font-size:17px}
+.exam-mode p{font-family:var(--font-kai);font-size:13.5px;color:var(--ink-2);margin-top:8px;line-height:1.7}
+.exam-bar{position:sticky;top:var(--nav-h);z-index:40;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;display:flex;align-items:center;gap:14px;margin-bottom:16px;box-shadow:var(--shadow-s)}
+.exam-timer{font-family:var(--font-title);font-size:22px;color:var(--bad);font-variant-numeric:tabular-nums}
+
+/* ---- 错题 ---- */
+.empty-state{text-align:center;padding:60px 20px;color:var(--t-know);font-family:var(--font-kai)}
+.es-icon{font-size:52px;margin-bottom:12px}
+.wrong-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:14px;box-shadow:var(--shadow-s)}
+.wi-meta{font-size:13px;color:var(--t-know);font-family:var(--font-kai);margin-bottom:8px}
+
+/* ---- 计划 ---- */
+.plan-day{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:14px;box-shadow:var(--shadow-s)}
+.plan-day.done{background:#f6fef9}
+.plan-day h4{font-family:var(--font-title);color:var(--primary-d);font-size:17px;display:flex;align-items:center;gap:10px}
+.plan-task{display:flex;gap:11px;align-items:flex-start;margin-top:11px;font-family:var(--font-kai);font-size:15px;cursor:pointer}
+.plan-task input{margin-top:5px;width:17px;height:17px;accent-color:var(--primary);flex:none}
+.plan-task.done{color:var(--t-know);text-decoration:line-through}
+
+/* ---- 速记 tab ---- */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab-btn{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:20px;padding:9px 20px;cursor:pointer;font-family:var(--font-kai);font-size:15px;transition:all .2s}
+.tab-btn.active{background:linear-gradient(150deg,var(--primary),var(--cyan));color:#fff;border-color:transparent}
+.tab-pane{display:none}.tab-pane.active{display:block}
+.err-block{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:16px;overflow:hidden;box-shadow:var(--shadow-s)}
+.eb-head{background:linear-gradient(90deg,#7f1d1d,#dc2626);color:#fff;padding:14px 22px;font-family:var(--font-title);font-size:16.5px;display:flex;align-items:center;gap:10px}
+.eb-body{padding:18px 24px}
+.err-row{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:9px 0;border-bottom:1px dashed #e2eef3;font-family:var(--font-kai);font-size:14.5px}
+.err-row:last-child{border-bottom:none}
+.er-k{color:var(--primary-d);font-family:var(--font-title);font-size:14px}
+.err-row.bad .er-k{color:var(--bad)}.err-row.good .er-k{color:var(--ok)}
+.tpl-block{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:16px;box-shadow:var(--shadow-s)}
+.tpl-block h4{font-family:var(--font-title);color:var(--primary-d);font-size:18px;margin-bottom:12px}
+.tpl-steps{counter-reset:tpl}
+.tpl-steps li{list-style:none;position:relative;padding-left:38px;margin-top:11px;font-family:var(--font-kai);font-size:15px;line-height:1.7}
+.tpl-steps li::before{counter-increment:tpl;content:counter(tpl);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--pale);border:1px solid var(--cyan);color:var(--primary);display:grid;place-items:center;font-family:var(--font-title);font-size:13px}
+.formula-tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--shadow-s);margin-bottom:18px}
+.formula-tbl th{background:linear-gradient(150deg,var(--primary),var(--cyan));color:#fff;font-family:var(--font-title);padding:12px 16px;text-align:left;font-size:15px}
+.formula-tbl td{padding:13px 16px;border-bottom:1px solid #e6f1f5;font-family:var(--font-kai);font-size:14.5px;vertical-align:top}
+.formula-tbl tr:last-child td{border-bottom:none}
+.f-eq{font-family:"Cambria Math","Times New Roman",serif;font-size:16px;color:var(--primary-d);white-space:nowrap}
+.f-cond{color:var(--warn);font-size:13.5px}
+.sprint-list{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 24px;box-shadow:var(--shadow-s);margin-bottom:16px}
+.sprint-list li{list-style:none;padding:11px 0;border-bottom:1px dashed #e2eef3;font-family:var(--font-kai);font-size:15px;line-height:1.7}
+.sprint-list li:last-child{border-bottom:none}
+.sprint-list li b{color:var(--primary-d)}
+
+/* ---- 响应式 ---- */
+@media (max-width:760px){
+  .wrap{padding:20px 14px 50px}
+  .home-hero{padding:30px 22px}
+  .q-card,.wrong-item,.tpl-block,.plan-day{padding:18px 16px}
+  .err-row{grid-template-columns:1fr;gap:4px}
+  .formula-tbl{display:block;overflow-x:auto}
+  .topnav{padding:0 12px}
+  .topnav .brand{margin-right:8px;font-size:16px}
+  .topnav .nav-links a{padding:7px 10px;font-size:14px}
+}
+
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand"><span class="logo">数电</span>数字电路复习系统</div>
+  <div class="nav-links" id="navLinks">
+    <a href="#/home" data-route="home">首页</a>
+    <a href="#/study" data-route="study">章节学习</a>
+    <a href="#/quiz" data-route="quiz">在线测试</a>
+    <a href="#/exam" data-route="exam">模拟考试</a>
+    <a href="#/wrong" data-route="wrong">错题本</a>
+    <a href="#/sprint" data-route="sprint">速记专区</a>
+    <a href="#/plan" data-route="plan">学习计划</a>
+    <a href="../courses/" style="color:#fff;background:linear-gradient(150deg,var(--primary),var(--cyan));margin-left:6px">课程中心</a>
+  </div>
+</nav>
+
+<!-- 首页 -->
+<div class="view" id="view-home">
+  <div class="wrap">
+    <div class="home-hero">
+      <h2>数字电路 · 期末复习系统</h2>
+      <p>以阎石《数字电子技术基础》体系为蓝本，覆盖数制码制、逻辑代数、门电路、组合逻辑、触发器、时序逻辑与脉冲/模数转换。按“理解概念 → 掌握方法 → 学会解题 → 发现错误 → 综合训练 → 考前复习”的路径，把逻辑分析与电路设计转化为解题与应考能力。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#/study">开始复习 →</a>
+        <a class="btn btn-ghost" href="#/quiz">知识点自测</a>
+        <a class="btn btn-ghost" href="#/exam">模拟考试</a>
+      </div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="sc-label">章节进度</div><div class="sc-value" id="homeChDone">0</div><div class="sc-sub">已完成章节</div></div>
+      <div class="stat-card"><div class="sc-label">题库规模</div><div class="sc-value" id="homeBank">0</div><div class="sc-sub">在线测试题</div></div>
+      <div class="stat-card"><div class="sc-label">测试正确率</div><div class="sc-value" id="homeRate">--</div><div class="sc-sub">累计作答</div></div>
+      <div class="stat-card"><div class="sc-label">错题本</div><div class="sc-value" id="homeWrong">0</div><div class="sc-sub">待攻克错题</div></div>
+    </div>
+    <div class="section-title">整体复习进度</div>
+    <div class="stat-card">
+      <div style="display:flex;justify-content:space-between;font-family:var(--font-kai);font-size:14px;color:var(--ink-2)"><span>章节内容掌握情况</span><span id="homePct">0%</span></div>
+      <div class="progress-bar"><i id="homeBar" style="width:0%"></i></div>
+    </div>
+    <div class="section-title">考前倒计时</div>
+    <div class="stat-card countdown-box">
+      <div class="countdown-num" id="cdNum">--</div>
+      <div class="countdown-label">天<br><span style="font-size:12.5px;color:var(--t-know)">距离考试</span></div>
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <input type="date" class="inline-input" id="examDateInput">
+        <button class="mini-btn" id="saveExamDate" type="button">保存考试日期</button>
+      </div>
+    </div>
+    <div class="section-title">知识体系 · 点击进入章节</div>
+    <div class="chip-grid" id="homeChips"></div>
+  </div>
+</div>
+
+<!-- 在线测试 -->
+<div class="view" id="view-quiz">
+  <div class="wrap">
+    <div class="section-title" style="margin-top:4px">知识点在线自测</div>
+    <div class="filter-bar">
+      <select id="fCh"><option value="0">全部章节</option></select>
+      <select id="fType"><option value="0">全部题型</option><option value="single">选择题</option><option value="judge">判断题</option></select>
+      <select id="fLevel"><option value="0">全部难度</option><option value="1">★ 基础题</option><option value="2">★★ 提高题</option><option value="3">★★★ 综合题</option></select>
+      <button class="mini-btn" id="quizStart" type="button">开始练习</button>
+      <span class="q-summary" id="quizSummary"></span>
+    </div>
+    <div class="result-banner" id="quizBanner"><div class="rb-score" id="rbScore"></div><div id="rbText" style="font-family:var(--font-kai);margin-top:6px"></div></div>
+    <div id="quizMount"></div>
+    <div style="text-align:center;margin-top:8px"><button class="btn btn-line" id="quizRetry" type="button" style="display:none">再练一遍</button></div>
+  </div>
+</div>
+
+<!-- 模拟考试 -->
+<div class="view" id="view-exam">
+  <div class="wrap">
+    <div class="section-title" style="margin-top:4px">综合模拟考试</div>
+    <div class="exam-setup" id="examSetup">
+      <p style="font-family:var(--font-kai);color:var(--ink-2)">从题库随机抽题组卷，限时作答、交卷评分。以下试卷为基于课程重点的预测性练习，不代表真实考试真题。</p>
+      <div class="exam-modes">
+        <div class="exam-mode" data-mode="basic"><h4>基础模拟卷</h4><p>覆盖核心知识，以基础与提高题为主，用于查漏补缺。</p></div>
+        <div class="exam-mode" data-mode="advanced"><h4>进阶模拟卷</h4><p>提高与综合题占比更高，强化综合计算与分析。</p></div>
+        <div class="exam-mode" data-mode="keynote"><h4>考前押重点卷</h4><p>优先抽取高频考点题，围绕必考结论集中训练。</p></div>
+      </div>
+    </div>
+    <div id="examPanel" style="display:none">
+      <div class="exam-bar">
+        <div class="exam-timer" id="examTimer">00:00</div>
+        <div style="font-family:var(--font-kai);font-size:14px;color:var(--ink-2)" id="examInfo"></div>
+        <button class="btn btn-primary" id="examSubmit" type="button" style="margin-left:auto;padding:8px 18px">交卷</button>
+      </div>
+      <div id="examMount"></div>
+      <div class="result-banner" id="examBanner"><div class="rb-score" id="examScore"></div><div id="examText" style="font-family:var(--font-kai);margin-top:6px"></div></div>
+    </div>
+    <div style="text-align:center;margin-top:14px"><button class="btn btn-line" id="examBack" type="button" style="display:none">返回选择试卷</button></div>
+  </div>
+</div>
+
+<!-- 错题本 -->
+<div class="view" id="view-wrong">
+  <div class="wrap">
+    <div class="section-title" style="margin-top:4px">我的错题本</div>
+    <div class="filter-bar">
+      <button class="mini-btn" id="wrongClear" type="button">清空错题本</button>
+      <span class="q-summary" id="wrongSummary"></span>
+    </div>
+    <div id="wrongMount"></div>
+  </div>
+</div>
+
+<!-- 学习计划 -->
+<div class="view" id="view-plan">
+  <div class="wrap">
+    <div class="section-title" style="margin-top:4px">7 天复习计划</div>
+    <div class="stat-card" style="margin-bottom:18px">
+      <div style="display:flex;justify-content:space-between;font-family:var(--font-kai);font-size:14px;color:var(--ink-2)"><span>每日任务完成情况</span><span id="planPct">0%</span></div>
+      <div class="progress-bar"><i id="planBar" style="width:0%"></i></div>
+    </div>
+    <div id="planMount"></div>
+  </div>
+</div>
+
+<!-- 速记专区 -->
+<div class="view" id="view-sprint">
+  <div class="wrap">
+    <div class="section-title" style="margin-top:4px">考前速记 · 高频易错 · 解题模板 · 公式大全</div>
+<div class="tabs" id="sprintTabs">
+  <button class="tab-btn active" data-tab="t1" type="button">考前速记</button>
+  <button class="tab-btn" data-tab="t2" type="button">高频易错</button>
+  <button class="tab-btn" data-tab="t3" type="button">解题模板</button>
+  <button class="tab-btn" data-tab="t4" type="button">公式大全</button>
+</div>
+
+<div class="tab-pane active" id="t1">
+  <ul class="sprint-list">
+    <li><b>数制转换：</b>按权展开转十进制；除基取余转 r 进制；二↔八 3 位一组、二↔十六 4 位一组。</li>
+    <li><b>补码：</b>正数三码相同，负数补码=反码+1；补码把减法变加法，机器有符号数统一用补码。</li>
+    <li><b>基本运算：</b>与 AB、或 A+B、非 A′；A+A′=1、A·A′=1 的反面 A·A′=0；德摩根 (AB)′=A′+B′。</li>
+    <li><b>卡诺图：</b>相邻 1 圈成 2^n 个，圈越大越简，无关项可灵活取 0/1 帮助化简。</li>
+    <li><b>多余输入端：</b>与/与非接高电平，或/或非接低电平；CMOS 严禁悬空，TTL 悬空等效高电平。</li>
+    <li><b>触发器：</b>D 次态 Q*=D；JK 为 Q*=JQ′+K′Q，J=K=1 翻转；T=1 翻转。</li>
+    <li><b>时序分析：</b>驱动方程→状态方程→输出方程→状态转换表/图，检查能否自启动。</li>
+    <li><b>计数器：</b>N 进制有 N 个状态，数到 N 反馈复位；同步等下一拍、异步立刻回。</li>
+    <li><b>ADC/DAC：</b>分辨率 1/(2^n−1)，采样频率 ≥ 2 倍信号最高频率，位数越多越精确。</li>
+  </ul>
+</div>
+
+<div class="tab-pane" id="t2">
+  <div class="err-block">
+    <div class="eb-head">易错点 1 · 逻辑电平与悬空</div>
+    <div class="eb-body">
+      <div class="err-row bad"><span class="er-k">错误认识</span><span>CMOS 输入端悬空当作高电平，或随意把多余端空置。</span></div>
+      <div class="err-row good"><span class="er-k">正确结论</span><span>CMOS 输入阻抗极高，悬空会感应电荷导致电平不定，必须接固定电平；仅 TTL 悬空等效高电平。</span></div>
+    </div>
+  </div>
+  <div class="err-block">
+    <div class="eb-head">易错点 2 · 德摩根与反号</div>
+    <div class="eb-body">
+      <div class="err-row bad"><span class="er-k">错误认识</span><span>把 (A+B)′ 写成 A′+B′，反号没有分配到运算符号上。</span></div>
+      <div class="err-row good"><span class="er-k">正确结论</span><span>取反要"变号又变量"：(A+B)′=A′B′、(AB)′=A′+B′。</span></div>
+      <div class="err-row"><span class="er-k">原因解释</span><span>非运算同时作用于变量和它们之间的连接关系。</span></div>
+    </div>
+  </div>
+  <div class="err-block">
+    <div class="eb-head">易错点 3 · 触发器触发时刻</div>
+    <div class="eb-body">
+      <div class="err-row bad"><span class="er-k">错误认识</span><span>把电平触发当成整个高电平期间只动作一次，忽略空翻。</span></div>
+      <div class="err-row good"><span class="er-k">正确结论</span><span>电平触发在有效电平期间随输入变化（可能空翻），边沿触发只在有效沿采样一次，按时钟沿更新。</span></div>
+    </div>
+  </div>
+  <div class="err-block">
+    <div class="eb-head">易错点 4 · 计数器反馈状态</div>
+    <div class="eb-body">
+      <div class="err-row bad"><span class="er-k">错误认识</span><span>同步、异步清零都用同一个反馈状态，导致进制数差 1。</span></div>
+      <div class="err-row good"><span class="er-k">正确结论</span><span>异步清零在状态 N 瞬间反馈（N 是过渡态），同步清零在状态 N−1 产生信号、下一拍才复位。</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="tab-pane" id="t3">
+  <div class="tpl-block">
+    <h4>模板一 · 组合逻辑设计</h4>
+    <ol class="tpl-steps">
+      <li>由文字描述确定输入、输出变量并赋值。</li>
+      <li>根据因果关系列出真值表。</li>
+      <li>由真值表写最小项表达式，用公式或卡诺图化简。</li>
+      <li>按可用门电路画出逻辑图，必要时变换为与非-与非形式。</li>
+    </ol>
+  </div>
+  <div class="tpl-block">
+    <h4>模板二 · 卡诺图化简</h4>
+    <ol class="tpl-steps">
+      <li>由真值表/最小项把 1 填入卡诺图（按格雷码排变量）。</li>
+      <li>先圈只有一种圈法的孤立 1，再圈其余相邻 1。</li>
+      <li>每圈取 2^n 格，圈到覆盖全部 1，圈数尽量少、圈尽量大。</li>
+      <li>每个圈消去变化变量、写出乘积项，相加得最简与或式。</li>
+    </ol>
+  </div>
+  <div class="tpl-block">
+    <h4>模板三 · 同步时序分析</h4>
+    <ol class="tpl-steps">
+      <li>写各触发器的驱动方程（D/JK/T 输入表达式）。</li>
+      <li>代入对应特性方程，得到次态方程（状态方程）。</li>
+      <li>写输出方程，假设初态列出完整状态转换表、画出状态图。</li>
+      <li>检查无效状态能否回到有效循环（自启动），说明计数/移位功能。</li>
+    </ol>
+  </div>
+</div>
+
+<div class="tab-pane" id="t4">
+  <table class="formula-tbl">
+    <thead><tr><th>公式 / 结论</th><th>含义</th><th>条件</th></tr></thead>
+    <tbody>
+      <tr><td class="f-eq">N=Σ k_i·r^i</td><td>按权展开（转十进制）</td><td class="f-cond">r 进制</td></tr>
+      <tr><td class="f-eq">(AB)′=A′+B′</td><td>德摩根定律</td><td class="f-cond">两变量</td></tr>
+      <tr><td class="f-eq">A+A′B=A+B</td><td>常用吸收公式</td><td class="f-cond">公式化简</td></tr>
+      <tr><td class="f-eq">Q*=D</td><td>D 触发器特性方程</td><td class="f-cond">有效沿</td></tr>
+      <tr><td class="f-eq">Q*=JQ′+K′Q</td><td>JK 触发器特性方程</td><td class="f-cond">有效沿</td></tr>
+      <tr><td class="f-eq">Q*=TQ′+T′Q</td><td>T 触发器特性方程</td><td class="f-cond">有效沿</td></tr>
+      <tr><td class="f-eq">分辨率=1/(2^n−1)</td><td>DAC/ADC 分辨能力</td><td class="f-cond">n 位</td></tr>
+    </tbody>
+  </table>
+</div>
+
+  </div>
+</div>
+
+<!-- 章节学习 -->
+<div class="view" id="view-study">
+<main>
+<!-- ===== 章节学习：数字电路 ===== -->
+<section class="chapter acc" id="ch1">
+  <div class="ch-head acc-head"><span class="ch-num">第一章</span><span class="ch-name">数制与码制</span>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ch-body acc-body"><div class="inner">
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>1.1 常用数制及其转换</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>十进制、二进制、八进制、十六进制</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">任意进制数按权展开：N=Σ k_i·r^i，r 为基数。二进制只有 0、1，逢二进一；八进制基数 8，十六进制基数 16（用 A~F 表示 10~15）。</p>
+            <ul class="key-list">
+              <li>r 进制转十进制：按权展开求和</li>
+              <li>十进制整数转 r 进制：除基取余、逆序排列</li>
+              <li>二↔八：3 位一组；二↔十六：4 位一组</li>
+            </ul>
+          </div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>1.2 二进制编码</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>原码、反码、补码与常用 BCD 码</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">正数三码相同；负数反码符号位不变、其余取反，补码=反码+1。计算机中有符号数用补码表示，可把减法化为加法。8421 BCD 码用 4 位二进制表示 1 位十进制数；格雷码相邻两码仅 1 位不同。</p>
+            <div class="plain"><span class="p-t">大白话</span>补码让机器只会做加法也能算减法；格雷码每次只变一位，能避免多位同时跳变时出错。</div>
+          </div></div>
+        </div>
+      </div></div>
+    </div>
+
+  </div></div>
+</section>
+
+<section class="chapter acc" id="ch2">
+  <div class="ch-head acc-head"><span class="ch-num">第二章</span><span class="ch-name">逻辑代数基础</span>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ch-body acc-body"><div class="inner">
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>2.1 基本逻辑运算与公式</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>三种基本运算与基本定律</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">与 Y=AB、或 Y=A+B、非 Y=A′。常量关系：A·0=0、A·1=A、A+0=A、A+1=1、A·A′=0、A+A′=1。满足交换、结合、分配律；德摩根定律：(AB)′=A′+B′，(A+B)′=A′B′。</p>
+            <ul class="key-list">
+              <li>同一律 A·A=A、A+A=A；还原律 (A′)′=A</li>
+              <li>常用公式：A+A′B=A+B、AB+A′C+BC=AB+A′C</li>
+            </ul>
+          </div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>2.2 逻辑函数化简</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>公式法与卡诺图法</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">卡诺图按格雷码排列，几何相邻即逻辑相邻。把相邻的 1 圈成 2^n 个的矩形，圈越大、圈数越少越简；每个圈对应一个乘积项，相加即最简与或式。无关项 d 可灵活取 0 或 1 以帮助化简。</p>
+            <div class="plain"><span class="p-t">大白话</span>卡诺图就是把能合并的"1"尽量圈大，圈里变化的变量消掉，剩下不变的写进乘积项。</div>
+          </div></div>
+        </div>
+      </div></div>
+    </div>
+
+  </div></div>
+</section>
+
+<section class="chapter acc" id="ch3">
+  <div class="ch-head acc-head"><span class="ch-num">第三章</span><span class="ch-name">门电路</span>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ch-body acc-body"><div class="inner">
+    <div class="kp acc">
+      <div class="kp-head acc-head"><h4>半导体开关与门电路特性</h4><span class="tags"><span class="tag know">了解</span></span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="kp-body acc-body"><div class="inner">
+        <p class="define">三极管饱和时相当于开关闭合（输出低电平），截止时相当于断开（输出高电平）。TTL 门输入悬空等效为高电平；CMOS 输入阻抗极高，多余输入端不允许悬空，应按逻辑需要接 V_DD 或地。</p>
+        <ul class="key-list">
+          <li>与门/与非门多余端：接高电平或与有用端并联</li>
+          <li>或门/或非门多余端：接低电平或与有用端并联</li>
+          <li>CMOS 功耗低、抗干扰强，注意防静电</li>
+        </ul>
+      </div></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="chapter acc" id="ch4">
+  <div class="ch-head acc-head"><span class="ch-num">第四章</span><span class="ch-name">组合逻辑电路</span>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ch-body acc-body"><div class="inner">
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>4.1 组合电路的分析与设计</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>分析与设计步骤</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">分析：由逻辑图写表达式 → 化简 → 列真值表 → 说明功能。设计：由文字描述确定输入输出 → 列真值表 → 写并化简表达式 → 画逻辑图。组合电路不含记忆元件，输出只取决于当前输入。</p>
+          </div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>4.2 常用中规模组合器件</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>编码器、译码器、数据选择器、加法器</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">编码器把信号编成代码（如 8 线-3 线），译码器把代码译成信号（3 线-8 线 74138，低有效）。数据选择器 MUX 按地址选择一路输入，8 选 1 可实现 3 变量任意逻辑函数。半加器只加本位，全加器还加低位进位。</p>
+            <div class="plain"><span class="p-t">大白话</span>译码器是"按地址点亮对应那一路"，数据选择器是"按地址把对应那一路接出来"，方向相反。</div>
+          </div></div>
+        </div>
+      </div></div>
+    </div>
+
+  </div></div>
+</section>
+
+<section class="chapter acc" id="ch5">
+  <div class="ch-head acc-head"><span class="ch-num">第五章</span><span class="ch-name">触发器</span>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ch-body acc-body"><div class="inner">
+    <div class="kp acc">
+      <div class="kp-head acc-head"><h4>RS、D、JK、T 触发器</h4><span class="tags"><span class="tag must">必考</span></span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="kp-body acc-body"><div class="inner">
+        <p class="define">D 触发器特性方程 Q*=D，次态等于 D；JK 触发器 Q*=JQ′+K′Q，J=K=1 时翻转、J=K=0 时保持；T 触发器 Q*=TQ′+T′Q，T=1 翻转。基本 RS 有约束（不允许 S=R=1）。边沿触发器只在时钟有效沿采样。</p>
+        <ul class="key-list">
+          <li>D：Q*=D（置数）；JK：功能最全，可翻转</li>
+          <li>电平触发有空翻，边沿触发抗干扰、无空翻</li>
+        </ul>
+      </div></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="chapter acc" id="ch6">
+  <div class="ch-head acc-head"><span class="ch-num">第六章</span><span class="ch-name">时序逻辑电路</span>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ch-body acc-body"><div class="inner">
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>6.1 同步时序电路的分析</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>分析步骤与状态转换</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">分析：写驱动方程（触发器输入）→ 代入特性方程得状态方程 → 写输出方程 → 列状态转换表/图 → 检查自启动、说明功能。n 个触发器最多 2^n 个状态；无效状态能在若干拍后回到有效循环称能自启动。</p>
+          </div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>6.2 寄存器与计数器</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>移位寄存器与任意进制计数器</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">N 进制计数器有 N 个状态。用同步清零/置位法改接：在状态 N（反馈清零，从 0 计起）产生复位信号；用异步清零则在状态 N 瞬间反馈，N 为短暂过渡态。常用 74161（4 位同步二进制，同步置数、异步清零）。</p>
+            <div class="plain"><span class="p-t">大白话</span>想做几进制就让它数到那个数时"一脚踢回起点"，同步是等下一拍、异步是立刻回。</div>
+          </div></div>
+        </div>
+      </div></div>
+    </div>
+
+  </div></div>
+</section>
+
+<section class="chapter acc" id="ch7">
+  <div class="ch-head acc-head"><span class="ch-num">第七章</span><span class="ch-name">脉冲波形与 A/D、D/A 转换</span>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ch-body acc-body"><div class="inner">
+    <div class="kp acc">
+      <div class="kp-head acc-head"><h4>555 定时器与 ADC/DAC</h4><span class="tags"><span class="tag know">了解</span></span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="kp-body acc-body"><div class="inner">
+        <p class="define">555 可构成单稳态触发器（输出固定脉宽）、多谐振荡器（自激产生方波）、施密特触发器（整形、有两个阈值）。DAC 把数字量转模拟量，分辨率=1/(2^n−1)；ADC 把模拟量转数字量，n 位量化有 2^n 个等级，过程为采样、保持、量化、编码。</p>
+        <ul class="key-list">
+          <li>位数 n 越多，分辨率越高、量化误差越小</li>
+          <li>采样定理：采样频率 ≥ 2 倍最高信号频率</li>
+        </ul>
+      </div></div>
+    </div>
+  </div></div>
+</section>
+
+</main>
+</div>
+
+<script>
+var COURSE={
+  key:"digital",
+  name:"数字电路",
+  brand:"数电",
+  intro:"以阎石《数字电子技术基础》体系为蓝本，覆盖数制码制、逻辑代数、门电路、组合逻辑、触发器、时序逻辑与脉冲/模数转换。按“理解概念 → 掌握方法 → 学会解题 → 发现错误 → 综合训练 → 考前复习”的路径，把逻辑分析与电路设计转化为解题与应考能力。",
+  theme:{"--primary":"#4f46e5","--primary-d":"#4338ca","--cyan":"#6366f1","--cyan-l":"#a5b4fc"},
+  examCount:20, examMinutes:40,
+  chapters:[
+    {id:1,name:"数制与码制"},
+    {id:2,name:"逻辑代数基础"},
+    {id:3,name:"门电路"},
+    {id:4,name:"组合逻辑电路"},
+    {id:5,name:"触发器"},
+    {id:6,name:"时序逻辑电路"},
+    {id:7,name:"脉冲波形与 A/D、D/A 转换"}
+  ],
+  plan:[
+    {day:"第 1 天 · 数制与码制",tasks:["掌握二/八/十/十六进制互转","理解原码反码补码","熟悉 BCD 码与格雷码","完成第 1 章自测"]},
+    {day:"第 2 天 · 逻辑代数",tasks:["掌握基本运算与公式","学会公式法化简","掌握卡诺图化简","完成第 2 章练习"]},
+    {day:"第 3 天 · 门电路",tasks:["了解二极管/三极管开关","理解 TTL 与 CMOS 特性","掌握门电路接口与多余输入端处理","完成第 3 章练习"]},
+    {day:"第 4 天 · 组合逻辑",tasks:["掌握组合电路分析与设计","学习编码器译码器","掌握数据选择器与加法器","完成第 4 章提高题"]},
+    {day:"第 5 天 · 触发器",tasks:["掌握 RS/D/JK/T 触发器","理解特性方程与状态转换","区分电平/边沿触发","完成第 5 章自测"]},
+    {day:"第 6 天 · 时序逻辑",tasks:["掌握同步时序电路分析","学习寄存器与计数器","理解任意进制计数器设计","完成第 6 章提高题"]},
+    {day:"第 7 天 · 脉冲与转换冲刺",tasks:["了解 555 与三种电路","理解 ADC/DAC 指标","完成一套模拟考试","回顾错题与速记"]}
+  ]
+};
+
+var BANK_FULL = [{"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "数制", "q": "二进制数的基数是？", "opts": ["2", "8", "10", "16"], "a": 0, "exp": "二进制只有 0、1，基数为 2。", "id": 1}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "数制", "q": "十六进制中表示 10 的符号是？", "opts": ["A", "B", "C", "F"], "a": 0, "exp": "A~F 依次表示 10~15。", "id": 2}, {"ch": 1, "type": "judge", "lv": 1, "hot": 0, "kp": "数制", "q": "二进制与十六进制转换时按 4 位一组进行。", "opts": ["正确", "错误"], "a": 0, "exp": "二↔十六 4 位一组，二↔八 3 位一组。", "id": 3}, {"ch": 1, "type": "single", "lv": 2, "hot": 1, "kp": "补码", "q": "计算机中有符号数通常采用什么表示？", "opts": ["原码", "反码", "补码", "BCD 码"], "a": 2, "exp": "补码可把减法化为加法。", "id": 4}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "格雷码", "q": "相邻两个代码只有 1 位不同的编码是？", "opts": ["8421 BCD", "格雷码", "ASCII", "余3码"], "a": 1, "exp": "格雷码相邻码仅 1 位不同。", "id": 5}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "基本运算", "q": "逻辑与运算 Y=AB，当 A=1、B=1 时 Y=？", "opts": ["0", "1", "A", "B"], "a": 1, "exp": "全 1 出 1。", "id": 6}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "基本运算", "q": "逻辑或运算 Y=A+B，只要有一个输入为 1 则 Y=？", "opts": ["0", "1", "不变", "取反"], "a": 1, "exp": "有 1 出 1。", "id": 7}, {"ch": 2, "type": "single", "lv": 2, "hot": 1, "kp": "德摩根", "q": "(AB)′ 等于？", "opts": ["A′B′", "A′+B′", "AB", "A+B"], "a": 1, "exp": "德摩根：取反变量并变号。", "id": 8}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "德摩根", "q": "(A+B)′ 等于？", "opts": ["A′B′", "A′+B′", "A+B", "AB"], "a": 0, "exp": "(A+B)′=A′B′。", "id": 9}, {"ch": 2, "type": "judge", "lv": 2, "hot": 0, "kp": "化简", "q": "逻辑变量的取值只有 0 和 1 两种，不表示大小而表示两种对立状态。", "opts": ["正确", "错误"], "a": 0, "exp": "逻辑值代表状态而非数值大小。", "id": 10}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "门电路", "q": "TTL 门电路输入端悬空等效于？", "opts": ["低电平", "高电平", "接地", "短路"], "a": 1, "exp": "TTL 悬空等效高电平。", "id": 11}, {"ch": 3, "type": "single", "lv": 2, "hot": 1, "kp": "CMOS", "q": "CMOS 门多余输入端应如何处理？", "opts": ["悬空", "接固定电平", "接大电容", "留空"], "a": 1, "exp": "CMOS 严禁悬空，须接固定电平。", "id": 12}, {"ch": 4, "type": "single", "lv": 1, "hot": 0, "kp": "组合逻辑", "q": "组合逻辑电路的输出取决于？", "opts": ["过去输入", "当前输入", "时钟", "电源"], "a": 1, "exp": "组合电路无记忆，只看当前输入。", "id": 13}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "译码器", "q": "3 线-8 线译码器有几个输出端？", "opts": ["3", "8", "16", "1"], "a": 1, "exp": "8 线对应 8 个输出。", "id": 14}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "数据选择器", "q": "8 选 1 数据选择器需要几根地址线？", "opts": ["1", "2", "3", "8"], "a": 2, "exp": "2³=8，需 3 根地址线。", "id": 15}, {"ch": 5, "type": "single", "lv": 1, "hot": 1, "kp": "触发器", "q": "D 触发器的次态 Q*=？", "opts": ["D", "D′", "Q", "0"], "a": 0, "exp": "Q*=D。", "id": 16}, {"ch": 5, "type": "single", "lv": 2, "hot": 1, "kp": "JK", "q": "JK 触发器当 J=K=1 时实现什么功能？", "opts": ["保持", "翻转", "置0", "置1"], "a": 1, "exp": "J=K=1 时翻转。", "id": 17}, {"ch": 5, "type": "judge", "lv": 2, "hot": 0, "kp": "触发", "q": "边沿触发器只在时钟有效沿时刻采样输入。", "opts": ["正确", "错误"], "a": 0, "exp": "边沿触发仅有效沿动作，无空翻。", "id": 18}, {"ch": 6, "type": "single", "lv": 1, "hot": 1, "kp": "时序", "q": "n 个触发器最多可表示多少个状态？", "opts": ["n", "2n", "2^n", "n²"], "a": 2, "exp": "n 位有 2^n 个状态。", "id": 19}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "计数器", "q": "十进制计数器有几个状态？", "opts": ["2", "8", "10", "16"], "a": 2, "exp": "模 N 计数器有 N 个状态。", "id": 20}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "自启动", "q": "无效状态能自动回到有效循环称为？", "opts": ["空翻", "自启动", "竞争", "振荡"], "a": 1, "exp": "能回到有效循环即能自启动。", "id": 21}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "555", "q": "555 定时器不能直接构成下列哪种电路？", "opts": ["单稳态", "多谐振荡", "施密特", "放大电路"], "a": 3, "exp": "555 构成脉冲/整形电路，不作放大。", "id": 22}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "ADC", "q": "ADC 的转换过程是？", "opts": ["采样保持量化编码", "只编码", "只采样", "放大滤波"], "a": 0, "exp": "ADC 依次采样、保持、量化、编码。", "id": 23}, {"ch": 7, "type": "judge", "lv": 2, "hot": 0, "kp": "采样定理", "q": "采样频率应不低于信号最高频率的 2 倍。", "opts": ["正确", "错误"], "a": 0, "exp": "奈奎斯特采样定理 f_s≥2f_max。", "id": 24}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 2 转换成二进制是？", "opts": ["10", "11", "1", "100"], "a": 0, "exp": "除2取余：2 的二进制为 10。", "id": 25}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 3 转换成二进制是？", "opts": ["11", "100", "10", "101"], "a": 0, "exp": "除2取余：3 的二进制为 11。", "id": 26}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 4 转换成二进制是？", "opts": ["100", "101", "11", "110"], "a": 0, "exp": "除2取余：4 的二进制为 100。", "id": 27}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 5 转换成二进制是？", "opts": ["101", "110", "100", "111"], "a": 0, "exp": "除2取余：5 的二进制为 101。", "id": 28}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 6 转换成二进制是？", "opts": ["110", "111", "101", "1000"], "a": 0, "exp": "除2取余：6 的二进制为 110。", "id": 29}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 7 转换成二进制是？", "opts": ["111", "1000", "110", "1001"], "a": 0, "exp": "除2取余：7 的二进制为 111。", "id": 30}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 8 转换成二进制是？", "opts": ["1000", "1001", "111", "1010"], "a": 0, "exp": "除2取余：8 的二进制为 1000。", "id": 31}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 9 转换成二进制是？", "opts": ["1001", "1010", "1000", "1011"], "a": 0, "exp": "除2取余：9 的二进制为 1001。", "id": 32}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 10 转换成二进制是？", "opts": ["1010", "1011", "1001", "1100"], "a": 0, "exp": "除2取余：10 的二进制为 1010。", "id": 33}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 11 转换成二进制是？", "opts": ["1011", "1100", "1010", "1101"], "a": 0, "exp": "除2取余：11 的二进制为 1011。", "id": 34}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 12 转换成二进制是？", "opts": ["1100", "1101", "1011", "1110"], "a": 0, "exp": "除2取余：12 的二进制为 1100。", "id": 35}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 13 转换成二进制是？", "opts": ["1101", "1110", "1100", "1111"], "a": 0, "exp": "除2取余：13 的二进制为 1101。", "id": 36}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 14 转换成二进制是？", "opts": ["1110", "1111", "1101", "10000"], "a": 0, "exp": "除2取余：14 的二进制为 1110。", "id": 37}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 15 转换成二进制是？", "opts": ["1111", "10000", "1110", "10001"], "a": 0, "exp": "除2取余：15 的二进制为 1111。", "id": 38}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 16 转换成二进制是？", "opts": ["10000", "10001", "1111", "10010"], "a": 0, "exp": "除2取余：16 的二进制为 10000。", "id": 39}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 17 转换成二进制是？", "opts": ["10001", "10010", "10000", "10011"], "a": 0, "exp": "除2取余：17 的二进制为 10001。", "id": 40}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 18 转换成二进制是？", "opts": ["10010", "10011", "10001", "10100"], "a": 0, "exp": "除2取余：18 的二进制为 10010。", "id": 41}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 19 转换成二进制是？", "opts": ["10011", "10100", "10010", "10101"], "a": 0, "exp": "除2取余：19 的二进制为 10011。", "id": 42}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 20 转换成二进制是？", "opts": ["10100", "10101", "10011", "10110"], "a": 0, "exp": "除2取余：20 的二进制为 10100。", "id": 43}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 21 转换成二进制是？", "opts": ["10101", "10110", "10100", "10111"], "a": 0, "exp": "除2取余：21 的二进制为 10101。", "id": 44}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 22 转换成二进制是？", "opts": ["10110", "10111", "10101", "11000"], "a": 0, "exp": "除2取余：22 的二进制为 10110。", "id": 45}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 23 转换成二进制是？", "opts": ["10111", "11000", "10110", "11001"], "a": 0, "exp": "除2取余：23 的二进制为 10111。", "id": 46}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 24 转换成二进制是？", "opts": ["11000", "11001", "10111", "11010"], "a": 0, "exp": "除2取余：24 的二进制为 11000。", "id": 47}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 25 转换成二进制是？", "opts": ["11001", "11010", "11000", "11011"], "a": 0, "exp": "除2取余：25 的二进制为 11001。", "id": 48}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 26 转换成二进制是？", "opts": ["11010", "11011", "11001", "11100"], "a": 0, "exp": "除2取余：26 的二进制为 11010。", "id": 49}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 27 转换成二进制是？", "opts": ["11011", "11100", "11010", "11101"], "a": 0, "exp": "除2取余：27 的二进制为 11011。", "id": 50}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 28 转换成二进制是？", "opts": ["11100", "11101", "11011", "11110"], "a": 0, "exp": "除2取余：28 的二进制为 11100。", "id": 51}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 29 转换成二进制是？", "opts": ["11101", "11110", "11100", "11111"], "a": 0, "exp": "除2取余：29 的二进制为 11101。", "id": 52}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 30 转换成二进制是？", "opts": ["11110", "11111", "11101", "100000"], "a": 0, "exp": "除2取余：30 的二进制为 11110。", "id": 53}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 31 转换成二进制是？", "opts": ["11111", "100000", "11110", "100001"], "a": 0, "exp": "除2取余：31 的二进制为 11111。", "id": 54}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 32 转换成二进制是？", "opts": ["100000", "100001", "11111", "100010"], "a": 0, "exp": "除2取余：32 的二进制为 100000。", "id": 55}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 33 转换成二进制是？", "opts": ["100001", "100010", "100000", "100011"], "a": 0, "exp": "除2取余：33 的二进制为 100001。", "id": 56}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 34 转换成二进制是？", "opts": ["100010", "100011", "100001", "100100"], "a": 0, "exp": "除2取余：34 的二进制为 100010。", "id": 57}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 35 转换成二进制是？", "opts": ["100011", "100100", "100010", "100101"], "a": 0, "exp": "除2取余：35 的二进制为 100011。", "id": 58}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 36 转换成二进制是？", "opts": ["100100", "100101", "100011", "100110"], "a": 0, "exp": "除2取余：36 的二进制为 100100。", "id": 59}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 37 转换成二进制是？", "opts": ["100101", "100110", "100100", "100111"], "a": 0, "exp": "除2取余：37 的二进制为 100101。", "id": 60}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 38 转换成二进制是？", "opts": ["100110", "100111", "100101", "101000"], "a": 0, "exp": "除2取余：38 的二进制为 100110。", "id": 61}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 39 转换成二进制是？", "opts": ["100111", "101000", "100110", "101001"], "a": 0, "exp": "除2取余：39 的二进制为 100111。", "id": 62}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 40 转换成二进制是？", "opts": ["101000", "101001", "100111", "101010"], "a": 0, "exp": "除2取余：40 的二进制为 101000。", "id": 63}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 41 转换成二进制是？", "opts": ["101001", "101010", "101000", "101011"], "a": 0, "exp": "除2取余：41 的二进制为 101001。", "id": 64}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 42 转换成二进制是？", "opts": ["101010", "101011", "101001", "101100"], "a": 0, "exp": "除2取余：42 的二进制为 101010。", "id": 65}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 43 转换成二进制是？", "opts": ["101011", "101100", "101010", "101101"], "a": 0, "exp": "除2取余：43 的二进制为 101011。", "id": 66}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 44 转换成二进制是？", "opts": ["101100", "101101", "101011", "101110"], "a": 0, "exp": "除2取余：44 的二进制为 101100。", "id": 67}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 45 转换成二进制是？", "opts": ["101101", "101110", "101100", "101111"], "a": 0, "exp": "除2取余：45 的二进制为 101101。", "id": 68}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 46 转换成二进制是？", "opts": ["101110", "101111", "101101", "110000"], "a": 0, "exp": "除2取余：46 的二进制为 101110。", "id": 69}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 47 转换成二进制是？", "opts": ["101111", "110000", "101110", "110001"], "a": 0, "exp": "除2取余：47 的二进制为 101111。", "id": 70}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 48 转换成二进制是？", "opts": ["110000", "110001", "101111", "110010"], "a": 0, "exp": "除2取余：48 的二进制为 110000。", "id": 71}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 49 转换成二进制是？", "opts": ["110001", "110010", "110000", "110011"], "a": 0, "exp": "除2取余：49 的二进制为 110001。", "id": 72}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 50 转换成二进制是？", "opts": ["110010", "110011", "110001", "110100"], "a": 0, "exp": "除2取余：50 的二进制为 110010。", "id": 73}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 51 转换成二进制是？", "opts": ["110011", "110100", "110010", "110101"], "a": 0, "exp": "除2取余：51 的二进制为 110011。", "id": 74}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 52 转换成二进制是？", "opts": ["110100", "110101", "110011", "110110"], "a": 0, "exp": "除2取余：52 的二进制为 110100。", "id": 75}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 53 转换成二进制是？", "opts": ["110101", "110110", "110100", "110111"], "a": 0, "exp": "除2取余：53 的二进制为 110101。", "id": 76}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 54 转换成二进制是？", "opts": ["110110", "110111", "110101", "111000"], "a": 0, "exp": "除2取余：54 的二进制为 110110。", "id": 77}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 55 转换成二进制是？", "opts": ["110111", "111000", "110110", "111001"], "a": 0, "exp": "除2取余：55 的二进制为 110111。", "id": 78}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 56 转换成二进制是？", "opts": ["111000", "111001", "110111", "111010"], "a": 0, "exp": "除2取余：56 的二进制为 111000。", "id": 79}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 57 转换成二进制是？", "opts": ["111001", "111010", "111000", "111011"], "a": 0, "exp": "除2取余：57 的二进制为 111001。", "id": 80}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 58 转换成二进制是？", "opts": ["111010", "111011", "111001", "111100"], "a": 0, "exp": "除2取余：58 的二进制为 111010。", "id": 81}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 59 转换成二进制是？", "opts": ["111011", "111100", "111010", "111101"], "a": 0, "exp": "除2取余：59 的二进制为 111011。", "id": 82}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 60 转换成二进制是？", "opts": ["111100", "111101", "111011", "111110"], "a": 0, "exp": "除2取余：60 的二进制为 111100。", "id": 83}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 61 转换成二进制是？", "opts": ["111101", "111110", "111100", "111111"], "a": 0, "exp": "除2取余：61 的二进制为 111101。", "id": 84}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 62 转换成二进制是？", "opts": ["111110", "111111", "111101", "1000000"], "a": 0, "exp": "除2取余：62 的二进制为 111110。", "id": 85}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "十进制整数 63 转换成二进制是？", "opts": ["111111", "1000000", "111110", "1000001"], "a": 0, "exp": "除2取余：63 的二进制为 111111。", "id": 86}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "二进制数 10 转换成十进制是？", "opts": ["4", "2", "1", "3"], "a": 1, "exp": "按权展开：10 = 2。", "id": 87}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "二进制数 11 转换成十进制是？", "opts": ["4", "6", "2", "3"], "a": 3, "exp": "按权展开：11 = 3。", "id": 88}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "二进制数 100 转换成十进制是？", "opts": ["8", "3", "5", "4"], "a": 3, "exp": "按权展开：100 = 4。", "id": 89}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "二进制数 101 转换成十进制是？", "opts": ["10", "5", "4", "6"], "a": 1, "exp": "按权展开：101 = 5。", "id": 90}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "二进制数 110 转换成十进制是？", "opts": ["6", "12", "7", "5"], "a": 0, "exp": "按权展开：110 = 6。", "id": 91}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "二进制数 111 转换成十进制是？", "opts": ["7", "8", "6", "14"], "a": 0, "exp": "按权展开：111 = 7。", "id": 92}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "二进制数 1001 转换成十进制是？", "opts": ["9", "10", "8", "18"], "a": 0, "exp": "按权展开：1001 = 9。", "id": 93}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "二进制数 1010 转换成十进制是？", "opts": ["10", "9", "11", "20"], "a": 0, "exp": "按权展开：1010 = 10。", "id": 94}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "二进制数 1011 转换成十进制是？", "opts": ["10", "22", "11", "12"], "a": 2, "exp": "按权展开：1011 = 11。", "id": 95}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "二进制数 1100 转换成十进制是？", "opts": ["12", "11", "24", "13"], "a": 0, "exp": "按权展开：1100 = 12。", "id": 96}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "二进制数 1101 转换成十进制是？", "opts": ["13", "14", "26", "12"], "a": 0, "exp": "按权展开：1101 = 13。", "id": 97}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "二进制数 1110 转换成十进制是？", "opts": ["14", "13", "15", "28"], "a": 0, "exp": "按权展开：1110 = 14。", "id": 98}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "二进制数 1111 转换成十进制是？", "opts": ["15", "14", "30", "16"], "a": 0, "exp": "按权展开：1111 = 15。", "id": 99}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "二进制数 10000 转换成十进制是？", "opts": ["32", "15", "16", "17"], "a": 2, "exp": "按权展开：10000 = 16。", "id": 100}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "二进制数 10001 转换成十进制是？", "opts": ["18", "17", "16", "34"], "a": 1, "exp": "按权展开：10001 = 17。", "id": 101}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "二进制数 10010 转换成十进制是？", "opts": ["17", "36", "19", "18"], "a": 3, "exp": "按权展开：10010 = 18。", "id": 102}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "二进制数 10100 转换成十进制是？", "opts": ["40", "20", "19", "21"], "a": 1, "exp": "按权展开：10100 = 20。", "id": 103}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "二进制数 11001 转换成十进制是？", "opts": ["26", "24", "25", "50"], "a": 2, "exp": "按权展开：11001 = 25。", "id": 104}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "二进制数 11110 转换成十进制是？", "opts": ["29", "60", "31", "30"], "a": 3, "exp": "按权展开：11110 = 30。", "id": 105}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "二进制数 100000 转换成十进制是？", "opts": ["32", "33", "64", "31"], "a": 0, "exp": "按权展开：100000 = 32。", "id": 106}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "二进制数 101010 转换成十进制是？", "opts": ["41", "42", "43", "84"], "a": 1, "exp": "按权展开：101010 = 42。", "id": 107}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "二进制数 110011 转换成十进制是？", "opts": ["50", "52", "102", "51"], "a": 3, "exp": "按权展开：110011 = 51。", "id": 108}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "二进制数 111111 转换成十进制是？", "opts": ["126", "63", "64", "62"], "a": 1, "exp": "按权展开：111111 = 63。", "id": 109}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "进制转换", "q": "十六进制数 1H 转换成十进制是？", "opts": ["4", "1", "2", "17"], "a": 1, "exp": "按权展开：1H = 1。", "id": 110}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "进制转换", "q": "十六进制数 2H 转换成十进制是？", "opts": ["2", "4", "3", "18"], "a": 0, "exp": "按权展开：2H = 2。", "id": 111}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "进制转换", "q": "十六进制数 5H 转换成十进制是？", "opts": ["10", "6", "21", "5"], "a": 3, "exp": "按权展开：5H = 5。", "id": 112}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "进制转换", "q": "十六进制数 9H 转换成十进制是？", "opts": ["9", "10", "18", "25"], "a": 0, "exp": "按权展开：9H = 9。", "id": 113}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "进制转换", "q": "十六进制数 AH 转换成十进制是？", "opts": ["10", "20", "26", "11"], "a": 0, "exp": "按权展开：AH = 10。", "id": 114}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "进制转换", "q": "十六进制数 BH 转换成十进制是？", "opts": ["12", "27", "22", "11"], "a": 3, "exp": "按权展开：BH = 11。", "id": 115}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "进制转换", "q": "十六进制数 CH 转换成十进制是？", "opts": ["12", "24", "28", "13"], "a": 0, "exp": "按权展开：CH = 12。", "id": 116}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "进制转换", "q": "十六进制数 EH 转换成十进制是？", "opts": ["14", "30", "28", "15"], "a": 0, "exp": "按权展开：EH = 14。", "id": 117}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "进制转换", "q": "十六进制数 FH 转换成十进制是？", "opts": ["31", "16", "30", "15"], "a": 3, "exp": "按权展开：FH = 15。", "id": 118}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "进制转换", "q": "十六进制数 10H 转换成十进制是？", "opts": ["16", "32", "29", "17"], "a": 0, "exp": "按权展开：10H = 16。", "id": 119}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "进制转换", "q": "十六进制数 12H 转换成十进制是？", "opts": ["34", "19", "18", "36"], "a": 2, "exp": "按权展开：12H = 18。", "id": 120}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "进制转换", "q": "十六进制数 1FH 转换成十进制是？", "opts": ["47", "62", "31", "32"], "a": 2, "exp": "按权展开：1FH = 31。", "id": 121}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "进制转换", "q": "十六进制数 20H 转换成十进制是？", "opts": ["48", "32", "33", "64"], "a": 1, "exp": "按权展开：20H = 32。", "id": 122}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "进制转换", "q": "十六进制数 2AH 转换成十进制是？", "opts": ["43", "42", "84", "58"], "a": 1, "exp": "按权展开：2AH = 42。", "id": 123}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "进制转换", "q": "十六进制数 3FH 转换成十进制是？", "opts": ["126", "64", "79", "63"], "a": 3, "exp": "按权展开：3FH = 63。", "id": 124}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "逻辑运算", "q": "A=0、B=0，求 A · B 的结果。", "opts": ["0", "1"], "a": 0, "exp": "0·0=0。", "id": 125}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "逻辑运算", "q": "A=0、B=0，求 A + B 的结果。", "opts": ["0", "1"], "a": 0, "exp": "0+0=0。", "id": 126}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "逻辑运算", "q": "A=0、B=1，求 A · B 的结果。", "opts": ["0", "1"], "a": 0, "exp": "0·1=0。", "id": 127}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "逻辑运算", "q": "A=0、B=1，求 A + B 的结果。", "opts": ["0", "1"], "a": 1, "exp": "0+1=1。", "id": 128}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "逻辑运算", "q": "A=1、B=0，求 A · B 的结果。", "opts": ["0", "1"], "a": 0, "exp": "1·0=0。", "id": 129}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "逻辑运算", "q": "A=1、B=0，求 A + B 的结果。", "opts": ["0", "1"], "a": 1, "exp": "1+0=1。", "id": 130}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "逻辑运算", "q": "A=1、B=1，求 A · B 的结果。", "opts": ["0", "1"], "a": 1, "exp": "1·1=1。", "id": 131}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "逻辑运算", "q": "A=1、B=1，求 A + B 的结果。", "opts": ["0", "1"], "a": 1, "exp": "1+1=1。", "id": 132}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "非运算", "q": "A=0，求 A′（非 A）的结果。", "opts": ["0", "1"], "a": 1, "exp": "非运算取反：0′=1。", "id": 133}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "非运算", "q": "A=1，求 A′（非 A）的结果。", "opts": ["0", "1"], "a": 0, "exp": "非运算取反：1′=0。", "id": 134}, {"ch": 5, "type": "single", "lv": 1, "hot": 0, "kp": "D触发器", "q": "D 触发器 D=0，时钟有效沿后次态 Q* 为？", "opts": ["0", "1"], "a": 0, "exp": "Q*=D=0。", "id": 135}, {"ch": 5, "type": "single", "lv": 1, "hot": 0, "kp": "D触发器", "q": "D 触发器 D=1，时钟有效沿后次态 Q* 为？", "opts": ["0", "1"], "a": 1, "exp": "Q*=D=1。", "id": 136}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "JK触发器", "q": "JK 触发器现态 Q=0、J=0、K=0，有效沿后次态 Q* 为？", "opts": ["0", "1"], "a": 0, "exp": "Q*=JQ′+K′Q，代入得 0。", "id": 137}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "JK触发器", "q": "JK 触发器现态 Q=1、J=0、K=0，有效沿后次态 Q* 为？", "opts": ["0", "1"], "a": 1, "exp": "Q*=JQ′+K′Q，代入得 1。", "id": 138}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "JK触发器", "q": "JK 触发器现态 Q=0、J=0、K=1，有效沿后次态 Q* 为？", "opts": ["0", "1"], "a": 0, "exp": "Q*=JQ′+K′Q，代入得 0。", "id": 139}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "JK触发器", "q": "JK 触发器现态 Q=1、J=0、K=1，有效沿后次态 Q* 为？", "opts": ["0", "1"], "a": 0, "exp": "Q*=JQ′+K′Q，代入得 0。", "id": 140}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "JK触发器", "q": "JK 触发器现态 Q=0、J=1、K=0，有效沿后次态 Q* 为？", "opts": ["0", "1"], "a": 1, "exp": "Q*=JQ′+K′Q，代入得 1。", "id": 141}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "JK触发器", "q": "JK 触发器现态 Q=1、J=1、K=0，有效沿后次态 Q* 为？", "opts": ["0", "1"], "a": 1, "exp": "Q*=JQ′+K′Q，代入得 1。", "id": 142}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "JK触发器", "q": "JK 触发器现态 Q=0、J=1、K=1，有效沿后次态 Q* 为？", "opts": ["0", "1"], "a": 1, "exp": "Q*=JQ′+K′Q，代入得 1。", "id": 143}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "JK触发器", "q": "JK 触发器现态 Q=1、J=1、K=1，有效沿后次态 Q* 为？", "opts": ["0", "1"], "a": 0, "exp": "Q*=JQ′+K′Q，代入得 0。", "id": 144}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "T触发器", "q": "T 触发器 T=0、现态 Q=0，有效沿后次态 Q* 为？", "opts": ["0", "1"], "a": 0, "exp": "T=1翻转、T=0保持，得 0。", "id": 145}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "T触发器", "q": "T 触发器 T=0、现态 Q=1，有效沿后次态 Q* 为？", "opts": ["0", "1"], "a": 1, "exp": "T=1翻转、T=0保持，得 1。", "id": 146}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "T触发器", "q": "T 触发器 T=1、现态 Q=0，有效沿后次态 Q* 为？", "opts": ["0", "1"], "a": 1, "exp": "T=1翻转、T=0保持，得 1。", "id": 147}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "T触发器", "q": "T 触发器 T=1、现态 Q=1，有效沿后次态 Q* 为？", "opts": ["0", "1"], "a": 0, "exp": "T=1翻转、T=0保持，得 0。", "id": 148}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "状态数", "q": "1 个触发器组成的电路最多有多少个状态？", "opts": ["4", "1", "3", "2"], "a": 3, "exp": "2^n=2^1=2。", "id": 149}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "状态数", "q": "2 个触发器组成的电路最多有多少个状态？", "opts": ["2", "4", "5", "8"], "a": 1, "exp": "2^n=2^2=4。", "id": 150}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "状态数", "q": "3 个触发器组成的电路最多有多少个状态？", "opts": ["4", "16", "6", "8"], "a": 3, "exp": "2^n=2^3=8。", "id": 151}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "状态数", "q": "4 个触发器组成的电路最多有多少个状态？", "opts": ["32", "8", "18", "16"], "a": 3, "exp": "2^n=2^4=16。", "id": 152}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "状态数", "q": "5 个触发器组成的电路最多有多少个状态？", "opts": ["32", "10", "64", "16"], "a": 0, "exp": "2^n=2^5=32。", "id": 153}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "状态数", "q": "6 个触发器组成的电路最多有多少个状态？", "opts": ["64", "12", "32", "128"], "a": 0, "exp": "2^n=2^6=64。", "id": 154}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "状态数", "q": "7 个触发器组成的电路最多有多少个状态？", "opts": ["256", "64", "128", "14"], "a": 2, "exp": "2^n=2^7=128。", "id": 155}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "状态数", "q": "8 个触发器组成的电路最多有多少个状态？", "opts": ["128", "256", "16", "512"], "a": 1, "exp": "2^n=2^8=256。", "id": 156}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "状态数", "q": "9 个触发器组成的电路最多有多少个状态？", "opts": ["256", "512", "18", "1024"], "a": 1, "exp": "2^n=2^9=512。", "id": 157}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "状态数", "q": "10 个触发器组成的电路最多有多少个状态？", "opts": ["20", "512", "2048", "1024"], "a": 3, "exp": "2^n=2^10=1024。", "id": 158}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "触发器数", "q": "要实现模 3 计数器，至少需要几个触发器？", "opts": ["1", "2", "3", "4"], "a": 1, "exp": "2^2=4≥3，故需 2 个。", "id": 159}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "触发器数", "q": "要实现模 5 计数器，至少需要几个触发器？", "opts": ["2", "3", "4", "5"], "a": 1, "exp": "2^3=8≥5，故需 3 个。", "id": 160}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "触发器数", "q": "要实现模 7 计数器，至少需要几个触发器？", "opts": ["2", "3", "4", "5"], "a": 1, "exp": "2^3=8≥7，故需 3 个。", "id": 161}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "触发器数", "q": "要实现模 8 计数器，至少需要几个触发器？", "opts": ["2", "3", "4", "5"], "a": 1, "exp": "2^3=8≥8，故需 3 个。", "id": 162}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "触发器数", "q": "要实现模 10 计数器，至少需要几个触发器？", "opts": ["3", "4", "5", "6"], "a": 1, "exp": "2^4=16≥10，故需 4 个。", "id": 163}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "触发器数", "q": "要实现模 12 计数器，至少需要几个触发器？", "opts": ["3", "4", "5", "6"], "a": 1, "exp": "2^4=16≥12，故需 4 个。", "id": 164}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "触发器数", "q": "要实现模 16 计数器，至少需要几个触发器？", "opts": ["3", "4", "5", "6"], "a": 1, "exp": "2^4=16≥16，故需 4 个。", "id": 165}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "触发器数", "q": "要实现模 20 计数器，至少需要几个触发器？", "opts": ["4", "5", "6", "7"], "a": 1, "exp": "2^5=32≥20，故需 5 个。", "id": 166}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "触发器数", "q": "要实现模 24 计数器，至少需要几个触发器？", "opts": ["4", "5", "6", "7"], "a": 1, "exp": "2^5=32≥24，故需 5 个。", "id": 167}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "触发器数", "q": "要实现模 32 计数器，至少需要几个触发器？", "opts": ["4", "5", "6", "7"], "a": 1, "exp": "2^5=32≥32，故需 5 个。", "id": 168}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "触发器数", "q": "要实现模 50 计数器，至少需要几个触发器？", "opts": ["5", "6", "7", "8"], "a": 1, "exp": "2^6=64≥50，故需 6 个。", "id": 169}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "触发器数", "q": "要实现模 64 计数器，至少需要几个触发器？", "opts": ["5", "6", "7", "8"], "a": 1, "exp": "2^6=64≥64，故需 6 个。", "id": 170}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "触发器数", "q": "要实现模 100 计数器，至少需要几个触发器？", "opts": ["6", "7", "8", "9"], "a": 1, "exp": "2^7=128≥100，故需 7 个。", "id": 171}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "量化等级", "q": "1 位 ADC/DAC 可区分多少个量化等级？", "opts": ["4", "2", "3", "1"], "a": 1, "exp": "2^n=2^1=2。", "id": 172}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "量化等级", "q": "2 位 ADC/DAC 可区分多少个量化等级？", "opts": ["2", "4", "8", "3"], "a": 1, "exp": "2^n=2^2=4。", "id": 173}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "量化等级", "q": "3 位 ADC/DAC 可区分多少个量化等级？", "opts": ["16", "8", "4", "6"], "a": 1, "exp": "2^n=2^3=8。", "id": 174}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "量化等级", "q": "4 位 ADC/DAC 可区分多少个量化等级？", "opts": ["16", "8", "32", "22"], "a": 0, "exp": "2^n=2^4=16。", "id": 175}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "量化等级", "q": "5 位 ADC/DAC 可区分多少个量化等级？", "opts": ["10", "64", "32", "16"], "a": 2, "exp": "2^n=2^5=32。", "id": 176}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "量化等级", "q": "6 位 ADC/DAC 可区分多少个量化等级？", "opts": ["128", "12", "64", "32"], "a": 2, "exp": "2^n=2^6=64。", "id": 177}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "量化等级", "q": "7 位 ADC/DAC 可区分多少个量化等级？", "opts": ["14", "256", "64", "128"], "a": 3, "exp": "2^n=2^7=128。", "id": 178}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "量化等级", "q": "8 位 ADC/DAC 可区分多少个量化等级？", "opts": ["16", "128", "256", "512"], "a": 2, "exp": "2^n=2^8=256。", "id": 179}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "量化等级", "q": "9 位 ADC/DAC 可区分多少个量化等级？", "opts": ["1024", "256", "18", "512"], "a": 3, "exp": "2^n=2^9=512。", "id": 180}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "量化等级", "q": "10 位 ADC/DAC 可区分多少个量化等级？", "opts": ["1024", "2048", "512", "20"], "a": 0, "exp": "2^n=2^10=1024。", "id": 181}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "量化等级", "q": "11 位 ADC/DAC 可区分多少个量化等级？", "opts": ["4096", "1024", "22", "2048"], "a": 3, "exp": "2^n=2^11=2048。", "id": 182}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "量化等级", "q": "12 位 ADC/DAC 可区分多少个量化等级？", "opts": ["8192", "24", "4096", "2048"], "a": 2, "exp": "2^n=2^12=4096。", "id": 183}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "分辨率", "q": "4 位 DAC 的分辨率 1/(2^n−1) 约为多少？（保留6位小数）", "opts": ["0.062500", "0.133333", "0.033333", "0.066667"], "a": 3, "exp": "1/(2^4−1)=0.066667。", "id": 184}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "分辨率", "q": "8 位 DAC 的分辨率 1/(2^n−1) 约为多少？（保留6位小数）", "opts": ["0.003922", "0.003906", "0.007843", "0.001961"], "a": 0, "exp": "1/(2^8−1)=0.003922。", "id": 185}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "分辨率", "q": "10 位 DAC 的分辨率 1/(2^n−1) 约为多少？（保留6位小数）", "opts": ["0.001955", "0.000733", "0.000978", "0.000489"], "a": 2, "exp": "1/(2^10−1)=0.000978。", "id": 186}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "分辨率", "q": "12 位 DAC 的分辨率 1/(2^n−1) 约为多少？（保留6位小数）", "opts": ["0.000134", "0.000244", "0.000122", "0.000488"], "a": 1, "exp": "1/(2^12−1)=0.000244。", "id": 187}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "分辨率", "q": "16 位 DAC 的分辨率 1/(2^n−1) 约为多少？（保留6位小数）", "opts": ["0.000008", "0.000031", "0.000015", "0.000017"], "a": 2, "exp": "1/(2^16−1)=0.000015。", "id": 188}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "门电路功能", "q": "2 输入与门输入 A=0、B=0，输出 Y 为？", "opts": ["0", "1"], "a": 0, "exp": "与门按规则计算得 0。", "id": 189}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "门电路功能", "q": "2 输入与门输入 A=0、B=1，输出 Y 为？", "opts": ["0", "1"], "a": 0, "exp": "与门按规则计算得 0。", "id": 190}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "门电路功能", "q": "2 输入与门输入 A=1、B=0，输出 Y 为？", "opts": ["0", "1"], "a": 0, "exp": "与门按规则计算得 0。", "id": 191}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "门电路功能", "q": "2 输入与门输入 A=1、B=1，输出 Y 为？", "opts": ["0", "1"], "a": 1, "exp": "与门按规则计算得 1。", "id": 192}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "门电路功能", "q": "2 输入或门输入 A=0、B=0，输出 Y 为？", "opts": ["0", "1"], "a": 0, "exp": "或门按规则计算得 0。", "id": 193}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "门电路功能", "q": "2 输入或门输入 A=0、B=1，输出 Y 为？", "opts": ["0", "1"], "a": 1, "exp": "或门按规则计算得 1。", "id": 194}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "门电路功能", "q": "2 输入或门输入 A=1、B=0，输出 Y 为？", "opts": ["0", "1"], "a": 1, "exp": "或门按规则计算得 1。", "id": 195}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "门电路功能", "q": "2 输入或门输入 A=1、B=1，输出 Y 为？", "opts": ["0", "1"], "a": 1, "exp": "或门按规则计算得 1。", "id": 196}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "门电路功能", "q": "2 输入与非门输入 A=0、B=0，输出 Y 为？", "opts": ["0", "1"], "a": 1, "exp": "与非门按规则计算得 1。", "id": 197}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "门电路功能", "q": "2 输入与非门输入 A=0、B=1，输出 Y 为？", "opts": ["0", "1"], "a": 1, "exp": "与非门按规则计算得 1。", "id": 198}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "门电路功能", "q": "2 输入与非门输入 A=1、B=0，输出 Y 为？", "opts": ["0", "1"], "a": 1, "exp": "与非门按规则计算得 1。", "id": 199}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "门电路功能", "q": "2 输入与非门输入 A=1、B=1，输出 Y 为？", "opts": ["0", "1"], "a": 0, "exp": "与非门按规则计算得 0。", "id": 200}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "门电路功能", "q": "2 输入或非门输入 A=0、B=0，输出 Y 为？", "opts": ["0", "1"], "a": 1, "exp": "或非门按规则计算得 1。", "id": 201}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "门电路功能", "q": "2 输入或非门输入 A=0、B=1，输出 Y 为？", "opts": ["0", "1"], "a": 0, "exp": "或非门按规则计算得 0。", "id": 202}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "门电路功能", "q": "2 输入或非门输入 A=1、B=0，输出 Y 为？", "opts": ["0", "1"], "a": 0, "exp": "或非门按规则计算得 0。", "id": 203}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "门电路功能", "q": "2 输入或非门输入 A=1、B=1，输出 Y 为？", "opts": ["0", "1"], "a": 0, "exp": "或非门按规则计算得 0。", "id": 204}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "门电路功能", "q": "3 输入与门输入 0、0、0，输出 Y 为？", "opts": ["0", "1"], "a": 0, "exp": "全 1 出 1，否则 0，得 0。", "id": 205}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "门电路功能", "q": "3 输入与非门输入 0、0、0，输出 Y 为？", "opts": ["0", "1"], "a": 1, "exp": "与非取反，得 1。", "id": 206}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "门电路功能", "q": "3 输入与门输入 0、0、1，输出 Y 为？", "opts": ["0", "1"], "a": 0, "exp": "全 1 出 1，否则 0，得 0。", "id": 207}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "门电路功能", "q": "3 输入与非门输入 0、0、1，输出 Y 为？", "opts": ["0", "1"], "a": 1, "exp": "与非取反，得 1。", "id": 208}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "门电路功能", "q": "3 输入与门输入 0、1、0，输出 Y 为？", "opts": ["0", "1"], "a": 0, "exp": "全 1 出 1，否则 0，得 0。", "id": 209}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "门电路功能", "q": "3 输入与非门输入 0、1、0，输出 Y 为？", "opts": ["0", "1"], "a": 1, "exp": "与非取反，得 1。", "id": 210}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "门电路功能", "q": "3 输入与门输入 0、1、1，输出 Y 为？", "opts": ["0", "1"], "a": 0, "exp": "全 1 出 1，否则 0，得 0。", "id": 211}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "门电路功能", "q": "3 输入与非门输入 0、1、1，输出 Y 为？", "opts": ["0", "1"], "a": 1, "exp": "与非取反，得 1。", "id": 212}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "门电路功能", "q": "3 输入与门输入 1、0、0，输出 Y 为？", "opts": ["0", "1"], "a": 0, "exp": "全 1 出 1，否则 0，得 0。", "id": 213}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "门电路功能", "q": "3 输入与非门输入 1、0、0，输出 Y 为？", "opts": ["0", "1"], "a": 1, "exp": "与非取反，得 1。", "id": 214}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "门电路功能", "q": "3 输入与门输入 1、0、1，输出 Y 为？", "opts": ["0", "1"], "a": 0, "exp": "全 1 出 1，否则 0，得 0。", "id": 215}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "门电路功能", "q": "3 输入与非门输入 1、0、1，输出 Y 为？", "opts": ["0", "1"], "a": 1, "exp": "与非取反，得 1。", "id": 216}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "门电路功能", "q": "3 输入与门输入 1、1、0，输出 Y 为？", "opts": ["0", "1"], "a": 0, "exp": "全 1 出 1，否则 0，得 0。", "id": 217}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "门电路功能", "q": "3 输入与非门输入 1、1、0，输出 Y 为？", "opts": ["0", "1"], "a": 1, "exp": "与非取反，得 1。", "id": 218}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "门电路功能", "q": "3 输入与门输入 1、1、1，输出 Y 为？", "opts": ["0", "1"], "a": 1, "exp": "全 1 出 1，否则 0，得 1。", "id": 219}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "门电路功能", "q": "3 输入与非门输入 1、1、1，输出 Y 为？", "opts": ["0", "1"], "a": 0, "exp": "与非取反，得 0。", "id": 220}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "真值表", "q": "1 个逻辑变量的真值表共有多少行？", "opts": ["1", "2", "4", "3"], "a": 1, "exp": "每个变量 2 种取值，共 2^1=2 行。", "id": 221}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "真值表", "q": "2 个逻辑变量的真值表共有多少行？", "opts": ["6", "8", "2", "4"], "a": 3, "exp": "每个变量 2 种取值，共 2^2=4 行。", "id": 222}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "真值表", "q": "3 个逻辑变量的真值表共有多少行？", "opts": ["8", "6", "4", "16"], "a": 0, "exp": "每个变量 2 种取值，共 2^3=8 行。", "id": 223}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "真值表", "q": "4 个逻辑变量的真值表共有多少行？", "opts": ["8", "32", "16", "26"], "a": 2, "exp": "每个变量 2 种取值，共 2^4=16 行。", "id": 224}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "真值表", "q": "5 个逻辑变量的真值表共有多少行？", "opts": ["16", "64", "10", "32"], "a": 3, "exp": "每个变量 2 种取值，共 2^5=32 行。", "id": 225}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "真值表", "q": "6 个逻辑变量的真值表共有多少行？", "opts": ["32", "128", "64", "12"], "a": 2, "exp": "每个变量 2 种取值，共 2^6=64 行。", "id": 226}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "真值表", "q": "7 个逻辑变量的真值表共有多少行？", "opts": ["256", "128", "14", "64"], "a": 1, "exp": "每个变量 2 种取值，共 2^7=128 行。", "id": 227}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "真值表", "q": "8 个逻辑变量的真值表共有多少行？", "opts": ["128", "256", "512", "16"], "a": 1, "exp": "每个变量 2 种取值，共 2^8=256 行。", "id": 228}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "表达式求值", "q": "A=0、B=0、C=0，求 AB+C 的结果。", "opts": ["0", "1"], "a": 0, "exp": "先与后或，得 0。", "id": 229}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "表达式求值", "q": "A=0、B=0、C=0，求 (A+B)·C 的结果。", "opts": ["0", "1"], "a": 0, "exp": "先或后与，得 0。", "id": 230}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "表达式求值", "q": "A=0、B=0、C=1，求 AB+C 的结果。", "opts": ["0", "1"], "a": 1, "exp": "先与后或，得 1。", "id": 231}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "表达式求值", "q": "A=0、B=0、C=1，求 (A+B)·C 的结果。", "opts": ["0", "1"], "a": 0, "exp": "先或后与，得 0。", "id": 232}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "表达式求值", "q": "A=0、B=1、C=0，求 AB+C 的结果。", "opts": ["0", "1"], "a": 0, "exp": "先与后或，得 0。", "id": 233}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "表达式求值", "q": "A=0、B=1、C=0，求 (A+B)·C 的结果。", "opts": ["0", "1"], "a": 0, "exp": "先或后与，得 0。", "id": 234}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "表达式求值", "q": "A=0、B=1、C=1，求 AB+C 的结果。", "opts": ["0", "1"], "a": 1, "exp": "先与后或，得 1。", "id": 235}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "表达式求值", "q": "A=0、B=1、C=1，求 (A+B)·C 的结果。", "opts": ["0", "1"], "a": 1, "exp": "先或后与，得 1。", "id": 236}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "表达式求值", "q": "A=1、B=0、C=0，求 AB+C 的结果。", "opts": ["0", "1"], "a": 0, "exp": "先与后或，得 0。", "id": 237}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "表达式求值", "q": "A=1、B=0、C=0，求 (A+B)·C 的结果。", "opts": ["0", "1"], "a": 0, "exp": "先或后与，得 0。", "id": 238}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "表达式求值", "q": "A=1、B=0、C=1，求 AB+C 的结果。", "opts": ["0", "1"], "a": 1, "exp": "先与后或，得 1。", "id": 239}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "表达式求值", "q": "A=1、B=0、C=1，求 (A+B)·C 的结果。", "opts": ["0", "1"], "a": 1, "exp": "先或后与，得 1。", "id": 240}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "表达式求值", "q": "A=1、B=1、C=0，求 AB+C 的结果。", "opts": ["0", "1"], "a": 1, "exp": "先与后或，得 1。", "id": 241}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "表达式求值", "q": "A=1、B=1、C=0，求 (A+B)·C 的结果。", "opts": ["0", "1"], "a": 0, "exp": "先或后与，得 0。", "id": 242}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "表达式求值", "q": "A=1、B=1、C=1，求 AB+C 的结果。", "opts": ["0", "1"], "a": 1, "exp": "先与后或，得 1。", "id": 243}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "表达式求值", "q": "A=1、B=1、C=1，求 (A+B)·C 的结果。", "opts": ["0", "1"], "a": 1, "exp": "先或后与，得 1。", "id": 244}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "最小项", "q": "1 个变量的逻辑函数共有多少个最小项？", "opts": ["2", "4", "1", "3"], "a": 0, "exp": "n 变量有 2^n=2 个最小项。", "id": 245}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "最小项", "q": "2 个变量的逻辑函数共有多少个最小项？", "opts": ["5", "4", "8", "2"], "a": 1, "exp": "n 变量有 2^n=4 个最小项。", "id": 246}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "最小项", "q": "3 个变量的逻辑函数共有多少个最小项？", "opts": ["16", "6", "8", "4"], "a": 2, "exp": "n 变量有 2^n=8 个最小项。", "id": 247}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "最小项", "q": "4 个变量的逻辑函数共有多少个最小项？", "opts": ["16", "32", "8", "14"], "a": 0, "exp": "n 变量有 2^n=16 个最小项。", "id": 248}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "最小项", "q": "5 个变量的逻辑函数共有多少个最小项？", "opts": ["16", "10", "64", "32"], "a": 3, "exp": "n 变量有 2^n=32 个最小项。", "id": 249}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "最小项", "q": "6 个变量的逻辑函数共有多少个最小项？", "opts": ["32", "128", "64", "12"], "a": 2, "exp": "n 变量有 2^n=64 个最小项。", "id": 250}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "最小项", "q": "7 个变量的逻辑函数共有多少个最小项？", "opts": ["14", "256", "64", "128"], "a": 3, "exp": "n 变量有 2^n=128 个最小项。", "id": 251}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "最小项", "q": "8 个变量的逻辑函数共有多少个最小项？", "opts": ["256", "128", "16", "512"], "a": 0, "exp": "n 变量有 2^n=256 个最小项。", "id": 252}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "译码器", "q": "1 线输入的二进制译码器有多少根输出线？", "opts": ["3", "4", "2", "1"], "a": 2, "exp": "译码器输出 2^n=2 根。", "id": 253}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "译码器", "q": "2 线输入的二进制译码器有多少根输出线？", "opts": ["8", "4", "2", "6"], "a": 1, "exp": "译码器输出 2^n=4 根。", "id": 254}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "译码器", "q": "3 线输入的二进制译码器有多少根输出线？", "opts": ["4", "3", "16", "8"], "a": 3, "exp": "译码器输出 2^n=8 根。", "id": 255}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "译码器", "q": "4 线输入的二进制译码器有多少根输出线？", "opts": ["16", "8", "4", "32"], "a": 0, "exp": "译码器输出 2^n=16 根。", "id": 256}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "译码器", "q": "5 线输入的二进制译码器有多少根输出线？", "opts": ["32", "64", "5", "16"], "a": 0, "exp": "译码器输出 2^n=32 根。", "id": 257}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "译码器", "q": "6 线输入的二进制译码器有多少根输出线？", "opts": ["6", "32", "128", "64"], "a": 3, "exp": "译码器输出 2^n=64 根。", "id": 258}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "译码器", "q": "7 线输入的二进制译码器有多少根输出线？", "opts": ["64", "128", "256", "7"], "a": 1, "exp": "译码器输出 2^n=128 根。", "id": 259}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "数据选择器", "q": "1 根地址线的数据选择器有多少个数据输入通道？", "opts": ["3", "4", "2", "1"], "a": 2, "exp": "通道数 2^n=2。", "id": 260}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "数据选择器", "q": "2 根地址线的数据选择器有多少个数据输入通道？", "opts": ["4", "8", "3", "2"], "a": 0, "exp": "通道数 2^n=4。", "id": 261}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "数据选择器", "q": "3 根地址线的数据选择器有多少个数据输入通道？", "opts": ["16", "8", "4", "3"], "a": 1, "exp": "通道数 2^n=8。", "id": 262}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "数据选择器", "q": "4 根地址线的数据选择器有多少个数据输入通道？", "opts": ["32", "4", "16", "8"], "a": 2, "exp": "通道数 2^n=16。", "id": 263}, {"ch": 4, "type": "single", "lv": 1, "hot": 0, "kp": "加法器", "q": "半加器的输入是？", "opts": ["两个本位 A、B", "A、B、进位 Ci", "三个进位", "仅 A"], "a": 0, "exp": "半加器只加本位，不含低位进位。", "id": 264}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "加法器", "q": "全加器相比半加器多了哪个输入？", "opts": ["低位进位 Ci", "高位进位", "电源", "时钟"], "a": 0, "exp": "全加器输入 A、B、Ci。", "id": 265}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "编码器", "q": "8 线-3 线优先编码器的输出线数是？", "opts": ["3", "8", "16", "1"], "a": 0, "exp": "编码后输出 3 位二进制。", "id": 266}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "计数器", "q": "模 4 计数器在计数过程中共有多少个不同状态？", "opts": ["4", "3", "5", "8"], "a": 0, "exp": "模 N 即有 N=4 个状态。", "id": 267}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "计数器", "q": "模 6 计数器在计数过程中共有多少个不同状态？", "opts": ["6", "12", "5", "7"], "a": 0, "exp": "模 N 即有 N=6 个状态。", "id": 268}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "计数器", "q": "模 8 计数器在计数过程中共有多少个不同状态？", "opts": ["7", "8", "9", "16"], "a": 1, "exp": "模 N 即有 N=8 个状态。", "id": 269}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "计数器", "q": "模 10 计数器在计数过程中共有多少个不同状态？", "opts": ["11", "9", "20", "10"], "a": 3, "exp": "模 N 即有 N=10 个状态。", "id": 270}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "计数器", "q": "模 12 计数器在计数过程中共有多少个不同状态？", "opts": ["24", "13", "11", "12"], "a": 3, "exp": "模 N 即有 N=12 个状态。", "id": 271}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "计数器", "q": "模 16 计数器在计数过程中共有多少个不同状态？", "opts": ["16", "15", "32", "17"], "a": 0, "exp": "模 N 即有 N=16 个状态。", "id": 272}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "计数器", "q": "模 20 计数器在计数过程中共有多少个不同状态？", "opts": ["21", "40", "19", "20"], "a": 3, "exp": "模 N 即有 N=20 个状态。", "id": 273}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "计数器", "q": "模 24 计数器在计数过程中共有多少个不同状态？", "opts": ["48", "24", "25", "23"], "a": 1, "exp": "模 N 即有 N=24 个状态。", "id": 274}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "计数器", "q": "模 30 计数器在计数过程中共有多少个不同状态？", "opts": ["31", "30", "60", "29"], "a": 1, "exp": "模 N 即有 N=30 个状态。", "id": 275}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "计数器", "q": "模 32 计数器在计数过程中共有多少个不同状态？", "opts": ["32", "33", "31", "64"], "a": 0, "exp": "模 N 即有 N=32 个状态。", "id": 276}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "计数器", "q": "模 40 计数器在计数过程中共有多少个不同状态？", "opts": ["40", "80", "39", "41"], "a": 0, "exp": "模 N 即有 N=40 个状态。", "id": 277}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "计数器", "q": "模 50 计数器在计数过程中共有多少个不同状态？", "opts": ["49", "50", "51", "100"], "a": 1, "exp": "模 N 即有 N=50 个状态。", "id": 278}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "计数器", "q": "模 60 计数器在计数过程中共有多少个不同状态？", "opts": ["59", "60", "120", "61"], "a": 1, "exp": "模 N 即有 N=60 个状态。", "id": 279}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "计数器", "q": "模 64 计数器在计数过程中共有多少个不同状态？", "opts": ["63", "64", "128", "65"], "a": 1, "exp": "模 N 即有 N=64 个状态。", "id": 280}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "计数器", "q": "模 100 计数器在计数过程中共有多少个不同状态？", "opts": ["100", "101", "200", "99"], "a": 0, "exp": "模 N 即有 N=100 个状态。", "id": 281}, {"ch": 6, "type": "single", "lv": 3, "hot": 0, "kp": "分频", "q": "1 位二进制计数器末级输出信号频率是输入时钟的多少分之一？", "opts": ["1/2", "1/4", "1/1", "1/3"], "a": 0, "exp": "每级二分频，1 级后为 1/2^1=1/2。", "id": 282}, {"ch": 6, "type": "single", "lv": 3, "hot": 0, "kp": "分频", "q": "2 位二进制计数器末级输出信号频率是输入时钟的多少分之一？", "opts": ["1/4", "1/8", "1/2", "1/5"], "a": 0, "exp": "每级二分频，2 级后为 1/2^2=1/4。", "id": 283}, {"ch": 6, "type": "single", "lv": 3, "hot": 0, "kp": "分频", "q": "3 位二进制计数器末级输出信号频率是输入时钟的多少分之一？", "opts": ["1/8", "1/16", "1/3", "1/9"], "a": 0, "exp": "每级二分频，3 级后为 1/2^3=1/8。", "id": 284}, {"ch": 6, "type": "single", "lv": 3, "hot": 0, "kp": "分频", "q": "4 位二进制计数器末级输出信号频率是输入时钟的多少分之一？", "opts": ["1/16", "1/32", "1/4", "1/17"], "a": 0, "exp": "每级二分频，4 级后为 1/2^4=1/16。", "id": 285}, {"ch": 6, "type": "single", "lv": 3, "hot": 0, "kp": "分频", "q": "5 位二进制计数器末级输出信号频率是输入时钟的多少分之一？", "opts": ["1/32", "1/64", "1/5", "1/33"], "a": 0, "exp": "每级二分频，5 级后为 1/2^5=1/32。", "id": 286}, {"ch": 6, "type": "single", "lv": 3, "hot": 0, "kp": "分频", "q": "6 位二进制计数器末级输出信号频率是输入时钟的多少分之一？", "opts": ["1/64", "1/128", "1/6", "1/65"], "a": 0, "exp": "每级二分频，6 级后为 1/2^6=1/64。", "id": 287}, {"ch": 6, "type": "single", "lv": 3, "hot": 0, "kp": "分频", "q": "7 位二进制计数器末级输出信号频率是输入时钟的多少分之一？", "opts": ["1/128", "1/256", "1/7", "1/129"], "a": 0, "exp": "每级二分频，7 级后为 1/2^7=1/128。", "id": 288}, {"ch": 6, "type": "single", "lv": 3, "hot": 0, "kp": "分频", "q": "8 位二进制计数器末级输出信号频率是输入时钟的多少分之一？", "opts": ["1/256", "1/512", "1/8", "1/257"], "a": 0, "exp": "每级二分频，8 级后为 1/2^8=1/256。", "id": 289}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "异或", "q": "A=0、B=0，求异或 A⊕B 的结果。", "opts": ["0", "1"], "a": 0, "exp": "不同为1、相同为0，得 0。", "id": 290}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "同或", "q": "A=0、B=0，求同或 A⊙B 的结果。", "opts": ["0", "1"], "a": 1, "exp": "同或为异或取反，得 1。", "id": 291}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "异或", "q": "A=0、B=1，求异或 A⊕B 的结果。", "opts": ["0", "1"], "a": 1, "exp": "不同为1、相同为0，得 1。", "id": 292}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "同或", "q": "A=0、B=1，求同或 A⊙B 的结果。", "opts": ["0", "1"], "a": 0, "exp": "同或为异或取反，得 0。", "id": 293}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "异或", "q": "A=1、B=0，求异或 A⊕B 的结果。", "opts": ["0", "1"], "a": 1, "exp": "不同为1、相同为0，得 1。", "id": 294}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "同或", "q": "A=1、B=0，求同或 A⊙B 的结果。", "opts": ["0", "1"], "a": 0, "exp": "同或为异或取反，得 0。", "id": 295}, {"ch": 2, "type": "single", "lv": 1, "hot": 0, "kp": "异或", "q": "A=1、B=1，求异或 A⊕B 的结果。", "opts": ["0", "1"], "a": 0, "exp": "不同为1、相同为0，得 0。", "id": 296}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "同或", "q": "A=1、B=1，求同或 A⊙B 的结果。", "opts": ["0", "1"], "a": 1, "exp": "同或为异或取反，得 1。", "id": 297}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "异或", "q": "A=0、B=0、C=0，求 A⊕B⊕C（奇校验）的结果。", "opts": ["0", "1"], "a": 0, "exp": "1 的个数为奇数则 1，得 0。", "id": 298}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "异或", "q": "A=0、B=0、C=1，求 A⊕B⊕C（奇校验）的结果。", "opts": ["0", "1"], "a": 1, "exp": "1 的个数为奇数则 1，得 1。", "id": 299}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "异或", "q": "A=0、B=1、C=0，求 A⊕B⊕C（奇校验）的结果。", "opts": ["0", "1"], "a": 1, "exp": "1 的个数为奇数则 1，得 1。", "id": 300}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "异或", "q": "A=0、B=1、C=1，求 A⊕B⊕C（奇校验）的结果。", "opts": ["0", "1"], "a": 0, "exp": "1 的个数为奇数则 1，得 0。", "id": 301}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "异或", "q": "A=1、B=0、C=0，求 A⊕B⊕C（奇校验）的结果。", "opts": ["0", "1"], "a": 1, "exp": "1 的个数为奇数则 1，得 1。", "id": 302}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "异或", "q": "A=1、B=0、C=1，求 A⊕B⊕C（奇校验）的结果。", "opts": ["0", "1"], "a": 0, "exp": "1 的个数为奇数则 1，得 0。", "id": 303}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "异或", "q": "A=1、B=1、C=0，求 A⊕B⊕C（奇校验）的结果。", "opts": ["0", "1"], "a": 0, "exp": "1 的个数为奇数则 1，得 0。", "id": 304}, {"ch": 2, "type": "single", "lv": 2, "hot": 0, "kp": "异或", "q": "A=1、B=1、C=1，求 A⊕B⊕C（奇校验）的结果。", "opts": ["0", "1"], "a": 1, "exp": "1 的个数为奇数则 1，得 1。", "id": 305}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "补码", "q": "4 位二进制中，负数 −1 的补码是？", "opts": ["1111", "1110", "0000", "1001"], "a": 0, "exp": "2^4−1=15，补码为 1111。", "id": 306}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "补码", "q": "4 位二进制中，负数 −2 的补码是？", "opts": ["1110", "1101", "1111", "1010"], "a": 0, "exp": "2^4−2=14，补码为 1110。", "id": 307}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "补码", "q": "4 位二进制中，负数 −3 的补码是？", "opts": ["1101", "1100", "1110", "1011"], "a": 0, "exp": "2^4−3=13，补码为 1101。", "id": 308}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "补码", "q": "4 位二进制中，负数 −4 的补码是？", "opts": ["1100", "1011", "1101", "1111"], "a": 0, "exp": "2^4−4=12，补码为 1100。", "id": 309}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "补码", "q": "4 位二进制中，负数 −5 的补码是？", "opts": ["1011", "1010", "1100", "1101"], "a": 0, "exp": "2^4−5=11，补码为 1011。", "id": 310}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "补码", "q": "4 位二进制中，负数 −6 的补码是？", "opts": ["1010", "1001", "1011", "1110"], "a": 0, "exp": "2^4−6=10，补码为 1010。", "id": 311}, {"ch": 1, "type": "single", "lv": 2, "hot": 0, "kp": "补码", "q": "4 位二进制中，负数 −7 的补码是？", "opts": ["1001", "1000", "1010", "1111"], "a": 0, "exp": "2^4−7=9，补码为 1001。", "id": 312}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "八进制数 2Q 转换成十进制是？", "opts": ["10", "3", "4", "2"], "a": 3, "exp": "按权展开：2Q=2。", "id": 313}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "八进制数 5Q 转换成十进制是？", "opts": ["5", "6", "13", "10"], "a": 0, "exp": "按权展开：5Q=5。", "id": 314}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "八进制数 7Q 转换成十进制是？", "opts": ["15", "14", "8", "7"], "a": 3, "exp": "按权展开：7Q=7。", "id": 315}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "八进制数 10Q 转换成十进制是？", "opts": ["6", "9", "16", "8"], "a": 3, "exp": "按权展开：10Q=8。", "id": 316}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "八进制数 12Q 转换成十进制是？", "opts": ["10", "20", "18", "11"], "a": 0, "exp": "按权展开：12Q=10。", "id": 317}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "八进制数 15Q 转换成十进制是？", "opts": ["13", "21", "14", "26"], "a": 0, "exp": "按权展开：15Q=13。", "id": 318}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "八进制数 20Q 转换成十进制是？", "opts": ["16", "32", "17", "24"], "a": 0, "exp": "按权展开：20Q=16。", "id": 319}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "八进制数 24Q 转换成十进制是？", "opts": ["28", "20", "21", "40"], "a": 1, "exp": "按权展开：24Q=20。", "id": 320}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "八进制数 37Q 转换成十进制是？", "opts": ["31", "32", "62", "39"], "a": 0, "exp": "按权展开：37Q=31。", "id": 321}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "八进制数 50Q 转换成十进制是？", "opts": ["80", "40", "48", "41"], "a": 1, "exp": "按权展开：50Q=40。", "id": 322}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "八进制数 64Q 转换成十进制是？", "opts": ["104", "52", "60", "53"], "a": 1, "exp": "按权展开：64Q=52。", "id": 323}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "八进制数 77Q 转换成十进制是？", "opts": ["64", "63", "71", "126"], "a": 1, "exp": "按权展开：77Q=63。", "id": 324}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "八进制数 100Q 转换成十进制是？", "opts": ["65", "128", "72", "64"], "a": 3, "exp": "按权展开：100Q=64。", "id": 325}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "八进制数 123Q 转换成十进制是？", "opts": ["166", "83", "84", "91"], "a": 1, "exp": "按权展开：123Q=83。", "id": 326}, {"ch": 1, "type": "single", "lv": 1, "hot": 0, "kp": "进制转换", "q": "八进制数 200Q 转换成十进制是？", "opts": ["256", "128", "129", "136"], "a": 1, "exp": "按权展开：200Q=128。", "id": 327}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "JK翻转", "q": "JK 触发器接成翻转模式（J=K=1），初态 Q=0，经过 1 个有效沿后 Q 为？", "opts": ["0", "1"], "a": 1, "exp": "每沿翻转一次，1 为奇数则 Q=1。", "id": 328}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "JK翻转", "q": "JK 触发器接成翻转模式（J=K=1），初态 Q=0，经过 2 个有效沿后 Q 为？", "opts": ["0", "1"], "a": 0, "exp": "每沿翻转一次，2 为偶数则 Q=0。", "id": 329}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "JK翻转", "q": "JK 触发器接成翻转模式（J=K=1），初态 Q=0，经过 3 个有效沿后 Q 为？", "opts": ["0", "1"], "a": 1, "exp": "每沿翻转一次，3 为奇数则 Q=1。", "id": 330}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "JK翻转", "q": "JK 触发器接成翻转模式（J=K=1），初态 Q=0，经过 4 个有效沿后 Q 为？", "opts": ["0", "1"], "a": 0, "exp": "每沿翻转一次，4 为偶数则 Q=0。", "id": 331}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "JK翻转", "q": "JK 触发器接成翻转模式（J=K=1），初态 Q=0，经过 5 个有效沿后 Q 为？", "opts": ["0", "1"], "a": 1, "exp": "每沿翻转一次，5 为奇数则 Q=1。", "id": 332}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "JK翻转", "q": "JK 触发器接成翻转模式（J=K=1），初态 Q=0，经过 6 个有效沿后 Q 为？", "opts": ["0", "1"], "a": 0, "exp": "每沿翻转一次，6 为偶数则 Q=0。", "id": 333}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "JK翻转", "q": "JK 触发器接成翻转模式（J=K=1），初态 Q=0，经过 7 个有效沿后 Q 为？", "opts": ["0", "1"], "a": 1, "exp": "每沿翻转一次，7 为奇数则 Q=1。", "id": 334}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "JK翻转", "q": "JK 触发器接成翻转模式（J=K=1），初态 Q=0，经过 8 个有效沿后 Q 为？", "opts": ["0", "1"], "a": 0, "exp": "每沿翻转一次，8 为偶数则 Q=0。", "id": 335}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "JK翻转", "q": "JK 触发器接成翻转模式（J=K=1），初态 Q=0，经过 9 个有效沿后 Q 为？", "opts": ["0", "1"], "a": 1, "exp": "每沿翻转一次，9 为奇数则 Q=1。", "id": 336}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "JK翻转", "q": "JK 触发器接成翻转模式（J=K=1），初态 Q=0，经过 10 个有效沿后 Q 为？", "opts": ["0", "1"], "a": 0, "exp": "每沿翻转一次，10 为偶数则 Q=0。", "id": 337}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "JK翻转", "q": "JK 触发器接成翻转模式（J=K=1），初态 Q=0，经过 11 个有效沿后 Q 为？", "opts": ["0", "1"], "a": 1, "exp": "每沿翻转一次，11 为奇数则 Q=1。", "id": 338}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "JK翻转", "q": "JK 触发器接成翻转模式（J=K=1），初态 Q=0，经过 12 个有效沿后 Q 为？", "opts": ["0", "1"], "a": 0, "exp": "每沿翻转一次，12 为偶数则 Q=0。", "id": 339}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "异步端", "q": "触发器异步置位/复位端（SD/RD）有效时，其作用？", "opts": ["等待时钟沿", "立即直接置位/复位、与时钟无关", "无效", "翻转"], "a": 1, "exp": "异步端优先、不受时钟控制。", "id": 340}, {"ch": 5, "type": "single", "lv": 1, "hot": 0, "kp": "RS", "q": "基本 RS 触发器不允许出现的输入组合是？", "opts": ["S=0,R=0", "S=1,R=1", "S=1,R=0", "S=0,R=1"], "a": 1, "exp": "S=R=1 违反约束、状态不定。", "id": 341}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "采样频率", "q": "信号最高频率为 1 kHz，按采样定理最低采样频率应为多少 kHz？", "opts": ["2", "3", "4", "1"], "a": 0, "exp": "f_s≥2f_max=2×1=2 kHz。", "id": 342}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "采样频率", "q": "信号最高频率为 2 kHz，按采样定理最低采样频率应为多少 kHz？", "opts": ["4", "2", "8", "5"], "a": 0, "exp": "f_s≥2f_max=2×2=4 kHz。", "id": 343}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "采样频率", "q": "信号最高频率为 3 kHz，按采样定理最低采样频率应为多少 kHz？", "opts": ["6", "7", "12", "3"], "a": 0, "exp": "f_s≥2f_max=2×3=6 kHz。", "id": 344}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "采样频率", "q": "信号最高频率为 4 kHz，按采样定理最低采样频率应为多少 kHz？", "opts": ["9", "4", "16", "8"], "a": 3, "exp": "f_s≥2f_max=2×4=8 kHz。", "id": 345}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "采样频率", "q": "信号最高频率为 5 kHz，按采样定理最低采样频率应为多少 kHz？", "opts": ["5", "20", "11", "10"], "a": 3, "exp": "f_s≥2f_max=2×5=10 kHz。", "id": 346}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "采样频率", "q": "信号最高频率为 8 kHz，按采样定理最低采样频率应为多少 kHz？", "opts": ["17", "8", "16", "32"], "a": 2, "exp": "f_s≥2f_max=2×8=16 kHz。", "id": 347}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "采样频率", "q": "信号最高频率为 10 kHz，按采样定理最低采样频率应为多少 kHz？", "opts": ["21", "20", "10", "40"], "a": 1, "exp": "f_s≥2f_max=2×10=20 kHz。", "id": 348}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "采样频率", "q": "信号最高频率为 16 kHz，按采样定理最低采样频率应为多少 kHz？", "opts": ["32", "16", "33", "64"], "a": 0, "exp": "f_s≥2f_max=2×16=32 kHz。", "id": 349}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "采样频率", "q": "信号最高频率为 20 kHz，按采样定理最低采样频率应为多少 kHz？", "opts": ["80", "20", "41", "40"], "a": 3, "exp": "f_s≥2f_max=2×20=40 kHz。", "id": 350}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "量化单位", "q": "3 位 ADC 取满量程为 1 时，1 个量化单位 LSB≈1/2^n 为多少？（保留6位小数）", "opts": ["0.250000", "0.142857", "0.062500", "0.125000"], "a": 3, "exp": "LSB=1/2^3=0.125000。", "id": 351}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "量化单位", "q": "4 位 ADC 取满量程为 1 时，1 个量化单位 LSB≈1/2^n 为多少？（保留6位小数）", "opts": ["0.125000", "0.062500", "0.066667", "0.031250"], "a": 1, "exp": "LSB=1/2^4=0.062500。", "id": 352}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "量化单位", "q": "8 位 ADC 取满量程为 1 时，1 个量化单位 LSB≈1/2^n 为多少？（保留6位小数）", "opts": ["0.003906", "0.001953", "0.007812", "0.003922"], "a": 0, "exp": "LSB=1/2^8=0.003906。", "id": 353}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "量化单位", "q": "10 位 ADC 取满量程为 1 时，1 个量化单位 LSB≈1/2^n 为多少？（保留6位小数）", "opts": ["0.000488", "0.000732", "0.000977", "0.001953"], "a": 2, "exp": "LSB=1/2^10=0.000977。", "id": 354}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "量化单位", "q": "12 位 ADC 取满量程为 1 时，1 个量化单位 LSB≈1/2^n 为多少？（保留6位小数）", "opts": ["0.000439", "0.000122", "0.000488", "0.000244"], "a": 3, "exp": "LSB=1/2^12=0.000244。", "id": 355}, {"ch": 7, "type": "single", "lv": 1, "hot": 0, "kp": "555", "q": "555 接成单稳态触发器，其输出脉冲宽度由什么决定？", "opts": ["电源电压", "外接 R、C 定时元件", "输入频率", "负载"], "a": 1, "exp": "单稳态脉宽 t_w≈1.1RC。", "id": 356}, {"ch": 7, "type": "single", "lv": 2, "hot": 0, "kp": "施密特", "q": "施密特触发器用于波形整形主要依靠？", "opts": ["两个不同的阈值电压", "单一阈值", "放大", "存储"], "a": 1, "exp": "施密特有上、下两个阈值，回差抗干扰。", "id": 357}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "竞争冒险", "q": "组合电路中由于门延迟产生的瞬时错误输出称为？", "opts": ["竞争-冒险", "空翻", "自启动", "量化"], "a": 0, "exp": "信号经不同路径到达时间不同引起竞争冒险。", "id": 358}, {"ch": 4, "type": "single", "lv": 1, "hot": 0, "kp": "奇偶校验", "q": "偶校验要求数据加校验位后 1 的总数为？", "opts": ["偶数", "奇数", "固定为 0", "固定为 1"], "a": 0, "exp": "偶校验使 1 的总个数为偶数。", "id": 359}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "数值比较器", "q": "n 位数值比较器比较两个数时首先比较？", "opts": ["最高位", "最低位", "中间位", "进位"], "a": 0, "exp": "从最高位开始比较，高位能定大小。", "id": 360}, {"ch": 3, "type": "single", "lv": 2, "hot": 1, "kp": "三态门", "q": "输出具有高电平、低电平、高阻三种状态的门是？", "opts": ["三态门(TS)", "OC 门", "普通与非门", "异或门"], "a": 0, "exp": "三态门增加高阻态，用于总线。", "id": 361}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "OC门", "q": "集电极开路(OC)门使用时输出端必须外接？", "opts": ["上拉电阻到电源", "下拉电容", "电感", "晶振"], "a": 0, "exp": "OC 门外接上拉电阻才能输出高电平、实现线与。", "id": 362}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "线与", "q": "多个 OC 门输出直接相连实现的逻辑关系是？", "opts": ["线与", "线或", "异或", "取反"], "a": 0, "exp": "OC 门线与，输出为各输出之与。", "id": 363}, {"ch": 3, "type": "judge", "lv": 1, "hot": 0, "kp": "CMOS", "q": "CMOS 门电路的静态功耗通常远低于 TTL 门。", "opts": ["正确", "错误"], "a": 0, "exp": "CMOS 静态几乎无电流，功耗低。", "id": 364}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "环形计数器", "q": "2 个触发器构成的环形计数器有多少个有效状态？", "opts": ["3", "4", "1", "2"], "a": 3, "exp": "环形计数器有效状态数=触发器数=2。", "id": 365}, {"ch": 6, "type": "single", "lv": 3, "hot": 0, "kp": "扭环形计数器", "q": "2 个触发器构成的扭环形(约翰逊)计数器有多少个状态？", "opts": ["3", "5", "2", "4"], "a": 3, "exp": "扭环形状态数=2n=4。", "id": 366}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "环形计数器", "q": "3 个触发器构成的环形计数器有多少个有效状态？", "opts": ["2", "3", "6", "4"], "a": 1, "exp": "环形计数器有效状态数=触发器数=3。", "id": 367}, {"ch": 6, "type": "single", "lv": 3, "hot": 0, "kp": "扭环形计数器", "q": "3 个触发器构成的扭环形(约翰逊)计数器有多少个状态？", "opts": ["6", "7", "5", "3"], "a": 0, "exp": "扭环形状态数=2n=6。", "id": 368}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "环形计数器", "q": "4 个触发器构成的环形计数器有多少个有效状态？", "opts": ["8", "5", "4", "3"], "a": 2, "exp": "环形计数器有效状态数=触发器数=4。", "id": 369}, {"ch": 6, "type": "single", "lv": 3, "hot": 0, "kp": "扭环形计数器", "q": "4 个触发器构成的扭环形(约翰逊)计数器有多少个状态？", "opts": ["8", "9", "4", "7"], "a": 0, "exp": "扭环形状态数=2n=8。", "id": 370}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "环形计数器", "q": "5 个触发器构成的环形计数器有多少个有效状态？", "opts": ["6", "10", "4", "5"], "a": 3, "exp": "环形计数器有效状态数=触发器数=5。", "id": 371}, {"ch": 6, "type": "single", "lv": 3, "hot": 0, "kp": "扭环形计数器", "q": "5 个触发器构成的扭环形(约翰逊)计数器有多少个状态？", "opts": ["9", "10", "5", "11"], "a": 1, "exp": "扭环形状态数=2n=10。", "id": 372}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "环形计数器", "q": "6 个触发器构成的环形计数器有多少个有效状态？", "opts": ["5", "6", "7", "12"], "a": 1, "exp": "环形计数器有效状态数=触发器数=6。", "id": 373}, {"ch": 6, "type": "single", "lv": 3, "hot": 0, "kp": "扭环形计数器", "q": "6 个触发器构成的扭环形(约翰逊)计数器有多少个状态？", "opts": ["6", "13", "11", "12"], "a": 3, "exp": "扭环形状态数=2n=12。", "id": 374}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "环形计数器", "q": "8 个触发器构成的环形计数器有多少个有效状态？", "opts": ["9", "16", "8", "7"], "a": 2, "exp": "环形计数器有效状态数=触发器数=8。", "id": 375}, {"ch": 6, "type": "single", "lv": 3, "hot": 0, "kp": "扭环形计数器", "q": "8 个触发器构成的扭环形(约翰逊)计数器有多少个状态？", "opts": ["17", "16", "8", "15"], "a": 1, "exp": "扭环形状态数=2n=16。", "id": 376}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "DAC输出", "q": "4 位 DAC，Vref=5 V、输入数字量 D=1，输出电压 Vout=Vref·D/2^n 为多少 V？（保留3位小数）", "opts": ["0.438", "5.000", "0.625", "0.312"], "a": 3, "exp": "Vout=5×1/2^4=0.312 V。", "id": 377}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "DAC输出", "q": "4 位 DAC，Vref=10 V、输入数字量 D=1，输出电压 Vout=Vref·D/2^n 为多少 V？（保留3位小数）", "opts": ["1.250", "10.000", "0.625", "0.781"], "a": 2, "exp": "Vout=10×1/2^4=0.625 V。", "id": 378}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "DAC输出", "q": "4 位 DAC，Vref=5 V、输入数字量 D=2，输出电压 Vout=Vref·D/2^n 为多少 V？（保留3位小数）", "opts": ["0.625", "10.000", "0.312", "1.250"], "a": 0, "exp": "Vout=5×2/2^4=0.625 V。", "id": 379}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "DAC输出", "q": "4 位 DAC，Vref=10 V、输入数字量 D=2，输出电压 Vout=Vref·D/2^n 为多少 V？（保留3位小数）", "opts": ["0.625", "2.500", "20.000", "1.250"], "a": 3, "exp": "Vout=10×2/2^4=1.250 V。", "id": 380}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "DAC输出", "q": "4 位 DAC，Vref=5 V、输入数字量 D=5，输出电压 Vout=Vref·D/2^n 为多少 V？（保留3位小数）", "opts": ["3.125", "25.000", "1.562", "0.312"], "a": 2, "exp": "Vout=5×5/2^4=1.562 V。", "id": 381}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "DAC输出", "q": "4 位 DAC，Vref=10 V、输入数字量 D=5，输出电压 Vout=Vref·D/2^n 为多少 V？（保留3位小数）", "opts": ["50.000", "3.125", "6.250", "0.625"], "a": 1, "exp": "Vout=10×5/2^4=3.125 V。", "id": 382}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "DAC输出", "q": "4 位 DAC，Vref=5 V、输入数字量 D=10，输出电压 Vout=Vref·D/2^n 为多少 V？（保留3位小数）", "opts": ["6.250", "3.125", "0.312", "50.000"], "a": 1, "exp": "Vout=5×10/2^4=3.125 V。", "id": 383}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "DAC输出", "q": "4 位 DAC，Vref=10 V、输入数字量 D=10，输出电压 Vout=Vref·D/2^n 为多少 V？（保留3位小数）", "opts": ["6.250", "12.500", "100.000", "0.625"], "a": 0, "exp": "Vout=10×10/2^4=6.250 V。", "id": 384}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "DAC输出", "q": "8 位 DAC，Vref=5 V、输入数字量 D=1，输出电压 Vout=Vref·D/2^n 为多少 V？（保留3位小数）", "opts": ["5.000", "0.020", "0.014", "0.039"], "a": 1, "exp": "Vout=5×1/2^8=0.020 V。", "id": 385}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "DAC输出", "q": "8 位 DAC，Vref=10 V、输入数字量 D=1，输出电压 Vout=Vref·D/2^n 为多少 V？（保留3位小数）", "opts": ["0.055", "0.039", "10.000", "0.078"], "a": 1, "exp": "Vout=10×1/2^8=0.039 V。", "id": 386}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "DAC输出", "q": "8 位 DAC，Vref=5 V、输入数字量 D=2，输出电压 Vout=Vref·D/2^n 为多少 V？（保留3位小数）", "opts": ["0.078", "10.000", "0.039", "0.020"], "a": 2, "exp": "Vout=5×2/2^8=0.039 V。", "id": 387}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "DAC输出", "q": "8 位 DAC，Vref=10 V、输入数字量 D=2，输出电压 Vout=Vref·D/2^n 为多少 V？（保留3位小数）", "opts": ["0.039", "0.156", "20.000", "0.078"], "a": 3, "exp": "Vout=10×2/2^8=0.078 V。", "id": 388}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "DAC输出", "q": "8 位 DAC，Vref=5 V、输入数字量 D=5，输出电压 Vout=Vref·D/2^n 为多少 V？（保留3位小数）", "opts": ["25.000", "0.098", "0.195", "0.020"], "a": 1, "exp": "Vout=5×5/2^8=0.098 V。", "id": 389}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "DAC输出", "q": "8 位 DAC，Vref=10 V、输入数字量 D=5，输出电压 Vout=Vref·D/2^n 为多少 V？（保留3位小数）", "opts": ["50.000", "0.039", "0.391", "0.195"], "a": 3, "exp": "Vout=10×5/2^8=0.195 V。", "id": 390}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "DAC输出", "q": "8 位 DAC，Vref=5 V、输入数字量 D=10，输出电压 Vout=Vref·D/2^n 为多少 V？（保留3位小数）", "opts": ["50.000", "0.195", "0.020", "0.391"], "a": 1, "exp": "Vout=5×10/2^8=0.195 V。", "id": 391}, {"ch": 7, "type": "single", "lv": 3, "hot": 0, "kp": "DAC输出", "q": "8 位 DAC，Vref=10 V、输入数字量 D=10，输出电压 Vout=Vref·D/2^n 为多少 V？（保留3位小数）", "opts": ["0.391", "100.000", "0.039", "0.781"], "a": 0, "exp": "Vout=10×10/2^8=0.391 V。", "id": 392}, {"ch": 6, "type": "single", "lv": 1, "hot": 0, "kp": "移位寄存器", "q": "n 位串行输入移位寄存器，把 n 位数据全部移入至少需要几个时钟？", "opts": ["n 个", "1 个", "2n 个", "n/2 个"], "a": 0, "exp": "每拍移 1 位，n 位需 n 拍。", "id": 393}, {"ch": 6, "type": "single", "lv": 2, "hot": 0, "kp": "寄存器", "q": "寄存器主要用于？", "opts": ["暂存一组二进制数据", "产生振荡", "模拟放大", "进制转换"], "a": 0, "exp": "寄存器由触发器构成，暂存数据。", "id": 394}, {"ch": 5, "type": "judge", "lv": 1, "hot": 0, "kp": "主从JK", "q": "主从触发器输出状态的改变发生在时钟信号的边沿。", "opts": ["正确", "错误"], "a": 0, "exp": "主从结构在时钟沿更新最终输出。", "id": 395}, {"ch": 5, "type": "judge", "lv": 2, "hot": 0, "kp": "空翻", "q": "同一时钟脉冲内触发器发生多次翻转的现象称为空翻。", "opts": ["正确", "错误"], "a": 0, "exp": "电平触发可能产生空翻。", "id": 396}, {"ch": 5, "type": "single", "lv": 1, "hot": 0, "kp": "保持", "q": "JK 触发器 J=0、K=0 时次态为？", "opts": ["保持现态", "翻转", "置 0", "置 1"], "a": 0, "exp": "J=K=0 保持。", "id": 397}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "门电路功能", "q": "3 输入或门输入 0、0、0，输出 Y 为？", "opts": ["0", "1"], "a": 0, "exp": "有 1 出 1，得 0。", "id": 398}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "门电路功能", "q": "3 输入或非门输入 0、0、0，输出 Y 为？", "opts": ["0", "1"], "a": 1, "exp": "或非取反，得 1。", "id": 399}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "门电路功能", "q": "3 输入或门输入 0、0、1，输出 Y 为？", "opts": ["0", "1"], "a": 1, "exp": "有 1 出 1，得 1。", "id": 400}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "门电路功能", "q": "3 输入或非门输入 0、0、1，输出 Y 为？", "opts": ["0", "1"], "a": 0, "exp": "或非取反，得 0。", "id": 401}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "门电路功能", "q": "3 输入或门输入 0、1、0，输出 Y 为？", "opts": ["0", "1"], "a": 1, "exp": "有 1 出 1，得 1。", "id": 402}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "门电路功能", "q": "3 输入或非门输入 0、1、0，输出 Y 为？", "opts": ["0", "1"], "a": 0, "exp": "或非取反，得 0。", "id": 403}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "门电路功能", "q": "3 输入或门输入 0、1、1，输出 Y 为？", "opts": ["0", "1"], "a": 1, "exp": "有 1 出 1，得 1。", "id": 404}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "门电路功能", "q": "3 输入或非门输入 0、1、1，输出 Y 为？", "opts": ["0", "1"], "a": 0, "exp": "或非取反，得 0。", "id": 405}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "门电路功能", "q": "3 输入或门输入 1、0、0，输出 Y 为？", "opts": ["0", "1"], "a": 1, "exp": "有 1 出 1，得 1。", "id": 406}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "门电路功能", "q": "3 输入或非门输入 1、0、0，输出 Y 为？", "opts": ["0", "1"], "a": 0, "exp": "或非取反，得 0。", "id": 407}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "门电路功能", "q": "3 输入或门输入 1、0、1，输出 Y 为？", "opts": ["0", "1"], "a": 1, "exp": "有 1 出 1，得 1。", "id": 408}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "门电路功能", "q": "3 输入或非门输入 1、0、1，输出 Y 为？", "opts": ["0", "1"], "a": 0, "exp": "或非取反，得 0。", "id": 409}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "门电路功能", "q": "3 输入或门输入 1、1、0，输出 Y 为？", "opts": ["0", "1"], "a": 1, "exp": "有 1 出 1，得 1。", "id": 410}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "门电路功能", "q": "3 输入或非门输入 1、1、0，输出 Y 为？", "opts": ["0", "1"], "a": 0, "exp": "或非取反，得 0。", "id": 411}, {"ch": 3, "type": "single", "lv": 1, "hot": 0, "kp": "门电路功能", "q": "3 输入或门输入 1、1、1，输出 Y 为？", "opts": ["0", "1"], "a": 1, "exp": "有 1 出 1，得 1。", "id": 412}, {"ch": 3, "type": "single", "lv": 2, "hot": 0, "kp": "门电路功能", "q": "3 输入或非门输入 1、1、1，输出 Y 为？", "opts": ["0", "1"], "a": 0, "exp": "或非取反，得 0。", "id": 413}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "D翻转", "q": "D 触发器 D 接 Q′（翻转接法），初态 Q=1，经过 1 个上升沿后 Q 为？", "opts": ["0", "1"], "a": 0, "exp": "每沿翻转，1 后 Q=0。", "id": 414}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "D翻转", "q": "D 触发器 D 接 Q′（翻转接法），初态 Q=1，经过 2 个上升沿后 Q 为？", "opts": ["0", "1"], "a": 1, "exp": "每沿翻转，2 后 Q=1。", "id": 415}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "D翻转", "q": "D 触发器 D 接 Q′（翻转接法），初态 Q=1，经过 3 个上升沿后 Q 为？", "opts": ["0", "1"], "a": 0, "exp": "每沿翻转，3 后 Q=0。", "id": 416}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "D翻转", "q": "D 触发器 D 接 Q′（翻转接法），初态 Q=1，经过 4 个上升沿后 Q 为？", "opts": ["0", "1"], "a": 1, "exp": "每沿翻转，4 后 Q=1。", "id": 417}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "D翻转", "q": "D 触发器 D 接 Q′（翻转接法），初态 Q=1，经过 5 个上升沿后 Q 为？", "opts": ["0", "1"], "a": 0, "exp": "每沿翻转，5 后 Q=0。", "id": 418}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "D翻转", "q": "D 触发器 D 接 Q′（翻转接法），初态 Q=1，经过 6 个上升沿后 Q 为？", "opts": ["0", "1"], "a": 1, "exp": "每沿翻转，6 后 Q=1。", "id": 419}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "D翻转", "q": "D 触发器 D 接 Q′（翻转接法），初态 Q=1，经过 7 个上升沿后 Q 为？", "opts": ["0", "1"], "a": 0, "exp": "每沿翻转，7 后 Q=0。", "id": 420}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "D翻转", "q": "D 触发器 D 接 Q′（翻转接法），初态 Q=1，经过 8 个上升沿后 Q 为？", "opts": ["0", "1"], "a": 1, "exp": "每沿翻转，8 后 Q=1。", "id": 421}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "D翻转", "q": "D 触发器 D 接 Q′（翻转接法），初态 Q=1，经过 9 个上升沿后 Q 为？", "opts": ["0", "1"], "a": 0, "exp": "每沿翻转，9 后 Q=0。", "id": 422}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "D翻转", "q": "D 触发器 D 接 Q′（翻转接法），初态 Q=1，经过 10 个上升沿后 Q 为？", "opts": ["0", "1"], "a": 1, "exp": "每沿翻转，10 后 Q=1。", "id": 423}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "D翻转", "q": "D 触发器 D 接 Q′（翻转接法），初态 Q=1，经过 11 个上升沿后 Q 为？", "opts": ["0", "1"], "a": 0, "exp": "每沿翻转，11 后 Q=0。", "id": 424}, {"ch": 5, "type": "single", "lv": 2, "hot": 0, "kp": "D翻转", "q": "D 触发器 D 接 Q′（翻转接法），初态 Q=1，经过 12 个上升沿后 Q 为？", "opts": ["0", "1"], "a": 1, "exp": "每沿翻转，12 后 Q=1。", "id": 425}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "译码器", "q": "74138 这类译码器的输出有效电平通常是？", "opts": ["低电平有效", "高电平有效", "脉冲", "三态"], "a": 0, "exp": "74138 输出低电平有效。", "id": 426}, {"ch": 4, "type": "single", "lv": 2, "hot": 0, "kp": "优先编码器", "q": "优先编码器同时有多个输入有效时？", "opts": ["只对优先级最高的输入编码", "全部编码", "随机编码", "报错"], "a": 0, "exp": "优先编码最高优先级输入。", "id": 427}, {"ch": 4, "type": "single", "lv": 3, "hot": 0, "kp": "MUX应用", "q": "用数据选择器实现组合逻辑函数，主要是把函数的什么接到选择器？", "opts": ["把最小项值接到数据输入端", "把电源接地址端", "时钟接输出", "电容接输入"], "a": 0, "exp": "按地址把各最小项值预置到数据端。", "id": 428}, {"ch": 5, "type": "single", "lv": 1, "hot": 0, "kp": "时钟沿", "q": "触发器逻辑符号时钟端加小三角表示？", "opts": ["边沿触发", "电平触发", "低电平", "异步"], "a": 0, "exp": "三角表示边沿（动态）输入。", "id": 429}, {"ch": 6, "type": "judge", "lv": 2, "hot": 0, "kp": "同步", "q": "同步时序电路中所有触发器共用同一个时钟信号。", "opts": ["正确", "错误"], "a": 0, "exp": "同步电路时钟统一、同时触发。", "id": 430}];
+
+/* ============ 通用复习系统引擎（数据驱动，COURSE + BANK_FULL） ============ */
+(function(){
+"use strict";
+/* 应用课程主题色（覆盖 CSS 变量） */
+if(COURSE.theme){var _r=document.documentElement;Object.keys(COURSE.theme).forEach(function(k){_r.style.setProperty(k,COURSE.theme[k]);});}
+var BANK = BANK_FULL;
+var CH_META = COURSE.chapters;
+var CH_N = CH_META.length;
+var P = "sys_" + COURSE.key + "_";
+var KEYS={done:P+"done",wrong:P+"wrong",stat:P+"stat",plan:P+"plan",examdate:P+"examdate"};
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v));}
+function $(s,ctx){return (ctx||document).querySelector(s);}
+function $$(s,ctx){return Array.prototype.slice.call((ctx||document).querySelectorAll(s));}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function stars(n){var s="";for(var i=0;i<3;i++){s+= i<n ? "★" : "☆";}return s;}
+function chName(id){var m=CH_META.filter(function(x){return x.id===id;})[0];return m?m.name:"";}
+function pad(n){return n<10?"0"+n:""+n;}
+
+/* 折叠（事件委托） */
+document.addEventListener("click",function(e){
+ var head=e.target.closest(".acc-head");
+ if(!head)return;
+ var acc=head.parentElement;
+ if(acc&&acc.classList.contains("acc"))acc.classList.toggle("open");
+});
+/* 单图动态/静态 */
+var figBtns=$$(".fig-switch");
+figBtns.forEach(function(btn){
+ btn.addEventListener("click",function(e){
+  e.stopPropagation();
+  var fig=btn.closest(".figure");if(!fig)return;
+  var f=fig.classList.toggle("frozen");
+  btn.textContent=f?"切换动态":"切换静态";
+ });
+});
+/* 章节完成按钮 */
+function isDone(id){return load(KEYS.done,[]).indexOf(id)>=0;}
+function toggleDone(id){var d=load(KEYS.done,[]);var i=d.indexOf(id);if(i>=0)d.splice(i,1);else d.push(id);save(KEYS.done,d);}
+$$("main .chapter").forEach(function(ch){
+ var id=Number(ch.id.replace("ch",""));
+ var inner=$(".ch-body .inner",ch);if(!inner)return;
+ var box=document.createElement("div");box.style.cssText="margin-top:18px;text-align:right";
+ var btn=document.createElement("button");btn.type="button";btn.className="mini-btn";
+ function paint(){btn.textContent=isDone(id)?"✓ 已掌握（取消标记）":"标记本章已掌握";}
+ btn.addEventListener("click",function(){toggleDone(id);paint();if(route()==="home")renderHome();});
+ box.appendChild(btn);inner.appendChild(box);paint();
+});
+
+/* 路由 */
+function route(){return location.hash.replace("#/","")||"home";}
+function showView(name){
+ $$(".view").forEach(function(v){v.classList.remove("active");});
+ var el=$("#view-"+name);if(el)el.classList.add("active");
+ $$("#navLinks a").forEach(function(a){a.classList.toggle("active",a.getAttribute("data-route")===name);});
+ window.scrollTo(0,0);
+ if(name==="home")renderHome();
+ if(name==="quiz")initQuiz();
+ if(name==="wrong")renderWrong();
+ if(name==="plan")renderPlan();
+ if(name==="exam")resetExam();
+}
+window.addEventListener("hashchange",function(){showView(route());});
+
+/* 首页 */
+function todayStr(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function daysBetween(a,b){return Math.round((new Date(b)-new Date(a))/86400000);}
+function renderHome(){
+ var done=load(KEYS.done,[]),wrong=load(KEYS.wrong,[]),stat=load(KEYS.stat,{total:0,correct:0});
+ $("#homeChDone").textContent=done.length+"/"+CH_N;
+ $("#homeBank").textContent=BANK.length;
+ $("#homeRate").textContent=stat.total?Math.round(stat.correct/stat.total*100)+"%":"--";
+ $("#homeWrong").textContent=wrong.length;
+ var pct=Math.round(done.length/CH_N*100);
+ $("#homePct").textContent=pct+"%";$("#homeBar").style.width=pct+"%";
+ var dstr=load(KEYS.examdate,null);
+ if(dstr)$("#examDateInput").value=dstr;
+ $("#cdNum").textContent=dstr?daysBetween(todayStr(),dstr):"--";
+ var chips=$("#homeChips");chips.innerHTML="";
+ CH_META.forEach(function(m){
+  var a=document.createElement("a");
+  a.className="chip-card"+(isDone(m.id)?" done":"");a.href="#/study";
+  a.innerHTML='<div class="cc-no">第'+m.id+"章"+'</div><div class="cc-name">'+esc(m.name)+'</div><div class="cc-meta">题库 '+BANK.filter(function(q){return q.ch===m.id;}).length+' 题</div>';
+  chips.appendChild(a);
+ });
+}
+$("#saveExamDate").addEventListener("click",function(){var v=$("#examDateInput").value;if(v){save(KEYS.examdate,v);renderHome();}});
+
+/* 在线测试 */
+var quizState={list:[],picked:{}};
+function initQuiz(){
+ var sel=$("#fCh");
+ if(sel.options.length===1){CH_META.forEach(function(m){var o=document.createElement("option");o.value=m.id;o.textContent="第"+m.id+"章";sel.appendChild(o);});}
+ $("#quizBanner").classList.remove("show");$("#quizRetry").style.display="none";
+ $("#quizMount").innerHTML='<div class="empty-state"><div class="es-icon">📝</div>选择章节与难度后点击“开始练习”</div>';
+ $("#quizSummary").textContent="共 "+BANK.length+" 题可选";
+}
+function filterBank(){
+ var c=Number($("#fCh").value),t=$("#fType").value,l=Number($("#fLevel").value);
+ if(t==="0")t="";
+ return BANK.filter(function(q){return (!c||q.ch===c)&&(!t||q.type===t)&&(!l||q.lv===l);});
+}
+$("#quizStart").addEventListener("click",function(){
+ var list=filterBank();
+ if(!list.length){$("#quizMount").innerHTML='<div class="empty-state">该条件下暂无题目</div>';return;}
+ quizState={list:list.slice(),picked:{}};
+ $("#quizBanner").classList.remove("show");$("#quizRetry").style.display="inline-block";
+ renderQuizList();
+});
+$("#quizRetry").addEventListener("click",function(){quizState.picked={};$("#quizBanner").classList.remove("show");renderQuizList();});
+function renderQuizList(){
+ var mount=$("#quizMount");mount.innerHTML="";var an=0;
+ quizState.list.forEach(function(q,i){mount.appendChild(buildQCard(q,i,"practice"));if(quizState.picked[q.id]!=null)an++;});
+ $("#quizSummary").textContent="已答 "+an+" / "+quizState.list.length+" 题";
+}
+function buildQCard(q,idx,mode){
+ var card=document.createElement("div");card.className="q-card";card.setAttribute("data-qid",q.id);
+ var tn=q.type==="judge"?"判断题":"选择题";
+ var head='<div class="q-head"><span class="q-index">'+(idx+1)+'.</span><div class="q-text">'+esc(q.q)+'</div>'+
+  '<div class="q-badges"><span class="tag know">第'+q.ch+"章</span><span class=\"stars\">"+stars(q.lv)+'</span><span class="tag '+(q.hot?"hot":"know")+'">'+(q.hot?"高频":"")+tn+'</span></div></div>';
+ var opts='<div class="opt-list">';
+ q.opts.forEach(function(op,oi){opts+='<div class="opt" data-oi="'+oi+'"><span class="opt-key">'+(q.type==="judge"?(oi===0?"√":"×"):String.fromCharCode(65+oi))+'</span><span>'+esc(op)+'</span></div>';});
+ opts+='</div><div class="q-exp"><span class="qe-t">解析</span>'+esc(q.exp)+'</div>';
+ card.innerHTML=head+opts;
+ $$(".opt",card).forEach(function(opt){opt.addEventListener("click",function(){
+  if(mode==="practice")answerPractice(q,card,Number(opt.getAttribute("data-oi")));
+  else pickExam(q,card,Number(opt.getAttribute("data-oi")));});});
+ if(quizState.picked[q.id]!=null&&mode==="exam")$$(".opt",card)[quizState.picked[q.id]].classList.add("selected");
+ return card;
+}
+function answerPractice(q,card,oi){
+ if(quizState.picked[q.id]!=null)return;
+ quizState.picked[q.id]=oi;
+ var opts=$$(".opt",card),correct=oi===q.a;
+ opts.forEach(function(o,i){o.classList.add("disabled");if(i===q.a)o.classList.add("correct");});
+ if(!correct)opts[oi].classList.add("wrong");
+ $(".q-exp",card).classList.add("show");
+ var st=load(KEYS.stat,{total:0,correct:0});st.total++;if(correct)st.correct++;save(KEYS.stat,st);
+ if(!correct)addWrong(q.id,oi);else removeWrong(q.id);
+ renderQuizSummary();
+ if(allAnswered())showQuizBanner();
+}
+function renderQuizSummary(){var an=quizState.list.filter(function(q){return quizState.picked[q.id]!=null;}).length;$("#quizSummary").textContent="已答 "+an+" / "+quizState.list.length+" 题";}
+function allAnswered(){return quizState.list.every(function(q){return quizState.picked[q.id]!=null;});}
+function showQuizBanner(){
+ var c=quizState.list.filter(function(q){return quizState.picked[q.id]===q.a;}).length,t=quizState.list.length,sc=Math.round(c/t*100);
+ var b=$("#quizBanner");b.className="result-banner show "+(sc>=80?"good":sc>=60?"mid":"low");
+ $("#rbScore").textContent=sc+" 分";$("#rbText").textContent="答对 "+c+" / "+t+" 题，错题已自动收录";
+}
+
+/* 错题 */
+function addWrong(id,picked){var w=load(KEYS.wrong,[]);var ex=w.filter(function(x){return x.id===id;})[0];if(ex)ex.picked=picked;else w.push({id:id,picked:picked});save(KEYS.wrong,w);}
+function removeWrong(id){save(KEYS.wrong,load(KEYS.wrong,[]).filter(function(x){return x.id!==id;}));}
+function renderWrong(){
+ var w=load(KEYS.wrong,[]),mount=$("#wrongMount");mount.innerHTML="";
+ $("#wrongSummary").textContent=w.length?"共 "+w.length+" 道错题":"暂无错题";
+ if(!w.length){mount.innerHTML='<div class="empty-state"><div class="es-icon">🎉</div>还没有错题，去在线测试练一练</div>';return;}
+ w.forEach(function(item){
+  var q=BANK.filter(function(x){return x.id===item.id;})[0];if(!q)return;
+  var d=document.createElement("div");d.className="wrong-item";
+  var opts='<div class="opt-list">';
+  q.opts.forEach(function(op,oi){var cls="opt disabled";if(oi===q.a)cls+=" correct";if(oi===item.picked&&oi!==q.a)cls+=" wrong";opts+='<div class="'+cls+'"><span class="opt-key">'+String.fromCharCode(65+oi)+'</span><span>'+esc(op)+'</span></div>';});
+ opts+='</div><div class="q-exp show"><span class="qe-t">解析</span>'+esc(q.exp)+'</div>';
+ d.innerHTML='<div class="wi-meta">第'+q.ch+"章 · "+esc(chName(q.ch))+" · "+stars(q.lv)+'</div><div class="q-text" style="margin-bottom:6px">'+esc(q.q)+'</div>'+opts+'<div class="q-actions"><button class="mini-btn" data-rm="'+q.id+'" type="button">移除该题</button></div>';
+ mount.appendChild(d);
+ });
+ $$("[data-rm]",mount).forEach(function(b){b.addEventListener("click",function(){removeWrong(Number(b.getAttribute("data-rm")));renderWrong();});});
+}
+$("#wrongClear").addEventListener("click",function(){if(load(KEYS.wrong,[]).length){save(KEYS.wrong,[]);renderWrong();}});
+
+/* 模拟考试 */
+var examState={list:[],picked:{},timer:null,left:COURSE.examMinutes*60};
+function resetExam(){clearInterval(examState.timer);$("#examSetup").style.display="block";$("#examPanel").style.display="none";$("#examBack").style.display="none";$("#examBanner").classList.remove("show");}
+$$(".exam-mode").forEach(function(m){m.addEventListener("click",function(){startExam(m.getAttribute("data-mode"));});});
+function pickPool(mode){
+ if(mode==="basic")return BANK.filter(function(q){return q.lv<=2;});
+ if(mode==="advanced")return BANK.filter(function(q){return q.lv>=2;});
+ return BANK.filter(function(q){return q.hot;});
+}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function startExam(mode){
+ var pool=shuffle(pickPool(mode).slice());
+ if(pool.length<COURSE.examCount)pool=shuffle(BANK.slice());
+ examState={list:pool.slice(0,COURSE.examCount),picked:{},timer:null,left:COURSE.examMinutes*60};
+ $("#examSetup").style.display="none";$("#examPanel").style.display="block";$("#examBack").style.display="none";$("#examBanner").classList.remove("show");
+ $("#examInfo").textContent={basic:"基础模拟卷",advanced:"进阶模拟卷",keynote:"考前押重点卷"}[mode]+" · 共 "+COURSE.examCount+" 题";
+ var mount=$("#examMount");mount.innerHTML="";
+ examState.list.forEach(function(q,i){mount.appendChild(buildQCard(q,i,"exam"));});
+ examState.timer=setInterval(tick,1000);updateTimerText();
+}
+function tick(){examState.left--;updateTimerText();if(examState.left<=0){clearInterval(examState.timer);submitExam();}}
+function updateTimerText(){$("#examTimer").textContent=pad(Math.floor(examState.left/60))+":"+pad(examState.left%60);}
+function pickExam(q,card,oi){examState.picked[q.id]=oi;$$(".opt",card).forEach(function(o,i){o.classList.toggle("selected",i===oi);});}
+$("#examSubmit").addEventListener("click",function(){clearInterval(examState.timer);submitExam();});
+function submitExam(){
+ var mount=$("#examMount"),c=0;
+ examState.list.forEach(function(q){
+  var card=$('.q-card[data-qid="'+q.id+'"]',mount),picked=examState.picked[q.id],opts=$$(".opt",card);
+  opts.forEach(function(o,i){o.classList.add("disabled");o.classList.remove("selected");if(i===q.a)o.classList.add("correct");});
+  if(picked===q.a)c++;else{if(picked!=null)opts[picked].classList.add("wrong");addWrong(q.id,picked);}
+  $(".q-exp",card).classList.add("show");
+ });
+ var sc=Math.round(c/COURSE.examCount*100);
+ var b=$("#examBanner");b.className="result-banner show "+(sc>=80?"good":sc>=60?"mid":"low");
+ $("#examScore").textContent=sc+" 分";$("#examText").textContent="答对 "+c+" / "+COURSE.examCount+" 题，错题已收录";
+ $("#examBack").style.display="inline-block";
+}
+$("#examBack").addEventListener("click",resetExam);
+
+/* 学习计划 */
+function renderPlan(){
+ var done=load(KEYS.plan,{}),mount=$("#planMount");mount.innerHTML="";var total=0,fin=0;
+ COURSE.plan.forEach(function(d,di){
+  var box=document.createElement("div");box.className="plan-day";var html="<h4>"+esc(d.day)+"</h4>";
+  d.tasks.forEach(function(t,ti){total++;var key=di+"_"+ti,on=done[key];if(on)fin++;
+   html+='<label class="plan-task'+(on?" done":"")+'"><input type="checkbox" '+(on?"checked":"")+' data-k="'+key+'"><span>'+esc(t)+'</span></label>';});
+  box.innerHTML=html;mount.appendChild(box);
+ });
+ $$("input[type=checkbox]",mount).forEach(function(cb){cb.addEventListener("change",function(){
+  var d=load(KEYS.plan,{});if(cb.checked)d[cb.getAttribute("data-k")]=1;else delete d[cb.getAttribute("data-k")];
+  save(KEYS.plan,d);renderPlan();});});
+ var pct=total?Math.round(fin/total*100):0;
+ $("#planPct").textContent=pct+"%";$("#planBar").style.width=pct+"%";
+}
+
+/* 速记 tab */
+$$("#sprintTabs .tab-btn").forEach(function(b){b.addEventListener("click",function(){
+ $$("#sprintTabs .tab-btn").forEach(function(x){x.classList.remove("active");});
+ $$(".tab-pane").forEach(function(x){x.classList.remove("active");});
+ b.classList.add("active");$("#"+b.getAttribute("data-tab")).classList.add("active");});});
+
+showView(route());
+})();
+
+</script>
+</body>
+</html>

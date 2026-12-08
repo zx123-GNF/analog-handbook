@@ -471,146 +471,613 @@ button{font-family:inherit}
 <!-- 章节学习 -->
 <div class="view" id="view-study">
 <main>
-<!-- ===== 章节学习：概率论 ===== -->
+<!-- ===== 章节学习：概率论（扩充版） ===== -->
 <section class="chapter acc" id="ch1">
   <div class="ch-head acc-head"><span class="ch-num">第一章</span><span class="ch-name">随机事件与概率</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
 
     <div class="section acc">
-      <div class="sec-head acc-head"><span class="bar"></span><h3>1.1 随机事件及其关系</h3>
+      <div class="sec-head acc-head"><span class="bar"></span><h3>1.1 随机试验、样本空间与事件</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="sec-body acc-body"><div class="inner">
+
         <div class="kp acc">
-          <div class="kp-head acc-head"><h4>样本空间、事件运算与互斥对立</h4><span class="tags"><span class="tag must">必考</span></span>
+          <div class="kp-head acc-head"><h4>随机现象与随机试验</h4><span class="tags"><span class="tag know">了解</span></span>
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div class="kp-body acc-body"><div class="inner">
-            <p class="define">样本空间 Ω 是所有基本结果的集合，随机事件是 Ω 的子集。事件并 A∪B（至少一个发生）、交 AB（同时发生）、差 A−B；互斥（互不相容）AB=∅，对立事件满足 A∪B=Ω 且 AB=∅，此时 B=A′、P(A)+P(A′)=1。</p>
-            <ul class="key-list">
-              <li>对立一定互斥，互斥不一定对立</li>
-              <li>德摩根：(A∪B)′=A′B′，(AB)′=A′∪B′</li>
-            </ul>
+            <p class="define">在一定条件下结果不能预先确定、但大量重复中又呈现统计规律的现象称随机现象。对随机现象的观察称随机试验，满足：可在相同条件下重复进行；每次结果不止一个且事先明确全部可能结果；单次试验前不能确定出现哪个结果。概率论研究随机现象的数量规律。</p>
           </div></div>
         </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>样本空间与随机事件</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">随机试验全部可能结果组成的集合称样本空间 Ω，其中每个结果称样本点 ω。样本空间的子集称随机事件，简称事件，用 A、B、C 表示；由单个样本点构成的事件称基本事件。每次试验当且仅当事件所含某一样本点出现时称该事件发生。必然事件 Ω 一定发生，不可能事件 ∅ 一定不发生。</p>
+            <div class="plain"><span class="p-t">大白话</span>把所有可能结局装进一个“大集合”Ω，事件就是从里面挑出的一部分结局；试验结局落在这个范围内，事件就算发生。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
     <div class="section acc">
-      <div class="sec-head acc-head"><span class="bar"></span><h3>1.2 概率的性质与古典概型</h3>
+      <div class="sec-head acc-head"><span class="bar"></span><h3>1.2 事件的关系与运算</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="sec-body acc-body"><div class="inner">
+
         <div class="kp acc">
-          <div class="kp-head acc-head"><h4>加法公式、古典概型与几何概型</h4><span class="tags"><span class="tag hot">高频</span></span>
+          <div class="kp-head acc-head"><h4>包含、相等、和（并）事件</h4><span class="tags"><span class="tag must">必考</span></span>
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div class="kp-body acc-body"><div class="inner">
-            <p class="define">概率满足 0≤P(A)≤1、P(Ω)=1、可列可加。一般加法公式 P(A∪B)=P(A)+P(B)−P(AB)。古典概型中各基本事件等可能，P(A)=A 包含基本事件数/总数；几何概型 P(A)=A 的测度（长度/面积/体积）/总测度。</p>
-            <div class="plain"><span class="p-t">大白话</span>古典概型就是"有利情况数 ÷ 总情况数"，前提是每种结果机会均等；几何概型把"数个数"换成"量长度/面积"。</div>
+            <p class="define">A 发生必导致 B 发生，称 B 包含 A，记 A⊂B；互相包含则 A=B。和事件 A∪B（也写 A+B）表示 A、B 至少一个发生，可推广到 n 个事件的并 ∪A_k。事件运算本质是集合运算，可用韦恩图直观表示。</p>
           </div></div>
         </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>积（交）、差、互斥与对立事件</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">积事件 A∩B（也写 AB）表示 A、B 同时发生；差事件 A−B=A B̄ 表示 A 发生而 B 不发生。AB=∅ 称 A、B 互斥（互不相容），不能同时发生。若 A∪B=Ω 且 AB=∅，称 A、B 互为对立事件，B=Ā，每次恰有一个发生。对立一定互斥，互斥未必对立。</p>
+            <table class="cmp"><tr><th>概念</th><th>条件</th><th>关系</th></tr>
+              <tr><td>互斥</td><td>AB=∅</td><td>可都不发生</td></tr>
+              <tr><td>对立</td><td>AB=∅且A∪B=Ω</td><td>恰一发生</td></tr></table>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>运算律与德摩根律</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">事件满足交换律、结合律、分配律。德摩根律（对偶律）最常用：A∪B 的对立 = Ā∩B̄，A∩B 的对立 = Ā∪B̄，可推广到任意有限个事件。它把“并”与“交”、“发生”与“不发生”相互转换，是化简复杂事件的关键。</p>
+            <div class="plain"><span class="p-t">大白话</span>“至少一个发生”的反面是“全都不发生”，“同时发生”的反面是“至少一个不发生”，记不住就用德摩根律转换。</div>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>1.3 概率的定义、性质与概型</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>频率与概率的统计定义</h4><span class="tags"><span class="tag know">了解</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">n 次重复试验中事件 A 发生 n_A 次，比值 f_n(A)=n_A/n 称频率。频率随试验波动，但 n 增大时稳定在某常数附近（频率稳定性），该常数即事件 A 的概率 P(A)，它刻画事件发生可能性大小，介于 0 与 1 之间。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>概率的公理化定义与基本性质</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">公理：非负性 P(A)≥0；规范性 P(Ω)=1；可列可加性（互不相容事件并的概率等于各概率之和）。性质：P(∅)=0；有限可加；A⊂B 则 P(A)≤P(B)；0≤P(A)≤1；对立事件 P(Ā)=1−P(A)；加法公式 P(A∪B)=P(A)+P(B)−P(AB)。</p>
+            <ul class="key-list"><li>加法公式减去重复计算的 P(AB)</li><li>三个事件并：加加减减，含三个交集项</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>古典概型（等可能概型）</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">满足样本空间有限、各基本事件等可能两个条件的称古典概型，P(A)=A 所含基本事件数/Ω 基本事件总数 = k/n。计数常用排列（讲顺序，A_n^m）、组合（不讲顺序，C_n^m）、加法与乘法原理。典型问题：摸球、抽签、分房、抽样。</p>
+            <div class="plain"><span class="p-t">大白话</span>结局有限且机会均等时，概率就是“有利情况数 ÷ 总情况数”，关键在用排列组合把两个数正确数出来。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>几何概型</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">把等可能思想推广到无限样本空间：样本点落在某区域概率与该区域测度（长度、面积、体积）成正比、与位置形状无关，P(A)=A 的测度/Ω 的测度。典型：会面问题、投针、随机取点。计算核心是画出区域、求相应面积比。</p>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch2">
   <div class="ch-head acc-head"><span class="ch-num">第二章</span><span class="ch-name">条件概率与事件的独立性</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>条件概率、乘法、全概率与贝叶斯</h4><span class="tags"><span class="tag must">必考</span></span>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>2.1 条件概率与乘法公式</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">条件概率 P(B|A)=P(AB)/P(A)；乘法公式 P(AB)=P(A)P(B|A)。若 B1…Bn 构成完备事件组，全概率公式 P(A)=Σ P(Bi)P(A|Bi)；贝叶斯公式 P(Bk|A)=P(Bk)P(A|Bk)/P(A)。A、B 独立指 P(AB)=P(A)P(B)，即一事件发生与否不影响另一事件概率。</p>
-        <ul class="key-list">
-          <li>全概率：由因求果；贝叶斯：由果溯因</li>
-          <li>独立与互斥是两回事：P(A),P(B)&gt;0 时独立必不互斥</li>
-        </ul>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>条件概率的定义</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">已知事件 B 发生条件下事件 A 发生的概率称条件概率，P(A|B)=P(AB)/P(B)，其中 P(B)&gt;0。它相当于把样本空间缩小到 B、在 B 内重新计算 A 的比例。条件概率同样满足概率的全部公理和性质（非负、规范、可加、加法公式等）。</p>
+            <div class="plain"><span class="p-t">大白话</span>知道“B 已经发生”后，考虑范围被限制在 B 内，A 的机会就是 AB 重叠部分占 B 的比例，分母从 Ω 换成了 B。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>乘法公式</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">由条件概率变形得 P(AB)=P(B)P(A|B)=P(A)P(B|A)。推广到多个事件：P(A1A2…An)=P(A1)P(A2|A1)P(A3|A1A2)…，用于求几个事件相继同时发生的概率，如不放回连续抽取。</p>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>2.2 全概率公式与贝叶斯公式</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>完备事件组与全概率公式</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">若 B1、B2、…、Bn 两两互斥且并为 Ω（构成完备事件组/划分），P(Bi)&gt;0，则对任意事件 A 有 P(A)=Σ P(Bi)P(A|Bi)。思想：把 A 按“经由哪条途径 Bi 发生”分解，分别求加权再求和，化整为零。</p>
+            <div class="plain"><span class="p-t">大白话</span>结果 A 可能由若干互斥原因导致，先算每条原因的概率和该原因下 A 的条件概率，乘起来再全部相加，就是 A 的总概率。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>贝叶斯公式（逆概率公式）</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">在观察到 A 发生后反推它由某原因 Bi 导致的概率：P(Bi|A)=P(Bi)P(A|Bi)/Σ P(Bj)P(A|Bj)，分母即全概率 P(A)。P(Bi) 称先验概率，P(Bi|A) 称后验概率，贝叶斯公式用新证据更新对原因的判断，是统计推断和机器学习的基础。</p>
+            <ul class="key-list"><li>分子是该途径的联合概率，分母是全部途径之和</li><li>各后验概率之和为 1</li></ul>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>2.3 事件的独立性</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>两事件独立的定义与性质</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">若 P(AB)=P(A)P(B)，称 A、B 相互独立，即一个发生与否不影响另一个发生的概率，等价于 P(A|B)=P(A)（P(B)&gt;0）。若 A、B 独立，则 A 与 B̄、Ā 与 B、Ā 与 B̄ 也都独立。注意独立与互斥是不同概念：P(A)P(B)&gt;0 时独立的事件不可能互斥。</p>
+            <table class="cmp"><tr><th>概念</th><th>判定</th><th>含义</th></tr>
+              <tr><td>独立</td><td>P(AB)=P(A)P(B)</td><td>互不影响</td></tr>
+              <tr><td>互斥</td><td>AB=∅</td><td>不能同时发生</td></tr></table>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>多事件的相互独立与伯努利试验</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">三个及以上事件相互独立要求任意 k 个事件积的概率都等于各概率之积（两两独立不足以保证相互独立）。只有两个对立结果、各次独立且概率不变的试验称伯努利试验，n 重伯努利中 A 恰好发生 k 次的概率为 C_n^k p^k (1−p)^(n−k)（二项概率）。</p>
+            <div class="plain"><span class="p-t">大白话</span>独立重复做 n 次“成功/失败”试验，成功 k 次的概率用二项公式；实际问题中“有放回抽样”天然独立，“无放回”严格说不独立但总量大时可近似。</div>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch3">
   <div class="ch-head acc-head"><span class="ch-num">第三章</span><span class="ch-name">一维离散型随机变量及其分布</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>分布律、分布函数与常见离散分布</h4><span class="tags"><span class="tag must">必考</span></span>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>3.1 随机变量与分布律</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">分布律 P(X=x_k)=p_k 满足 p_k≥0、Σp_k=1；分布函数 F(x)=P(X≤x)，单调不减、右连续。0-1 分布 Bern(1,p)；二项分布 X~B(n,p)，P(X=k)=C(n,k)p^k(1−p)^(n−k)；泊松分布 X~P(λ)，P(X=k)=λ^k e^(−λ)/k!，用于稀有事件计数。</p>
-        <div class="plain"><span class="p-t">大白话</span>二项分布是"n 次独立成败试验中成功几次"，泊松是"单位时间/空间内稀有事件发生几次"，n 大 p 小时二项可用泊松近似。</div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>随机变量的概念</h4><span class="tags"><span class="tag know">了解</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">把样本空间每个样本点 ω 对应到一个实数 X(ω)，得到定义在样本空间上的实值函数，称随机变量，用大写 X、Y、Z 表示。它把对事件的研究转化为对数值的研究，事件可用 X 的取值范围表示，如 {X=a}、{X≤b}。分离散型（取值有限或可列无限）和连续型两大类。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>离散型随机变量的分布律</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">离散型变量全部可能取值 x_k 及取各值概率 P(X=x_k)=p_k 构成分布律，可用表格或公式表示。满足两个条件：p_k≥0；Σ p_k=1（归一性）。由分布律可求任意事件概率：把落在范围内的 p_k 相加。分布函数 F(x)=P(X≤x)=Σ_{x_k≤x} p_k，是阶梯形右连续函数。</p>
+            <ul class="key-list"><li>分布律非负且总和为 1</li><li>F(x) 在取值点跳跃、跳跃高度=p_k</li></ul>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>3.2 常见离散型分布</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>0-1 分布与二项分布</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">0-1 分布（伯努利分布）只取 0、1，P(X=1)=p，描述一次试验是否成功。二项分布 X~B(n,p)：n 次独立伯努利中成功次数，P(X=k)=C_n^k p^k (1−p)^(n−k)，n=1 时退化为 0-1 分布。期望 np、方差 np(1−p)。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>泊松分布及二项分布的泊松近似</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">泊松分布 X~P(λ)：P(X=k)=λ^k e^(−λ)/k!，k=0,1,2,…，描述单位时间/空间内稀有事件发生次数（来电数、缺陷数、事故数），期望方差都等于 λ。泊松定理：n 很大、p 很小、np→λ 时，二项分布可用参数 λ=np 的泊松分布近似，简化计算。</p>
+            <div class="plain"><span class="p-t">大白话</span>稀有而独立的事件计数用泊松；二项分布 n 大 p 小时手算困难，就用 λ=np 套泊松近似，结果足够准。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>几何分布与超几何分布</h4><span class="tags"><span class="tag know">了解</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">几何分布：独立伯努利试验中首次成功所需次数，P(X=k)=(1−p)^(k−1) p，具有无记忆性。超几何分布：N 件含 M 件次品、不放回抽 n 件中次品数，P(X=k)=C_M^k C_(N−M)^(n−k)/C_N^n；N 很大、抽样比很小时近似二项分布（放回与不放回差异减小）。</p>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>3.3 随机变量函数的分布</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>离散型随机变量函数的分布</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">已知 X 分布律，求 Y=g(X) 的分布：逐个计算 y_k=g(x_k)，把对应概率列出；若不同 x 映到同一 y，则把它们的概率相加合并，再检查归一性。步骤是“先算函数值、再合并相同值、概率相加”。</p>
+            <div class="plain"><span class="p-t">大白话</span>把 X 的每个取值代进函数得到 Y，结果撞一起的就把概率加起来，最后概率和仍应为 1。</div>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch4">
   <div class="ch-head acc-head"><span class="ch-num">第四章</span><span class="ch-name">连续型随机变量及其分布</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>密度函数与均匀、指数、正态分布</h4><span class="tags"><span class="tag must">必考</span></span>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>4.1 概率密度函数</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">密度 f(x) 满足 f≥0、∫f=1，F(x)=∫₋∞^x f(t)dt，P(a&lt;X≤b)=∫ₐ^b f。均匀 U(a,b) 密度为 1/(b−a)；指数分布 f=λe^(−λx)（x≥0），具有无记忆性；正态 X~N(μ,σ²)，标准化 Z=(X−μ)/σ~N(0,1)，查 Φ 表计算。</p>
-        <ul class="key-list">
-          <li>连续型 P(X=c)=0，区间端点开闭不影响概率</li>
-          <li>正态对称：Φ(−z)=1−Φ(z)，3σ 原则</li>
-        </ul>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>连续型随机变量与概率密度</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">若存在非负函数 f(x) 使分布函数 F(x)=∫₋∞^x f(t)dt，称 X 为连续型，f(x) 为概率密度函数。密度满足 f(x)≥0、∫₋∞^∞ f(x)dx=1；区间概率 P(a&lt;X&lt;b)=∫_a^b f(x)dx，即密度曲线下面积。连续型取任一确定值概率为 0，P(X=a)=0，故区间端点是否含等号不影响概率。</p>
+            <ul class="key-list"><li>密度非负、总面积为 1，f(x) 可大于 1</li><li>F′(x)=f(x)（连续点）</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>分布函数的性质</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">F(x) 是单调不减、右连续函数，取值 0 到 1，F(−∞)=0、F(∞)=1；P(a&lt;X≤b)=F(b)−F(a)。对连续型 F 处处连续。已知密度求 F 用积分，已知 F 求密度用求导，二者可互相转换。</p>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>4.2 三大连续分布</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>均匀分布与指数分布</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">均匀分布 X~U(a,b)：密度在 [a,b] 上恒为 1/(b−a)、区间外为 0，等可能落在任意等长子区间，期望 (a+b)/2、方差 (b−a)²/12。指数分布 X~E(λ)：f(x)=λe^(−λx)（x≥0），F(x)=1−e^(−λx)，期望 1/λ，具有无记忆性，常用于设备寿命、等待时间建模。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>正态分布</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">正态分布 X~N(μ,σ²)：f(x)=1/(σ√(2π))·e^(−(x−μ)²/(2σ²))，钟形曲线关于 x=μ 对称、在 μ±σ 处有拐点，μ 决定中心、σ 决定胖瘦。μ=0、σ=1 称标准正态 N(0,1)，密度 φ(x)、分布函数 Φ(x)，且 Φ(−x)=1−Φ(x)。</p>
+            <div class="plain"><span class="p-t">大白话</span>正态曲线中间高两头低、对称；σ 越小越集中“瘦高”，σ 越大越分散“矮胖”，大量独立微小因素叠加的量都近似正态。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>标准化与正态概率计算</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">任意正态 X~N(μ,σ²) 通过 Z=(X−μ)/σ 标准化为 N(0,1)，于是 P(X≤x)=Φ((x−μ)/σ)，查表即可。3σ 准则：P(|X−μ|&lt;σ)≈0.6827、&lt;2σ≈0.9545、&lt;3σ≈0.9973，绝大多数取值落在 μ±3σ 内。</p>
+            <ul class="key-list"><li>先标准化再查标准正态表</li><li>对称区间用 2Φ(k)−1</li></ul>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>4.3 连续型随机变量函数的分布</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>分布函数法与单调函数公式法</h4><span class="tags"><span class="tag hard">难点</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">通用分布函数法：先写 F_Y(y)=P(g(X)≤y)，用 X 的密度积分表示，再对 y 求导得 f_Y(y)。若 y=g(x) 严格单调可导，用公式 f_Y(y)=f_X(h(y))·|h′(y)|，h 为反函数，并注意 y 的取值范围。典型如线性变换 aX+b 仍正态、平方/开方问题。</p>
+            <div class="plain"><span class="p-t">大白话</span>一般情况“先求 Y 的分布函数再求导”最稳妥；函数单调时可直接套公式，记得乘反函数导数的绝对值。</div>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch5">
   <div class="ch-head acc-head"><span class="ch-num">第五章</span><span class="ch-name">多维随机变量及其分布</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>联合分布、边缘分布与独立性</h4><span class="tags"><span class="tag hot">高频</span></span>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>5.1 二维随机变量与联合分布</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">离散联合分布律 p_ij=P(X=x_i,Y=y_j)，边缘 p_i·=Σ_j p_ij、p·j=Σ_i p_ij；连续联合密度 f(x,y)，边缘 f_X(x)=∫f(x,y)dy。X、Y 独立当且仅当联合=边缘之积（离散 p_ij=p_i·p·j，连续 f=f_X f_Y）。</p>
-        <div class="plain"><span class="p-t">大白话</span>边缘分布就是把另一个变量"积掉/求和掉"，只看一个变量；独立时联合分布能拆成两个一维分布相乘。</div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>二维随机变量与联合分布函数</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">由两个随机变量 X、Y 构成的整体 (X,Y) 称二维随机变量。联合分布函数 F(x,y)=P(X≤x,Y≤y)，表示同时落在两事件内的概率，单调不减、右连续、取值 0 到 1。矩形区域概率 P(x1&lt;X≤x2,y1&lt;Y≤y2) 用 F 的“加加减减”四点公式计算。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>二维离散型联合分布律</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">离散型用联合分布律 P(X=x_i,Y=y_j)=p_ij 表示，常列成二维表格。满足 p_ij≥0、全部 p_ij 之和为 1。区域概率把范围内 p_ij 相加。联合分布完整刻画了两变量取值及其相互联系。</p>
+            <ul class="key-list"><li>表格各行各列交叉即联合概率</li><li>归一化检查：总和=1</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>二维连续型联合密度</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">若 F(x,y)=∫₋∞^x∫₋∞^y f(u,v)dv du，f(x,y) 为联合密度，满足 f≥0、全平面积分=1。区域概率 P((X,Y)∈D)=∬_D f(x,y)dxdy，即密度在区域上的二重积分。f(x,y)=∂²F/∂x∂y。计算关键是画积分区域、定上下限。</p>
+            <div class="plain"><span class="p-t">大白话</span>联合密度像“概率的小山”，某区域上方的体积就是落在该区域的概率；难点通常在把二重积分的限写对。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>5.2 边缘、条件分布与独立性</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>边缘分布</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">从联合分布中单独看一个变量的分布称边缘分布。离散：边缘概率 p_i·=Σ_j p_ij（行求和）、p_·j=Σ_i p_ij（列求和）。连续：边缘密度 f_X(x)=∫ f(x,y)dy、f_Y(y)=∫ f(x,y)dx，即把另一变量“积分掉”。联合可确定边缘，边缘一般不能还原联合。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>条件分布</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">离散：P(X=x_i|Y=y_j)=p_ij/p_·j。连续：条件密度 f_{X|Y}(x|y)=f(x,y)/f_Y(y)，给定 Y=y 后 X 的密度，仍满足归一化。条件分布体现一个变量取值已知时另一变量分布如何改变。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>随机变量的独立性</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">若对所有取值都有 F(x,y)=F_X(x)F_Y(y)，称 X、Y 独立。离散等价于 p_ij=p_i·p_·j（联合=边缘乘积），连续等价于 f(x,y)=f_X(x)f_Y(y)。独立时条件分布等于边缘分布，互不影响。可推广到 n 个变量相互独立。</p>
+            <div class="plain"><span class="p-t">大白话</span>独立就看“联合能不能拆成两个边缘相乘”；若联合密度可写成只含 x 与只含 y 的函数相乘（且区域为矩形），通常即独立。</div>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>5.3 多维随机变量函数的分布</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>和、max、min 的分布</h4><span class="tags"><span class="tag hard">难点</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">Z=X+Y：连续用卷积公式 f_Z(z)=∫ f(x,z−x)dx，独立时 f_Z=f_X*f_Y。独立变量最大值 M=max(X,Y)：F_M(z)=F_X(z)F_Y(z)；最小值 N=min：F_N(z)=1−(1−F_X(z))(1−F_Y(z))。独立正态之和仍正态（参数相加），独立泊松之和仍泊松。</p>
+            <ul class="key-list"><li>max：各分布函数相乘</li><li>min：1 减各生存函数之积</li></ul>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch6">
   <div class="ch-head acc-head"><span class="ch-num">第六章</span><span class="ch-name">随机变量的数字特征</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>期望、方差、协方差与相关系数</h4><span class="tags"><span class="tag must">必考</span></span>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>6.1 数学期望</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">离散 E(X)=Σ x_k p_k，连续 E(X)=∫x f(x)dx；方差 D(X)=E[(X−EX)²]=E(X²)−[E(X)]²。性质 E(aX+b)=aEX+b、D(aX+b)=a²DX。协方差 Cov(X,Y)=E(XY)−EX·EY，相关系数 ρ=Cov/(σ_X σ_Y)，|ρ|≤1，|ρ|=1 为线性相关、ρ=0 为不相关。</p>
-        <ul class="key-list">
-          <li>独立一定不相关，不相关不一定独立（正态例外：等价）</li>
-          <li>D(X±Y)=DX+DY±2Cov(X,Y)</li>
-        </ul>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>离散型与连续型的期望</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">数学期望是随机变量取值以概率为权的加权平均，反映平均水平。离散 E(X)=Σ x_k p_k（要求绝对收敛）；连续 E(X)=∫ x f(x)dx。期望是一个确定常数，不一定是 X 的实际取值。若级数/积分不绝对收敛则期望不存在。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>随机变量函数的期望与期望性质</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">无需先求 Y=g(X) 分布，直接 E[g(X)]=Σ g(x_k)p_k 或 ∫ g(x)f(x)dx；二维 E[g(X,Y)]=∬ g(x,y)f(x,y)dxdy。性质：E(C)=C；E(CX)=CE(X)；E(X+Y)=E(X)+E(Y)（恒成立）；X、Y 独立时 E(XY)=E(X)E(Y)（逆命题一般不成立）。</p>
+            <div class="plain"><span class="p-t">大白话</span>期望的线性性质“和的期望=期望的和”无条件成立，是计算中最常用的利器；乘积拆开则要求独立。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>6.2 方差</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>方差的定义与计算</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">方差 D(X)=Var(X)=E[(X−E(X))²] 衡量取值相对期望的离散程度，恒非负；标准差 σ(X)=√D(X) 与 X 同量纲。常用计算式 D(X)=E(X²)−[E(X)]²。性质：D(C)=0；D(CX)=C²D(X)；D(X±Y)=D(X)+D(Y)±2Cov(X,Y)，独立时协方差为 0、方差直接相加。</p>
+            <ul class="key-list"><li>D(X)=0 当且仅当 X 取常数（概率为1）</li><li>先求 E(X)、E(X²) 再套公式最方便</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>常见分布的期望与方差</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <table class="cmp"><tr><th>分布</th><th>期望</th><th>方差</th></tr>
+              <tr><td>0-1 B(1,p)</td><td>p</td><td>p(1−p)</td></tr>
+              <tr><td>二项 B(n,p)</td><td>np</td><td>np(1−p)</td></tr>
+              <tr><td>泊松 P(λ)</td><td>λ</td><td>λ</td></tr>
+              <tr><td>均匀 U(a,b)</td><td>(a+b)/2</td><td>(b−a)²/12</td></tr>
+              <tr><td>指数 E(λ)</td><td>1/λ</td><td>1/λ²</td></tr>
+              <tr><td>正态 N(μ,σ²)</td><td>μ</td><td>σ²</td></tr></table>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>6.3 协方差、相关系数与矩</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>协方差</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">Cov(X,Y)=E[(X−EX)(Y−EY)]=E(XY)−EX·EY，衡量两变量线性协同变化方向：正同涨同落、负反向、为 0 称不相关。性质 Cov(aX,bY)=abCov；Cov(X,X)=D(X)；独立必不相关，不相关未必独立（除非联合正态，此时不相关等价独立）。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>相关系数</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">相关系数 ρ=Cov(X,Y)/(σ_X σ_Y) 是标准化的协方差，|ρ|≤1；|ρ|=1 时存在严格线性关系 aX+b（符号看正负），ρ=0 即不相关（只无线性关系，可能有非线性关系）。它度量线性相关程度，不区分因果。</p>
+            <div class="plain"><span class="p-t">大白话</span>ρ 越接近 ±1 线性关系越强、接近 0 越没有线性关系；“不相关”不等于“独立”，独立是更强的全面无影响。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>矩、协方差矩阵</h4><span class="tags"><span class="tag know">了解</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">k 阶原点矩 E(X^k)（一阶即期望）、k 阶中心矩 E[(X−EX)^k]（二阶即方差）；混合矩 E(X^k Y^l)。多维变量各协方差排成协方差矩阵，对称半正定，对角元为各方差，是多元统计和相关分析的工具。</p>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch7">
   <div class="ch-head acc-head"><span class="ch-num">第七章</span><span class="ch-name">大数定律与中心极限定理</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>切比雪夫不等式、大数定律与中心极限定理</h4><span class="tags"><span class="tag hot">高频</span></span>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>7.1 大数定律</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">切比雪夫不等式 P(|X−EX|≥ε)≤DX/ε²。大数定律：n→∞ 时样本均值依概率收敛于期望（频率稳定于概率）。中心极限定理：独立同分布、均值 μ、方差 σ² 的 n 个变量之和（或均值）标准化后渐近 N(0,1)，即 ΣX_i 近似 N(nμ,nσ²)。</p>
-        <div class="plain"><span class="p-t">大白话</span>大数定律说"样本越多平均越准"，中心极限定理说"不管原来什么分布，大量独立量加起来近似正态"，用于 n 较大时的近似计算。</div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>切比雪夫不等式</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">对期望 μ、方差 σ² 存在的任意 X，P(|X−μ|≥ε) ≤ σ²/ε²，等价地 P(|X−μ|&lt;ε) ≥ 1−σ²/ε²。它不需知道具体分布，仅用方差给出偏离期望的概率上界，是证明大数定律的工具，界通常较粗。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>大数定律的几种形式</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">大数定律从理论上说明大量独立随机变量的平均结果趋于稳定。切比雪夫、辛钦大数定律：独立同分布、期望 μ 存在时，样本均值 X̄_n 依概率收敛于 μ；伯努利大数定律：事件频率依概率收敛于其概率 p，为“用频率估计概率”提供依据。</p>
+            <div class="plain"><span class="p-t">大白话</span>试验次数足够多时，平均值会稳定在真实期望附近、频率会稳定在概率附近，这正是随机现象背后统计规律的数学保证。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>7.2 中心极限定理</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>独立同分布中心极限定理</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">若 X1、…、Xn 独立同分布、期望 μ、方差 σ² 存在，则当 n 充分大时，其和（或均值）近似服从正态分布：ΣX_i ~近似 N(nμ, nσ²)，标准化后 (ΣX_i−nμ)/(σ√n) ~近似 N(0,1)。它解释了正态分布为何如此普遍。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>棣莫弗-拉普拉斯定理与应用</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">它是中心极限定理的特例：二项分布 B(n,p) 当 n 大时近似正态 N(np,np(1−p))，可用来近似二项概率（比泊松近似适用范围更广，p 不太小也可用）。应用时先标准化、再查标准正态表，注意连续性修正可提高精度。</p>
+            <div class="plain"><span class="p-t">大白话</span>不管原来分布是什么，大量独立量一求和就近似正态；解题套路是“算 nμ、nσ²，标准化，查 Φ 表”，n 越大越准。</div>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
   </div></div>
 </section>
+
 
 </main>
 </div>

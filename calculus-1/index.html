@@ -470,168 +470,529 @@ button{font-family:inherit}
 <!-- 章节学习 -->
 <div class="view" id="view-study">
 <main>
-<!-- ===== 章节学习：高等数学上 ===== -->
+<!-- ===== 章节学习：高等数学上（扩充版） ===== -->
 <section class="chapter acc" id="ch1">
   <div class="ch-head acc-head"><span class="ch-num">第一章</span><span class="ch-name">函数与极限</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
 
     <div class="section acc">
-      <div class="sec-head acc-head"><span class="bar"></span><h3>1.1 极限概念与无穷小</h3>
+      <div class="sec-head acc-head"><span class="bar"></span><h3>1.1 函数及其性质</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="sec-body acc-body"><div class="inner">
+
         <div class="kp acc">
-          <div class="kp-head acc-head"><h4>数列/函数极限、左右极限与无穷小</h4><span class="tags"><span class="tag must">必考</span></span>
+          <div class="kp-head acc-head"><h4>集合、区间与邻域</h4><span class="tags"><span class="tag know">了解</span></span>
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div class="kp-body acc-body"><div class="inner">
-            <p class="define">lim x_n=a 表示 n→∞ 时 x_n 无限接近 a；函数极限 lim(x→x0) f(x)=A。左右极限都存在且相等是极限存在的充要条件。无穷小是极限为 0 的变量，无穷大是绝对值无限增大；无穷小与无穷大互为倒数（非零时）。</p>
-            <ul class="key-list">
-              <li>极限唯一、有界、保号</li>
-              <li>有限个无穷小之和/积仍为无穷小；无穷小乘有界量仍为无穷小</li>
-            </ul>
+            <p class="define">实数集用区间表示，分开区间 (a,b)、闭区间 [a,b]、半开区间及无穷区间。点 a 的 δ 邻域 U(a,δ)={x:|x−a|&lt;δ}；去心邻域 Ů(a,δ) 去掉点 a 本身，是讨论极限的基本工具。还有上界、下界、有界集等概念。</p>
           </div></div>
         </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>函数的概念与定义域</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">设 D 为数集，若对每个 x∈D 按规则 f 有唯一确定 y 对应，称 y=f(x) 为 D 上函数，D 为定义域，函数值全体为值域。两函数相同要求定义域和对应法则都相同。实际问题中要注意分式、根式、对数、反正弦对定义域的限制。</p>
+            <ul class="key-list"><li>分母不为 0、偶次根号内非负</li><li>对数真数为正、arcsin 自变量在 [−1,1]</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>函数的有界性、单调性、奇偶性、周期性</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24"fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">有界：存在 M 使 |f(x)|≤M；单调增/减；奇偶：f(−x)=−f(x) 奇（关于原点对称）、f(−x)=f(x) 偶（关于 y 轴对称）；周期：f(x+T)=f(x)，最小正周期。奇函数若在 0 有定义则 f(0)=0；奇偶性可简化对称区间积分。</p>
+            <div class="plain"><span class="p-t">大白话</span>这四大性质是分析函数的“常规体检项”，画图、求极限、积分时都会用到，尤其奇偶性和周期性在后面能省大量计算。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
     <div class="section acc">
-      <div class="sec-head acc-head"><span class="bar"></span><h3>1.2 极限运算、重要极限与无穷小比较</h3>
+      <div class="sec-head acc-head"><span class="bar"></span><h3>1.2 反函数、复合函数与初等函数</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="sec-body acc-body"><div class="inner">
+
         <div class="kp acc">
-          <div class="kp-head acc-head"><h4>四则法则、夹逼准则与两个重要极限</h4><span class="tags"><span class="tag hot">高频</span></span>
+          <div class="kp-head acc-head"><h4>反函数与复合函数</h4><span class="tags"><span class="tag hot">高频</span></span>
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div class="kp-body acc-body"><div class="inner">
-            <p class="define">两个重要极限：lim(x→0) sin x/x=1；lim(x→∞)(1+1/x)^x=e（或 lim(x→0)(1+x)^(1/x)=e）。夹逼准则：g≤f≤h 且 g、h 极限相同则 f 极限相同。无穷小比较：lim α/β=0 称 α 是 β 的高阶无穷小，=1 为等价，=c 为同阶。</p>
-            <div class="plain"><span class="p-t">大白话</span>等价无穷小在乘除中可替换以简化计算（如 sin x∼x、e^x−1∼x），但加减中不能随便替换。</div>
+            <p class="define">单调函数存在反函数 x=f⁻¹(y)，图像与原函数关于 y=x 对称。复合函数 y=f(g(x)) 由内、外层函数套叠而成，要注意内层值域落在外层定义域内。会正确拆分复合函数是链式求导和换元积分的前提。</p>
           </div></div>
         </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>基本初等函数与初等函数</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">五类基本初等函数：幂函数 x^α、指数函数 a^x、对数函数 log_a x、三角函数、反三角函数。由它们经有限次四则运算和复合并用一个式子表示的函数称初等函数。要熟记它们的图像、定义域、值域和常用恒等式，是整个微积分的运算基础。</p>
+            <div class="plain"><span class="p-t">大白话</span>微积分处理的绝大多数函数都是这五类“积木”搭出来的，把它们的图像和性质记牢，后面求导积分才有底。</div>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>1.3 数列极限</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>数列极限的定义</h4><span class="tags"><span class="tag hard">难点</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">ε-N 定义：若对任意 ε&gt;0，存在正整数 N，使 n&gt;N 时 |x_n−a|&lt;ε，称数列 {x_n} 收敛于 a，记 lim x_n=a。几何上 n&gt;N 后所有点落在 a 的 ε 邻域内。理解“任意小 ε、总能找到 N”是关键，定义主要用于证明。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>收敛数列的性质与极限四则运算</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">收敛数列极限唯一、有界、保号（极限正则 n 充分大时项为正）；子数列收敛到同一极限。四则运算：和差积商的极限等于极限的和差积商（分母极限非 0）。夹逼准则：两边收敛到同一值则中间数列也收敛到该值。</p>
+            <ul class="key-list"><li>单调有界准则：单调有界数列必收敛</li><li>重要极限：lim(1+1/n)^n=e</li></ul>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>1.4 函数极限与无穷小</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>函数极限的定义与单侧极限</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">ε-δ 定义：任意 ε&gt;0 存在 δ&gt;0，使 0&lt;|x−x0|&lt;δ 时 |f(x)−A|&lt;ε，注意 x≠x0（极限与该点函数值无关）。分左极限、右极限；lim f(x)=A 当且仅当左右极限都存在且等于 A，常用于分段函数分界点。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>两个重要极限</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">①lim_{x→0} sin x/x = 1（用于三角类 0/0）；②lim_{x→∞}(1+1/x)^x = e，等价 lim_{x→0}(1+x)^{1/x}=e（用于幂指类 1^∞）。通过变量代换可推广到各种复合形式，是求极限的核心公式，要会识别其结构。</p>
+            <div class="plain"><span class="p-t">大白话</span>看到“sin(小量)/小量”往 1 靠，看到“(1+小量)的 1/小量 次方”往 e 靠，先把式子凑成标准结构再代换。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>无穷小、无穷大及其比较</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">极限为 0 的变量称无穷小，无穷小与函数极限关系 f(x)=A+α（α 为无穷小）；无穷大是绝对值无限增大。同阶、高阶、等价无穷小用比值极限判断；等价无穷小代换可在乘除中简化极限（加减慎用），如 x→0 时 sin x~x、e^x−1~x、ln(1+x)~x。</p>
+            <ul class="key-list"><li>无穷大与无穷小互为倒数（非零时）</li><li>等价代换：乘除可换、加减易出错</li></ul>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch2">
   <div class="ch-head acc-head"><span class="ch-num">第二章</span><span class="ch-name">连续与导数概念</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>连续性、间断点与导数定义</h4><span class="tags"><span class="tag must">必考</span></span>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>2.1 连续性与间断点</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">连续要求 lim(x→x0)f(x)=f(x0)；间断点分可去、跳跃（第一类，左右极限存在）与无穷、振荡（第二类）。导数 f′(x0)=lim(h→0)[f(x0+h)−f(x0)]/h，几何上是切线斜率。可导一定连续，连续不一定可导（如 |x| 在 0 点）。</p>
-        <ul class="key-list">
-          <li>第一类间断：左右极限都存在（可去/跳跃）</li>
-          <li>导数物理意义：瞬时变化率</li>
-        </ul>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>函数连续的定义</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">f 在 x0 连续要求：在该点有定义、极限存在、且 lim_{x→x0} f(x)=f(x0)，等价于 lim_{Δx→0} Δy=0。也可用左右连续判断。连续即极限值恰好“接上”函数值，图像在该点不断开。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>间断点及其分类</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">第一类间断点：左右极限都存在，含可去（左右相等、与函数值不符或无定义，可补定义变连续）、跳跃（左右不等，差值为跳跃度）。第二类间断点：左右极限至少一个不存在，如无穷间断（趋于∞）、振荡间断。判断先求左右极限再归类。</p>
+            <table class="cmp"><tr><th>大类</th><th>名称</th><th>特征</th></tr>
+              <tr><td>第一类</td><td>可去</td><td>左右极限相等</td></tr>
+              <tr><td>第一类</td><td>跳跃</td><td>左右极限不等</td></tr>
+              <tr><td>第二类</td><td>无穷/振荡</td><td>极限不存在</td></tr></table>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>连续函数运算与闭区间性质</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">连续函数和差积商（分母非0）、复合、反函数仍连续；初等函数在定义区间内连续。闭区间上连续函数有：最大值最小值定理、有界性定理、零点定理（端点异号则内部有零点）、介值定理（可取到两端值间一切值）。零点定理是判断方程根的常用工具。</p>
+            <div class="plain"><span class="p-t">大白话</span>闭区间上连续函数“能取到最大最小、中间值一个不落”；要证方程有根，就把它写成 f(x)=0 看两端是否异号。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>2.2 导数概念</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>导数的定义与几何意义</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">f′(x0)=lim_{Δx→0}[f(x0+Δx)−f(x0)]/Δx，本质是瞬时变化率。几何上是曲线在该点切线斜率，切线方程 y−f(x0)=f′(x0)(x−x0)，法线斜率为其负倒数。物理上如位移对时间导数是速度。可导必连续、连续未必可导（如尖点 |x| 在 0 不可导）。</p>
+            <ul class="key-list"><li>左右导数：分段点可导要求左右导数相等</li><li>导数定义式可灵活变形用于求极限</li></ul>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch3">
   <div class="ch-head acc-head"><span class="ch-num">第三章</span><span class="ch-name">求导法则与微分</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>求导公式、复合/隐函数/参数方程与微分</h4><span class="tags"><span class="tag must">必考</span></span>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>3.1 求导法则</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">基本公式：(x^n)′=n x^(n−1)、(sin x)′=cos x、(e^x)′=e^x、(ln x)′=1/x。四则：(uv)′=u′v+uv′，(u/v)′=(u′v−uv′)/v²。链式法则 [f(g)]′=f′(g)g′。隐函数两边对 x 求导，参数方程 dy/dx=(dy/dt)/(dx/dt)。微分 dy=f′(x)dx。</p>
-        <div class="plain"><span class="p-t">大白话</span>复合函数求导像剥洋葱，一层一层乘进去；隐函数求导把 y 当 x 的函数、记得 y′。</div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>基本导数公式与四则法则</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">要熟记幂、指、对、三角、反三角的导数公式。四则：(u±v)′=u′±v′；(uv)′=u′v+uv′；(u/v)′=(u′v−uv′)/v²。常数倍可提出。常数导数为 0。这些是求导运算的基本功，必须形成条件反射。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>复合函数链式法则与反函数求导</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">链式法则：y=f(g(x)) 则 y′=f′(g(x))·g′(x)，多层复合逐层相乘，由外向内。反函数导数 dx/dy=1/(dy/dx)。链式法则是应用最广的求导规则，漏乘内层导数是最常见错误。</p>
+            <div class="plain"><span class="p-t">大白话</span>复合求导像“剥洋葱”，外层先求、内层再乘，一层都不能漏；拿不准就把中间变量写出来一步步代。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>3.2 隐函数、参数方程与高阶导数</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>隐函数求导与对数求导法</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">方程 F(x,y)=0 确定 y 为 x 函数，两边对 x 求导时把 y 当中间变量、乘 y′，再解出 y′。对数求导法：对幂指函数或连乘连除式先取对数、利用 ln 把乘除化加减再求导，最后乘回 y。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>参数方程求导与高阶导数</h4><span class="tags"><span class="tag hard">难点</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">参数方程 x=x(t)、y=y(t)：dy/dx=(dy/dt)/(dx/dt)=y′(t)/x′(t)，二阶导要再对 t 求并除以 x′(t)。高阶导数是逐阶再求导，常用 (e^x)、(sin x)、(1/(ax+b)) 的 n 阶导规律及莱布尼茨公式处理乘积高阶导。</p>
+            <ul class="key-list"><li>参数二阶导别忘除 x′(t)</li><li>莱布尼茨公式形式类似二项式展开</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>微分及其应用</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">微分 dy=f′(x)dx，几何上是切线纵坐标增量，Δy≈dy（线性近似）。一阶微分形式不变性（无论 x 是自变量还是中间变量形式相同）。用于近似计算、误差估计。可微与可导在一元函数中等价。</p>
+            <div class="plain"><span class="p-t">大白话</span>微分就是“用切线代替曲线”做局部线性近似，自变量变化很小时 Δy≈f′(x)Δx，误差是高阶无穷小。</div>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch4">
   <div class="ch-head acc-head"><span class="ch-num">第四章</span><span class="ch-name">微分中值定理与导数的应用</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
 
     <div class="section acc">
-      <div class="sec-head acc-head"><span class="bar"></span><h3>4.1 中值定理、洛必达与泰勒</h3>
+      <div class="sec-head acc-head"><span class="bar"></span><h3>4.1 中值定理</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="sec-body acc-body"><div class="inner">
+
         <div class="kp acc">
-          <div class="kp-head acc-head"><h4>罗尔、拉格朗日、柯西中值定理</h4><span class="tags"><span class="tag hot">高频</span></span>
+          <div class="kp-head acc-head"><h4>罗尔、拉格朗日、柯西中值定理</h4><span class="tags"><span class="tag must">必考</span></span>
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div class="kp-body acc-body"><div class="inner">
-            <p class="define">罗尔：f 闭连续开可导且端点相等，则存在 ξ 使 f′(ξ)=0；拉格朗日 f(b)−f(a)=f′(ξ)(b−a)；柯西是参数形式推广。洛必达法则用于 0/0、∞/∞ 型，对分子分母分别求导再取极限。泰勒公式用多项式逼近函数：f(x)=Σ f^(n)(a)/n!·(x−a)^n + 余项。</p>
+            <p class="define">罗尔：f 闭连续开可导且端点等值，则内部存在 ξ 使 f′(ξ)=0。拉格朗日：f(b)−f(a)=f′(ξ)(b−a)（有限增量定理，罗尔的推广），推论导数恒 0 则函数为常数。柯西：两函数满足条件时 [f(b)−f(a)]/[g(b)−g(a)]=f′(ξ)/g′(ξ)。三者层层推广，常用于证明和构造辅助函数。</p>
+            <div class="plain"><span class="p-t">大白话</span>中值定理保证“一段区间内必有一点的瞬时斜率等于整段平均斜率”；证题常通过构造辅助函数凑罗尔条件。</div>
           </div></div>
         </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>洛必达法则</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">对 0/0 或 ∞/∞ 型，lim f/g = lim f′/g′（右端极限存在或为∞），可重复使用。其他未定式 0·∞、∞−∞、1^∞、0^0、∞^0 先通过取倒数、通分、取对数化成两种基本型。每次使用前先确认是否为未定式，否则不能乱用。</p>
+            <ul class="key-list"><li>可与等价无穷小、重要极限结合提速</li><li>若求导后极限不存在（非∞），不能断言原极限不存在</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>泰勒公式</h4><span class="tags"><span class="tag hard">难点</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">f(x)=f(a)+f′(a)(x−a)+…+f^{(n)}(a)/n!·(x−a)^n+R_n(x)，R_n 为余项（拉格朗日型或佩亚诺型）。用多项式逼近函数，a=0 称麦克劳林公式。要熟记 e^x、sin x、cos x、ln(1+x)、(1+x)^α 的展开，用于求极限、近似和证明。</p>
+            <div class="plain"><span class="p-t">大白话</span>泰勒用“多项式拼出”复杂函数，取的项越多越准，余项告诉你误差量级；求极限时常用佩亚诺余项展开到合适阶数。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
     <div class="section acc">
-      <div class="sec-head acc-head"><span class="bar"></span><h3>4.2 单调性、极值、凹凸与拐点</h3>
+      <div class="sec-head acc-head"><span class="bar"></span><h3>4.2 导数研究函数性态</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="sec-body acc-body"><div class="inner">
+
         <div class="kp acc">
-          <div class="kp-head acc-head"><h4>用导数研究函数性态</h4><span class="tags"><span class="tag must">必考</span></span>
+          <div class="kp-head acc-head"><h4>单调性与极值</h4><span class="tags"><span class="tag must">必考</span></span>
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div class="kp-body acc-body"><div class="inner">
-            <p class="define">f′&gt;0 单调增、f′&lt;0 单调减；f′=0 且 f′ 变号处为极值点（左正右负极大、左负右正极小）。f″&gt;0 凹（下凸）、f″&lt;0 凸，f″ 变号处为拐点。闭区间最值在驻点或端点处取得。</p>
-            <div class="plain"><span class="p-t">大白话</span>一阶导数管升降与极值，二阶导数管弯曲方向与拐点，列表讨论最清楚。</div>
+            <p class="define">f′&gt;0 单调增、f′&lt;0 单调减。极值必要条件 f′=0（驻点）或导数不存在；第一充分条件看导数左右变号、第二充分条件看 f″符号（f″&lt;0 极大、&gt;0 极小）。闭区间最值比较所有驻点、不可导点和端点的函数值。</p>
+            <ul class="key-list"><li>极值是局部概念、最值是整体概念</li><li>应用题先建立目标函数再求最值</li></ul>
           </div></div>
         </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>凹凸性、拐点与渐近线</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">f″&gt;0 凹（下凸）、f″&lt;0 凸；凹凸改变的点为拐点（f″=0 或不存在且两侧变号）。渐近线：水平（x→∞ 时 f→常数）、垂直（x→某点 f→∞）、斜渐近线 y=kx+b（k=lim f/x、b=lim(f−kx)）。综合这些可准确描绘函数图像。</p>
+            <div class="plain"><span class="p-t">大白话</span>画图题按“定域→求导找驻点→二阶导看凹凸拐点→渐近线→描点”的流程，信息齐全图形就可靠。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>曲率与弧微分</h4><span class="tags"><span class="tag know">了解</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">弧微分 ds=√(1+y′²)dx；曲率 K=|y″|/(1+y′²)^{3/2} 衡量弯曲程度，曲率半径 ρ=1/K。直线曲率为 0、圆的曲率处处等于半径倒数。参数方程有相应曲率公式。</p>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch5">
   <div class="ch-head acc-head"><span class="ch-num">第五章</span><span class="ch-name">不定积分</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>原函数、换元法与分部积分</h4><span class="tags"><span class="tag must">必考</span></span>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>5.1 不定积分概念与基本积分法</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">∫f(x)dx=F(x)+C，其中 F′=f。基本积分：∫x^n dx=x^(n+1)/(n+1)+C（n≠−1）、∫1/x dx=ln|x|+C。第一类换元（凑微分）把复合结构凑成 d 内函数；第二类换元做变量代换。分部积分 ∫u dv=uv−∫v du。</p>
-        <ul class="key-list">
-          <li>分部选 u 顺序：反、对、幂、三、指（LIATE）</li>
-          <li>结果务必加常数 C</li>
-        </ul>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>原函数与不定积分</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">若 F′(x)=f(x)，称 F 为 f 的一个原函数；不定积分 ∫f(x)dx=F(x)+C，是全体原函数、相差常数 C。连续函数一定有原函数。性质：积分与求导互逆；常数倍可提出、和的积分等于积分之和。要熟记基本积分表（幂、指、三角等）。</p>
+            <div class="plain"><span class="p-t">大白话</span>不定积分就是“反求导”，结果别忘了加任意常数 C；检查答案对不对，求一次导应能回到被积函数。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>第一类换元（凑微分）法</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">∫f(g(x))g′(x)dx，令 u=g(x) 化为 ∫f(u)du，关键是把被积式凑成“某函数×其微分”。常用微分关系（如 dx=d(x+a)、x dx=½d(x²)、1/x dx=d ln x）要熟练，凑好后积分再代回。</p>
+            <ul class="key-list"><li>凑微分不改变积分、只换写法</li><li>常见三角、指数复合都靠它</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>第二类换元法</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">主动设 x=φ(t) 把 ∫f(x)dx 化为 ∫f(φ(t))φ′(t)dt，处理含根号式子：三角代换（√(a²−x²) 令 x=a sin t、√(a²+x²) 令 x=a tan t、√(x²−a²) 令 x=a sec t）、根式代换、倒代换。积完用辅助三角形换回原变量。</p>
+            <div class="plain"><span class="p-t">大白话</span>看到根号就想办法“设代换去根号”，三角代换靠画直角三角形把 t 还原成 x，别忘最后一步代回。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>5.2 分部积分与特殊类型积分</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>分部积分法</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">∫u dv = uv − ∫v du，由乘积求导逆推。选 u 原则“反对幂指三”（反三角、对数、幂、指数、三角，靠前作 u），目标让 ∫v du 更简单。有时需多次分部或与换元结合，注意循环型方程移项求解。</p>
+            <ul class="key-list"><li>被积函数两类不同函数相乘优先想分部</li><li>指数×三角会循环、移项后别漏系数</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>有理函数与三角有理式积分</h4><span class="tags"><span class="tag hard">难点</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">有理函数先化为真分式、部分分式分解（一次/二次因子对应形式）再积分。三角有理式用万能代换 t=tan(x/2) 化为有理函数。简单无理式经代换可化为有理函数。掌握通法后多数积分可按程序处理。</p>
+            <div class="plain"><span class="p-t">大白话</span>有理函数靠“部分分式”拆成能直接积分的小块；万能代换理论上能处理任意三角有理式，但计算量大、能凑微分就别硬套。</div>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch6">
   <div class="ch-head acc-head"><span class="ch-num">第六章</span><span class="ch-name">定积分</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>定积分定义、牛顿-莱布尼茨与反常积分</h4><span class="tags"><span class="tag must">必考</span></span>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>6.1 定积分概念、性质与基本定理</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">定积分 ∫ₐ^b f=lim Σf(ξ_i)Δx，几何上是曲线下面积的代数和。牛顿-莱布尼茨公式 ∫ₐ^b f=F(b)−F(a)，把定积分与原函数联系起来。定积分换元要换限。反常积分处理无穷区间或无界函数，用极限定义，可能收敛或发散。</p>
-        <div class="plain"><span class="p-t">大白话</span>定积分就是先求不定积分得到原函数，再代入上下限相减；换元时上下限跟着变。</div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>定积分的定义与几何意义</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">定积分 ∫_a^b f(x)dx 是分割、近似（黎曼和）、求和、取极限的结果，几何上是曲线与 x 轴间面积的代数和（x 轴上方取正、下方取负）。可积的充分条件：连续或只有有限个第一类间断点（有界）。</p>
+            <ul class="key-list"><li>线性、区间可加、保号、估值性质</li><li>积分中值定理：∫f=f(ξ)(b−a)</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>变上限积分与微积分基本公式</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">变上限积分 Φ(x)=∫_a^x f(t)dt 满足 Φ′(x)=f(x)（连续时），说明它是 f 的一个原函数。牛顿-莱布尼茨公式 ∫_a^b f(x)dx=F(b)−F(a)，把定积分与不定积分联系起来，是计算定积分的主渠道。</p>
+            <div class="plain"><span class="p-t">大白话</span>定积分不用每次黎曼和，找原函数代上下限即可；变上限积分求导时上限是函数要再乘其导数（链式）。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>定积分换元法与分部法</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">换元必须同时换上下限、不必代回原变量；分部 ∫_a^b u dv=[uv]_a^b−∫_a^b v du。利用对称区间奇偶性、周期性、周期性平移可简化。常用结论：∫₀^π xf(sin x)dx=π/2∫₀^π f(sin x)dx、华里士公式等。</p>
+            <ul class="key-list"><li>奇函数在对称区间积分为 0、偶函数半区间翻倍</li><li>换元换限是最容易忘的点</li></ul>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>6.2 反常积分</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>无穷限反常积分与无界函数反常积分</h4><span class="tags"><span class="tag hard">难点</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">无穷限：∫_a^∞ f dx=lim_{b→∞}∫_a^b f，极限存在则收敛。无界函数（瑕积分）在瑕点处取极限。p 积分结论：∫_1^∞ 1/x^p dx 当 p&gt;1 收敛；∫_0^1 1/x^p dx 当 p&lt;1 收敛。可用比较判别法判断敛散。</p>
+            <div class="plain"><span class="p-t">大白话</span>反常积分“先算普通积分再取极限”，记住两类 p 积分的收敛分界，能快速判断而不必每次硬算。</div>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch7">
   <div class="ch-head acc-head"><span class="ch-num">第七章</span><span class="ch-name">定积分的应用与反常积分</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>面积、体积、弧长与物理应用</h4><span class="tags"><span class="tag hot">高频</span></span>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>7.1 几何应用（微元法）</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">直角坐标面积 A=∫ₐ^b [f(x)−g(x)]dx；旋转体体积圆盘法 V=π∫ₐ^b f² dx、圆柱壳法；弧长 s=∫ₐ^b √(1+f′²)dx。物理上用于求变力做功、液体压力、质心等，思路都是"微元 dQ 后积分"。</p>
-        <ul class="key-list">
-          <li>微元法：取微元、写关系、定限积分</li>
-          <li>旋转体绕 x 轴用圆盘、绕 y 轴可用壳法</li>
-        </ul>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>微元法与平面图形面积</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">微元法：选取积分变量、在微小区间写出所求量微元 dA、再积分。直角坐标面积 A=∫[f(x)−g(x)]dx（上减下）；两曲线交点定限。极坐标 A=½∫[r₂²−r₁²]dθ。参数方程面积有对应公式。关键是画图、定上下限。</p>
+            <div class="plain"><span class="p-t">大白话</span>把整体切成无数薄片、写出一片的量再累加；面积就是“高×宽”微元，谁在上谁在下、交点在哪要先弄清。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>立体体积</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">旋转体体积：绕 x 轴圆盘法 V=π∫f(x)²dx；绕 y 轴可用壳层法 V=2π∫x f(x)dx。已知截面面积 A(x) 的体积 V=∫A(x)dx。注意区分圆盘/垫圈（垂直轴切片）与柱壳（平行轴切片）。</p>
+            <ul class="key-list"><li>垫圈法记得减去内孔 π(R²−r²)</li><li>柱壳法半径、高度、厚度要对应</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>平面曲线弧长与旋转曲面面积</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">弧长 s=∫√(1+y′²)dx，参数方程 s=∫√(x′²+y′²)dt，极坐标 s=∫√(r²+r′²)dθ。旋转曲面面积 S=2π∫y·√(1+y′²)dx（绕 x 轴）。注意弧长微元与被积根号，别和面积公式混淆。</p>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>7.2 物理应用</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>变力做功、液体静压力与引力</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">变力沿直线做功 W=∫F(x)dx（如弹簧、抽水）；液体静压力 F=∫ρg·深度·宽度 dx；两物体间万有引力用微元积分（注意方向分量）。抽水问题功=微元重量×提升高度。建立坐标系、写出微元是共同步骤。</p>
+            <div class="plain"><span class="p-t">大白话</span>物理题先合理建坐标、取一薄片分析它受的力或做的功，再把微元积分；单位和方向（尤其引力分量）要特别留意。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>函数平均值</h4><span class="tags"><span class="tag know">了解</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">函数在区间 [a,b] 上平均值 f̄=1/(b−a)∫_a^b f(x)dx，由积分中值定理保证存在点取到该平均值。它是离散平均在连续情形的推广。</p>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
   </div></div>
 </section>
+
 
 </main>
 </div>

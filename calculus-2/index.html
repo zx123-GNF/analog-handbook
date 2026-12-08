@@ -470,144 +470,546 @@ button{font-family:inherit}
 <!-- 章节学习 -->
 <div class="view" id="view-study">
 <main>
-<!-- ===== 章节学习：高等数学下 ===== -->
+<!-- ===== 章节学习：高等数学下（扩充版） ===== -->
 <section class="chapter acc" id="ch1">
   <div class="ch-head acc-head"><span class="ch-num">第一章</span><span class="ch-name">空间解析几何与向量代数</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
 
     <div class="section acc">
-      <div class="sec-head acc-head"><span class="bar"></span><h3>1.1 向量运算与数量积、向量积</h3>
+      <div class="sec-head acc-head"><span class="bar"></span><h3>1.1 向量及其运算</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="sec-body acc-body"><div class="inner">
+
         <div class="kp acc">
-          <div class="kp-head acc-head"><h4>向量的模、方向余弦与点积叉积</h4><span class="tags"><span class="tag must">必考</span></span>
+          <div class="kp-head acc-head"><h4>空间向量的概念与线性运算</h4><span class="tags"><span class="tag hot">高频</span></span>
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div class="kp-body acc-body"><div class="inner">
-            <p class="define">向量 a=(a_x,a_y,a_z)，模 |a|=√(a_x²+a_y²+a_z²)。数量积 a·b=|a||b|cosθ=Σa_i b_i，结果为标量，垂直时点积为 0。向量积 a×b 模为 |a||b|sinθ、方向由右手定则确定，结果为向量且垂直于 a、b。</p>
-            <ul class="key-list">
-              <li>点积判垂直：a·b=0 ⇔ a⊥b</li>
-              <li>叉积模等于以两向量为邻边的平行四边形面积</li>
-            </ul>
+            <p class="define">空间向量有大小和方向，坐标表示 a=(a_x,a_y,a_z)，模 |a|=√(a_x²+a_y²+a_z²)，方向角、方向余弦（平方和为1）。线性运算：加法按分量或平行四边形法则、数乘改变长度与方向；单位向量 a/|a|。两向量平行（共线）条件为对应分量成比例。</p>
+            <ul class="key-list"><li>方向余弦 cosα、cosβ、cosγ，且 cos²α+cos²β+cos²γ=1</li><li>零向量方向任意</li></ul>
           </div></div>
         </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>数量积（点积）</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">a·b=|a||b|cosθ=Σ a_i b_i，结果是标量，满足交换、分配律。用于求夹角、判断垂直（a·b=0 即正交）、求投影 Prj_b a=a·b/|b|。物理上表示力沿位移做功。</p>
+            <div class="plain"><span class="p-t">大白话</span>点积“对应分量相乘再相加”，结果为 0 说明两向量垂直；它把角度和长度关系用代数表达。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>向量积（叉积）与混合积</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">叉积 a×b 结果是向量，模=|a||b|sinθ（即两向量所张平行四边形面积），方向由右手定则、同时垂直于 a、b；用行列式（i j k 行）计算。反交换 a×b=−b×a，a×a=0，平行时叉积为零。混合积 [abc]=(a×b)·c，绝对值为平行六面体体积，为 0 则三向量共面。</p>
+            <table class="cmp"><tr><th>运算</th><th>结果</th><th>几何含义</th></tr>
+              <tr><td>点积</td><td>标量</td><td>夹角/投影</td></tr>
+              <tr><td>叉积</td><td>向量</td><td>面积/法向</td></tr>
+              <tr><td>混合积</td><td>标量</td><td>体积</td></tr></table>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
     <div class="section acc">
-      <div class="sec-head acc-head"><span class="bar"></span><h3>1.2 平面、空间直线与二次曲面</h3>
+      <div class="sec-head acc-head"><span class="bar"></span><h3>1.2 平面与空间直线</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="sec-body acc-body"><div class="inner">
+
         <div class="kp acc">
-          <div class="kp-head acc-head"><h4>平面点法式与直线对称式</h4><span class="tags"><span class="tag hot">高频</span></span>
+          <div class="kp-head acc-head"><h4>平面的点法式与一般式方程</h4><span class="tags"><span class="tag must">必考</span></span>
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div class="kp-body acc-body"><div class="inner">
-            <p class="define">平面点法式 A(x−x0)+B(y−y0)+C(z−z0)=0，法向量 n=(A,B,C)。直线对称式 (x−x0)/m=(y−y0)/n=(z−z0)/p，方向向量 s=(m,n,p)。常见曲面：球面、椭球面、锥面、柱面，以及旋转抛物面等。</p>
+            <p class="define">平面由一点和法向量 n=(A,B,C) 确定，点法式 A(x−x0)+B(y−y0)+C(z−z0)=0，一般式 Ax+By+Cz+D=0，系数即法向量。截距式 x/a+y/b+z/c=1。两平面夹角由法向量夹角决定，平行/垂直看法向量关系。点到平面距离 d=|Ax0+By0+Cz0+D|/√(A²+B²+C²)。</p>
+            <ul class="key-list"><li>法向量决定平面朝向</li><li>特殊位置：缺某变量则平面平行对应坐标轴</li></ul>
           </div></div>
         </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>空间直线的对称式、参数式与一般式</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">直线由一点和方向向量 s=(l,m,n) 确定，对称式 (x−x0)/l=(y−y0)/m=(z−z0)/n，参数式 x=x0+lt 等；一般式为两平面交线。两直线夹角、线面夹角由方向向量/法向量求。判断共面、平行、垂直及交点，核心都是方向向量与点积叉积。</p>
+            <div class="plain"><span class="p-t">大白话</span>直线问题抓“方向向量”，平面问题抓“法向量”；各种夹角、距离都归结为向量的点积叉积运算。</div>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>1.3 曲面与空间曲线</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>旋转曲面与柱面</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">曲线绕坐标轴旋转：把被绕变量保留、另一变量换成 ±√(其余两变量平方和)。柱面方程缺一个变量（母线平行对应轴），如 x²+y²=R² 是圆柱面。常见二次曲面：椭球面、椭圆抛物面、双曲抛物面（马鞍面）、单叶/双叶双曲面、二次锥面，要会据标准方程识别图形。</p>
+            <ul class="key-list"><li>用截痕法（平行坐标面截切）认识曲面形状</li><li>马鞍面、锥面是常考典型</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>空间曲线及投影</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">空间曲线用参数方程或两曲面交线表示。求在某坐标面的投影：从方程组消去对应变量得到投影柱面，再与该坐标面（如 z=0）联立。投影是后续重积分定区域的基础。</p>
+            <div class="plain"><span class="p-t">大白话</span>求投影就“消掉一个变量、再令该变量为0”；重积分的积分区域常靠空间曲线投影来确定。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch2">
   <div class="ch-head acc-head"><span class="ch-num">第二章</span><span class="ch-name">多元函数微分法及其应用</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>偏导数、全微分、链式法则与极值</h4><span class="tags"><span class="tag must">必考</span></span>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>2.1 多元函数、偏导与全微分</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">偏导数把其余变量当常数对一个变量求导；全微分 dz=z_x dx+z_y dy。多元链式法则注意各条路径相乘、相加。隐函数 F(x,y)=0 有 dy/dx=−F_x/F_y。极值必要条件 f_x=f_y=0，再用二阶判别式 AC−B² 判断极大极小。</p>
-        <div class="plain"><span class="p-t">大白话</span>偏导就是"只对一个变量求导、其他都按住不动"；判别多元极值看 AC−B² 的正负，和一元看二阶导类似。</div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>多元函数的极限与连续</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">二元函数 z=f(x,y) 定义域是平面点集。二重极限要求 (x,y) 以任意方式趋于 (x0,y0) 时结果相同，沿不同路径结果不同则极限不存在（常用 y=kx 检验）。连续要求极限等于函数值；有界闭区域上连续函数有界并取到最值、一致连续。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>偏导数</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">对 x 偏导把 y 当常数、按一元求导：f_x=∂f/∂x。高阶偏导可混合，二阶混合偏导连续时与求导次序无关（f_xy=f_yx）。注意偏导存在不保证连续（与一元不同），偏导数是沿坐标轴方向的变化率。</p>
+            <ul class="key-list"><li>偏导记号 ∂ 与一元 d 区分</li><li>分段函数在分界点偏导要用定义求</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>全微分</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">全微分 dz=f_x dx+f_y dy，要求偏导存在且连续（充分条件），可微是比偏导存在更强的条件。用于近似计算 Δz≈dz。判断可微要验证 (Δz−f_xΔx−f_yΔy)/ρ 趋于 0，ρ=√(Δx²+Δy²)。一阶全微分形式不变。</p>
+            <div class="plain"><span class="p-t">大白话</span>关系链：偏导连续 → 可微 → 连续且偏导存在，反过来不成立；做题先认清题目给的是哪一级条件。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>2.2 复合、隐函数求导与应用</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>多元复合函数求导（链式法则）</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">画变量关系树，沿每条路径求导相乘、再把各路径相加。如 z=f(u,v)、u=u(x,y)、v=v(x,y)，则 z_x=f_u u_x+f_v v_x。注意全导（中间变量只依赖一个自变量）与偏导情形，别漏路径或重复计算。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>隐函数求导（一个方程与方程组）</h4><span class="tags"><span class="tag hard">难点</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">F(x,y)=0 确定 y=y(x)：dy/dx=−F_x/F_y。F(x,y,z)=0：z_x=−F_x/F_z、z_y=−F_y/F_z（F_z≠0）。方程组用雅可比行列式（偏导组成的行列式）求解，注意负号和分母。隐函数定理给出存在条件（相应偏导非零）。</p>
+            <ul class="key-list"><li>公式前负号别漏</li><li>雅可比：偏导行列式之比</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>方向导数与梯度</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">沿单位方向 l=(cosα,cosβ) 的方向导数 ∂f/∂l=f_x cosα+f_y cosβ（可微时）。梯度 grad f=(f_x,f_y) 是向量，方向导数=梯度·单位方向；梯度方向是函数增长最快方向、模为最大变化率，等值线垂直于梯度。</p>
+            <div class="plain"><span class="p-t">大白话</span>梯度指“上坡最陡的方向”，想求任意方向变化率就把梯度往该方向投影；方向向量要先单位化。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>多元极值与条件极值、拉格朗日乘数法</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">无条件极值：驻点 f_x=f_y=0，用判别式 AC−B²（A=f_xx、B=f_xy、C=f_yy）判断：&gt;0 且 A&lt;0 极大、A&gt;0 极小，&lt;0 鞍点，=0 不定。条件极值用拉格朗日函数 L=f+λφ，令各偏导为 0 联立；实际最值还要比较边界。</p>
+            <ul class="key-list"><li>闭区域最值：内部驻点 + 边界极值一起比较</li><li>拉格朗日乘子 λ 有“边际/影子价格”含义</li></ul>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch3">
   <div class="ch-head acc-head"><span class="ch-num">第三章</span><span class="ch-name">重积分</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>二重积分的直角坐标与极坐标计算</h4><span class="tags"><span class="tag must">必考</span></span>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>3.1 二重积分</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">二重积分化为累次积分：∫∫_D f dσ=∫dx∫f dy（或先 x 后 y）。矩形区域上下限为常数最方便。极坐标 x=r cosθ、y=r sinθ，dσ=r dr dθ，适合圆形、扇形区域。三重积分可化为一次二重加一次定积分。</p>
-        <ul class="key-list">
-          <li>几何意义：f=1 时二重积分=区域 D 的面积</li>
-          <li>极坐标别忘了乘 r</li>
-        </ul>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>二重积分概念与性质</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">二重积分 ∬_D f dσ 是平顶柱体体积的极限，性质与定积分类似（线性、区域可加、保号、估值、中值定理）。几何上 f=1 时等于区域 D 面积。计算核心是把它化为两次单积分（累次积分），关键是根据区域 D 定积分限。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>直角坐标下计算（X 型、Y 型区域）</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">X 型（先 y 后 x）：∫dx∫ f dy，y 限常为 x 的函数；Y 型（先 x 后 y）相反。选择原则让积分限好写、被积函数易积，必要时交换积分次序（先据原限反画区域再重排）。交换次序是常考技巧。</p>
+            <ul class="key-list"><li>外层限必须是常数、内层限可为外层变量函数</li><li>画区域、找交点是定限前提</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>极坐标下计算</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">x=r cosθ、y=r sinθ，面积元素 dσ=r dr dθ（别漏 r）。适合圆、扇形、环形及含 x²+y² 的被积函数。∫dθ∫ f(r,θ) r dr，θ、r 限据区域定，原点在区域内时 r 从 0 起。</p>
+            <div class="plain"><span class="p-t">大白话</span>看到圆域或 x²+y² 就转极坐标，最容易错的是面积元素里的 r 和积分限，对称性能用就用。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>3.2 三重积分与重积分应用</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>三重积分及三种坐标</h4><span class="tags"><span class="tag hard">难点</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">直角坐标：先一后二（穿线法）或先二后一（截面法）。柱面坐标 dV=r dr dθ dz（适合绕 z 轴对称体）。球面坐标 x=ρ sinφ cosθ 等，dV=ρ² sinφ dρ dφ dθ（适合球、锥），注意各坐标体积元素中的雅可比因子。f=1 时得体积。</p>
+            <table class="cmp"><tr><th>坐标</th><th>体积元素</th><th>适用</th></tr>
+              <tr><td>直角</td><td>dx dy dz</td><td>盒状/一般</td></tr>
+              <tr><td>柱面</td><td>r dr dθ dz</td><td>柱/旋转体</td></tr>
+              <tr><td>球面</td><td>ρ²sinφ dρdφdθ</td><td>球/锥</td></tr></table>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>重积分应用与一般换元</h4><span class="tags"><span class="tag know">了解</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">用于求体积、质量（密度乘 dV）、曲面面积、质心、转动惯量、引力等。一般换元法：dσ=|J| du dv，J 为雅可比行列式，极坐标、球面坐标都是其特例。质心坐标=各坐标矩/总质量。</p>
+            <ul class="key-list"><li>曲面面积元素含偏导根号</li><li>转动惯量 ∫r² dm</li></ul>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch4">
   <div class="ch-head acc-head"><span class="ch-num">第四章</span><span class="ch-name">曲线积分与曲面积分</span>
-    <svg class="chev" width="20" height="20" viewBox="0 0 24 24"fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>两类曲线积分、格林公式与高斯、斯托克斯</h4><span class="tags"><span class="tag hot">高频</span></span>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>4.1 曲线积分与格林公式</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">第一类（对弧长）标量、第二类（对坐标）与方向有关。格林公式 ∮_C P dx+Q dy=∫∫_D (Q_x−P_y)dσ，把闭曲线积分化为区域二重积分。高斯公式把闭曲面积分化为区域三重积分，斯托克斯公式把空间闭曲线积分化为曲面积分。</p>
-        <div class="plain"><span class="p-t">大白话</span>这三个公式都是"把边界上的积分换成内部的积分"，本质是高维的牛顿-莱布尼茨公式。</div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>第一类（对弧长）曲线积分</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">∫_C f ds 与方向无关，参数化后 ds=√(x′²+y′²)dt，下限小于上限。f=1 得弧长。物理上表示曲线型构件质量（线密度×弧长）。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>第二类（对坐标）曲线积分</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">∫_C P dx+Q dy 是有向积分、反向变号，参数化时 dx=x′dt 等带方向。两类曲线积分可通过方向余弦互相转化。它描述力沿路径做的功。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>格林公式与路径无关</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">闭区域 D 上 ∮_C P dx+Q dy=∬_D (∂Q/∂x−∂P/∂y) dσ，把闭曲线积分化为二重积分。当 ∂Q/∂x=∂P/∂y 时积分与路径无关（单连通域），此时存在势函数、可用原函数法计算。注意奇点处理（挖洞）。</p>
+            <div class="plain"><span class="p-t">大白话</span>格林公式是“边界积分=内部积分”，判断路径无关就看 Q_x 是否等于 P_y；含奇点要挖去小区域再用。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>4.2 曲面积分与三大公式</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>第一类、第二类曲面积分</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">对面积 ∬_Σ f dS 与侧无关，dS=√(1+z_x²+z_y²)dxdy。对坐标 ∬ P dy dz+Q dz dx+R dx dy 是有向积分、取不同侧（法向）变号，投影到坐标面计算。两类通过法向量方向余弦转化。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>高斯公式与斯托克斯公式</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">高斯（散度）公式：闭曲面 ∬_Σ A·dS=∭_Ω div A dV，div A=P_x+Q_y+R_z，把闭曲面积分化为三重积分。斯托克斯：∮_C A·dr=∬_Σ rot A·dS，rot 由旋度行列式给出，把空间闭曲线积分化为曲面积分。</p>
+            <table class="cmp"><tr><th>公式</th><th>联系</th><th>涉及量</th></tr>
+              <tr><td>格林</td><td>闭曲线↔平面区域</td><td>二维</td></tr>
+              <tr><td>高斯</td><td>闭曲面↔空间体</td><td>散度</td></tr>
+              <tr><td>斯托克斯</td><td>空间闭曲线↔曲面</td><td>旋度</td></tr></table>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>场论：梯度、散度、旋度</h4><span class="tags"><span class="tag know">了解</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">梯度作用于标量场得向量；散度作用于向量场得标量（通量源强度）；旋度作用于向量场得向量（环流强度）。无旋场（旋度0）=保守场=有势场，无源场（散度0）=管形场。哈密顿算子 ∇ 统一表达。</p>
+            <div class="plain"><span class="p-t">大白话</span>梯度看“往哪涨最快”、散度看“是源头还是汇聚”、旋度看“有没有涡旋”；三大公式本质都是广义的牛顿-莱布尼茨（边界=内部）。</div>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch5">
   <div class="ch-head acc-head"><span class="ch-num">第五章</span><span class="ch-name">无穷级数</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>常数项级数判敛、幂级数与傅里叶级数</h4><span class="tags"><span class="tag must">必考</span></span>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>5.1 常数项级数</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">级数收敛的必要条件是通项趋于 0。正项级数用比较、比值、根值判别；交错级数用莱布尼茨判别。幂级数 Σa_n x^n 有收敛半径 R，区间内逐项可导可积。傅里叶级数把周期函数展开成正弦余弦之和，系数由正交性积分得到。</p>
-        <ul class="key-list">
-          <li>几何级数 Σq^n：|q|&lt;1 收敛，和=1/(1−q)</li>
-          <li>p 级数 Σ1/n^p：p&gt;1 收敛</li>
-        </ul>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>级数收敛概念与基本性质</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">级数 Σu_n 收敛当且仅当部分和数列 S_n 有极限；必要条件 u_n→0（不满足必发散，满足不一定收敛，调和级数即反例）。性质：线性、增减有限项不影响敛散、收敛级数加括号仍收敛。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>正项级数判别法</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">正项级数收敛等价部分和有界。比较判别法（与已知级数比，常用 p 级数、几何级数）；比值法 lim u_{n+1}/u_n（&lt;1 收敛、&gt;1 发散、=1 不定）；根值法 lim u_n^{1/n}。p 级数 Σ1/n^p 当 p&gt;1 收敛。</p>
+            <ul class="key-list"><li>含阶乘、连乘优先比值法</li><li>含 n 次方优先根值法</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>交错级数与绝对、条件收敛</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">莱布尼茨判别法：交错级数通项绝对值单调趋于 0 则收敛，截断误差不超过首项。绝对收敛（Σ|u_n| 收敛）蕴含收敛；本身收敛但绝对值级数发散称条件收敛。绝对收敛可重排、条件收敛重排可改变和。</p>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>5.2 幂级数、函数展开与傅里叶级数</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>幂级数收敛半径与运算</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">R=lim|c_n/c_{n+1}|，收敛区间端点单独判断。幂级数在收敛区间内可逐项求导、积分且 R 不变，和函数连续。可用于求和函数（先求导或积分化成几何级数再还原）。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>函数展开成幂级数</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">直接法算泰勒系数、间接法利用已知展开（e^x、sin、cos、1/(1−x)、ln(1+x)、(1+x)^α）经代换、求导、积分、四则运算得到目标函数，更常用。要注明收敛域。</p>
+            <div class="plain"><span class="p-t">大白话</span>能间接展开就别硬求高阶导，往已知级数上靠，最后检查收敛范围。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>傅里叶级数与狄利克雷条件</h4><span class="tags"><span class="tag hard">难点</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">周期函数 f 展开为 a0/2+Σ(a_n cos nx+b_n sin nx)，系数用欧拉-傅里叶积分公式求。狄利克雷条件（分段光滑、有限极值/间断）保证收敛，间断点收敛到左右极限平均。奇偶函数分别只含余弦（含a0）或正弦项；周期延拓、奇/偶延拓处理非周期或半区间问题。</p>
+            <ul class="key-list"><li>偶函数→余弦级数，奇函数→正弦级数</li><li>一般周期 2l 用 nπx/l 替换 nx</li></ul>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch6">
   <div class="ch-head acc-head"><span class="ch-num">第六章</span><span class="ch-name">一阶微分方程</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>可分离变量、齐次与一阶线性方程</h4><span class="tags"><span class="tag must">必考</span></span>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>6.1 基本概念、可分离与齐次方程</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">可分离变量方程把 x、y 各移一边再积分。齐次方程 y′=f(y/x) 令 u=y/x 化为可分离型。一阶线性 y′+P(x)y=Q(x) 用通解公式 y=e^(−∫P)[∫Q e^(∫P)dx+C]，Q=0 时为齐次线性。</p>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>微分方程的基本概念</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">含未知函数导数的方程称微分方程，出现的最高阶导数阶数即方程阶数。使方程成立的函数称解；含独立任意常数个数等于阶数的解称通解，由初始条件确定常数后称特解。初值问题（柯西问题）要求解满足给定初值。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>可分离变量方程</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">能写成 g(y)dy=f(x)dx 形式的方程，两边分别积分：∫g(y)dy=∫f(x)dx+C，只放一个常数。分离时除以含 y 因子可能丢常数解，要单独检查补回。</p>
+            <div class="plain"><span class="p-t">大白话</span>“x、y 各站一边”再积分，最基础的解法；除式为 0 得到的常数解别漏掉。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>齐次方程</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">dy/dx=φ(y/x) 称齐次方程，令 u=y/x（y=ux），则 dy/dx=u+x du/dx，化为可分离方程求解再代回。可经变量代换化为齐次的方程也类似处理。</p>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>6.2 一阶线性、伯努利与全微分方程</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>一阶线性方程与常数变易法</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">标准形式 y′+P(x)y=Q(x)。积分因子 μ=e^{∫P dx}，通解 y=(1/μ)[∫μ Q dx+C]。Q=0 为齐次（可分离）。常数变易法先解齐次、再把常数换成函数 C(x) 代回求。</p>
+            <ul class="key-list"><li>积分因子整体乘方程左端凑成 (μy)′</li><li>符号和 P、Q 要先化成标准式</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>伯努利方程与全微分方程</h4><span class="tags"><span class="tag hard">难点</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">伯努利 y′+P y=Q y^n（n≠0,1），令 z=y^{1−n} 化为一阶线性方程。全微分方程 P dx+Q dy=0 当 P_y=Q_x 时存在势函数 u 使 du=0，通解 u=C；不满足时可找积分因子转化。</p>
+            <div class="plain"><span class="p-t">大白话</span>识别方程类型是关键：可分离→齐次→线性→伯努利/全微分，按顺序对号入座，换元后别忘了代回原变量。</div>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch7">
   <div class="ch-head acc-head"><span class="ch-num">第七章</span><span class="ch-name">高阶微分方程</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>可降阶类型与二阶常系数线性方程</h4><span class="tags"><span class="tag must">必考</span></span>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>7.1 可降阶方程与线性方程解的结构</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">可降阶：y″=f(x) 直接积分；不显含 y 时令 p=y′；不显含 x 时令 p=y′ 且 y″=p dp/dy。二阶常系数齐次 y″+p y′+q y=0，解特征方程 r²+pr+q=0：两实根、重根、共轭复根对应不同通解形式。</p>
-        <ul class="key-list">
-          <li>判别式 &gt;0 两实根；=0 重根(乘 x)；&lt;0 复根(含 e^(αx)cosβx)</li>
-          <li>非齐次特解按右端形式待定系数</li>
-        </ul>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>三类可降阶的高阶方程</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">y⁽ⁿ⁾=f(x) 直接逐次积分；y″=f(x,y′)（不显含 y）令 p=y′ 降为一阶；y″=f(y,y′)（不显含 x）令 p=y′、y″=p dp/dy 再降。注意各情形代换差异。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>线性方程解的结构</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">齐次方程两线性无关解（朗斯基行列式非0）的线性组合构成通解；非齐次通解=齐次通解+一个非齐次特解。叠加原理：右端几项之和的特解可分别求再相加。解的结构理论是求解的依据。</p>
+            <ul class="key-list"><li>函数线性相关/无关用朗斯基行列式判断</li><li>非齐次特解 + 齐次通解</li></ul>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>7.2 常系数线性方程</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>二阶常系数齐次：特征方程法</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">y″+py′+qy=0 由特征方程 r²+pr+q=0 定根：相异实根 r1,r2 通解 C1e^{r1x}+C2e^{r2x}；重根 r 通解 (C1+C2x)e^{rx}；共轭复根 α±iβ 通解 e^{αx}(C1 cosβx+C2 sinβx)。高阶可推广。</p>
+            <table class="cmp"><tr><th>判别式</th><th>根</th><th>通解形式</th></tr>
+              <tr><td>&gt;0</td><td>两实根</td><td>两指数</td></tr>
+              <tr><td>=0</td><td>重根</td><td>乘 x</td></tr>
+              <tr><td>&lt;0</td><td>共轭复根</td><td>e^αx 三角</td></tr></table>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>非齐次：待定系数法</h4><span class="tags"><span class="tag hard">难点</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">右端 f=e^{λx}P_m(x) 时设特解 e^{λx}Q_m(x)，若 λ 是特征根则按重数乘 x^s；f 含 e^{λx}(A cosωx+B sinωx) 时设对应形式（正弦余弦都要写）。定出系数后与齐次通解相加。</p>
+            <div class="plain"><span class="p-t">大白话</span>特解形式“照抄右端”，关键看 λ 是否撞特征根、撞了就乘 x；三角型无论给几项、sin cos 都要设全。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>欧拉方程与微分方程应用</h4><span class="tags"><span class="tag know">了解</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">欧拉方程 x²y″+p x y′+q y=f(x)，令 x=e^t（t=ln x）把变系数化为常系数方程求解再代回。应用问题通过建立微分方程（如振动、电路、增长模型）结合初始条件求解，关键是正确建模。</p>
+            <ul class="key-list"><li>x=e^t 后 x y′→D、x²y″→D(D−1)</li><li>自由振动/受迫振动对应齐次/非齐次</li></ul>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
   </div></div>
 </section>
+
 
 </main>
 </div>

@@ -471,109 +471,276 @@ button{font-family:inherit}
 <!-- 章节学习 -->
 <div class="view" id="view-study">
 <main>
-<!-- ===== 章节学习：数字电路 ===== -->
+<!-- ===== 章节学习：数字电路（扩充版） ===== -->
 <section class="chapter acc" id="ch1">
   <div class="ch-head acc-head"><span class="ch-num">第一章</span><span class="ch-name">数制与码制</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
 
     <div class="section acc">
-      <div class="sec-head acc-head"><span class="bar"></span><h3>1.1 常用数制及其转换</h3>
+      <div class="sec-head acc-head"><span class="bar"></span><h3>1.1 常用数制及相互转换</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="sec-body acc-body"><div class="inner">
+
         <div class="kp acc">
-          <div class="kp-head acc-head"><h4>十进制、二进制、八进制、十六进制</h4><span class="tags"><span class="tag must">必考</span></span>
+          <div class="kp-head acc-head"><h4>数制的基本概念</h4><span class="tags"><span class="tag hot">高频</span></span>
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div class="kp-body acc-body"><div class="inner">
-            <p class="define">任意进制数按权展开：N=Σ k_i·r^i，r 为基数。二进制只有 0、1，逢二进一；八进制基数 8，十六进制基数 16（用 A~F 表示 10~15）。</p>
-            <ul class="key-list">
-              <li>r 进制转十进制：按权展开求和</li>
-              <li>十进制整数转 r 进制：除基取余、逆序排列</li>
-              <li>二↔八：3 位一组；二↔十六：4 位一组</li>
-            </ul>
+            <p class="define">数制是计数进位的规则，包含基数（每位可用数码个数）和位权（某一位上 1 所代表的数值）。十进制基数 10、位权 10^i；二进制基数 2、数码 0/1、位权 2^i；八进制基数 8；十六进制基数 16（数码 0–9、A–F 对应 10–15）。任意 R 进制数按位权展开：N = Σ k_i·R^i。</p>
+            <ul class="key-list"><li>数字电路采用二进制：元件只需两种状态、易实现、抗干扰强</li><li>位权随位置指数变化</li></ul>
           </div></div>
         </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>二、八、十六进制转十进制</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">用“按位权展开求和”：把每一位数码乘上该位位权再相加。如 (1011)₂ = 1·2³+0·2²+1·2¹+1·2⁰ = 11；(2A)₁₆ = 2·16+10 = 42。小数部分位权取负幂，如 (0.101)₂ = 1/2+1/8 = 0.625。</p>
+            <div class="plain"><span class="p-t">大白话</span>每位数字乘它所在位的“权重”，全部加起来就是十进制值，小数点后权重依次是 1/2、1/4、1/8……</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>十进制转二、八、十六进制</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">整数部分用“除基取余、逆序排列”：反复除以基数 R，记录每次余数，直到商为 0，先得的余数是低位。如 13 除以 2 依次余 1、0、1、1，逆序得 (1101)₂。小数部分用“乘基取整、顺序排列”：反复乘 R，取每次整数部分，如 0.625 乘 2 依次取 1、0、1，得 (0.101)₂。</p>
+            <ul class="key-list"><li>整数：除基取余，从下往上读</li><li>小数：乘基取整，从上往下读，可能无法精确表示（取有限位）</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>二进制与八、十六进制的快速转换</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">因为 8=2³、16=2⁴，可直接分组：1 位八进制对应 3 位二进制，1 位十六进制对应 4 位二进制。以小数点为界向两边分组，整数左补 0、小数右补 0，每组独立换算。如 (101101)₂ 按 3 位分组得 (55)₈，按 4 位分组得 (2D)₁₆。</p>
+            <div class="plain"><span class="p-t">大白话</span>八进制“三位一组”、十六进制“四位一组”，对着表替换即可，比先转十进制快得多。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
     <div class="section acc">
-      <div class="sec-head acc-head"><span class="bar"></span><h3>1.2 二进制编码</h3>
+      <div class="sec-head acc-head"><span class="bar"></span><h3>1.2 二进制运算与常用编码</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="sec-body acc-body"><div class="inner">
+
         <div class="kp acc">
-          <div class="kp-head acc-head"><h4>原码、反码、补码与常用 BCD 码</h4><span class="tags"><span class="tag hot">高频</span></span>
+          <div class="kp-head acc-head"><h4>二进制算术运算与补码</h4><span class="tags"><span class="tag hard">难点</span></span>
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div class="kp-body acc-body"><div class="inner">
-            <p class="define">正数三码相同；负数反码符号位不变、其余取反，补码=反码+1。计算机中有符号数用补码表示，可把减法化为加法。8421 BCD 码用 4 位二进制表示 1 位十进制数；格雷码相邻两码仅 1 位不同。</p>
-            <div class="plain"><span class="p-t">大白话</span>补码让机器只会做加法也能算减法；格雷码每次只变一位，能避免多位同时跳变时出错。</div>
+            <p class="define">二进制加减乘除规则同十进制，逢 2 进 1。机器中有符号数用补码表示：正数补码是其本身，负数补码 = 反码 +1（符号位参与运算）。补码把减法变成加法，且 0 的表示唯一。n 位补码范围 −2ⁿ⁻¹ 到 2ⁿ⁻¹−1。</p>
+            <ul class="key-list"><li>原码、反码、补码：正数三者相同</li><li>补码加减统一，溢出需判断</li></ul>
           </div></div>
         </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>BCD 码（二-十进制编码）</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">BCD 码用 4 位二进制表示 1 位十进制数码（0–9）。8421BCD 是最常用的有权码，位权 8、4、2、1，如 (0010 0101)₈₄₂₁ 表示 25；1010–1111 为非法码，运算超 9 需加 6 修正。另有 2421、余 3 码等。</p>
+            <div class="plain"><span class="p-t">大白话</span>把十进制每一位单独“翻译”成 4 位二进制，方便数字仪表显示，但注意它和普通二进制数值不是一回事。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>格雷码与可靠性编码</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">格雷码（循环码）是无权码，相邻两个码组之间只有 1 位不同，因此在数值连续变化时可避免多位同时跳变产生的瞬时错误，常用于编码器、卡诺图行列表头。二进制转格雷码：最高位不变，其余每位 = 二进制相邻两位异或。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>ASCII 码与奇偶校验</h4><span class="tags"><span class="tag know">了解</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">ASCII 用 7 位二进制对字母、数字、符号编码（共 128 个），如字符 '0' 是 30H、'A' 是 41H、'a' 是 61H。奇偶校验在数据位外加 1 位校验位，使代码中 1 的个数恒为奇数（奇校验）或偶数（偶校验），能检出奇数位出错，是最简单的检错码。</p>
+            <ul class="key-list"><li>奇偶校验只能检错、不能纠错</li><li>数字大小规律：数字 &lt; 大写字母 &lt; 小写字母</li></ul>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch2">
   <div class="ch-head acc-head"><span class="ch-num">第二章</span><span class="ch-name">逻辑代数基础</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
 
     <div class="section acc">
-      <div class="sec-head acc-head"><span class="bar"></span><h3>2.1 基本逻辑运算与公式</h3>
+      <div class="sec-head acc-head"><span class="bar"></span><h3>2.1 三种基本逻辑运算</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="sec-body acc-body"><div class="inner">
+
         <div class="kp acc">
-          <div class="kp-head acc-head"><h4>三种基本运算与基本定律</h4><span class="tags"><span class="tag must">必考</span></span>
+          <div class="kp-head acc-head"><h4>与、或、非逻辑</h4><span class="tags"><span class="tag must">必考</span></span>
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div class="kp-body acc-body"><div class="inner">
-            <p class="define">与 Y=AB、或 Y=A+B、非 Y=A′。常量关系：A·0=0、A·1=A、A+0=A、A+1=1、A·A′=0、A+A′=1。满足交换、结合、分配律；德摩根定律：(AB)′=A′+B′，(A+B)′=A′B′。</p>
-            <ul class="key-list">
-              <li>同一律 A·A=A、A+A=A；还原律 (A′)′=A</li>
-              <li>常用公式：A+A′B=A+B、AB+A′C+BC=AB+A′C</li>
-            </ul>
+            <p class="define">与逻辑 Y=A·B：全 1 出 1、有 0 出 0；或逻辑 Y=A+B：有 1 出 1、全 0 出 0；非逻辑 Y=Ā：取反。常用复合运算：与非 NAND、或非 NOR、与或非、异或 Y=A⊕B=A B̄+Ā B（相异出 1）、同或 Y=A⊙B（相同出 1），异或与同或互为非。</p>
+            <table class="cmp"><tr><th>运算</th><th>表达式</th><th>口诀</th></tr>
+              <tr><td>与</td><td>Y=AB</td><td>全1才1</td></tr>
+              <tr><td>或</td><td>Y=A+B</td><td>有1就1</td></tr>
+              <tr><td>非</td><td>Y=Ā</td><td>取反</td></tr>
+              <tr><td>异或</td><td>A⊕B</td><td>不同为1</td></tr></table>
           </div></div>
         </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>逻辑代数的基本公式与定律</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">0-1 律、自等律 A+0=A、A·1=A；重叠律 A+A=A、AA=A；互补律 A+Ā=1、AĀ=0；非非律；交换、结合、分配律 A(B+C)=AB+AC、A+BC=(A+B)(A+C)；反演律（德摩根）：AB 的非=Ā+B̄、A+B 的非=Ā B̄；吸收律 A+AB=A、A+ĀB=A+B。</p>
+            <div class="plain"><span class="p-t">大白话</span>逻辑代数没有普通代数的减法和除法，变量取值只有 0/1；德摩根定律“断杠变号、整体取反”是化简和变换最常用的工具。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>三个规则：代入、反演、对偶</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">代入规则：等式中某变量全用同一逻辑式代替仍成立。反演规则：求函数的非时，与或互换、0/1 互换、原变量反变量互换（注意保持运算优先级、长非号处理）。对偶规则：与或互换、0/1 互换（变量不取反），若两式相等则其对偶式也相等。</p>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
     <div class="section acc">
-      <div class="sec-head acc-head"><span class="bar"></span><h3>2.2 逻辑函数化简</h3>
+      <div class="sec-head acc-head"><span class="bar"></span><h3>2.2 逻辑函数的表示与化简</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="sec-body acc-body"><div class="inner">
+
         <div class="kp acc">
-          <div class="kp-head acc-head"><h4>公式法与卡诺图法</h4><span class="tags"><span class="tag hot">高频</span></span>
+          <div class="kp-head acc-head"><h4>逻辑函数的四种表示法</h4><span class="tags"><span class="tag hot">高频</span></span>
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div class="kp-body acc-body"><div class="inner">
-            <p class="define">卡诺图按格雷码排列，几何相邻即逻辑相邻。把相邻的 1 圈成 2^n 个的矩形，圈越大、圈数越少越简；每个圈对应一个乘积项，相加即最简与或式。无关项 d 可灵活取 0 或 1 以帮助化简。</p>
-            <div class="plain"><span class="p-t">大白话</span>卡诺图就是把能合并的"1"尽量圈大，圈里变化的变量消掉，剩下不变的写进乘积项。</div>
+            <p class="define">真值表（列出全部输入组合对应输出）、逻辑表达式、逻辑图（用门电路符号连接）、卡诺图，四种形式可互相转换。最小项是包含全部变量、每个变量以原或反形式出现一次的乘积项，n 变量有 2ⁿ 个最小项，任意函数可写成唯一的最小项之和（标准与或式）。</p>
+            <ul class="key-list"><li>最小项编号：原变量取1、反变量取0对应二进制</li><li>标准与或式 = 真值表中 Y=1 的最小项相加</li></ul>
           </div></div>
         </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>公式化简法</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">用并项法（AB+A B̄=A）、吸收法（A+AB=A）、消去法（A+ĀB=A+B）、配项法（先加冗余项再消）等把函数化为最简与或式——乘积项最少、每项变量最少。优点是不受变量数限制，缺点是需要经验、结果是否最简不易判断。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>卡诺图化简法</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">卡诺图按格雷码排列，使几何相邻的小格逻辑也相邻（只有 1 变量不同）。把值为 1 的小格圈成矩形组，每组含 2^k 个格，圈越大消去变量越多；要覆盖全部 1，每个圈至少含一个未被其他圈圈过的格，由各圈读出乘积项相加即最简与或式。</p>
+            <div class="plain"><span class="p-t">大白话</span>把相邻的 1 “抱团”画圈，一个圈对应一个乘积项，圈里变化的变量消掉、不变的留下；注意上下左右边缘也相邻、可绕圈。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>含无关项的化简与最简形式转换</h4><span class="tags"><span class="tag hard">难点</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">约束项、任意项统称无关项（这些输入组合不会出现或输出任意），在卡诺图中用 × 表示，可灵活当作 1 或 0 以获得更大圈、更简结果。最简与或式可转换为与非-与非式（两次取反+德摩根）、或非式等，以匹配实际可用的门电路类型。</p>
+            <ul class="key-list"><li>无关项“能用才用、不为它专门圈”</li><li>与或式→与非式：整体取反两次</li></ul>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch3">
   <div class="ch-head acc-head"><span class="ch-num">第三章</span><span class="ch-name">门电路</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>半导体开关与门电路特性</h4><span class="tags"><span class="tag know">了解</span></span>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>3.1 开关特性与 TTL 门</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">三极管饱和时相当于开关闭合（输出低电平），截止时相当于断开（输出高电平）。TTL 门输入悬空等效为高电平；CMOS 输入阻抗极高，多余输入端不允许悬空，应按逻辑需要接 V_DD 或地。</p>
-        <ul class="key-list">
-          <li>与门/与非门多余端：接高电平或与有用端并联</li>
-          <li>或门/或非门多余端：接低电平或与有用端并联</li>
-          <li>CMOS 功耗低、抗干扰强，注意防静电</li>
-        </ul>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>半导体二极管、三极管的开关作用</h4><span class="tags"><span class="tag know">了解</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">二极管正向导通近似短路、反向截止近似开路，可作开关但有导通压降和反向恢复时间。三极管工作在饱和区（输出低电平、近似闭合）或截止区（输出高电平、近似断开），放大区只是过渡。开关过程存在传输延迟（开通、关断时间），决定门电路工作速度上限。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>TTL 与非门的结构与工作原理</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">TTL（晶体管-晶体管逻辑）与非门由多发射极输入级、倒相级、推拉式输出级组成。输入有低则输出高、输入全高才输出低，实现与非。推拉输出（上拉管+下拉管）使输出电阻小、带负载能力强、速度快，但两管不能同时导通。</p>
+            <div class="plain"><span class="p-t">大白话</span>TTL 靠三极管在“饱和/截止”之间切换，输出级一推一拉，所以高低电平都比较“有劲”、切换快。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>TTL 门的电压传输特性与噪声容限</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">电压传输特性描述输出电压随输入电压变化，含截止区、线性区、转折区、饱和区。关键参数：标准高/低电平、开门电平、关门电平、阈值电压。噪声容限是前级输出电平与后级识别电平之间的余量，容限越大抗干扰能力越强。</p>
+            <ul class="key-list"><li>输入低电平电流流出、输入高电平电流流入</li><li>扇出系数 = 能带同类门的最大个数</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>OC 门与三态门（TS）</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">集电极开路门（OC）去掉上拉管，使用时需外接上拉电阻，多个 OC 门输出可线与、还能实现电平转换。三态门除高、低电平外还有高阻态（使能端控制、输出与电路断开），常用于总线结构，同一时刻只允许一个三态门驱动总线。</p>
+            <table class="cmp"><tr><th>类型</th><th>特点</th><th>用途</th></tr>
+              <tr><td>普通推拉</td><td>不能线与</td><td>一般逻辑</td></tr>
+              <tr><td>OC/OD</td><td>外接上拉、可线与</td><td>线与、电平转换</td></tr>
+              <tr><td>三态 TS</td><td>高阻第三态</td><td>总线分时复用</td></tr></table>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>3.2 CMOS 门与接口</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>CMOS 反相器与门电路</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">CMOS 反相器由一个 NMOS 和一个 PMOS 互补构成：输入低时 PMOS 导通、输出高；输入高时 NMOS 导通、输出低，稳态下总有一管截止，静态功耗极低。CMOS 门集成度高、抗干扰强、电源范围宽，是当前主流工艺。</p>
+            <div class="plain"><span class="p-t">大白话</span>CMOS 两管“你开我关”互补工作，稳态几乎不耗电，只有翻转瞬间才耗电，所以特别省电、适合大规模集成。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>CMOS 使用注意与 TTL/CMOS 接口</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">CMOS 输入阻抗极高，多余输入端不能悬空（易感应静电、击穿栅极），应按逻辑接电源或地、或与有用端并联。注意防静电、加钳位保护。TTL 与 CMOS 混用时需满足电平匹配（电压、电流），不满足时加上拉电阻或专用接口芯片。</p>
+            <ul class="key-list"><li>CMOS 闲置输入：不悬空，接 VDD/VSS</li><li>TTL 闲置输入可视为高，但仍建议处理</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>传输门与门电路性能比较</h4><span class="tags"><span class="tag know">了解</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">CMOS 传输门由 NMOS、PMOS 并联，控制信号互补，可双向传递模拟或数字信号（模拟开关）。性能上 CMOS 功耗低、抗干扰好、集成度高；TTL 速度较快、驱动强但功耗大。选型在速度、功耗、电源、成本间权衡。</p>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch4">
   <div class="ch-head acc-head"><span class="ch-num">第四章</span><span class="ch-name">组合逻辑电路</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -583,68 +750,198 @@ button{font-family:inherit}
       <div class="sec-head acc-head"><span class="bar"></span><h3>4.1 组合电路的分析与设计</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="sec-body acc-body"><div class="inner">
+
         <div class="kp acc">
-          <div class="kp-head acc-head"><h4>分析与设计步骤</h4><span class="tags"><span class="tag must">必考</span></span>
+          <div class="kp-head acc-head"><h4>组合逻辑电路的特点</h4><span class="tags"><span class="tag hot">高频</span></span>
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div class="kp-body acc-body"><div class="inner">
-            <p class="define">分析：由逻辑图写表达式 → 化简 → 列真值表 → 说明功能。设计：由文字描述确定输入输出 → 列真值表 → 写并化简表达式 → 画逻辑图。组合电路不含记忆元件，输出只取决于当前输入。</p>
+            <p class="define">组合逻辑电路任意时刻输出只取决于该时刻输入、与电路过去状态无关，结构上不含存储元件和反馈回路，无记忆。输出是输入的确定逻辑函数。与时序逻辑（含触发器、与状态有关）相对应。</p>
           </div></div>
         </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>分析步骤与设计步骤</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">分析：逻辑图→逐级写表达式→化简→列真值表→说明功能。设计：逻辑抽象（定输入输出、列真值表）→写表达式并化简（按所用门变换形式）→画逻辑图。用中规模器件设计时把函数变换成器件所需形式（如译码器最小项、数据选择器对照）。</p>
+            <div class="plain"><span class="p-t">大白话</span>分析是“看图说话”反推功能，设计是“把需求翻译成电路”；关键都在真值表和化简，用现成芯片就往它的功能形式上靠。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
     <div class="section acc">
-      <div class="sec-head acc-head"><span class="bar"></span><h3>4.2 常用中规模组合器件</h3>
+      <div class="sec-head acc-head"><span class="bar"></span><h3>4.2 常用组合逻辑器件</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="sec-body acc-body"><div class="inner">
+
         <div class="kp acc">
-          <div class="kp-head acc-head"><h4>编码器、译码器、数据选择器、加法器</h4><span class="tags"><span class="tag hot">高频</span></span>
+          <div class="kp-head acc-head"><h4>编码器与优先编码器</h4><span class="tags"><span class="tag hot">高频</span></span>
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div class="kp-body acc-body"><div class="inner">
-            <p class="define">编码器把信号编成代码（如 8 线-3 线），译码器把代码译成信号（3 线-8 线 74138，低有效）。数据选择器 MUX 按地址选择一路输入，8 选 1 可实现 3 变量任意逻辑函数。半加器只加本位，全加器还加低位进位。</p>
-            <div class="plain"><span class="p-t">大白话</span>译码器是"按地址点亮对应那一路"，数据选择器是"按地址把对应那一路接出来"，方向相反。</div>
+            <p class="define">编码器把若干输入信号编成对应二进制代码，m 个输出可编码 2^m 个输入。普通编码器同一时刻只允许一个有效输入；优先编码器（如 74LS148）允许同时多个输入、按预先规定的优先级（通常编号大者优先）只对最高优先级编码，更实用。</p>
           </div></div>
         </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>译码器与数据分配器</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">译码是编码的逆过程。n 位二进制译码器（如 3 线-8 线 74LS138）有 n 个输入、2ⁿ 个输出，每个输出对应一个最小项、低电平有效，带使能端可扩展或作数据分配。由于输出对应全部最小项，加上与非门可实现任意组合逻辑函数。</p>
+            <ul class="key-list"><li>显示译码器（如 74LS47/48）驱动七段数码管</li><li>使能端还可用于多片扩展</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>数据选择器（MUX）</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">数据选择器按选择地址从多路输入中选一路送到输出，4 选 1、8 选 1 等。输出 Y = Σ(地址最小项·对应数据)，把地址接变量、数据端按真值表接 0/1/变量，即可实现组合函数；n 位地址 MUX 可方便实现 n（或 n+1）变量函数。</p>
+            <div class="plain"><span class="p-t">大白话</span>MUX 像个“受控单刀多掷开关”，地址决定接通哪一路；用它实现函数时对着真值表给数据端填 0、1 或变量即可。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>加法器与数值比较器</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">半加器只加两个本位、不考虑低位进位，输出和 S=A⊕B、进位 C=AB；全加器再加进位输入，含 S、C_out。多位加法用逐位进位（慢、省）或超前进位（快）。数值比较器逐位比较两数大小，输出大于、等于、小于，可多片扩展。</p>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>4.3 竞争与冒险</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>竞争、冒险的判断与消除</h4><span class="tags"><span class="tag hard">难点</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">信号经不同路径到达有先后称竞争，由此在输出端产生不应有的尖峰脉冲（毛刺）称冒险，分偏 1 型（如 A+Ā 瞬间出 0）和偏 0 型（A·Ā 瞬间出 1）。判断：代数法看是否存在互补变量相加/相乘，卡诺图看相切圈。消除：加滤波电容、引入选通脉冲、增加冗余项（卡诺图加桥接圈）。</p>
+            <div class="plain"><span class="p-t">大白话</span>两路信号“赛跑”导致瞬间错误输出就是冒险；可用电容滤毛刺、等信号稳定后再采样（选通）、或加冗余逻辑从根上消除。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch5">
   <div class="ch-head acc-head"><span class="ch-num">第五章</span><span class="ch-name">触发器</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>RS、D、JK、T 触发器</h4><span class="tags"><span class="tag must">必考</span></span>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>5.1 基本触发器</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">D 触发器特性方程 Q*=D，次态等于 D；JK 触发器 Q*=JQ′+K′Q，J=K=1 时翻转、J=K=0 时保持；T 触发器 Q*=TQ′+T′Q，T=1 翻转。基本 RS 有约束（不允许 S=R=1）。边沿触发器只在时钟有效沿采样。</p>
-        <ul class="key-list">
-          <li>D：Q*=D（置数）；JK：功能最全，可翻转</li>
-          <li>电平触发有空翻，边沿触发抗干扰、无空翻</li>
-        </ul>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>触发器的基本性质</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">触发器是具有记忆功能的基本单元，有两个互补输出 Q、Q̄，能保存 1 位二进制（0 或 1），在输入触发下可置位、复位或翻转。描述它需用到现态 Qⁿ（触发前）和次态 Qⁿ⁺¹（触发后），次态由现态和输入共同决定，用特性表、特性方程、状态图、波形图描述。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>基本 RS 触发器</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">由两个与非门（或非门）交叉耦合构成，输入 S̄（置位）、R̄（复位）低电平有效。功能：S̄R̄=11 保持、01 置 1、10 置 0、00 时两输出都为 1 且输入同时撤去后状态不定（禁止/不允许）。它是构成其他触发器的基础，但输入直接影响输出、无时钟控制。</p>
+            <div class="plain"><span class="p-t">大白话</span>RS 就是“置 1、清 0、保持”，但 R、S 同时有效会造成“打架”、之后状态无法确定，使用时要避开这个组合。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>同步（钟控）RS 与 D 锁存器</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">加入时钟 CP，仅在 CP 有效（高电平）期间输入才起作用，使多个触发器同步。钟控 RS 仍有约束 RS=0。D 锁存器把 D 同时引为 S、R（互补），消除不定态：CP 高电平时 Q 跟随 D（透明），CP 变低锁存此刻 D 值。电平触发期间输出会随输入变化（空翻现象）。</p>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>5.2 边沿触发器</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>边沿触发与主从结构</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">边沿触发器只在 CP 上升沿（或下降沿）瞬间采样输入、更新状态，其余时间输入被封锁，从根本上克服空翻、抗干扰好。主从触发器由主、从两级串联，CP 高电平主触发器接收、CP 下降沿从触发器按主状态输出（一次变化）。逻辑符号用 CP 端小三角表示边沿、小圈表示下降沿。</p>
+            <div class="plain"><span class="p-t">大白话</span>边沿触发器“只认时钟跳变那一瞬间”的输入，画波形时先找 CP 有效沿，再看该时刻的输入决定次态。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>JK 触发器</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">JK 是功能最全的触发器，特性方程 Qⁿ⁺¹ = J Q̄ⁿ + K̄ Qⁿ。J=K=0 保持、J=1,K=0 置 1、J=0,K=1 清 0、J=K=1 翻转（计数），无不定态、无约束。把 J、K 接 1 就构成 T′ 触发器实现二分频。</p>
+            <table class="cmp"><tr><th>J</th><th>K</th><th>Qⁿ⁺¹</th><th>功能</th></tr>
+              <tr><td>0</td><td>0</td><td>Qⁿ</td><td>保持</td></tr>
+              <tr><td>0</td><td>1</td><td>0</td><td>置0</td></tr>
+              <tr><td>1</td><td>0</td><td>1</td><td>置1</td></tr>
+              <tr><td>1</td><td>1</td><td>Q̄ⁿ</td><td>翻转</td></tr></table>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>D 触发器与 T 触发器</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">D 触发器特性方程 Qⁿ⁺¹ = D，次态等于有效沿前 D，简单可靠、用于寄存数据，应用最广。T 触发器 Qⁿ⁺¹ = T⊕Qⁿ：T=0 保持、T=1 翻转，T 恒为 1 即 T′ 计数。各触发器可相互转换：如 JK 转 D 令 K=J̄、D 转 T 加异或门。</p>
+            <ul class="key-list"><li>异步置位/复位端（SD、RD）优先级最高、不受 CP 控制</li><li>转换核心是让特性方程相等</li></ul>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch6">
   <div class="ch-head acc-head"><span class="ch-num">第六章</span><span class="ch-name">时序逻辑电路</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
 
     <div class="section acc">
-      <div class="sec-head acc-head"><span class="bar"></span><h3>6.1 同步时序电路的分析</h3>
+      <div class="sec-head acc-head"><span class="bar"></span><h3>6.1 时序电路结构与分析</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="sec-body acc-body"><div class="inner">
+
         <div class="kp acc">
-          <div class="kp-head acc-head"><h4>分析步骤与状态转换</h4><span class="tags"><span class="tag must">必考</span></span>
+          <div class="kp-head acc-head"><h4>时序电路的组成与分类</h4><span class="tags"><span class="tag hot">高频</span></span>
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div class="kp-body acc-body"><div class="inner">
-            <p class="define">分析：写驱动方程（触发器输入）→ 代入特性方程得状态方程 → 写输出方程 → 列状态转换表/图 → 检查自启动、说明功能。n 个触发器最多 2^n 个状态；无效状态能在若干拍后回到有效循环称能自启动。</p>
+            <p class="define">时序电路由组合电路和存储电路（触发器）组成，输出不仅取决于当前输入、还与原状态有关，含反馈。分同步（所有触发器共用同一 CP、状态同时更新）和异步（CP 不统一、逐级触发）；按输出是否与输入直接相关分米利（Mealy）型和摩尔（Moore）型。</p>
+            <table class="cmp"><tr><th>类型</th><th>同步</th><th>异步</th></tr>
+              <tr><td>时钟</td><td>统一 CP</td><td>不同 CP</td></tr>
+              <tr><td>速度/可靠性</td><td>快、无累积延迟</td><td>慢、有竞争</td></tr>
+              <tr><td>设计</td><td>较复杂</td><td>简单</td></tr></table>
           </div></div>
         </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>同步时序电路的分析步骤</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">①写驱动方程（各触发器输入）、时钟方程、输出方程；②把驱动代入触发器特性方程得状态方程；③列状态转换表/画状态图，从初态推算次态；④必要时画时序波形，检查自启动（无效状态能否在若干拍后回到有效循环）。</p>
+            <div class="plain"><span class="p-t">大白话</span>分析就是“写方程→列状态表→画状态图→看功能”，异步电路还要特别注意每个触发器的 CP 何时有效。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
@@ -652,37 +949,134 @@ button{font-family:inherit}
       <div class="sec-head acc-head"><span class="bar"></span><h3>6.2 寄存器与计数器</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="sec-body acc-body"><div class="inner">
+
         <div class="kp acc">
-          <div class="kp-head acc-head"><h4>移位寄存器与任意进制计数器</h4><span class="tags"><span class="tag hot">高频</span></span>
+          <div class="kp-head acc-head"><h4>数码寄存器与移位寄存器</h4><span class="tags"><span class="tag hot">高频</span></span>
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div class="kp-body acc-body"><div class="inner">
-            <p class="define">N 进制计数器有 N 个状态。用同步清零/置位法改接：在状态 N（反馈清零，从 0 计起）产生复位信号；用异步清零则在状态 N 瞬间反馈，N 为短暂过渡态。常用 74161（4 位同步二进制，同步置数、异步清零）。</p>
-            <div class="plain"><span class="p-t">大白话</span>想做几进制就让它数到那个数时"一脚踢回起点"，同步是等下一拍、异步是立刻回。</div>
+            <p class="define">寄存器用 D 触发器并行存放一组二进制数据。移位寄存器在 CP 下把数据逐位左移/右移，可实现串并转换、延时、乘除 2；分单向、双向（如 74LS194）。扭环（约翰逊）、环形计数器由移位寄存器加反馈构成，用于顺序脉冲发生和分频。</p>
           </div></div>
         </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>二进制计数器与十进制计数器</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">n 个触发器构成模 2ⁿ 二进制加法计数器，状态 0 到 2ⁿ−1 循环；同步计数器各位并行进位、异步计数器低位 Q 接高位 CP（纹波）。十进制（BCD）计数器模 10、用反馈跳过 1010–1111 六个状态。集成芯片如同步 74LS161（4 位二进制、可预置、异步清零）、74LS160（十进制）。</p>
+            <div class="plain"><span class="p-t">大白话</span>计数器就是“逢模归零”的状态循环；模 M 计数器至少需要 ⌈log₂M⌉ 个触发器，可用清零法或置数法改成任意进制。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>任意进制计数器的构成（清零/置数法）</h4><span class="tags"><span class="tag hard">难点</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">用模 N 芯片实现模 M（M&lt;N）：异步清零法在状态 M（瞬态）译码产生清零信号、因立即复位实际有效状态为 0…M−1；同步置数法利用预置端在某状态置入起始值，循环长度为 M。注意异步清零的瞬态不算有效状态、同步法无瞬态。多片级联可扩大模值（模相乘）。</p>
+            <ul class="key-list"><li>异步：识别 M，瞬态译码清零</li><li>同步：识别 M−1，下一拍置数</li></ul>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>6.3 同步时序电路设计</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>设计步骤与状态化简、分配</h4><span class="tags"><span class="tag hard">难点</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">①逻辑抽象、画原始状态图/表；②状态合并（等价状态：相同输入下次态和输出都相同）减少触发器数；③状态分配（二进制编码，分配方案影响化简）；④选触发器类型，由状态表求驱动方程和输出方程（用激励表/卡诺图）；⑤画逻辑图并检查自启动，不能自启动则修改设计或加异步复位。</p>
+            <div class="plain"><span class="p-t">大白话</span>设计是分析的逆过程，难点在“状态化简和编码”，最后用卡诺图求各触发器输入；务必检查无效状态能否自动进入有效循环。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch7">
   <div class="ch-head acc-head"><span class="ch-num">第七章</span><span class="ch-name">脉冲波形与 A/D、D/A 转换</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>555 定时器与 ADC/DAC</h4><span class="tags"><span class="tag know">了解</span></span>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>7.1 脉冲单元电路</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">555 可构成单稳态触发器（输出固定脉宽）、多谐振荡器（自激产生方波）、施密特触发器（整形、有两个阈值）。DAC 把数字量转模拟量，分辨率=1/(2^n−1)；ADC 把模拟量转数字量，n 位量化有 2^n 个等级，过程为采样、保持、量化、编码。</p>
-        <ul class="key-list">
-          <li>位数 n 越多，分辨率越高、量化误差越小</li>
-          <li>采样定理：采样频率 ≥ 2 倍最高信号频率</li>
-        </ul>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>施密特触发器</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">施密特触发器有两个不同的阈值（上限 U_T+、下限 U_T−），传输特性呈滞回（回差 ΔU=U_T+−U_T−）。输入上升超过上限、下降低于下限才翻转，输出边沿陡峭。用于波形整形、脉冲鉴幅、抗干扰和把缓慢信号变成干净方波。</p>
+            <div class="plain"><span class="p-t">大白话</span>“上去一个门槛、下来另一个门槛”，靠回差把抖动或缓慢信号整成干净数字信号，噪声在回差内不会误触发。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>单稳态触发器</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">单稳态有一个稳定态和一个暂稳态，触发后进入暂态、经固定时间 t_W 自动回到稳态，输出宽度由 R、C 定时参数决定、与触发脉冲宽度无关。用于定时、延时、脉冲展宽。不可重触发与可重触发类型区别在于暂态期间能否再次触发。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>多谐振荡器</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">多谐振荡器没有稳定态、只有两个暂稳态，靠正反馈和 RC 充放电自动交替翻转，产生连续矩形脉冲，作时钟信号源。门电路加 RC、石英晶体振荡器（频率稳定度高）等形式，周期主要由充放电时间常数决定。</p>
+            <ul class="key-list"><li>石英晶体振荡：频率精度/稳定度最高</li><li>三类电路：多谐（无稳态）、单稳（1稳态）、施密特（2阈值）</li></ul>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>7.2 555 定时器与 ADC/DAC</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>555 定时器及其应用</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">555 内含两个比较器（阈值 2/3VCC、1/3VCC）、一个 RS 触发器、放电管和输出缓冲，三个关键引脚 TH、TR̄、CV。外接少量 R、C 即可接成施密特触发器（TH、TR 相连）、单稳态（一个 R 一个 C）和多谐振荡器（两个 R 一个 C），灵活通用。</p>
+            <div class="plain"><span class="p-t">大白话</span>555 是“万能脉冲芯片”，记住两个内部门槛 2/3、1/3 电源，改变外部接线就能在三种脉冲电路间切换。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>D/A 转换器（DAC）</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">DAC 把数字量转成模拟电压/电流，输出 u_o = K·D（D 为数字量对应的数值）。常见权电阻网络、倒 T 形 R-2R 电阻网络（电阻种类少、易集成、速度快）。主要指标：分辨率（位数 n，能分辨 1 LSB 对应输出，1 LSB = FSR/2ⁿ）、转换精度、建立时间。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>A/D 转换（ADC）</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">ADC 把连续模拟量转成数字量，一般经过采样、保持、量化、编码四步。采样须满足采样定理 f_s ≥ 2f_max；量化是把连续幅值归并到有限电平、必然产生量化误差（只舍不入或四舍五入）。类型：并行比较（最快）、逐次逼近 SAR（速度精度折中、常用）、双积分（精度高、慢、抗干扰）。</p>
+            <table class="cmp"><tr><th>ADC 类型</th><th>速度</th><th>特点</th></tr>
+              <tr><td>并行比较</td><td>最快</td><td>硬件多、分辨率低</td></tr>
+              <tr><td>逐次逼近</td><td>中</td><td>性价比高、常用</td></tr>
+              <tr><td>双积分</td><td>慢</td><td>精度高、抗工频干扰</td></tr></table>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
   </div></div>
 </section>
+
 
 </main>
 </div>

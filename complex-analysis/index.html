@@ -470,167 +470,553 @@ button{font-family:inherit}
 <!-- 章节学习 -->
 <div class="view" id="view-study">
 <main>
-<!-- ===== 章节学习：复变函数 ===== -->
+<!-- ===== 章节学习：复变函数（扩充版） ===== -->
 <section class="chapter acc" id="ch1">
   <div class="ch-head acc-head"><span class="ch-num">第一章</span><span class="ch-name">复数与复变函数</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
 
     <div class="section acc">
-      <div class="sec-head acc-head"><span class="bar"></span><h3>1.1 复数及其表示与运算</h3>
+      <div class="sec-head acc-head"><span class="bar"></span><h3>1.1 复数及其运算</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="sec-body acc-body"><div class="inner">
+
         <div class="kp acc">
-          <div class="kp-head acc-head"><h4>代数、三角、指数形式与共轭模辐角</h4><span class="tags"><span class="tag must">必考</span></span>
+          <div class="kp-head acc-head"><h4>复数的概念与代数形式</h4><span class="tags"><span class="tag must">必考</span></span>
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div class="kp-body acc-body"><div class="inner">
-            <p class="define">z=x+iy，i²=−1；共轭 z̄=x−iy，模 |z|=√(x²+y²)，辐角 Arg z=arg z+2kπ，主辐角 arg z∈(−π,π]。三角形式 z=r(cosθ+i sinθ)，指数形式 z=re^(iθ)（欧拉公式）。乘除：模相乘除、辐角相加减。</p>
-            <ul class="key-list">
-              <li>z·z̄=|z|²；1/z=z̄/|z|²</li>
-              <li>棣莫弗：(cosθ+i sinθ)^n=cos nθ+i sin nθ</li>
-            </ul>
+            <p class="define">形如 z=x+iy（或 x+jy）的数称复数，x 为实部 Re(z)、y 为虚部 Im(z)，i 为虚数单位满足 i²=−1。两复数相等当且仅当实部、虚部分别相等。复数加减法按实部、虚部分别进行，乘法按多项式展开并以 i²=−1 化简，运算满足交换、结合、分配律。</p>
           </div></div>
         </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>共轭复数与复数的除法</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">z=x+iy 的共轭复数 z̄=x−iy，性质 z·z̄=x²+y²、z+z̄=2x、z−z̄=2iy。除法通过分子分母同乘分母的共轭把分母实数化：z1/z2 = z1·z̄2/|z2|²。共轭在化简、求实部虚部中频繁使用。</p>
+            <div class="plain"><span class="p-t">大白话</span>除法不会直接除，就把分母“配”成实数：上下同乘分母的共轭，分母变成模的平方，再整理即可。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
     <div class="section acc">
-      <div class="sec-head acc-head"><span class="bar"></span><h3>1.2 复平面、曲线与区域</h3>
+      <div class="sec-head acc-head"><span class="bar"></span><h3>1.2 复数的几何表示、模与辐角</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="sec-body acc-body"><div class="inner">
+
         <div class="kp acc">
-          <div class="kp-head acc-head"><h4>邻域、开区域、单连通与复球面</h4><span class="tags"><span class="tag know">了解</span></span>
+          <div class="kp-head acc-head"><h4>复平面、模与三角表示</h4><span class="tags"><span class="tag must">必考</span></span>
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div class="kp-body acc-body"><div class="inner">
-            <p class="define">复平面上 |z−z0|&lt;δ 为邻域；区域是连通开集。单连通区域内任意闭曲线可连续收缩为一点（无洞），有洞为多连通。复球面通过球极投影把无穷远点 ∞ 纳入，|z|→∞ 对应北极点。</p>
+            <p class="define">复数 z 与平面直角坐标系点 (x,y) 一一对应，该平面称复平面（x 轴实轴、y 轴虚轴）。模 |z|=√(x²+y²) 表示点到原点距离。三角（极坐标）形式 z=r(cosθ+i sinθ)，r=|z|，θ 为辐角；指数形式 z=re^{iθ}（欧拉公式 e^{iθ}=cosθ+i sinθ）。</p>
+            <ul class="key-list"><li>|z|≥0，|z1 z2|=|z1||z2|</li><li>三角不等式 |z1+z2|≤|z1|+|z2|</li></ul>
           </div></div>
         </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>辐角及其主值</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">辐角 Arg(z) 是向量与正实轴夹角，多值、相差 2π 整数倍；主值 arg(z) 通常取 (−π, π]（或 [0,2π)，依教材）。由 x、y 定主值要结合点所在象限判断，不能只算 arctan(y/x)。z=0 模为 0、辐角无定义。</p>
+            <div class="plain"><span class="p-t">大白话</span>辐角就是“方向角”，先看在第几象限再定角度；两复数相乘时模相乘、辐角相加，这是极坐标形式最大的方便。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>乘幂与方根</h4><span class="tags"><span class="tag hard">难点</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">棣莫弗公式 (cosθ+i sinθ)^n = cos nθ + i sin nθ。复数 z=re^{iθ} 的 n 次方根有 n 个：w_k = r^{1/n}[cos((θ+2kπ)/n)+i sin(…)]，k=0,…,n−1，它们均匀分布在半径 r^{1/n} 的圆周上。注意方根是多值的、共 n 个。</p>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>1.3 平面点集、区域与复变函数</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>邻域、开集、区域与简单曲线</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">点 z0 的 δ 邻域是 |z−z0|&lt;δ 的开圆盘。内点、开集、边界点；连通的开集称区域（开区域），加上边界称闭区域。简单（若尔当）曲线自身不相交，简单闭曲线把平面分成内部和外部。单连通域内任意闭曲线可连续收缩到一点、无“洞”，含洞的是多连通域。</p>
+            <ul class="key-list"><li>单连通：无洞；多连通：有洞</li><li>这些概念是后续柯西定理、积分路径的基础</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>复球面与无穷远点</h4><span class="tags"><span class="tag know">了解</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">通过球极投影把复平面映到除北极外的球面，北极对应无穷远点 ∞，含 ∞ 的复平面称扩充复平面、对应整个复球面。这样处理可统一讨论趋于无穷的情形，1/0=∞、1/∞=0 在扩充平面中有意义。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>复变函数及其极限、连续</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">复变函数 w=f(z) 把 z 平面点集映到 w 平面，可写成 w=u(x,y)+iv(x,y)，即由两个二元实函数 u、v 确定。极限要求 z 以任意方式趋于 z0 时 f(z) 趋于同一值（比实函数更严格，等价于 u、v 分别取极限）。连续等价于 u、v 都连续；有界闭区域上连续函数有界、模可取到最大最小值。</p>
+            <div class="plain"><span class="p-t">大白话</span>复变函数的“一切问题”都能拆成实部、虚部两个实函数来研究；极限要求四面八方都趋于同一值，路径不同结果不同则极限不存在。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch2">
   <div class="ch-head acc-head"><span class="ch-num">第二章</span><span class="ch-name">解析函数与柯西-黎曼方程</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>导数、解析与 C-R 方程</h4><span class="tags"><span class="tag must">必考</span></span>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>2.1 复变函数的导数与解析函数</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">f(z)=u(x,y)+iv(x,y) 在点可导的充要条件是 u、v 可微且满足柯西-黎曼方程 u_x=v_y、u_y=−v_x；此时 f′(z)=u_x+iv_x。函数在区域内处处可导称解析（全纯）。若 u、v 还二阶连续可微，则 u_xx+u_yy=0，即 u、v 为调和函数，且 v 是 u 的共轭调和函数。</p>
-        <div class="plain"><span class="p-t">大白话</span>判断一个复变函数解不解析，就看实部虚部是否满足 C-R 方程这两个偏导等式；解析函数的实部虚部不是随便给的，彼此被 C-R 牢牢绑定。</div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>复变函数导数的定义</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">f′(z)=lim_{Δz→0} [f(z+Δz)−f(z)]/Δz，形式与实函数一致，但 Δz→0 可沿任意方向路径，要求极限与路径无关，条件比实函数苛刻。求导法则（和差积商、复合、反函数）与实函数完全相同，可导必连续、连续未必可导。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>解析函数的概念</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">若 f(z) 在点 z0 及其某邻域内处处可导，称 f 在 z0 解析；在区域 D 内每点都解析称 D 内解析函数（全纯/正则函数）。在某点可导不一定在该点解析（要求邻域内都可导）。奇点是函数不解析的点。解析函数是复变函数研究的核心对象，具有极优良的性质。</p>
+            <div class="plain"><span class="p-t">大白话</span>“可导”只看一个点，“解析”要求这一点周围一圈都能导，条件更强；两个解析函数的和差积商、复合仍解析。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>2.2 柯西-黎曼方程</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>C-R 方程及可导充要条件</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">f(z)=u(x,y)+iv(x,y) 在点 z 可导的充要条件：u、v 在该点可微（一阶偏导存在且连续），且满足柯西-黎曼方程 u_x=v_y、u_y=−v_x。它由沿实轴、虚轴两方向导数相等推出。此时 f′(z)=u_x+i v_x = v_y−i u_y。</p>
+            <ul class="key-list"><li>C-R：u_x=v_y，u_y=−v_x</li><li>仅满足 C-R 而偏导不连续，只能得必要条件</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>解析的充要条件与判别步骤</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">f 在区域 D 内解析的充要条件：u、v 在 D 内可微且处处满足 C-R。判别步骤：求四个一阶偏导→验证 C-R 是否成立→检查偏导连续性→成立则解析并求 f′。若 C-R 不成立则必不可导，直接判定。</p>
+            <div class="plain"><span class="p-t">大白话</span>判断解析就“求偏导、对 C-R、看连续”三板斧；像 f=z̄ 这类共轭函数不满足 C-R，是典型的处处不可导例子。</div>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>2.3 调和函数</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>调和函数与共轭调和函数</h4><span class="tags"><span class="tag hard">难点</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">满足拉普拉斯方程 φ_xx+φ_yy=0 的二元实函数称调和函数。解析函数 f=u+iv 的实部 u、虚部 v 都是调和函数（由 C-R 可证），且 v 称 u 的共轭调和函数。已知调和函数 u，可用 C-R 积分求出共轭 v，从而构造解析函数 f=u+iv（相差一个常数）。</p>
+            <div class="plain"><span class="p-t">大白话</span>解析函数的实部和虚部“各自满足拉普拉斯方程、又被 C-R 拴在一起”；给一个调和函数就能配出另一个、拼成解析函数。</div>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch3">
   <div class="ch-head acc-head"><span class="ch-num">第三章</span><span class="ch-name">复变函数的初等函数</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>指数、对数、幂函数与三角函数</h4><span class="tags"><span class="tag hot">高频</span></span>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>3.1 指数函数与对数函数</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">指数 e^z=e^x(cos y+i sin y)，周期 2πi。对数 Ln z=ln|z|+i Arg z 多值，主值 ln z=ln|z|+i arg z。幂 z^α=e^(α Ln z)。正弦 sin z=(e^(iz)−e^(−iz))/(2i)、余弦 cos z=(e^(iz)+e^(−iz))/2，复变量下 |sin z|、|cos z| 可大于 1。</p>
-        <ul class="key-list">
-          <li>多值源于辐角 Arg z 可加 2kπ</li>
-          <li>取主值即令 k=0、用 arg z</li>
-        </ul>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>复指数函数</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">e^z=e^{x+iy}=e^x(cos y+i sin y)，模 |e^z|=e^x、辐角 y。性质：e^z 处处解析且 (e^z)′=e^z；e^{z1+z2}=e^{z1}e^{z2}；以 2πi 为周期（e^{z+2πi}=e^z），这是实指数没有的；e^z 恒不为 0。</p>
+            <div class="plain"><span class="p-t">大白话</span>复指数靠欧拉公式把实部（控制大小 e^x）和虚部（控制方向 y）分开，且天然带 2πi 周期。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>复对数函数及其多值性</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">对数 Ln z 是指数的反函数：满足 e^w=z 的 w，Ln z = ln|z| + i Arg z = ln|z| + i(arg z+2kπ)，多值、相差 2πi；主值 ln z=ln|z|+i arg z（取主辐角）。z≠0。注意复对数“负数也有对数”，且 Ln(z1 z2) 与 Ln z1+Ln z2 作为集合相等、具体分支需小心。</p>
+            <ul class="key-list"><li>多值根源：辐角多值</li><li>主值只取 k=0 那一支</li></ul>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>3.2 幂函数、三角与双曲函数</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>复幂函数</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">z^b = e^{b Ln z}（z≠0）。b 为整数时单值、b 为有理数 p/q 时有 q 个值、b 为无理数或一般复数时无穷多值。整数幂在解析域内 (z^n)′=n z^{n−1}。多值性同样来自 Ln 的多值。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>复三角函数</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">用指数定义 sin z=(e^{iz}−e^{−iz})/(2i)、cos z=(e^{iz}+e^{−iz})/2，处处解析、(sin z)′=cos z，仍以 2π 为周期、满足常见三角恒等式。但复正弦余弦<strong>不再有界</strong>，|sin z|、|cos z| 可大于 1（虚部大时按双曲增长），这是与实三角的重要区别。</p>
+            <div class="plain"><span class="p-t">大白话</span>复三角是用复指数“定义”出来的，公式恒等式照旧，但别再以为 |sin z|≤1，那只在实数范围成立。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>双曲函数与初等函数的解析性</h4><span class="tags"><span class="tag know">了解</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">sinh z=(e^z−e^{−z})/2、cosh z=(e^z+e^{−z})/2，与三角仅差 i 因子，关系 sin(iz)=i sinh z、cos(iz)=cosh z。各初等函数在去掉奇点/支割线后的区域内解析，反函数（对数、反三角）多值，需借助分支和支割线讨论。</p>
+            <ul class="key-list"><li>支点：多值函数绕之一周函数值改变的点（如 0、∞）</li><li>支割线：用来分隔各分支、保证单值连续</li></ul>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch4">
   <div class="ch-head acc-head"><span class="ch-num">第四章</span><span class="ch-name">复变函数的积分</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
 
     <div class="section acc">
-      <div class="sec-head acc-head"><span class="bar"></span><h3>4.1 复积分与柯西-古萨定理</h3>
+      <div class="sec-head acc-head"><span class="bar"></span><h3>4.1 复积分的概念与计算</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="sec-body acc-body"><div class="inner">
+
         <div class="kp acc">
-          <div class="kp-head acc-head"><h4>基本定理、复合闭路与原函数</h4><span class="tags"><span class="tag must">必考</span></span>
+          <div class="kp-head acc-head"><h4>复积分的定义与性质</h4><span class="tags"><span class="tag hot">高频</span></span>
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div class="kp-body acc-body"><div class="inner">
-            <p class="define">柯西-古萨定理：f 在单连通区域 D 解析，则沿 D 内任意闭曲线 C 的积分 ∮_C f(z)dz=0。复合闭路定理用于多连通区域：外闭路积分等于各内闭路积分之和。若 f 解析，则存在原函数 F（F′=f），且 ∫_a^b f=F(b)−F(a)，与路径无关。</p>
+            <p class="define">沿有向曲线 C 的复积分 ∫_C f(z)dz 由分割、求和、取极限定义，可拆成两个实曲线积分 ∫(u dx−v dy)+i∫(v dx+u dy)。性质：线性、路径可加、反向变号；有估值不等式 |∫_C f dz|≤∫_C |f| ds ≤ M·L（M 为 |f| 上界、L 为路径长）。</p>
+            <ul class="key-list"><li>参数方程 z=z(t)：∫ f(z)dz=∫ f(z(t))z′(t)dt</li><li>估值不等式常用于证明</li></ul>
           </div></div>
         </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>参数方程计算法</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">若曲线 C 可参数化为 z(t)，t 从 α 到 β，则 ∫_C f(z)dz = ∫_α^β f(z(t)) z′(t) dt，把复积分化为对 t 的一元定积分。常用路径：直线段、圆弧、圆周，分别写出参数式代入即可，是最直接的计算方法。</p>
+            <div class="plain"><span class="p-t">大白话</span>把路径写成参数方程，dz=z′(t)dt 一起代进去，剩下的就是普通定积分，注意积分上下限对应路径方向。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
     <div class="section acc">
-      <div class="sec-head acc-head"><span class="bar"></span><h3>4.2 柯西积分公式与高阶导数</h3>
+      <div class="sec-head acc-head"><span class="bar"></span><h3>4.2 柯西积分定理</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="sec-body acc-body"><div class="inner">
+
         <div class="kp acc">
-          <div class="kp-head acc-head"><h4>积分公式与高阶导数公式</h4><span class="tags"><span class="tag hot">高频</span></span>
+          <div class="kp-head acc-head"><h4>柯西-古萨基本定理</h4><span class="tags"><span class="tag must">必考</span></span>
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div class="kp-body acc-body"><div class="inner">
-            <p class="define">柯西积分公式：f(z0)=1/(2πi)∮_C f(z)/(z−z0)dz。高阶导数：f^(n)(z0)=n!/(2πi)∮_C f(z)/(z−z0)^(n+1)dz。解析函数任意阶可导，其值由边界上的值完全确定。</p>
-            <div class="plain"><span class="p-t">大白话</span>解析函数内部一点的值能被边界一圈的值"算"出来，这是解析函数特有的强约束。</div>
+            <p class="define">若 f(z) 在单连通域 D 内解析，C 为 D 内任意闭曲线，则 ∮_C f(z)dz = 0。它说明解析函数沿闭曲线积分为零，是复积分理论的基石。推广到多连通域有复合闭路定理：沿外边界与各内边界（方向取适当）的积分关系，可把绕洞的积分互相转化。</p>
           </div></div>
         </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>原函数、不定积分与路径无关</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">单连通域内 f 解析时，积分与路径无关，且存在原函数 F(z) 使 F′(z)=f(z)，并有牛顿-莱布尼茨公式 ∫_{z1}^{z2} f(z)dz=F(z2)−F(z1)。复积分因此可像实定积分一样用原函数计算，公式形式与实函数一致。</p>
+            <div class="plain"><span class="p-t">大白话</span>满足柯西定理条件时，找个“反导数”就能直接代端点，跟高数里的牛顿-莱布尼茨公式一个套路。</div>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>4.3 柯西积分公式与高阶导数</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>柯西积分公式</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">f 在闭曲线 C 及其内部解析、z0 在 C 内，则 f(z0) = (1/2πi)∮_C f(z)/(z−z0) dz。它用边界上的值确定内部任意点的值，体现解析函数“内部值由边界值完全决定”。计算含 1/(z−z0) 的闭积分时直接套公式（注意系数 2πi）。</p>
+            <ul class="key-list"><li>公式：∮ f(z)/(z−z0) dz=2πi f(z0)</li><li>多个奇点分别用复合闭路拆开</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>高阶导数公式</h4><span class="tags"><span class="tag hard">难点</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">解析函数任意阶可导，f^{(n)}(z0) = n!/(2πi)∮_C f(z)/(z−z0)^{n+1} dz。这是解析函数特有的强性质（实函数可导不保证高阶存在），反过来也用于计算分母含 (z−z0) 高次幂的闭积分，注意别漏 n! 因子。</p>
+            <div class="plain"><span class="p-t">大白话</span>解析函数“一次解析、无限可导”，积分公式里幂次对应阶数、系数带 n!，套用时先对齐分母幂次和 n。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch5">
   <div class="ch-head acc-head"><span class="ch-num">第五章</span><span class="ch-name">复变函数的级数</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>幂级数、泰勒与洛朗展开</h4><span class="tags"><span class="tag must">必考</span></span>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>5.1 复数项级数与幂级数</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">幂级数 Σc_n(z−z0)^n 有收敛半径 R，收敛圆内绝对收敛、和函数解析。泰勒展开在解析圆盘内只含正幂：f(z)=Σ f^(n)(z0)/n!·(z−z0)^n。洛朗展开在圆环 r&lt;|z−z0|&lt;R 内同时含正幂与负幂：f(z)=Σ(n=−∞→∞) c_n(z−z0)^n，负幂部分称主要部分，用于刻画奇点。</p>
-        <ul class="key-list">
-          <li>泰勒：无负幂，要求在圆盘内解析</li>
-          <li>洛朗：可含负幂，适应含奇点的圆环</li>
-        </ul>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>复数项级数的收敛</h4><span class="tags"><span class="tag know">了解</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">复数项级数 Σα_n 收敛等价于其实部级数、虚部级数同时收敛；必要条件 α_n→0。绝对收敛（Σ|α_n| 收敛）蕴含收敛，且绝对收敛级数可重排、可像有限和一样相乘。判别法（比值、根值）与实数级数类似。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>幂级数与收敛半径</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">幂级数 Σ c_n (z−a)^n 在以 a 为中心、R 为半径的收敛圆内绝对收敛、圆外发散、圆周需单独判断。R 用比值法 R=lim|c_n/c_{n+1}| 或根值法 R=1/limsup|c_n|^{1/n} 求。收敛圆内可逐项求导、积分且收敛半径不变，和函数在圆内解析。</p>
+            <div class="plain"><span class="p-t">大白话</span>复幂级数的“收敛区间”变成“收敛圆盘”，半径算法跟实幂级数一样；圆内可放心逐项求导积分，半径不变。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>5.2 泰勒级数与洛朗级数</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>泰勒展开定理</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">f 在点 a 及其邻域解析时，可唯一展开为泰勒级数 f(z)=Σ c_n(z−a)^n，c_n=f^{(n)}(a)/n!，收敛半径等于 a 到最近奇点的距离。常用展开（e^z、sin、cos、1/(1−z)、几何级数）可直接套用，再通过代换、逐项求导积分求其他函数。</p>
+            <ul class="key-list"><li>系数 c_n=f^{(n)}(a)/n!</li><li>R 由最近奇点决定</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>洛朗级数（含负幂）</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">在以 a 为中心的圆环域 r&lt;|z−a|&lt;R 内，解析函数可唯一展开为洛朗级数 f(z)=Σ_{n=−∞}^{∞} c_n(z−a)^n，含正幂（解析部分）和负幂（主要部分）。负幂项反映中心奇点的性质，系数一般用积分公式或借助已知级数代数运算求，不能简单用 f^{(n)}/n!。</p>
+            <div class="plain"><span class="p-t">大白话</span>洛朗是“带负幂的展开”、专门在奇点附近的圆环里用；实际求系数多用几何级数 1/(1−w) 拼凑，而不是硬算积分。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>孤立奇点的分类</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">据洛朗负幂项把孤立奇点分三类：可去奇点（无负幂、极限有限）、极点（有限个负幂，最高负幂次数即极点阶数）、本性奇点（无穷多负幂）。也可用极限判断：极限有限→可去、趋于∞→极点、无确定极限→本性。零点与极点关系：m 阶零点的倒数为 m 阶极点。</p>
+            <table class="cmp"><tr><th>类型</th><th>负幂项</th><th>极限行为</th></tr>
+              <tr><td>可去</td><td>无</td><td>有限</td></tr>
+              <tr><td>极点</td><td>有限</td><td>∞</td></tr>
+              <tr><td>本性</td><td>无限</td><td>不确定</td></tr></table>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch6">
   <div class="ch-head acc-head"><span class="ch-num">第六章</span><span class="ch-name">留数及其应用</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>孤立奇点、留数定理与计算</h4><span class="tags"><span class="tag must">必考</span></span>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>6.1 留数与留数定理</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">孤立奇点按洛朗负幂分：可去奇点（无负幂）、极点（有限负幂，m 阶极点）、本性奇点（无穷多负幂）。留数 Res[f,z0]=c_(−1)（洛朗中 (z−z0)^(−1) 的系数）。留数定理：∮_C f dz=2πi·Σ 各奇点留数。m 阶极点留数公式 Res=1/(m−1)!·lim d^(m−1)/dz^(m−1)[(z−z0)^m f(z)]。</p>
-        <div class="plain"><span class="p-t">大白话</span>留数就是洛朗展开里"−1 次方"那一项的系数；把闭曲线积分化成各奇点留数求和，免去直接算复杂积分。</div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>留数的定义</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">f 在孤立奇点 z0 的洛朗展开中 (z−z0)⁻¹ 项的系数 c₋₁ 称留数，Res[f,z0]=c₋₁，也等于 (1/2πi)∮_C f(z)dz。它只取负幂的“−1 次”那一项，是把闭积分转化为局部量的关键。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>留数定理</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">f 在区域内除有限个奇点 z_k 外解析，C 为包围它们的闭曲线，则 ∮_C f(z)dz = 2πi·Σ Res[f,z_k]。它把沿整条闭曲线的积分化为各奇点留数之和，极大简化计算，是本章核心。</p>
+            <div class="plain"><span class="p-t">大白话</span>闭曲线积分不用真去沿路径算，只要数清里面有几个奇点、各求留数，加起来乘 2πi 即可。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>6.2 留数的计算方法</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>可去奇点与极点的留数</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">可去奇点留数为 0。一阶极点 z0：若 f=P/Q 且 Q(z0)=0、Q′(z0)≠0，则 Res=P(z0)/Q′(z0)；一般一阶极点 Res=lim (z−z0)f(z)。m 阶极点：Res = 1/(m−1)!·lim d^{m−1}/dz^{m−1}[(z−z0)^m f(z)]。本性奇点只能展开洛朗取 c₋₁。</p>
+            <ul class="key-list"><li>一阶极点用 P/Q′ 最快</li><li>高阶极点先判断阶数再套导数公式</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>无穷远点的留数</h4><span class="tags"><span class="tag know">了解</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">Res[f,∞]=−c₋₁（在 ∞ 邻域展开中 z⁻¹ 系数的相反数），也 = −Res[f(1/w)/w², 0]。全平面所有有限奇点留数与 ∞ 留数之和为 0，可用来反求难以直接计算的留数之和。</p>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>6.3 留数在实积分中的应用</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>三类典型实积分</h4><span class="tag hard">难点</span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">①0 到 2π 的有理三角函数积分：令 z=e^{iθ} 化为单位圆闭积分；②−∞ 到 ∞ 有理函数积分：补上半平面半圆、用留数定理（半圆上积分趋于 0）；③含 e^{iax} 的积分：用约当引理控制圆弧。共同思想是把实积分“补成”复闭曲线再用留数。</p>
+            <div class="plain"><span class="p-t">大白话</span>实轴上的难积分，加一段圆弧凑成闭合回路，圆弧部分证明趋于 0，剩下交给留数定理；注意只取位于所围半平面内的奇点。</div>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch7">
   <div class="ch-head acc-head"><span class="ch-num">第七章</span><span class="ch-name">共形映射</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>共形映射与分式线性映射</h4><span class="tags"><span class="tag hot">高频</span></span>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>7.1 共形映射的概念</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">f 解析且 f′(z0)≠0 时，映射保持角度大小与方向不变（共形/保角），|f′| 给出伸缩率。分式线性映射 w=(az+b)/(cz+d)（ad−bc≠0）具有保角性、保圆性（直线视为过 ∞ 的圆）、保对称点，且由三对对应点唯一确定。</p>
-        <ul class="key-list">
-          <li>保角：两曲线夹角大小方向不变</li>
-          <li>保圆：圆/直线映射后仍为圆/直线</li>
-        </ul>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>导数的几何意义与共形性</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">解析函数 w=f(z) 在 f′(z0)≠0 处：|f′(z0)| 表示局部伸缩率、arg f′(z0) 表示旋转角，且保持两曲线夹角的大小和方向不变，这种映射称共形（保角）映射。它在微小区域内近似“旋转+等比缩放”，保持形状。f′=0 的点不保角。</p>
+            <div class="plain"><span class="p-t">大白话</span>共形映射在局部像“转动地图并整体放大缩小”，不破坏角度和微小形状；导数为 0 的地方伸缩率为 0、保角性失效。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>共形映射的基本问题</h4><span class="tags"><span class="tag know">了解</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">两类问题：已知区域和映射求像区域；已知两个区域求把一个映成另一个的共形映射（黎曼映射定理保证单连通域间共形映射存在、相差分式线性变换的自由度）。共形映射把边界映成边界，常通过跟踪几个关键点和边界方向确定像。</p>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>7.2 分式线性映射</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>分式线性映射及其性质</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">w=(az+b)/(cz+d)，ad−bc≠0，可看成平移、旋转、缩放、反演 w=1/z 的复合。性质：在扩充平面一一对应、处处共形；保圆性（把圆/直线映成圆或直线）；保对称点；保交比。由三对对应点可唯一确定一个分式线性映射。</p>
+            <ul class="key-list"><li>保圆性：直线看作过 ∞ 的圆</li><li>三对点定映射（交比不变）</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>典型区域映射</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">上半平面映成单位圆：w=e^{iθ}(z−a)/(z−ā)，a 在上半平面、映到圆心；单位圆映成单位圆：w=e^{iθ}(z−a)/(1−ā z)。确定参数靠指定哪点映到圆心、边界方向及附加点，是最常考的两类分式线性映射。</p>
+            <div class="plain"><span class="p-t">大白话</span>记住“上半平面↔单位圆、单位圆↔单位圆”两个标准模板，再用题目给的对应点定 a 和旋转角 θ。</div>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>7.3 初等函数构成的映射</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>幂函数、指数与对数映射</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">w=z^n 把角域映成扩大 n 倍的角域（顶角乘 n），用于角域与半平面/扇形互化；w=e^z 把水平带域映成角域（实部→模、虚部→辐角），对数 w=Ln z 是其逆、把角域映成带域。茹科夫斯基函数 w=(z+1/z)/2 把圆映成翼型，是航空应用经典例子。</p>
+            <ul class="key-list"><li>幂函数处理“角域张角”变化</li><li>指数处理“带域↔角域”</li></ul>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
   </div></div>
 </section>
+
 
 </main>
 </div>

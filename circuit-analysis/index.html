@@ -472,35 +472,41 @@ button{font-family:inherit}
 <!-- 章节学习 -->
 <div class="view" id="view-study">
 <main>
-<!-- ===== 章节学习：电路分析基础 ===== -->
+<!-- ===== 章节学习：电路分析基础（扩充版） ===== -->
 <section class="chapter acc" id="ch1">
   <div class="ch-head acc-head"><span class="ch-num">第一章</span><span class="ch-name">电路基本概念与基尔霍夫定律</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
 
     <div class="section acc">
-      <div class="sec-head acc-head"><span class="bar"></span><h3>1.1 参考方向与功率</h3>
+      <div class="sec-head acc-head"><span class="bar"></span><h3>1.1 电路与电路模型</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="sec-body acc-body"><div class="inner">
 
         <div class="kp acc">
-          <div class="kp-head acc-head"><h4>电流、电压与参考方向</h4><span class="tags"><span class="tag must">必考</span></span>
+          <div class="kp-head acc-head"><h4>电路的组成与功能</h4><span class="tags"><span class="tag know">了解</span></span>
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div class="kp-body acc-body"><div class="inner">
-            <p class="define">参考方向是人为选定的正方向。电流参考方向用箭头表示，电压参考方向用“+、−”极性表示。计算结果为正说明实际方向与参考方向相同，为负则相反。</p>
-            <div class="plain"><span class="p-t">大白话</span>先假设一个方向去算，算出来带负号就说明真实方向跟假设相反，不用一开始就猜准方向。</div>
+            <p class="define">电路是电流的通路，由电源（提供电能或信号）、负载（用电设备，把电能转换成其他形式能量）、连接导线和控制保护装置（开关、熔断器等）四部分组成。电路两大功能：一是实现电能的传输、分配与转换（如电力系统）；二是实现电信号的传递、存储与处理（如放大、滤波电路）。</p>
+            <ul class="key-list"><li>电源：把其他形式能量转化为电能</li><li>负载：把电能转化为热能、光能、机械能等</li><li>导线与开关：连接、通断与保护</li></ul>
           </div></div>
         </div>
 
         <div class="kp acc">
-          <div class="kp-head acc-head"><h4>关联参考方向与功率</h4><span class="tags"><span class="tag hot">高频</span></span>
+          <div class="kp-head acc-head"><h4>实际电路与电路模型</h4><span class="tags"><span class="tag hot">高频</span></span>
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div class="kp-body acc-body"><div class="inner">
-            <p class="define">电流从电压“+”端流入元件为关联参考方向，此时 P=UI 表示元件吸收的功率：P&gt;0 实际吸收，P&lt;0 实际发出。非关联方向时 P=UI 表示发出功率。</p>
-            <ul class="key-list">
-              <li>关联方向：P=UI，正吸收、负发出</li>
-              <li>整个电路发出功率之和等于吸收功率之和（功率守恒）</li>
-            </ul>
+            <p class="define">实际器件的电磁特性复杂（一个电阻器同时兼有电阻、电感和电容效应）。为便于分析，把实际器件抽象成能反映其主要电磁特性的<strong>理想电路元件</strong>（电阻 R、电感 L、电容 C、理想电压源、理想电流源等），用理想元件及其组合近似代替实际器件，就得到电路模型，简称电路。</p>
+            <div class="plain"><span class="p-t">大白话</span>真实元件“一身兼多职”，分析时只保留它最主要的那个脾气，用一个理想化符号代替，画出来的图就是电路模型。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>集总参数元件与集总假设</h4><span class="tags"><span class="tag know">了解</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">当电路尺寸远小于工作频率对应的电磁波波长（一般要求 l &lt; λ/10）时，可认为电场能量全部集中在电容、磁场能量全部集中在电感、损耗全部集中在电阻，元件参数可看成集中在一点、与空间位置无关，称为<strong>集总参数电路</strong>。不满足该条件的是分布参数电路（如远距离输电线路），需用分布参数理论。</p>
+            <div class="plain"><span class="p-t">大白话</span>电路足够小、信号变化不算太快时，就把每个元件当成“一个点”来处理，不用考虑能量沿线传播的延迟。</div>
           </div></div>
         </div>
 
@@ -508,173 +514,780 @@ button{font-family:inherit}
     </div>
 
     <div class="section acc">
-      <div class="sec-head acc-head"><span class="bar"></span><h3>1.2 基尔霍夫定律</h3>
+      <div class="sec-head acc-head"><span class="bar"></span><h3>1.2 电流、电压与参考方向</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="sec-body acc-body"><div class="inner">
+
         <div class="kp acc">
-          <div class="kp-head acc-head"><h4>KCL 与 KVL</h4><span class="tags"><span class="tag must">必考</span></span>
+          <div class="kp-head acc-head"><h4>电流及其参考方向</h4><span class="tags"><span class="tag must">必考</span></span>
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div class="kp-body acc-body"><div class="inner">
-            <p class="define">基尔霍夫电流定律 KCL：任一节点（或闭合面）流入电流之和等于流出电流之和，即 ΣI=0。基尔霍夫电压定律 KVL：任一闭合回路各段电压代数和为零，即 ΣU=0。</p>
-            <div class="plain"><span class="p-t">大白话</span>KCL 管“电荷不会在节点堆积”，KVL 管“绕一圈电位升降正好抵消”。列方程时先定好各量参考方向，符号才不会乱。</div>
+            <p class="define">带电粒子有规则的定向运动形成电流。电流大小用电流强度表示：i = dq/dt，单位安培（A）。电流的实际方向规定为正电荷运动方向。分析复杂电路前先任意选定一个方向作为<strong>参考方向</strong>（用箭头表示）：若计算结果 i &gt; 0，实际方向与参考方向相同；i &lt; 0 则相反。</p>
+            <div class="plain"><span class="p-t">大白话</span>先随便假设一个箭头方向去算，结果带正号就是猜对了，带负号说明真实方向反过来，不用一开始就知道方向。</div>
           </div></div>
         </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>电压、电位与参考极性</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">电压是单位正电荷由 a 点移到 b 点时电场力所做的功：u_ab = dW/dq，单位伏特（V），也等于两点电位之差 u_ab = V_a − V_b。电位是相对参考点（规定为 0）的电压。电压参考方向用“+、−”极性表示，从“+”端指向“−”端为电压降方向；u &gt; 0 表示实际极性与参考极性相同。</p>
+            <ul class="key-list"><li>电压与路径无关，只由两点电位决定</li><li>电位是相对量，参考点不同电位值不同，但两点间电压不变</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>关联参考方向</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">对一个元件，若电流的参考方向从电压参考“+”端流入、从“−”端流出，即电压与电流参考方向一致，称为<strong>关联参考方向</strong>；否则为非关联参考方向。元件的伏安关系（VCR）公式形式与是否关联直接相关，列方程前必须先判断。</p>
+            <div class="plain"><span class="p-t">大白话</span>电流顺着电压“由正到负”的方向流进元件就是关联，相当于“进电的一端标正号”，符号处理最省事。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>电功率与功率的吸收、发出</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">功率是能量转换的速率：p = dw/dt = ui（关联参考方向下表示元件<strong>吸收</strong>的功率）。p &gt; 0 实际吸收功率（负载），p &lt; 0 实际发出功率（电源）。非关联方向下 p = ui 表示<strong>发出</strong>的功率，判断结论相反。单位瓦特（W），电能单位焦耳或千瓦时（度）。</p>
+            <table class="cmp"><tr><th>参考方向</th><th>公式含义</th><th>p&gt;0</th><th>p&lt;0</th></tr>
+              <tr><td>关联</td><td>p=ui 为吸收功率</td><td>吸收</td><td>发出</td></tr>
+              <tr><td>非关联</td><td>p=ui 为发出功率</td><td>发出</td><td>吸收</td></tr></table>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>功率守恒与电源、负载的判别</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">任一完整电路中，所有元件吸收功率的代数和为零，即各电源发出的功率之和等于各负载吸收的功率之和，称为<strong>功率平衡</strong>，可用来检验计算结果。判别元件是电源还是负载：关联方向下 p &gt; 0（或非关联下 p &lt; 0）为吸收功率的负载；反之为发出功率的电源。</p>
+            <div class="plain"><span class="p-t">大白话</span>电路里“发多少电就用多少电”，账一定对得上；算完把所有功率加起来若不是 0，多半哪里符号错了。</div>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>1.3 基尔霍夫电流定律 KCL</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>KCL 的内容与一般形式</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">基尔霍夫电流定律：任一时刻，流入电路任一节点的电流之和等于流出该节点的电流之和，即汇集于节点的各支路电流代数和为零：Σ i = 0。通常规定流入节点取正、流出取负（或相反，但需统一）。它的本质是电流连续性原理——电荷不能在节点处堆积或消失。</p>
+            <div class="plain"><span class="p-t">大白话</span>对电路里任何一个“交汇点”，流进去多少电流就必须流出来多少，像水管接头不会积水。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>KCL 推广到闭合面（广义节点）</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">KCL 不仅适用于具体节点，也适用于任意假想的闭合面（高斯面）：穿过闭合面的所有支路电流代数和为零。把一个二端网络、一只三极管或一个电路模块用闭合面包围，对外只看端子电流即可。</p>
+            <ul class="key-list"><li>闭合面内无论结构多复杂，对外仍满足 Σi=0</li><li>常用于判断未知支路电流、简化多端网络分析</li></ul>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>1.4 基尔霍夫电压定律 KVL 与电位</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>KVL 的内容与列方程步骤</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">基尔霍夫电压定律：任一时刻，沿电路中任一闭合回路绕行一周，各段电压的代数和为零：Σ u = 0。步骤：①选定回路绕行方向（顺时针或逆时针）；②各元件电压参考方向与绕行方向一致（电位降低）取正，相反取负；③电压源从−到+为升、取负，从+到−为降、取正。本质是能量守恒与电位单值性。</p>
+            <div class="plain"><span class="p-t">大白话</span>绕着一个闭合圈走一圈，一路上“电压降”和“电压升”正好抵消，回到原点电位不变，像爬山绕一圈回到原高度。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>电压与路径无关、电位的计算</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">两点之间的电压等于从起点沿任意路径到终点各段电压的代数和，且与所选路径无关（这正是 KVL 的另一种表述）。计算某点电位时，先选参考节点（电位 0），再从该点沿任一路径走到参考点，把沿途电压代数相加即得该点电位。</p>
+            <ul class="key-list"><li>选参考点：通常接公共端或电源负极，令其电位为 0</li><li>路径可任选，结果相同，可用来互相验证</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>电阻元件的伏安特性与欧姆定律</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">线性电阻在关联参考方向下满足欧姆定律 u = Ri，电阻单位欧姆（Ω），其伏安特性是过原点的直线。非关联方向下 u = −Ri。电阻吸收功率可写为 p = ui = i²R = u²/R（恒为正，电阻是无源耗能元件）。电导 G = 1/R，单位西门子（S），此时 i = Gu。</p>
+            <table class="cmp"><tr><th>已知量</th><th>功率公式</th></tr><tr><td>u、i</td><td>p=ui</td></tr><tr><td>i、R</td><td>p=i²R</td></tr><tr><td>u、R</td><td>p=u²/R</td></tr></table>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>开路、短路与电气设备额定值</h4><span class="tags"><span class="tag know">了解</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">开路指支路断开、电流为 0 而两端可有电压；短路指两点被无阻导线连接、电压为 0 而电流可能很大。电气设备的额定值（额定电压、额定电流、额定功率）是厂家规定的正常运行上限，实际值超过额定值称为过载，长期过载会损坏设备。</p>
+            <div class="plain"><span class="p-t">大白话</span>开路就是“断线没电流”，短路就是“两点直接被导线接通、电压为零”；额定值是设备能长期安全工作的“红线”。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch2">
   <div class="ch-head acc-head"><span class="ch-num">第二章</span><span class="ch-name">电阻电路的等效变换</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
 
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>电阻串并联与分压分流</h4><span class="tags"><span class="tag must">必考</span></span>
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>2.1 电阻的串联、并联与混联</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">串联等效电阻 R=R1+R2+…，各电阻电流相同，分压 U_k=U·R_k/R；并联 1/R=1/R1+1/R2+…，各电阻电压相同，两电阻并联 R=R1R2/(R1+R2)，分流 I1=I·R2/(R1+R2)。</p>
-        <ul class="key-list"><li>串联分压、电阻越大分得电压越大</li><li>并联分流、电阻越大分得电流越小</li></ul>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>电阻串联与等效电阻</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">多个电阻首尾依次相连、流过同一电流称为串联。等效电阻 R_eq = R1 + R2 + … + Rn，串联后总电阻增大。各电阻电压按电阻大小分配：U_k = U·R_k/R_eq（分压公式），电阻越大分得电压越大；总功率等于各电阻功率之和。</p>
+            <ul class="key-list"><li>电流处处相等</li><li>等效电阻大于任一个分电阻</li><li>串联分压：U_k = U·R_k/R</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>电阻并联与等效电阻</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">多个电阻两端分别连在两个公共节点上、承受同一电压称为并联。等效电导 G_eq = G1 + G2 + …，即 1/R_eq = 1/R1 + 1/R2 + …，并联后总电阻减小。两个电阻并联 R_eq = R1R2/(R1+R2)。各支路电流按电导分配：I_k = I·G_k/G_eq，两电阻时 I1 = I·R2/(R1+R2)。</p>
+            <table class="cmp"><tr><th>连接</th><th>等效电阻</th><th>相同量</th><th>分配关系</th></tr>
+              <tr><td>串联</td><td>R=ΣRk</td><td>电流相同</td><td>分压，R大压大</td></tr>
+              <tr><td>并联</td><td>1/R=Σ1/Rk</td><td>电压相同</td><td>分流，R大流小</td></tr></table>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>混联电路的化简</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">既有串联又有并联的电路叫混联。化简方法：先认清各电阻的连接关系（找等电位节点、重画电路），从离端口最远处的串并联开始逐级等效，逐步向端口推进，最后求出端口等效电阻。等电位点之间可短接或开路而不影响电路。</p>
+            <div class="plain"><span class="p-t">大白话</span>看不清楚就先“整理电线”，把同电位的点捏到一起，再从最里面一层层往外并、串，直到只剩一个电阻。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>实际电源的等效变换</h4><span class="tags"><span class="tag hot">高频</span></span>
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>2.2 电阻的星形与三角形变换</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">理想电压源 U_S 串联内阻 R 可等效为理想电流源 I_S=U_S/R 并联同一电阻，方向上电流源箭头指向电压源正极。理想电压源与理想电流源之间不能直接等效。</p>
-        <div class="plain"><span class="p-t">大白话</span>电压源串电阻、电流源并电阻是同一个东西的两种画法，变换时内阻大小不变、只改连接方式。</div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>星形（Y）与三角形（Δ）结构</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">三个电阻一端汇于公共节点、另一端各接一个端子，构成星形（Y 或 T 形）；三个电阻首尾相连成闭合环、从三个连接点引出端子，构成三角形（Δ 或 π 形）。当桥形电路中电阻既非串联也非并联时，需借助 Y–Δ 等效变换才能化简。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>Δ→Y 与 Y→Δ 公式</h4><span class="tags"><span class="tag hard">难点</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">Δ 变 Y：每个 Y 电阻等于 Δ 中相邻两电阻之积除以 Δ 三边电阻之和，R_Y = (相邻两 RΔ 之积)/(RΔ1+RΔ2+RΔ3)。Y 变 Δ：每个 Δ 电阻等于 Y 中两两电阻乘积之和除以对面的 Y 电阻，RΔ = (两两乘积之和)/对面 RY。若三个电阻相等（对称），则 R_Y = RΔ/3，RΔ = 3R_Y。</p>
+            <div class="plain"><span class="p-t">大白话</span>Δ 变 Y 用“相邻乘积除以总和”，Y 变 Δ 用“两两乘积和除以对面那个”；对称时记住“三角是星的 3 倍”最方便。</div>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>2.3 电源的连接与等效</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>理想电压源与理想电流源</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">理想电压源端电压为确定值 u_S（或常数），与流过的电流无关，可提供任意电流，伏安特性是平行于电流轴的水平线；理想电流源输出确定电流 i_S，与端电压无关，端电压由外电路决定，伏安特性是平行于电压轴的竖直线。二者均为有源元件，其功率可正可负。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>电压源、电流源的串并联规则</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">理想电压源只有电压相等、极性相同才能并联，等效为同一电压（不同电压源并联违背 KVL）；任意电压源串联可代数相加。理想电流源只有电流相等、方向相同才能串联（不同电流源串联违背 KCL）；任意电流源并联可代数相加。</p>
+            <ul class="key-list"><li>电压源并联：必须等压同极性</li><li>电流源串联：必须等流同方向</li><li>与电压源并联的元件，对外等效时该并联支路可去掉（端口电压已被钳定）</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>电源与元件组合的等效处理</h4><span class="tags"><span class="tag hard">难点</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">理想电压源与任意元件（电阻、电流源）并联，对外端口等效为该电压源本身；理想电流源与任意元件串联，对外等效为该电流源本身。多余元件只影响电源内部的功率分配，不影响端口伏安关系，化简时可先摘除。</p>
+            <div class="plain"><span class="p-t">大白话</span>电压源旁边并联什么都不影响对外“电压恒定”，电流源串什么都不影响对外“电流恒定”，这些“陪衬”可先拿掉。</div>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>2.4 实际电源模型的等效变换</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>实际电源的两种模型</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">实际电压源模型：理想电压源 u_S 串联内阻 R0，带载后端电压随电流增大而下降 u = u_S − R0 i。实际电流源模型：理想电流源 i_S 并联内阻 R0，端电压升高时内阻分流增大、输出电流减小 i = i_S − u/R0。两者外特性相同，可以互相等效。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>两种模型的等效变换条件</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">变换条件：i_S = u_S/R0（或 u_S = i_S R0），内阻 R0 数值不变，只改变连接方式（串联↔并联）。方向上，电流源箭头指向电压源正极那一端。注意：理想电压源与理想电流源之间（R0=0 或 ∞）不能等效；受控源在保留控制关系前提下也可作类似变换。</p>
+            <div class="plain"><span class="p-t">大白话</span>同一个“有内阻的电源”有两种画法，内阻大小不变、一个串一个并，换算用 i_S = u_S/R，方向别画反。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>输入电阻及其求法</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">无源一端口网络（独立源置零后）端口电压与端口电流之比 R_in = u/i 称为输入电阻（等效电阻）。纯电阻网络用串并联或 Y–Δ 化简；含受控源网络必须用<strong>外加电源法</strong>：在端口外加电压 u 求电流 i（或加电流求电压），再取比值，不能直接电阻合并。</p>
+            <ul class="key-list"><li>独立源置零：电压源短路、电流源开路，受控源保留</li><li>含受控源：R_in = u/i，结果可能为负或零</li></ul>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch3">
   <div class="ch-head acc-head"><span class="ch-num">第三章</span><span class="ch-name">电阻电路的一般分析</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
 
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>节点电压法</h4><span class="tags"><span class="tag hot">高频</span></span>
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>3.1 电路的图与支路电流法</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">选一个参考节点（电位为 0），对其余独立节点列 KCL：自电导×本节点电压 − Σ(互电导×相邻节点电压)=流入该节点电流源电流的代数和。</p>
-        <div class="plain"><span class="p-t">大白话</span>把每个节点的电位当未知数，按“流出的电流等于被注入的电流”列方程，节点少、并联多时最好用。</div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>电路的图、节点与支路</h4><span class="tags"><span class="tag know">了解</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">把电路中每条支路抽象成一条线段、支路连接点抽象成节点，得到由节点和支路组成的拓扑图。树是连接全部节点又不形成回路的支路集合，树支数为 n−1（n 为节点数）；连支数为 b−(n−1)。独立节点数 = n−1，独立回路（网孔）数 = b−n+1，决定了需要列方程的个数。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>支路电流法</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">以 b 条支路电流为未知量，对 n−1 个独立节点列 KCL 方程，再对 b−n+1 个独立回路列 KVL 方程（结合元件 VCR），共 b 个方程联立求解。步骤：标定各支路电流参考方向→列节点 KCL→列回路 KVL→解方程组→由结果求电压功率。</p>
+            <div class="plain"><span class="p-t">大白话</span>最“老实”的方法：每条支路电流都当未知数，用 KCL 和 KVL 凑够同样多的方程一起解，方程多但思路直接。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>网孔电流法</h4><span class="tags"><span class="tag hot">高频</span></span>
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>3.2 网孔电流法与回路电流法</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">为每个网孔设一个沿边界流动的网孔电流，列 KVL：自电阻×本网孔电流 + Σ(互电阻×相邻网孔电流，注意方向)=回路中电压源的代数和。</p>
-        <ul class="key-list"><li>两网孔电流流过公共电阻方向相同，互电阻取正，相反取负</li><li>含电流源时需补充其电流约束</li></ul>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>网孔电流法的思想</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">设想每个网孔里有一个沿边界流动的网孔电流（自动满足 KCL），只需对各网孔列 KVL，方程数等于网孔数 b−n+1，比支路电流法少。标准形式：自电阻×本网孔电流 ± Σ(互电阻×相邻网孔电流) = 回路中电压源沿绕行方向电位升的代数和。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>自电阻、互电阻与符号</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">自电阻是本网孔内所有电阻之和，恒取正；互电阻是两网孔公共支路的电阻，两网孔电流流过它方向相同取正、相反取负（网孔电流都取顺时针时，公共电阻上方向相反，互电阻通常取负）。右端电压源：沿绕行方向由−到+（电位升）取正，反之取负。</p>
+            <ul class="key-list"><li>自电阻恒正，系数矩阵对称</li><li>互电阻符号看两网孔电流方向是否一致</li><li>含电流源支路：补电流约束或选超网孔</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>含电流源与受控源的处理</h4><span class="tags"><span class="tag hard">难点</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">电流源在边界网孔时，该网孔电流直接等于电流源电流（带方向）；电流源为两网孔共有时，设其端电压为辅助未知量并补一个电流约束方程（超网孔法）。含受控源时先按独立源列方程，再把控制量用网孔电流表示、移项整理到左端。</p>
+            <div class="plain"><span class="p-t">大白话</span>遇到电流源就多一个“已知电流”的便宜可占；受控源先当独立源写，再把它的控制量换成网孔电流并移到等号左边。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>回路电流法</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">回路电流法是网孔法的推广：任选一组独立回路（基本回路，对应连支），以回路电流为未知量列 KVL。可灵活选择回路使电流源只属于一个回路，从而避开互电阻和辅助变量，特别适合非平面电路（网孔法只适用于平面电路）。</p>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>3.3 节点电压法</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>节点电压法的思想</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">选一个参考节点（电位 0），其余独立节点相对参考点的电压称节点电压（自动满足 KVL）。对每个独立节点列 KCL，方程数 = n−1，节点少、并联支路多时最方便。标准形式：自电导×本节点电压 − Σ(互电导×相邻节点电压) = 流入该节点的电流源电流代数和。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>自电导、互电导与右端电流</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">自电导是接到该节点所有支路电导之和，恒正；互电导是两节点间公共电导，前面一律取负。右端为电流源注入节点的电流（流入取正、流出取负）；电压源串电阻支路可等效为电流源并电阻后再写，或用电压源电流作辅助量。</p>
+            <ul class="key-list"><li>互电导前恒取负，系数矩阵对称</li><li>理想电压源接节点与参考点之间：该节点电压已知</li><li>两节点间理想电压源：设超节点并补约束</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>方法选择与结果校验</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">选择原则：节点少用节点电压法，网孔少、串联多用电网孔/回路法；含较多电流源倾向节点法，含较多电压源倾向网孔法。解出后用功率平衡（Σp=0）、未使用的 KCL/KVL 方程代入验证，确保符号和数值正确。</p>
+            <div class="plain"><span class="p-t">大白话</span>看哪个“未知数更少”就选哪个法；算完别忘用功率守恒或另一条定律回头检查，能抓出大部分符号错误。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch4">
   <div class="ch-head acc-head"><span class="ch-num">第四章</span><span class="ch-name">电路定理</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
 
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>叠加定理</h4><span class="tags"><span class="tag must">必考</span></span>
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>4.1 叠加定理</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">线性电路中，多个独立源共同作用产生的响应，等于各独立源单独作用时响应的代数和。某源单独作用时，其余独立电压源短路、独立电流源开路，受控源保留。</p>
-        <div class="plain"><span class="p-t">大白话</span>一个一个电源分别算，再把结果带符号相加；功率不能直接叠加，要先算总电压电流再求功率。</div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>叠加定理的内容</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">线性电路中，多个独立源共同作用在任一支路产生的响应（电压或电流），等于各独立源<strong>单独作用</strong>时在该支路产生响应的代数和。某独立源单独作用时，其余独立电压源短路、独立电流源开路，受控源始终保留在每个分电路中。</p>
+            <ul class="key-list"><li>只适用于线性电路，只能叠加电压、电流</li><li>功率不能叠加（功率是 u、i 的二次量）</li><li>注意各分响应的参考方向与符号</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>叠加定理的应用步骤</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">步骤：①保留一个独立源、其余置零，求该分电路响应；②依次对每个独立源重复；③把各分响应带符号相加。可把同类型源分组作用以减少分电路数。齐性定理是其特例：线性电路单一激励扩大 k 倍，响应也扩大 k 倍。</p>
+            <div class="plain"><span class="p-t">大白话</span>一个电源一个电源地“分头算”，再把结果带正负号加起来；想求功率得先把总电压、总电流求出来再算。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>戴维南/诺顿等效与最大功率传输</h4><span class="tags"><span class="tag must">必考</span></span>
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>4.2 替代定理与戴维南定理</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">含源二端网络可等效为开路电压 U_OC 串联等效电阻 R_eq（戴维南），或短路电流 I_SC=U_OC/R_eq 并联 R_eq（诺顿）。当负载 R_L=R_eq 时获得最大功率 P_max=U_OC²/(4R_eq)。</p>
-        <ul class="key-list"><li>求 U_OC：端口开路时的电压</li><li>求 R_eq：独立源置零后端口等效电阻（含受控源用外加电源法）</li></ul>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>替代定理</h4><span class="tags"><span class="tag know">了解</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">已知电路中某条支路的电压为 u（或电流为 i），可把该支路替代为电压等于 u 的理想电压源（或电流等于 i 的理想电流源），替代后整个电路各支路电压电流保持不变。它常用于电路化简和证明其他定理。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>戴维南定理</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">任何一个线性含源二端网络，对外电路都可等效为一个理想电压源与电阻串联的模型：电压源电压等于该二端网络的<strong>开路电压 u_OC</strong>，串联电阻等于网络内全部独立源置零后从端口看进去的<strong>等效电阻 R_eq</strong>。</p>
+            <div class="plain"><span class="p-t">大白话</span>不管二端网络内部多复杂，接负载时它就像“一个电池 u_OC 串一个内阻 R_eq”，把待求支路先拔出来再等效最方便。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>开路电压 u_OC 的求法</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">把待求支路断开，端口开路（端口电流为 0），用节点法、网孔法或叠加定理求断开处两端的电压，即 u_OC。含受控源时受控源保留，控制量在开路后的电路中求解。</p>
+            <ul class="key-list"><li>断开待求支路，端口电流为 0</li><li>可用叠加、节点、回路等任意方法</li><li>注意 u_OC 的极性与待求支路参考方向一致</li></ul>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>4.3 诺顿定理与等效电阻</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>诺顿定理</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">线性含源二端网络也可等效为理想电流源与电阻并联：电流源电流等于端口<strong>短路电流 i_SC</strong>，并联电阻仍是 R_eq。三者关系 i_SC = u_OC/R_eq、u_OC = i_SC R_eq，与电源等效变换一致。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>等效电阻 R_eq 的求法</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">①纯电阻网络：独立源置零后用串并联或 Y–Δ 化简；②含受控源网络：用<strong>外加电源法</strong>（端口加 u 求 i，R_eq=u/i）或<strong>开路短路法</strong>（R_eq = u_OC/i_SC）。独立源置零、受控源保留是共同前提。</p>
+            <table class="cmp"><tr><th>网络情况</th><th>求 R_eq 方法</th></tr><tr><td>无受控源</td><td>电阻串并联 / Y–Δ</td></tr><tr><td>含受控源</td><td>外加电源法 u/i</td></tr><tr><td>已知 u_OC、i_SC</td><td>R_eq=u_OC/i_SC</td></tr></table>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>4.4 最大功率传输与其他定理</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>最大功率传输定理</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">负载 R_L 接在戴维南等效电路（u_OC 串 R_eq）上，当且仅当 <strong>R_L = R_eq</strong>（负载匹配）时，负载获得最大功率，P_max = u_OC²/(4R_eq) = i_SC²·R_eq/4。此时传输效率只有 50%，电力系统追求高效率并不工作在匹配点，电子/通信电路才追求最大功率。</p>
+            <div class="plain"><span class="p-t">大白话</span>想让负载拿到最大功率，就把负载调到等于电源内阻；这是对 P(R_L) 求导令其为 0 得到的结论。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>特勒根定理与互易定理</h4><span class="tags"><span class="tag know">了解</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">特勒根定理：对拓扑结构相同的两个电路，Σ u_k·i_k′ = 0（似功率守恒），与元件性质无关，适用范围最广。互易定理：仅含线性电阻（无受控源）的网络，激励与响应互换位置后比值不变，分电压源、电流源三种形式，注意端口方向。</p>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch5">
   <div class="ch-head acc-head"><span class="ch-num">第五章</span><span class="ch-name">储能元件与一阶电路</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
 
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>电容、电感特性</h4><span class="tags"><span class="tag hot">高频</span></span>
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>5.1 电容与电感元件</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">电容 i=C·du/dt，电压不能突变，储能 W_C=½Cu²；电感 u=L·di/dt，电流不能突变，储能 W_L=½Li²。直流稳态时电容相当于开路、电感相当于短路。</p>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>电容元件的伏安关系</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">电容储存电场能量，关联方向下 i = C·du/dt，电流取决于电压的变化率；电压 u = (1/C)∫i dt。电容电压不能突变（否则电流需无穷大）。储能 W_C = ½Cu²，单位法拉（F）。直流稳态时 du/dt=0、电流为 0，电容相当于开路。</p>
+            <ul class="key-list"><li>电压连续、电流可突变</li><li>隔直通交：直流下开路</li><li>串联 1/C=Σ1/Ck，并联 C=ΣCk（与电阻相反）</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>电感元件的伏安关系</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">电感储存磁场能量，关联方向下 u = L·di/dt；电流 i = (1/L)∫u dt。电感电流不能突变（否则电压需无穷大）。储能 W_L = ½Li²，单位亨利（H）。直流稳态时 di/dt=0、电压为 0，电感相当于短路。</p>
+            <table class="cmp"><tr><th>特性</th><th>电容 C</th><th>电感 L</th></tr>
+              <tr><td>不能突变</td><td>电压 u</td><td>电流 i</td></tr>
+              <tr><td>直流稳态</td><td>开路</td><td>短路</td></tr>
+              <tr><td>储能</td><td>½Cu²</td><td>½Li²</td></tr>
+              <tr><td>串/并联</td><td>同电阻的并/串</td><td>同电阻的串/并</td></tr></table>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>一阶电路三要素法</h4><span class="tags"><span class="tag must">必考</span></span>
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>5.2 换路定则与初始值</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">一阶电路响应 f(t)=f(∞)+[f(0+)−f(∞)]·e^(−t/τ)。三要素：初始值 f(0+)、稳态值 f(∞)、时间常数 τ（RC 电路 τ=RC，RL 电路 τ=L/R）。</p>
-        <div class="plain"><span class="p-t">大白话</span>先求换路后起点和终点，再看以多快的速度（τ）从起点指数趋向终点，τ 越大变化越慢。</div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>换路与换路定则</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">开关动作、电源突变、参数改变等统称换路（t=0 时刻）。换路定则：若换路瞬间电流为有限值，电容电压不能突变 u_C(0+) = u_C(0−)；若电压为有限值，电感电流不能突变 i_L(0+) = i_L(0−)。这是确定初始条件的依据。</p>
+            <div class="plain"><span class="p-t">大白话</span>换路前后“电容电压、电感电流”这两个量保持连续，先算换路前稳态值，就拿到了换路后瞬间的初始值。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>初始值的计算步骤</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">①求换路前 t=0− 稳态：电容开路、电感短路，算出 u_C(0−)、i_L(0−)；②由换路定则得 u_C(0+)、i_L(0+)；③画 t=0+ 等效电路：电容用电压源、电感用电流源替代（数值取初始值），用电阻电路方法求其余各量初始值。</p>
+            <ul class="key-list"><li>只有 u_C、i_L 一定连续，其他量可突变</li><li>0+ 电路里电容→电压源、电感→电流源</li></ul>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>5.3 一阶电路三要素法</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>三要素公式</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">一阶电路任意响应统一写成 f(t) = f(∞) + [f(0+) − f(∞)]·e^(−t/τ)，t≥0。三要素：初始值 f(0+)、稳态值 f(∞)、时间常数 τ。RC 电路 τ = R_eq·C；RL 电路 τ = L/R_eq，其中 R_eq 是从储能元件两端看进去、独立源置零后的等效电阻。</p>
+            <div class="plain"><span class="p-t">大白话</span>先定“起点”和“终点”，再看以多快（τ）从起点指数趋向终点；τ 越大过渡越慢，经过约 5τ 基本达到稳态。</div>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>零输入响应与零状态响应</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">零输入响应：无外部激励、仅由初始储能引起，按指数衰减至 0，如 u_C = U0·e^(−t/τ)。零状态响应：初始储能为 0、仅由外部激励引起，从 0 指数趋向稳态。全响应 = 零输入响应 + 零状态响应（也 = 稳态分量 + 暂态分量）。</p>
+            <ul class="key-list"><li>零输入：靠“老本”放电，衰减到 0</li><li>零状态：从零开始被充电/励磁</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>阶跃响应与冲激响应</h4><span class="tags"><span class="tag hard">难点</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">单位阶跃 ε(t) 作用下的零状态响应称阶跃响应 s(t)；单位冲激 δ(t) 作用下的称冲激响应 h(t)。线性时不变电路中 h(t) = ds(t)/dt，且冲激可使电容电压、电感电流在瞬间发生跳变。任意激励的响应可由冲激响应卷积得到。</p>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch6">
   <div class="ch-head acc-head"><span class="ch-num">第六章</span><span class="ch-name">正弦稳态电路</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
 
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>相量与阻抗</h4><span class="tags"><span class="tag must">必考</span></span>
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>6.1 正弦量与相量</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">正弦量用相量表示，电阻阻抗 R，电感阻抗 jωL，电容阻抗 1/(jωC)=−j/(ωC)。元件串并联按复数阻抗运算，KCL、KVL 同样适用于相量形式。</p>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>正弦量的三要素</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">正弦量 i(t) = I_m·sin(ωt + ψ)，三要素：幅值 I_m（有效值 I = I_m/√2）、角频率 ω（ω=2πf，周期 T=1/f）、初相位 ψ。同频率两正弦量的相位差等于初相之差，可分为同相、反相、超前、滞后。</p>
+            <ul class="key-list"><li>有效值 = 幅值/√2，日常说的 220V 指有效值</li><li>只有同频率正弦量才能比较相位</li></ul>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>相量表示法</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">同频率正弦量的运算可借助复数简化：用有效值（或幅值）作模、初相作幅角构成相量，İ = I∠ψ = I(cosψ + j sinψ)。正弦量的微分对应相量乘 jω、积分对应除以 jω，于是微分方程变成复数代数方程。相量有代数式、三角式、指数（极坐标）式，可互相转换。</p>
+            <div class="plain"><span class="p-t">大白话</span>把来回振荡的正弦量“压缩”成一个带箭头的复数，求导变乘 jω，解正弦稳态就跟解直流电阻电路一样。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>正弦功率与功率因数</h4><span class="tags"><span class="tag hot">高频</span></span>
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>6.2 阻抗、导纳与电路计算</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">有功功率 P=UIcosφ（W），无功功率 Q=UIsinφ（var），视在功率 S=UI（VA），功率因数 cosφ=P/S。提高功率因数常用并联电容，减少线路无功传输。</p>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>元件的阻抗与导纳</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">阻抗 Z = 相量电压/相量电流 = R + jX：电阻 Z_R=R，电感 Z_L=jωL（感抗 X_L=ωL），电容 Z_C=1/(jωC)=−j/(ωC)（容抗 X_C=1/(ωC)）。导纳 Y=1/Z=G+jB。阻抗模 |Z|=√(R²+X²)，阻抗角 φ=arctan(X/R)，决定电压超前（感性 φ&gt;0）还是滞后（容性 φ&lt;0）。</p>
+            <table class="cmp"><tr><th>元件</th><th>阻抗 Z</th><th>电抗性质</th></tr>
+              <tr><td>电阻</td><td>R</td><td>—</td></tr>
+              <tr><td>电感</td><td>jωL</td><td>感抗，压超前流</td></tr>
+              <tr><td>电容</td><td>1/(jωC)</td><td>容抗，流超前压</td></tr></table>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>相量法分析步骤</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">①把元件换成阻抗、正弦量换成相量；②KCL、KVL、串并联、节点/网孔法全部照搬，只是实数运算换成复数运算；③解出待求相量；④由相量还原成瞬时值（模→有效值、角→初相）。串并联公式 Z串=ΣZk、Y并=ΣYk 与电阻形式一致。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>串联谐振与并联谐振</h4><span class="tags"><span class="tag hard">难点</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">RLC 串联当 X_L=X_C、阻抗角为 0 时发生谐振：谐振角频率 ω0=1/√(LC)，阻抗最小且纯阻性、电流最大，电感与电容电压大小相等相位相反、可能远高于电源电压（品质因数 Q）。并联谐振时导纳最小、端电压最大。谐振是选频、滤波电路的基础。</p>
+            <div class="plain"><span class="p-t">大白话</span>感抗和容抗正好抵消时电路“纯电阻化”、电流最大，这个特定频率就是谐振频率，收音机选台就靠它。</div>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>6.3 正弦功率与功率因数</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>有功、无功、视在功率</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">有功功率 P = UIcosφ（W），真正做功被消耗；无功功率 Q = UIsinφ（var），在电感电容间往返交换、不被消耗；视在功率 S = UI（VA），设备容量。关系 S² = P² + Q²，功率因数 cosφ = P/S。复功率 S̃ = U·İ* = P + jQ。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>功率因数的提高</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">感性负载功率因数低，会增大线路电流和损耗、降低设备利用率。常用<strong>并联电容</strong>补偿：电容提供感性负载所需的部分无功，使总电流减小、cosφ 提高，而负载本身工作状态和有功功率不变。所需电容 C = P(tanφ1 − tanφ2)/(ωU²)。</p>
+            <div class="plain"><span class="p-t">大白话</span>给感性负载并个电容“就地供应”无功，电网就不用大老远送无功，电流变小、线损降低，注意一般只补偿到 0.9 左右、不过补偿。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
   </div></div>
 </section>
-
 <section class="chapter acc" id="ch7">
   <div class="ch-head acc-head"><span class="ch-num">第七章</span><span class="ch-name">互感与三相电路</span>
     <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="ch-body acc-body"><div class="inner">
 
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>互感与理想变压器</h4><span class="tags"><span class="tag know">了解</span></span>
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>7.1 互感与同名端</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">互感电压 u2=M·di1/dt，同名端标记极性关系。理想变压器变压比 U1/U2=N1/N2，变流比 I1/I2=N2/N1，阻抗变换 Z_in=(N1/N2)²·Z_L。</p>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>互感现象与互感电压</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">两个相邻线圈，一个线圈电流变化产生的磁通穿过另一个线圈并感应出电压，称互感。互感电压 u2 = M·di1/dt，M 为互感系数（亨利），且 M ≤ √(L1L2)，耦合系数 k = M/√(L1L2) ≤ 1。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>同名端及其判断</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">同名端是两个线圈中这样一对端子：当电流分别从这对端子同时流入（或流出）时，它们产生的磁通方向相同、互相增强，用圆点“·”或星号标记。互感电压的极性：电流从一个线圈的同名端流入，则在另一个线圈同名端为互感电压的高电位端。</p>
+            <div class="plain"><span class="p-t">大白话</span>同名端就是“同进同出、极性一致”的那对端头，打点标记；判断互感电压正负号全靠它，绕向看不清时认点即可。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
-    <div class="kp acc">
-      <div class="kp-head acc-head"><h4>对称三相电路</h4><span class="tags"><span class="tag hot">高频</span></span>
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>7.2 互感连接与理想变压器</h3>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="kp-body acc-body"><div class="inner">
-        <p class="define">对称三相电源幅值相等、相位互差 120°。星形连接线电压是相电压的 √3 倍、线电流等于相电流；三角形连接线电压等于相电压、线电流是相电流的 √3 倍。三相功率 P=√3·U_线·I_线·cosφ。</p>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>互感线圈的串联与去耦等效</h4><span class="tags"><span class="tag hard">难点</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">顺向串联（异名端相连、磁通相助）等效电感 L = L1 + L2 + 2M；反向串联（同名端相连、磁通相消）L = L1 + L2 − 2M。有公共节点的互感可用去耦等效：同名端共接时公共支路上加 M、另两支路减 M，从而变成无互感电路再分析。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>理想变压器的变压、变流与阻抗变换</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">理想变压器（无损耗、全耦合、电感无穷大）匝数比 n = N1/N2：变压 U1/U2 = N1/N2 = n，变流 I1/I2 = N2/N1 = 1/n，阻抗变换 Z_in = n²·Z_L。同名端决定电压、电流的相位关系。它可实现电压变换、电流隔离和阻抗匹配。</p>
+            <ul class="key-list"><li>变压比 = 匝数比，变流比 = 匝数反比</li><li>副边阻抗折算到原边乘 n²</li></ul>
+          </div></div>
+        </div>
+
+      </div></div>
+    </div>
+
+    <div class="section acc">
+      <div class="sec-head acc-head"><span class="bar"></span><h3>7.3 三相电路</h3>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sec-body acc-body"><div class="inner">
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>对称三相电源</h4><span class="tags"><span class="tag hot">高频</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">三个频率相同、幅值相等、相位互差 120° 的正弦电压构成对称三相电源，瞬时值之和恒为 0。相序分正序（A-B-C）和负序。三相制在发电、输电和电机方面比单相节省材料、运行平稳，应用最广。</p>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>星形（Y）与三角形（Δ）连接</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">星形连接：三个末端接成中性线，线电压是相电压的 √3 倍且超前对应相电压 30°，线电流等于相电流；有中性线可提供单相电压。三角形连接：首尾相连，线电压等于相电压，线电流是相电流的 √3 倍。</p>
+            <table class="cmp"><tr><th>连接</th><th>线电压/相电压</th><th>线电流/相电流</th></tr>
+              <tr><td>星形 Y</td><td>√3 倍</td><td>1 倍</td></tr>
+              <tr><td>三角形 Δ</td><td>1 倍</td><td>√3 倍</td></tr></table>
+          </div></div>
+        </div>
+
+        <div class="kp acc">
+          <div class="kp-head acc-head"><h4>对称三相电路计算与三相功率</h4><span class="tags"><span class="tag must">必考</span></span>
+            <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kp-body acc-body"><div class="inner">
+            <p class="define">对称三相电路可化为单相计算：取出一相（A 相）求相电压、相电流，再由 Y/Δ 关系还原其余两相。对称三相功率 P = √3·U_线·I_线·cosφ = 3·U_相·I_相·cosφ，Q = √3 U线 I线 sinφ。不对称电路（如 Y 无中性线负载不对称）需用节点法求中性点位移电压。</p>
+            <div class="plain"><span class="p-t">大白话</span>对称就只算一相、其余照搬；功率记住“√3 倍线电压线电流再乘功率因数”，中性线在不对称时很关键、不能随意断开。</div>
+          </div></div>
+        </div>
+
       </div></div>
     </div>
 
   </div></div>
 </section>
+
 
 </main>
 </div>
